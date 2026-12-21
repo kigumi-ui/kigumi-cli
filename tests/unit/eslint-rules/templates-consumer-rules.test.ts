@@ -61,9 +61,9 @@ async function enabledRules(
   eslint: ESLint,
   file: string
 ): Promise<Record<string, RuleEntry>> {
-  const config = (await eslint.calculateConfigForFile(file)) as Linter.Config;
+  const config = await eslint.calculateConfigForFile(file);
   return Object.fromEntries(
-    Object.entries(config.rules ?? {}).filter(([, entry]) => isEnabled(entry))
+    Object.entries(config?.rules ?? {}).filter(([, entry]) => isEnabled(entry))
   );
 }
 
