@@ -14,6 +14,7 @@
 | Customize theme / colors / dark mode | `kigumi-theme`               | End user    |
 | Generate component wrapper templates | `generate-component-wrapper` | Contributor |
 | Create theme presets for Studio      | `generate-theme-preset`      | Contributor |
+| Upgrade Web Awesome                  | `wa-upgrade`                 | Contributor |
 | Prepare a release                    | `release`                    | Contributor |
 
 ## How Skills Work

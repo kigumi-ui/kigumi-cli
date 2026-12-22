@@ -106,7 +106,7 @@ node dist/index.js add button --force
 | `scripts/check-starter-wa-version.ts` | Starter job step: fail when the starter's installed Web Awesome is older than `DEFAULT_WEBAWESOME_VERSION`; a starter without Web Awesome installed fails too (issue #138) |
 | `scripts/check-tests-baseline.ts` | `check:tests`, part of `type-check`: runs `tsc -p tsconfig.tests.json` and fails on any error not in `tests/.tsc-baseline.json`; `--update-baseline` regenerates it |
 | `scripts/check-upstream-versions.ts` | `check:upstream-versions`, weekly `maintenance.yml`: reports toolchain majors and the `SCAFFOLD_PINS` scaffolders newer than what the repo pins, minus the holds in `upstream-holds.json`. Not Web Awesome (that is `check:wa-upgrade`). Always exits 0 |
-| `scripts/check-wa-upgrade.ts` | `check:wa-upgrade`, weekly `maintenance.yml`: diffs the latest published Web Awesome manifest against the pinned one (components added/removed, attributes removed or retyped) and lists the pin locations a bump touches. Reads the Free package, so no token. Always exits 0 |
+| `scripts/check-wa-upgrade.ts` | `check:wa-upgrade`, weekly `maintenance.yml`: diffs the latest published Web Awesome manifest against the pinned one, or any two versions given as arguments (components added/removed, attributes removed or retyped, methods, events, slots, parts and CSS properties removed, added or deprecated) and lists the pin locations a bump touches. Reads the Free package, so no token. Always exits 0 |
 | `scripts/verify-test-app.ts` | Verify test app output after build |
 | `scripts/storybook/overrides.ts` | Storybook story overrides |
 | `scripts/storybook/patch-stories.ts` | Patch generated Storybook stories |
@@ -131,7 +131,8 @@ node dist/index.js add button --force
 | `kigumi-compose-data` | `.claude/skills/kigumi-compose-data/` | End user | Build data tables, stats, list views |
 | `kigumi-theme` | `.claude/skills/kigumi-theme/` | End user | Theme customization guidance |
 | `generate-theme-preset` | `.claude/skills/generate-theme-preset/` | Contributor | Create Studio theme presets |
-| `generate-component-wrapper` | `.claude/skills/generate-component-wrapper/` | Contributor | Generate React/Vue wrapper templates |
+| `generate-component-wrapper` | `.claude/skills/generate-component-wrapper/` | Contributor | Generate React/Vue/Angular wrapper templates |
+| `wa-upgrade` | `.claude/skills/wa-upgrade/` | Contributor | Upgrade Web Awesome: changelog and API ledger, rehearsal, wrappers, skills, docs |
 | `release` | `.claude/skills/release/` | Contributor | Prepare and publish releases |
 | `kigumi-feature-spec` | `.claude/skills/kigumi-feature-spec/` | Contributor | Create feature specs and plans |
 | `apply-theme-to-figma` | `.claude/skills/apply-theme-to-figma/` | Contributor | Apply CSS tokens to Figma UI Kit |
@@ -841,8 +842,9 @@ START: Change affects tier detection or packages
 
 ### Checklist: Web Awesome Version Bump
 
-The code/registry side is guarded by validators (`validate:cem-sync`, `validate:registry`, `validate:generated-fresh`, `validate:wa-pins`). The surfaces below are **hand-maintained** and were the source of all drift found in the WA 3.7.0–3.10.0 audit (PR #220). Walk this list on every bump:
+The code/registry side is guarded by validators (`validate:cem-sync`, `validate:registry`, `validate:generated-fresh`, `validate:wa-pins`). The surfaces below are **hand-maintained** and were the source of all drift found in the WA 3.7.0–3.10.0 audit (PR #220). Walk this list on every bump (the `wa-upgrade` skill leads through the analysis before it):
 
+- [ ] **Changelog and API read**: every entry of the Web Awesome changelog since the pinned version, and every line of `pnpm check:wa-upgrade`, has a verdict. A method or value that leaves the manifest leaves the generated wrapper too, which breaks users: keep it deprecated until the next major, or ship a major
 - [ ] **Pins** (now enforced — run `pnpm validate:wa-pins`): `package.json`, `docs/package.json`, `docs/kigumi.config.json`, root `kigumi.config.json` (dogfooding), `src/constants.ts` `DEFAULT_WEBAWESOME_VERSION`, `src/utils/version-map.ts` newest entry. All six must name the same exact version. **Adding the `version-map.ts` entry is not optional**: `kigumi upgrade` installs whatever the newest entry names, so skipping it makes upgrade hand users an older Web Awesome than the CLI ships.
 - [ ] **Starters** (merge before the bump PR): in `kigumi-ui/kigumi-{react,vue,angular,next}-starter`, set `@awesome.me/webawesome` in `package.json` and `webAwesome.version` in `kigumi.config.json` to the new exact version, `pnpm install`, then `pnpm run typecheck && pnpm run build`. The Starter job's `check:starter-wa-version` step fails while a starter is older than `DEFAULT_WEBAWESOME_VERSION`, and a Web Awesome bump changes `package.json`, so all four starters run on the bump PR. Regenerating a starter's components (`kigumi update`) changes files the Starter fixtures record: refresh them with `pnpm run update:starter-snapshots` against the updated starters after that, never before.
 - [ ] **Pro package**: the new Pro version must exist as `@kigumi-ui/webawesome-pro` on GitHub Packages before anything installs it. Repackage the Pro download as before (name `@kigumi-ui/webawesome-pro`, no `scripts`, no `repository`, `publishConfig.registry` GitHub Packages), publish it with `npm publish --ignore-scripts`, then set the version in the `docs/package.json` alias. The license covers only versions released while it is active
@@ -852,6 +854,7 @@ The code/registry side is guarded by validators (`validate:cem-sync`, `validate:
 - [ ] **Removed CSS custom properties / parts**: grep repo-wide for the removed name; also confirm it is absent from `kigumi-theme` references
 - [ ] **Theme token docs**: re-validate `.claude/skills/kigumi-theme/references/css-variables.md` and `available-themes.md` against the new `dist/styles/themes/default.css` and palette/theme file listing; bump the "Source:" footer version
 - [ ] **Skill tables**: new components reflected in the relevant `kigumi-compose-*` skills; regenerated `.claude/skills/shared/*-api-surface.md` committed
+- [ ] **`llms.txt`**: ships in the npm package and is hand-maintained; every registry component, current prop values and part names
 - [ ] **AGENTS.md sync**: component counts in root, `src/`, `templates/`, `tests/` AGENTS.md — `templates/AGENTS.md` is the one that historically gets missed
 - [ ] **Storybook grid**: new components added to `StorybookComponentGrid.tsx` + thumbnail PNGs
 - [ ] **Zero-warning gate**: `pnpm validate:cem-sync` must pass with 0 warnings (new unwrapped components and new attributes on wrapped components must be consciously triaged, not left warning: surface the attribute as a registry prop, or add a `backfill`/`intentional` entry to `COMPONENT_ATTRIBUTE_ALLOWLIST` with a reason). An attribute Web Awesome removed leaves its allowlist entry stale, which is an error: delete the entry. One the registry surfaces as a prop is a `prop-missing-from-cem` error: rename the prop if Web Awesome renamed the attribute, else deprecate it with a `KIGUMI_DEPRECATIONS` entry and remove it in the next major. An attribute Web Awesome newly deprecates warns until its registry prop carries `deprecated` (in Kigumi's own words)

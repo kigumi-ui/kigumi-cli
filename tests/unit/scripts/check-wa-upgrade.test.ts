@@ -145,6 +145,38 @@ describe('check-wa-upgrade comparators (test-only seams)', () => {
       expect(diff.changedAttributes).toEqual([]);
     });
 
+    it('reports removed, added and deprecated API beyond attributes', () => {
+      const method = (name: string, extra = {}) => ({
+        kind: 'method',
+        name,
+        description: 'Does something.',
+        ...extra,
+      });
+      const input = (declaration: object) => ({
+        modules: [{ declarations: [{ tagName: 'wa-input', ...declaration }] }],
+      });
+      const diff = diffManifests(
+        input({
+          members: [
+            method('resetValidity'),
+            method('internal', { privacy: 'private' }),
+          ],
+          cssParts: [{ name: 'base' }],
+        }),
+        input({
+          cssParts: [{ name: 'base', deprecated: 'Use input-wrapper.' }],
+          slots: [{ name: '' }],
+          events: [{ name: 'wa-clear' }],
+        })
+      );
+      expect(diff.removedApi).toEqual(['wa-input method resetValidity']);
+      expect(diff.addedApi).toEqual([
+        'wa-input event wa-clear',
+        'wa-input slot (default)',
+      ]);
+      expect(diff.deprecatedApi).toEqual(['wa-input part base']);
+    });
+
     it('treats a new attribute on an existing component as additive', () => {
       // Adding an attribute cannot break an existing wrapper, so it is not
       // reported as a change; only the component list grows.

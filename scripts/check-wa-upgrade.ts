@@ -19,6 +19,10 @@
  * - Components added and removed between the pinned and latest versions.
  * - Attributes removed, or whose type changed, on components that exist in
  *   both. Those are where a bump breaks generated wrappers.
+ * - Every other public name removed, added or newly deprecated on those
+ *   components: methods, events, slots, CSS parts, CSS custom properties, and
+ *   added attributes. A method dropped from the manifest disappears from the
+ *   generated wrapper's ref, which breaks users just as a lost attribute does.
  * - The six pin locations an upgrade has to update.
  *
  * This script always exits 0. A release upstream is information, and the
@@ -29,7 +33,8 @@
  * the free tarball keeps this job credential-free.
  *
  * USAGE:
- *   pnpm check:wa-upgrade
+ *   pnpm check:wa-upgrade                  # pinned -> latest published
+ *   pnpm check:wa-upgrade 3.14.0 3.15.0    # any two published versions
  *   tsx scripts/check-wa-upgrade.ts
  */
 
@@ -61,6 +66,10 @@ export interface UpgradeReport {
   removedComponents: string[];
   removedAttributes: string[];
   changedAttributes: AttributeChange[];
+  /** `tag kind name`, e.g. `wa-input method resetValidity`. */
+  removedApi: string[];
+  addedApi: string[];
+  deprecatedApi: string[];
   pinLocations: string[];
 }
 
@@ -119,6 +128,67 @@ export function attributeTypes(manifest: unknown): Map<string, string> {
   return types;
 }
 
+interface NamedEntry {
+  name?: string;
+  deprecated?: boolean | string;
+}
+
+interface MemberEntry extends NamedEntry {
+  kind?: string;
+  privacy?: string;
+  static?: boolean;
+  description?: string;
+}
+
+interface ElementDeclaration {
+  tagName?: string;
+  attributes?: NamedEntry[];
+  events?: NamedEntry[];
+  slots?: NamedEntry[];
+  cssParts?: NamedEntry[];
+  cssProperties?: NamedEntry[];
+  members?: MemberEntry[];
+}
+
+/**
+ * Every public name a component exposes, as `tag kind name -> deprecated`.
+ * Methods follow the rule `parse-custom-elements.ts` applies, so the ones
+ * listed here are the ones a generated wrapper exposes.
+ */
+export function publicApi(manifest: unknown): Map<string, boolean> {
+  const modules =
+    (manifest as { modules?: Array<{ declarations?: ElementDeclaration[] }> })
+      .modules ?? [];
+  const api = new Map<string, boolean>();
+  for (const dec of modules.flatMap((module) => module.declarations ?? [])) {
+    if (!dec.tagName) continue;
+    const methods = (dec.members ?? []).filter(
+      (member) =>
+        member.kind === 'method' &&
+        member.privacy !== 'private' &&
+        !member.static &&
+        member.description
+    );
+    const kinds: Array<[string, NamedEntry[] | undefined]> = [
+      ['attribute', dec.attributes],
+      ['method', methods],
+      ['event', dec.events],
+      ['slot', dec.slots],
+      ['part', dec.cssParts],
+      ['css-property', dec.cssProperties],
+    ];
+    for (const [kind, entries] of kinds) {
+      for (const entry of entries ?? []) {
+        const name = entry.name || (kind === 'slot' ? '(default)' : '');
+        if (name) {
+          api.set(`${dec.tagName} ${kind} ${name}`, Boolean(entry.deprecated));
+        }
+      }
+    }
+  }
+  return api;
+}
+
 /**
  * Compare two manifests. Attribute findings are limited to components present
  * in both versions: an attribute "missing" because its whole component was
@@ -134,6 +204,9 @@ export function diffManifests(
   | 'removedComponents'
   | 'removedAttributes'
   | 'changedAttributes'
+  | 'removedApi'
+  | 'addedApi'
+  | 'deprecatedApi'
 > {
   const before = new Set(tagNames(pinned));
   const after = new Set(tagNames(latest));
@@ -168,9 +241,25 @@ export function diffManifests(
     }
   }
 
+  const beforeApi = publicApi(pinned);
+  const afterApi = publicApi(latest);
+  const survives = (key: string) => survivors.has(key.split(' ')[0]);
+
   return {
     addedComponents,
     removedComponents,
+    // Removed attributes have their own list above.
+    removedApi: [...beforeApi.keys()]
+      .filter((key) => survives(key) && !afterApi.has(key))
+      .filter((key) => key.split(' ')[1] !== 'attribute')
+      .sort(),
+    addedApi: [...afterApi.keys()]
+      .filter((key) => survives(key) && !beforeApi.has(key))
+      .sort(),
+    deprecatedApi: [...afterApi]
+      .filter(([key, deprecated]) => deprecated && beforeApi.get(key) === false)
+      .map(([key]) => key)
+      .sort(),
     removedAttributes: removedAttributes.sort(),
     changedAttributes: changedAttributes.sort((a, b) =>
       `${a.component}.${a.attribute}`.localeCompare(
@@ -221,9 +310,12 @@ function fetchManifest(version: string, workDir: string): unknown | null {
   }
 }
 
-export function checkWaUpgrade(): UpgradeReport | null {
-  const current = DEFAULT_WEBAWESOME_VERSION;
-  const latest = latestPublished();
+export function checkWaUpgrade(
+  from?: string,
+  to?: string
+): UpgradeReport | null {
+  const current = from ?? DEFAULT_WEBAWESOME_VERSION;
+  const latest = to ?? latestPublished();
 
   if (latest === null) {
     return null;
@@ -240,6 +332,9 @@ export function checkWaUpgrade(): UpgradeReport | null {
       removedComponents: [],
       removedAttributes: [],
       changedAttributes: [],
+      removedApi: [],
+      addedApi: [],
+      deprecatedApi: [],
       pinLocations,
     };
   }
@@ -284,6 +379,7 @@ function printReport(report: UpgradeReport): void {
   const breaking =
     report.removedComponents.length > 0 ||
     report.removedAttributes.length > 0 ||
+    report.removedApi.length > 0 ||
     report.changedAttributes.length > 0;
 
   if (!breaking) {
@@ -330,6 +426,20 @@ function printReport(report: UpgradeReport): void {
     console.log('');
   }
 
+  const apiSections: Array<[string, string, string[]]> = [
+    ['Other public API removed', '-', report.removedApi],
+    ['Public API added to existing components', '+', report.addedApi],
+    ['Newly deprecated', '!', report.deprecatedApi],
+  ];
+  for (const [title, mark, keys] of apiSections) {
+    if (keys.length === 0) continue;
+    console.log(`${title} (${keys.length}):`);
+    for (const key of keys) {
+      console.log(`  ${mark} ${key}`);
+    }
+    console.log('');
+  }
+
   console.log('An upgrade has to update every pin location:');
   for (const location of report.pinLocations) {
     console.log(`  - ${location}`);
@@ -344,7 +454,8 @@ function printReport(report: UpgradeReport): void {
 
 function main(): void {
   try {
-    const report = checkWaUpgrade();
+    const [from, to] = process.argv.slice(2);
+    const report = checkWaUpgrade(from, to);
 
     if (report === null) {
       console.log(

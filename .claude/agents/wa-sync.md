@@ -20,6 +20,8 @@ Use this agent when:
 - You want to find new components, props, events, or slots added upstream
 - You need to identify breaking changes before a release
 
+For a whole upgrade (changelog, new components, skills, docs), use the `wa-upgrade` skill. This agent only reports drift against the installed package.
+
 ## Context
 
 The sync chain:
@@ -29,7 +31,8 @@ Web Awesome package (custom-elements.json)
   -> scripts/parse-custom-elements.ts
     -> src/utils/component-metadata.ts (auto-generated)
       -> src/utils/registry.ts (hand-maintained, references metadata)
-        -> templates/**/*.hbs (Handlebars templates using registry data)
+        -> scripts/generate-{react,vue,angular}-templates.ts
+          -> templates/{react,vue,angular}/ (real framework source files)
 ```
 
 **Key files:**
@@ -78,6 +81,7 @@ Compare the old vs. new metadata. For each component, check:
 | New event         | Non-breaking         | Update registry + may need template update            |
 | Removed event     | Breaking             | Flag for manual review                                |
 | New method        | Non-breaking         | May need template update for imperative handle        |
+| Removed method    | Breaking             | Leaves the wrapper's ref on regeneration; flag it     |
 | Changed prop type | Potentially breaking | Review if registry type matches                       |
 | New component     | Addition             | Needs full scaffolding via generate-component-wrapper |
 | Removed component | Breaking             | Flag for removal workflow                             |
@@ -159,7 +163,7 @@ Based on the report, suggest:
 
 ## Important Notes
 
-- The registry uses `@awesome.me/webawesome` as the base package in `importPath`. The tier system (`{{{importPath}}}` Handlebars variable) handles free vs. pro at generation time.
+- The registry uses `@awesome.me/webawesome` as the base package in `importPath`. `kigumi add` swaps in the Pro package name when the project is on Pro.
 - `component-metadata.ts` is auto-generated. Never edit it manually.
 - The registry is the source of truth for the CLI. Metadata is supplementary.
 - Some components in `custom-elements.json` may be internal/undocumented. Only sync components that have public Web Awesome documentation.
