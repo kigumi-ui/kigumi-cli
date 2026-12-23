@@ -430,5 +430,8 @@ async function main() {
 }
 
 if (isEntryPoint(import.meta.url)) {
-  main().catch(console.error);
+  main().catch((error: unknown) => {
+    console.error(error);
+    process.exit(1);
+  });
 }

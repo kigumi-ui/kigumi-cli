@@ -1,8 +1,8 @@
 ---
 name: generate-component-wrapper
 description: >
-  Generate React (and Vue) wrapper templates for Web Awesome components
-  from documentation. Use when the user wants to add a new Web Awesome
+  Generate React, Vue and Angular wrapper templates for Web Awesome
+  components from documentation. Use when the user wants to add a new Web Awesome
   component to the CLI templates, create component wrappers, generate
   from webawesome.com/docs, or scaffold a new wa-* wrapper.
 user-invocable: true
@@ -11,7 +11,7 @@ allowed-tools: Read, Glob, Bash, WebFetch
 
 # Generate Component Wrapper
 
-This skill guides you through generating React and Vue wrapper templates for Web Awesome components by analyzing their documentation.
+This skill guides you through generating React, Vue and Angular wrapper templates for Web Awesome components by analyzing their documentation.
 
 ## When to Use
 
@@ -29,10 +29,11 @@ Use this skill when the user:
 2. [ ] Extract component metadata (props, events, methods, slots)
 3. [ ] Detect component complexity (simple vs complex)
 4. [ ] Generate registry entry
-5. [ ] Create React template files (.tsx, .jsx, .css)
-6. [ ] Create Vue template files (.vue, .js.vue, .css)
-7. [ ] Validate templates
+5. [ ] Generate the templates for React, Vue and Angular, write the React `.jsx`
+6. [ ] Validate templates
 ```
+
+The generators write the templates: `pnpm generate:metadata && pnpm generate:templates` emits the files for all three frameworks from the registry entry and the metadata, except React's `.jsx`: write that one by hand to match the generated `.tsx`. A generated file that needs something else gets it through its generator (`scripts/generate-{react,vue,angular}-templates.ts`), because `validate:generated-fresh` rejects a hand edit. Steps 5 and 6 describe what the output must look like.
 
 ## Step 1: Fetch Documentation
 
@@ -223,9 +224,14 @@ Vue templates follow a similar pattern. Reference the Vue template generator at 
 - **JavaScript SFC** (`.js.vue`): `<script setup>` with runtime props
 - **CSS file** (`.css`): Same as React
 
-### Current Vue Limitations
+### Angular Template Structure
 
-Vue templates are functional but generic — they pass all props via `v-bind="props"` and expose a default `<slot />`. Component-specific named slots, events, and methods are not yet generated. Users can access those via `elementRef.value` on the underlying web component.
+Create directory: `templates/angular/{ComponentName}/`, TypeScript only:
+
+- **Component** (`{kebab-name}.component.ts`): standalone, selector `k-{kebab-name}`, `CUSTOM_ELEMENTS_SCHEMA`, `@Input()` per prop, `@Output()` per event. Form controls implement `ControlValueAccessor`.
+- **CSS file** (`{kebab-name}.component.css`): `:host { display: contents }`
+
+`AGENTS.md` rules 8 to 11 cover selectors, event name collisions and form controls. The `k-*` host sits between a parent and its child: a Web Awesome parent that looks for `wa-*` among its direct or slotted children finds none (issue #146). Check how a new parent component finds its items before calling the Angular pair done.
 
 ## Step 7: Validate Templates
 
@@ -304,12 +310,12 @@ useImperativeHandle(ref, () => ({
 4. **Check tier restrictions** — Pro-only components go in tier: 'pro'
 5. **Import web component JS** — Required for registration
 6. **Use the canonical free-tier package literal** — the CLI handles the Pro swap; never bake `webawesome-pro` into a template
-7. **Both frameworks required** — Create React AND Vue templates for every component
+7. **All three frameworks required** — React, Vue AND Angular templates for every component
 
 ## Additional Resources
 
 - Reference existing templates: `templates/react/Button/` (simple), `templates/react/Dialog/` (complex)
-- Vue template generator: `scripts/generate-vue-templates.ts`
+- Template generators: `scripts/generate-{react,vue,angular}-templates.ts`
 - Registry format: `src/utils/registry.ts`
 - Template patterns: See AGENTS.md "Component Template Pattern" section
 
@@ -337,11 +343,15 @@ When complete, show:
   - templates/vue/ComponentName/ComponentName.js.vue
   - templates/vue/ComponentName/ComponentName.css
 
+✓ Created Angular templates:
+  - templates/angular/ComponentName/component-name.component.ts
+  - templates/angular/ComponentName/component-name.component.css
+
 Next steps:
 1. Build CLI: pnpm build
 2. Template proof: pnpm typecheck:templates && pnpm test (function harnesses),
    then pnpm test:e2e tests/e2e/consumer-tsc-react.test.ts (and -vue, -angular)
-3. Optional smoke: kigumi add component-name --framework=react (or vue)
+3. Optional smoke: kigumi add component-name --framework=react (or vue, angular)
 4. Docs showcase (hand-maintained, easy to miss, not Template proof — see the
    "Before Adding New Component" checklist in AGENTS.md):
    - docs/src/components/ui/ComponentName/ wrapper + index.ts export

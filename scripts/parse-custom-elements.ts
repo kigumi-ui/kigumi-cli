@@ -603,7 +603,10 @@ async function main() {
 // the pure emitters, and an unguarded call rewrote the committed metadata on
 // every `pnpm test` (issue #106).
 if (isEntryPoint(import.meta.url)) {
-  main().catch(console.error);
+  main().catch((error: unknown) => {
+    console.error(error);
+    process.exit(1);
+  });
 }
 
 export { generateTypeScriptSource, generateCssMetadataSource };

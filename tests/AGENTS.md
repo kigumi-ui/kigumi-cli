@@ -168,7 +168,7 @@ tests/
 │   │   ├── check-external-links.test.ts        # URL matchers (placeholder, normalization, extraction) and the HTTP probe of check:external-links, no real network request
 │   │   ├── check-metadata-freshness.test.ts    # compareFreshness and newestInputMtime: the prebuild gate regenerates when the CEM or any dist/events/*.d.ts is newer than the metadata
 │   │   ├── check-upstream-versions.test.ts     # Version and hold matchers of the weekly upstream report (parsePinned, isMajorBump, classifyScaffold, readHolds, isHeld)
-│   │   ├── check-wa-upgrade.test.ts            # Manifest comparators of check:wa-upgrade (components added/removed, attributes removed or retyped) on hand-built manifests
+│   │   ├── check-wa-upgrade.test.ts            # Manifest comparators of check:wa-upgrade (components added/removed, attributes removed or retyped, other public API removed, added or deprecated) on hand-built manifests
 │   │   ├── generate-css-template.test.ts       # generateCssTemplate, pinned by assertion: one emitter for all three frameworks, docsUrl honoured (issue #30)
 │   │   ├── release-readiness.test.ts           # decideGoNoGo, renderReport and judgeGate: a gate that exits 0 but reports NOT verified fails
 │   │   ├── validate-cache-keys.test.ts         # validate:cache-keys: the Playwright cache key, path and job runner must match between cache-warm.yml and ci.yml
@@ -652,7 +652,7 @@ Some command helpers are exported solely for direct unit testing when the surrou
 
 - `parsePinned`, `majorOf`, `isMajorBump`, `classifyScaffold`, `groupStatus`, `readHolds` and `isHeld` in `scripts/check-upstream-versions.ts`: the version and hold matchers, asserted directly by `tests/unit/scripts/check-upstream-versions.test.ts`. Exported so the major-boundary rule (including the downgrade and unparseable cases), the hold-suppression rule (a hold covers its major, never a newer one, and never a release inside the pinned major) and the did-not-run rule (a group with a failed registry lookup is `unchecked`, never `current`, per docs/adr/0003) can be asserted without reaching the npm registry. Web Awesome is not read by this script at all — `wa-upgrade` (`scripts/check-wa-upgrade.ts`) owns that report — so `readWebAwesomePin` was removed rather than kept unused.
 
-- `tagNames`, `attributeTypes` and `diffManifests` in `scripts/check-wa-upgrade.ts` — the manifest comparators, asserted directly by `tests/unit/scripts/check-wa-upgrade.test.ts`. Exported so the added/removed/changed boundary can be pinned against hand-built manifests rather than downloading two real Web Awesome tarballs per assertion.
+- `tagNames`, `attributeTypes`, `publicApi` and `diffManifests` in `scripts/check-wa-upgrade.ts` — the manifest comparators, asserted directly by `tests/unit/scripts/check-wa-upgrade.test.ts`. Exported so the added/removed/changed boundary can be pinned against hand-built manifests rather than downloading two real Web Awesome tarballs per assertion.
 
 - `printSummary` in `src/commands/add/index.ts` — the `add` command's whole reporting surface, asserted directly by `tests/unit/add-print-summary.test.ts`. Exported so the four reporting concerns (installed, cross-framework staged, overwritten-modifications warning, skipped/failed) can be pinned independently; the four helpers it delegates to stay private, so callers still see one function. The assertions were written against the pre-split 86-line version, which is what makes the extraction in issue #33 provably behaviour-preserving.
 
