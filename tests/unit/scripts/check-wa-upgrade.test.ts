@@ -177,6 +177,26 @@ describe('check-wa-upgrade comparators (test-only seams)', () => {
       expect(diff.deprecatedApi).toEqual(['wa-input part base']);
     });
 
+    it('ignores an event the manifest lists but the component never fires', () => {
+      const stepper = (...names: string[]) => ({
+        modules: [
+          {
+            declarations: [
+              {
+                tagName: 'wa-stepper',
+                events: names.map((name) => ({ name })),
+              },
+            ],
+          },
+        ],
+      });
+      const diff = diffManifests(
+        stepper('detail', 'wa-step-change'),
+        stepper()
+      );
+      expect(diff.removedApi).toEqual(['wa-stepper event wa-step-change']);
+    });
+
     it('treats a new attribute on an existing component as additive', () => {
       // Adding an attribute cannot break an existing wrapper, so it is not
       // reported as a change; only the component list grows.

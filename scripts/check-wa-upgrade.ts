@@ -43,6 +43,7 @@ import fs from 'fs-extra';
 import os from 'os';
 import path from 'path';
 import pc from 'picocolors';
+import { MANIFEST_EVENT_ARTIFACTS } from './event-types.js';
 import { collectPins } from './validate-wa-pins.js';
 import { DEFAULT_WEBAWESOME_VERSION } from '../src/constants.js';
 
@@ -153,7 +154,8 @@ interface ElementDeclaration {
 /**
  * Every public name a component exposes, as `tag kind name -> deprecated`.
  * Methods follow the rule `parse-custom-elements.ts` applies, so the ones
- * listed here are the ones a generated wrapper exposes.
+ * listed here are the ones a generated wrapper exposes. Events the manifest
+ * lists but the component never fires are left out, as the parser does.
  */
 export function publicApi(manifest: unknown): Map<string, boolean> {
   const modules =
@@ -169,10 +171,14 @@ export function publicApi(manifest: unknown): Map<string, boolean> {
         !member.static &&
         member.description
     );
+    const artifacts = MANIFEST_EVENT_ARTIFACTS[dec.tagName] ?? {};
+    const events = dec.events?.filter(
+      (event) => !event.name || !(event.name in artifacts)
+    );
     const kinds: Array<[string, NamedEntry[] | undefined]> = [
       ['attribute', dec.attributes],
       ['method', methods],
-      ['event', dec.events],
+      ['event', events],
       ['slot', dec.slots],
       ['part', dec.cssParts],
       ['css-property', dec.cssProperties],
@@ -288,15 +294,18 @@ function latestPublished(): string | null {
  * rather than an install, so nothing is added to the tree and no lockfile is
  * touched.
  */
-function fetchManifest(version: string, workDir: string): unknown | null {
+function fetchManifest(version: string, parentDir: string): unknown | null {
   try {
+    // One directory per version: `3.0.0` is also part of a `3.0.0-beta.1`
+    // tarball's name, so a shared one can hand back the wrong package.
+    const workDir = fs.mkdtempSync(path.join(parentDir, 'pack-'));
     execFileSync('npm', ['pack', `${PACKAGE}@${version}`, '--silent'], {
       cwd: workDir,
       stdio: ['ignore', 'pipe', 'ignore'],
     });
     const tarball = fs
       .readdirSync(workDir)
-      .find((name) => name.includes(version) && name.endsWith('.tgz'));
+      .find((name) => name.endsWith('.tgz'));
     if (!tarball) {
       return null;
     }
@@ -342,8 +351,6 @@ export function checkWaUpgrade(
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wa-upgrade-'));
   try {
     const pinnedManifest = fetchManifest(current, workDir);
-    // The extracted path is reused, so the second fetch needs a clean slate.
-    fs.removeSync(path.join(workDir, 'package'));
     const latestManifest = fetchManifest(latest, workDir);
 
     if (!pinnedManifest || !latestManifest) {

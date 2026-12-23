@@ -29,11 +29,11 @@ Use this skill when the user:
 2. [ ] Extract component metadata (props, events, methods, slots)
 3. [ ] Detect component complexity (simple vs complex)
 4. [ ] Generate registry entry
-5. [ ] Generate the templates for React, Vue and Angular
+5. [ ] Generate the templates for React, Vue and Angular, write the React `.jsx`
 6. [ ] Validate templates
 ```
 
-The generators write the templates: `pnpm generate:metadata && pnpm generate:templates` emits every file for all three frameworks from the registry entry and the metadata. A template that needs something else gets it through the generator (`scripts/generate-{react,vue,angular}-templates.ts`), because `validate:generated-fresh` rejects a hand-edited one. Steps 5 and 6 describe what the output must look like.
+The generators write the templates: `pnpm generate:metadata && pnpm generate:templates` emits the files for all three frameworks from the registry entry and the metadata, except React's `.jsx`: write that one by hand to match the generated `.tsx`. A generated file that needs something else gets it through its generator (`scripts/generate-{react,vue,angular}-templates.ts`), because `validate:generated-fresh` rejects a hand edit. Steps 5 and 6 describe what the output must look like.
 
 ## Step 1: Fetch Documentation
 

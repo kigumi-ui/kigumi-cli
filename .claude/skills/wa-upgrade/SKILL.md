@@ -45,9 +45,9 @@ Done when every changelog entry and every line of the report has a row and a ver
 
 ## 3. Rehearse
 
-`.claude/skills/wa-upgrade/scripts/rehearse.sh <version>` regenerates everything in a throwaway copy, then runs the Template typecheck, `validate:cem-sync` and the unit tests. It works before the new Pro package exists by laying the new Free parts over the installed Pro version, so Pro-only components stay on the old version. Run it for the pinned version first: that baseline must be green, or the other results mean nothing.
+`.claude/skills/wa-upgrade/scripts/rehearse.sh <version>` regenerates everything in a throwaway copy, then runs the Template typecheck, `validate:cem-sync` and the unit tests; it exits 1 when one fails. It works before the new Pro package exists by laying the new Free parts over the installed Pro version, so Pro-only components stay on the old version and the output lists them as NOT verified. Run it for the pinned version first: that baseline must be green, or the other results mean nothing.
 
-Done when every red line of the target run maps to a ledger row.
+Done when every red line of the target run maps to a ledger row, and the Pro rows stay open if the output says NOT verified.
 
 ## 4. Put the decisions to the user
 

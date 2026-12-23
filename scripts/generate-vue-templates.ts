@@ -755,5 +755,8 @@ async function main() {
 }
 
 if (process.argv[1] === __filename) {
-  main().catch(console.error);
+  main().catch((error: unknown) => {
+    console.error(error);
+    process.exit(1);
+  });
 }
