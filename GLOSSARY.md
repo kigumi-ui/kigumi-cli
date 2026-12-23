@@ -32,6 +32,17 @@ A generated, committed file that the CLI later copies into a user's project.
 Templates are generated output, never hand-edited.
 _Avoid_: wrapper, component (ambiguous with Web Awesome's own components)
 
+**Direct child**:
+A component its Web Awesome parent recognises only when nothing sits between
+the two, such as a Tab in a Tab Group. An Option is not one: a Select also
+finds it deeper down.
+_Avoid_: nested component, child component (both also cover an Option)
+
+**JavaScript-only prop**:
+A prop a Web Awesome component accepts only as a JavaScript property, with no
+HTML attribute for it, such as a function that formats the displayed value.
+_Avoid_: function prop (some take lists or objects)
+
 **Adapter**:
 The per-framework part of a shared process. Three adapters is the correct shape
 where framework output genuinely differs; three copies of the same logic is not.
