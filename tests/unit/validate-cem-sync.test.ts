@@ -519,11 +519,6 @@ describe('checkAttributeDrift', () => {
   });
 });
 
-/**
- * The x/y axis attributes every typed chart inherits from WaChart do nothing
- * on a chart without x/y axes (issues #116, #129). Pinned as committed data,
- * not derived: a derived list would shrink with the bug it should catch.
- */
 describe('JavaScript-only props (issue #296)', () => {
   const formatter = {
     name: 'valueFormatter',
@@ -543,10 +538,19 @@ describe('JavaScript-only props (issue #296)', () => {
   });
   const cem = (
     attributes: Record<string, string>,
-    fields: string[]
+    fields: string[],
+    readonly: string[] = []
   ): Parameters<typeof checkPropertyDrift>[1] => ({
     types: new Map([['wa-widget', attributes]]),
-    fields: new Map([['wa-widget', new Set(fields)]]),
+    fields: new Map([
+      [
+        'wa-widget',
+        new Map([
+          ...fields.map((f) => [f, false] as const),
+          ...readonly.map((f) => [f, true] as const),
+        ]),
+      ],
+    ]),
   });
 
   it('are skipped by the attribute check on both sides', () => {
@@ -574,10 +578,11 @@ describe('JavaScript-only props (issue #296)', () => {
   it.each([
     ['a name the CEM does not know', cem({}, ['formatter']), 'no such'],
     [
-      'an attribute',
-      cem({ 'value-formatter': 'string' }, []),
+      'an attribute, even one the CEM also lists as a field',
+      cem({ 'value-formatter': 'string' }, ['valueFormatter']),
       'declares it as an attribute',
     ],
+    ['a read-only field', cem({}, [], ['valueFormatter']), 'read-only'],
   ])('fail for %s', (_label, manifest, says) => {
     const findings = checkPropertyDrift(
       new Map([['widget', def([formatter])]]),
@@ -594,7 +599,11 @@ describe('JavaScript-only props (issue #296)', () => {
     ]);
   });
 });
-
+/**
+ * The x/y axis attributes every typed chart inherits from WaChart do nothing
+ * on a chart without x/y axes (issues #116, #129). Pinned as committed data,
+ * not derived: a derived list would shrink with the bug it should catch.
+ */
 describe('x/y axis attributes on charts without x/y axes', () => {
   const AXIS_ATTRIBUTES = [
     'x-label',

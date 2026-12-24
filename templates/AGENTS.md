@@ -391,7 +391,7 @@ Framework plugins a consumer adds on top (`eslint-plugin-react-hooks`, `eslint-p
 Some settings have no attribute: Web Awesome reads them only as a property, like Slider's `valueFormatter`, a function. A registry prop marked `javascriptOnly: true` is an ordinary prop for the consumer, but never takes the attribute path:
 
 - **Type**: the field's own type on the Web Awesome element, `WaSlider['valueFormatter']` (`WaElement[...]` in Angular), via `javascriptOnlyPropType()`, so it follows the package.
-- **React** (`.tsx`, `.jsx`, docs wrappers) pulls it out of the rest spread. One effect per prop sets it on the element and, as its cleanup, calls `restoreProperty()`. React 18 would write a function as an attribute, and React 19 sets a property only once the element is registered, which happens after mount.
+- **React** (`.tsx`, `.jsx`, docs wrappers) pulls it out of the rest spread. One effect per prop sets it on the element, and calls `restoreProperty()` once the prop becomes `undefined` after the wrapper set it; a ref remembers that, so an inline function that changes every render is only reassigned. React 18 would write a function as an attribute, and React 19 sets a property only once the element is registered, which happens after mount.
 - **Vue** (`.vue`, `.js.vue`) keeps it out of `hostAttributes()` through a `JAVASCRIPT_ONLY` set, sets it on mount, and a `watch` follows changes, restoring the default when it becomes `undefined`.
 - **Angular** binds no attribute for it. `ngOnChanges(changes)` sets it once its `@Input()` arrives and restores the default when a later change takes it away; an input never bound leaves the element alone.
 

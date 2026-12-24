@@ -63,11 +63,17 @@ export const Slider = React.forwardRef(
     }, [onChange, onInvalid]);
 
     // `valueFormatter` has no attribute: it is set on the element itself.
+    const valueFormatterSet = React.useRef(false);
     React.useEffect(() => {
       const el = sliderRef.current;
-      if (!el || valueFormatter === undefined) return;
-      el.valueFormatter = valueFormatter;
-      return () => restoreProperty(el, 'valueFormatter');
+      if (!el) return;
+      if (valueFormatter !== undefined) {
+        el.valueFormatter = valueFormatter;
+        valueFormatterSet.current = true;
+      } else if (valueFormatterSet.current) {
+        restoreProperty(el, 'valueFormatter');
+        valueFormatterSet.current = false;
+      }
     }, [valueFormatter]);
 
     return (

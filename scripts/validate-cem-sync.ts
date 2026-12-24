@@ -669,9 +669,10 @@ export interface CemAttributes {
   defaults: Map<string, Record<string, string>>;
   /**
    * The described public fields with no attribute, the ones only JavaScript
-   * can set, read as the parser reads them for the component metadata.
+   * can set, read as the parser reads them for the component metadata, each
+   * mapped to whether it is read-only.
    */
-  fields: Map<string, ReadonlySet<string>>;
+  fields: Map<string, ReadonlyMap<string, boolean>>;
 }
 
 export interface CemManifest {
@@ -728,7 +729,12 @@ export function parseCemAttributes(cem: CemManifest): CemAttributes {
       }
       fields.set(
         dec.tagName,
-        new Set(extractFields({ members: dec.members }).map((f) => f.name))
+        new Map(
+          extractFields({ members: dec.members }).map((f) => [
+            f.name,
+            f.readonly === true,
+          ])
+        )
       );
     }
   }
@@ -999,10 +1005,11 @@ export function checkAttributeDrift(
 
 /**
  * Hold each `javascriptOnly` registry prop to the CEM: it must name a
- * described public field the element declares no attribute for, matched
- * exactly, since a property name is never kebab-cased. Otherwise every
- * Template sets a property the element never reads. The message tells an
- * attribute apart from an unknown name, since the fix differs.
+ * described, writable public field, matched exactly, since a property name is
+ * never kebab-cased, and no attribute of the same name. Otherwise every
+ * Template sets a property the element never reads, cannot take, or should
+ * get as an attribute (the CEM lists `value` both ways). The message says
+ * which of the three it is, since the fix differs.
  *
  * Pure and exported so each case is tested against literal fixtures.
  */
@@ -1012,19 +1019,28 @@ export function checkPropertyDrift(
 ): SyncFinding[] {
   const findings: SyncFinding[] = [];
   for (const [regKey, def] of registryMap) {
-    const fields = cem.fields.get(`wa-${regKey}`) ?? new Set<string>();
+    const fields = cem.fields.get(`wa-${regKey}`) ?? new Map<string, boolean>();
     const attributes = new Set(
       Object.keys(cem.types.get(`wa-${regKey}`) ?? {}).map(toKebabCase)
     );
     for (const prop of def.props) {
-      if (!prop.javascriptOnly || fields.has(prop.name)) continue;
+      if (!prop.javascriptOnly) continue;
+      const readonly = fields.get(prop.name);
+      let problem: string | null = null;
+      if (attributes.has(toKebabCase(prop.name))) {
+        problem = 'declares it as an attribute; drop `javascriptOnly`';
+      } else if (readonly === undefined) {
+        problem =
+          'declares no such described public field in the CEM; use the field name Web Awesome declares';
+      } else if (readonly) {
+        problem = 'declares it read-only, so it cannot be set; remove the prop';
+      }
+      if (problem === null) continue;
       findings.push({
         component: regKey,
         category: 'property-missing-from-cem',
         severity: 'error',
-        message: attributes.has(toKebabCase(prop.name))
-          ? `${regKey}.${prop.name} is javascriptOnly, but wa-${regKey} declares it as an attribute; drop \`javascriptOnly\``
-          : `${regKey}.${prop.name} is javascriptOnly, but wa-${regKey} declares no such described public field in the CEM; use the field name Web Awesome declares`,
+        message: `${regKey}.${prop.name} is javascriptOnly, but wa-${regKey} ${problem}`,
       });
     }
   }

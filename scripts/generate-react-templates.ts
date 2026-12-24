@@ -264,7 +264,9 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
   // and 19 sets a property only once the element is registered, which
   // happens after mount here. So they leave the rest spread, and one effect
   // per prop sets it on the element and, when the prop goes away, gives the
-  // element its own default back.
+  // element its own default back. A ref remembers whether the wrapper set it,
+  // so an inline function that changes identity every render is only
+  // reassigned, never restored in between.
   const javascriptOnly = javascriptOnlyProps(component.props);
   const javascriptOnlyDestructure = javascriptOnly
     .map((p) => `, ${p.name}`)
@@ -274,11 +276,17 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
   const javascriptOnlyEffects = javascriptOnly
     .map(
       (p) => `
+    const ${p.name}Set = useRef(false);
     useEffect(() => {
       const el = ${refName}.current;
-      if (!el || ${p.name} === undefined) return;
-      el.${p.name} = ${p.name};
-      return () => restoreProperty(el, '${p.name}');
+      if (!el) return;
+      if (${p.name} !== undefined) {
+        el.${p.name} = ${p.name};
+        ${p.name}Set.current = true;
+      } else if (${p.name}Set.current) {
+        restoreProperty(el, '${p.name}');
+        ${p.name}Set.current = false;
+      }
     }, [${p.name}]);
 `
     )

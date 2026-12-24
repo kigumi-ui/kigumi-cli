@@ -4,7 +4,13 @@
  * one of them, and the function harnesses probe it.
  */
 import { describe, expect, it } from 'vitest';
-import { extractFields } from '../../scripts/parse-custom-elements.js';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import {
+  extractFields,
+  type CustomElementsJSON,
+} from '../../scripts/parse-custom-elements.js';
+import { resolveCem } from '../../scripts/find-cem.js';
 import { COMPONENT_METADATA } from '../../src/utils/component-metadata.js';
 
 describe('extractFields (pure)', () => {
@@ -64,10 +70,29 @@ describe('committed COMPONENT_METADATA fields', () => {
     ).toMatchObject({ type: '(value: number) => string' });
   });
 
-  it('carries no Web Awesome Pro prose', () => {
-    expect(COMPONENT_METADATA.combobox?.fields.length).toBeGreaterThan(0);
-    expect(
-      COMPONENT_METADATA.combobox?.fields.filter((f) => 'description' in f)
-    ).toEqual([]);
+  // Every component the Free package lacks is Pro, so its prose must not be
+  // committed, whether or not PRO_COMPONENTS remembered to name it.
+  it('carries no Web Awesome Pro prose', async () => {
+    const free = await resolveCem(path.resolve(import.meta.dirname, '../..'), {
+      tier: 'free',
+    });
+    expect(free.path, 'the Free package is a dev dependency').not.toBeNull();
+    const freeTags = new Set(
+      (
+        JSON.parse(readFileSync(free.path ?? '', 'utf8')) as CustomElementsJSON
+      ).modules.flatMap((m) =>
+        (m.declarations ?? []).flatMap((d) => (d.tagName ? [d.tagName] : []))
+      )
+    );
+    const proOnly = Object.values(COMPONENT_METADATA).filter(
+      (c) => !freeTags.has(c.tagName)
+    );
+    expect(proOnly.length).toBeGreaterThan(0);
+    const withProse = proOnly.flatMap((c) =>
+      [...c.events, ...c.slots, ...c.methods, ...c.fields]
+        .filter((member) => 'description' in member)
+        .map((member) => `${c.tagName} ${member.name}`)
+    );
+    expect(withProse).toEqual([]);
   });
 });

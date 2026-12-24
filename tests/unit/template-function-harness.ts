@@ -644,7 +644,26 @@ async function proveProperties<ClassName extends string | null>(
             failed.push(`${name} was written as the attribute ${attribute}`);
           }
         }
+        if (!mounted.update) {
+          failed.push(
+            `the probe cannot update its input, so a change to ${name} is unproven`
+          );
+          return;
+        }
         if (registerAfterMount) {
+          // Change and take away while unregistered, then set it again and
+          // let the element register under it.
+          await mounted.update(input({ [name]: second }));
+          if (read(host) !== second) {
+            failed.push(`a changed ${name} did not reach the host ${when}`);
+          }
+          await mounted.update(input({}));
+          if (owns(host)) {
+            failed.push(
+              `taking ${name} away did not give the element its own default back ${when}`
+            );
+          }
+          await mounted.update(input({ [name]: first }));
           probeElement(tagName, names);
           // A detached container is not upgraded by `define` itself.
           customElements.upgrade(host);
@@ -652,23 +671,17 @@ async function proveProperties<ClassName extends string | null>(
             failed.push(`${name} was lost when the element registered`);
           }
         }
-        if (!mounted.update) {
-          failed.push(
-            `the probe cannot update its input, so a change to ${name} is unproven`
-          );
-          return;
-        }
+        const after = registerAfterMount
+          ? 'after the element registered'
+          : when;
         await mounted.update(input({ [name]: second }));
         if (read(host) !== second) {
-          failed.push(`a changed ${name} did not reach the host ${when}`);
+          failed.push(`a changed ${name} did not reach the host ${after}`);
         }
         await mounted.update(input({}));
-        const restored = customElements.get(tagName)
-          ? read(host) === ELEMENT_DEFAULT
-          : !owns(host);
-        if (!restored) {
+        if (read(host) !== ELEMENT_DEFAULT) {
           failed.push(
-            `taking ${name} away did not give the element its own default back ${when}`
+            `taking ${name} away did not give the element its own default back ${after}`
           );
         }
       } finally {

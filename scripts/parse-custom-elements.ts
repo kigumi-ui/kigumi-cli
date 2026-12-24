@@ -263,6 +263,7 @@ const PRO_COMPONENTS = new Set([
   'bubble-chart',
   'chart',
   'combobox',
+  'data-grid',
   'date-input',
   'date-picker',
   'doughnut-chart',

@@ -4250,109 +4250,84 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [
       {
         name: 'wa-sort-change',
-        description: 'Emitted when the sort order changes.',
         reactName: 'onSortChange',
         eventType: 'WaSortChangeEvent',
         eventTypeModule: 'sort-change',
       },
       {
         name: 'wa-row-select',
-        description: 'Emitted when the row selection changes.',
         reactName: 'onRowSelect',
         eventType: 'WaRowSelectEvent',
         eventTypeModule: 'row-select',
       },
       {
         name: 'wa-page-change',
-        description: 'Emitted when the current page or page size changes.',
         reactName: 'onPageChange',
         eventType: 'WaPageChangeEvent',
         eventTypeModule: 'page-change',
       },
       {
         name: 'wa-filter-change',
-        description:
-          'Emitted when the global search or a column filter changes.',
         reactName: 'onFilterChange',
         eventType: 'WaFilterChangeEvent',
         eventTypeModule: 'filter-change',
       },
       {
         name: 'wa-row-expand',
-        description:
-          "Emitted when a row expands (a detail panel or a tree row's children).",
         reactName: 'onRowExpand',
         eventType: 'WaRowExpandEvent',
         eventTypeModule: 'row-expand',
       },
       {
         name: 'wa-row-collapse',
-        description:
-          "Emitted when a row collapses (a detail panel or a tree row's children).",
         reactName: 'onRowCollapse',
         eventType: 'WaRowCollapseEvent',
         eventTypeModule: 'row-collapse',
       },
       {
         name: 'wa-data-request',
-        description:
-          'Emitted in server mode when the grid needs data for the current sort, filters, and page.',
         reactName: 'onDataRequest',
         eventType: 'WaDataRequestEvent',
         eventTypeModule: 'data-request',
       },
       {
         name: 'wa-data-error',
-        description:
-          'Emitted in server mode when a `dataSource` request rejects.',
         reactName: 'onDataError',
         eventType: 'WaDataErrorEvent',
         eventTypeModule: 'data-error',
       },
       {
         name: 'wa-column-move',
-        description:
-          'Emitted when a column is reordered (live during drag; check `detail.finished`).',
         reactName: 'onColumnMove',
         eventType: 'WaColumnMoveEvent',
         eventTypeModule: 'column-move',
       },
       {
         name: 'wa-column-resize',
-        description:
-          'Emitted when a column is resized (live during drag; check `detail.finished`).',
         reactName: 'onColumnResize',
         eventType: 'WaColumnResizeEvent',
         eventTypeModule: 'column-resize',
       },
       {
         name: 'wa-column-visibility-change',
-        description:
-          "Emitted when the user shows or hides a column through the built-in menus. Programmatic `toggleColumn()` calls don't emit.",
         reactName: 'onColumnVisibilityChange',
         eventType: 'WaColumnVisibilityChangeEvent',
         eventTypeModule: 'column-visibility-change',
       },
       {
         name: 'wa-column-pin',
-        description:
-          "Emitted when the user pins or unpins a column through the built-in controls. Programmatic `pinColumn()` calls don't emit.",
         reactName: 'onColumnPin',
         eventType: 'WaColumnPinEvent',
         eventTypeModule: 'column-pin',
       },
       {
         name: 'wa-cell-click',
-        description:
-          'Emitted when a data cell is clicked, or [[Enter]] is pressed on the active data cell.',
         reactName: 'onCellClick',
         eventType: 'WaCellClickEvent',
         eventTypeModule: 'cell-click',
       },
       {
         name: 'wa-cell-contextmenu',
-        description:
-          'Emitted when a data cell is right-clicked (or Shift+F10 / the menu key is pressed on the active cell). Cancel it to suppress the native context menu.',
         reactName: 'onCellContextmenu',
         eventType: 'WaCellContextmenuEvent',
         eventTypeModule: 'cell-context-menu',
@@ -4361,23 +4336,17 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     slots: [
       {
         name: 'empty',
-        description: 'Content shown when there are no rows to display.',
       },
       {
         name: 'no-results',
-        description:
-          'Content shown when an active search or filter matches no rows (falls back to a localized message).',
       },
       {
         name: 'loading',
-        description: 'Content shown in the loading overlay (server mode).',
       },
     ],
     methods: [
       {
         name: 'pinColumn',
-        description:
-          "Pins a column to the `'left'` or `'right'` edge, or unpins it with `false`.",
         parameters: [
           {
             name: 'columnId',
@@ -4391,8 +4360,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'getColumnPin',
-        description:
-          "Returns which edge a column is pinned to, or `false` if it isn't pinned.",
         parameters: [
           {
             name: 'columnId',
@@ -4402,8 +4369,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'focus',
-        description:
-          'Focuses the grid by focusing the active (roving-tabindex) cell.',
         parameters: [
           {
             name: 'options',
@@ -4414,22 +4379,15 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'handlePageChange',
-        description:
-          'Reacts to `page` changes from ANY source — pager clicks and programmatic sets alike — so `grid.page = 3` clamps,\nkeeps the roving tab stop in range, and refetches in server mode. UI paths that already requested data are\ndeduped by the fetch scheduler.',
       },
       {
         name: 'handleSearchTermChange',
-        description:
-          'Reacts to `searchTerm` changes from any source: returns to the first page, keeps the tab stop in range, and\nrefetches (debounced) in server mode. The UI input handler only sets the property and emits — the behavior\nlives here so programmatic sets act exactly like typing.',
       },
       {
         name: 'handleColumnsChange',
-        description:
-          'When the columns change, prune any persisted order/sizing/visibility for column ids that no longer exist, and\nappend newly-added column ids to the end of the order so they remain visible.',
       },
       {
         name: 'expandRow',
-        description: 'Expands the row with the given key (its `rowKey` value).',
         parameters: [
           {
             name: 'key',
@@ -4439,8 +4397,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'collapseRow',
-        description:
-          'Collapses the row with the given key (its `rowKey` value).',
         parameters: [
           {
             name: 'key',
@@ -4450,27 +4406,18 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'expandAllRows',
-        description:
-          'Expands every row (all detail panels, or every branch of a tree).',
       },
       {
         name: 'collapseAllRows',
-        description: 'Collapses every row.',
       },
       {
         name: 'getVisibleRows',
-        description:
-          'The data rows currently displayed, in display order — after sorting, filtering, expansion, and pagination.\nGroup header rows are excluded.',
       },
       {
         name: 'getProcessedRows',
-        description:
-          'Every data row in the current result set, in display order — after sorting, filtering, and search, across all\npages and tree depths (parents before their children). Group header rows are excluded. In server mode this is\nthe currently loaded page.',
       },
       {
         name: 'getColumnFacets',
-        description:
-          "Faceted data for a column — distinct cell values (with counts) and the numeric min/max, computed before this\ncolumn's own filter applies. Use it to build filter UIs. Client mode only; returns empty facets in server mode.",
         parameters: [
           {
             name: 'columnId',
@@ -4480,13 +4427,9 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'reload',
-        description:
-          "Re-runs the current server request (server mode only), even if its parameters haven't changed.",
       },
       {
         name: 'toggleColumn',
-        description:
-          "Shows or hides a column by its id (the column's `id`, or `field` when no id is set).",
         parameters: [
           {
             name: 'columnId',
@@ -4501,8 +4444,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'autoSizeColumn',
-        description:
-          'Resizes one column to fit its widest rendered cell content (the double-click-handle behavior).',
         parameters: [
           {
             name: 'columnId',
@@ -4512,17 +4453,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'autoSizeColumns',
-        description: 'Resizes every resizable column to fit its content.',
       },
       {
         name: 'sizeColumnsToFit',
-        description:
-          "Distributes column widths to fill the available horizontal space, honoring each column's min/max.",
       },
       {
         name: 'scrollToIndex',
-        description:
-          'Scrolls the row at the given display index into view (pairs with virtualization).',
         parameters: [
           {
             name: 'index',
@@ -4537,8 +4473,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'getDataAsCsv',
-        description:
-          "Returns the current rows as a CSV string, honoring the active sort, filters, search, and column visibility/order.\nEach column's `formatter` runs for string output only (`TemplateResult`/`Node` cells fall back to the raw value).\nEvery page and tree depth is included; server mode exports only the loaded page. Set `escapeFormulas: true` when\nthe file may open in a spreadsheet and the data isn't trusted — cells starting with `=`, `+`, `-`, or `@` are\nprefixed with an apostrophe so they can't execute as formulas (plain numbers are left alone).",
         parameters: [
           {
             name: 'options',
@@ -4549,8 +4483,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'exportDataAsCsv',
-        description:
-          "Exports the current rows as a CSV file (browser download). Respects the active sort, filters, search, and column\nvisibility/order, and runs each column's `formatter`. In server mode, only the currently loaded page is exported.",
         parameters: [
           {
             name: 'options',
@@ -4561,8 +4493,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'copySelectedRows',
-        description:
-          "Copies the selected rows (or every processed row when nothing is selected) to the clipboard, honoring the active\nsort, filters, and column visibility/order. The default tab-separated format pastes into spreadsheet cells;\n`format: 'csv'` copies comma-separated text instead. Also wired to [[Ctrl]]+[[C]] when the grid has focus.\nReturns the number of rows copied.",
         parameters: [
           {
             name: 'options',
@@ -4573,13 +4503,9 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'getState',
-        description:
-          'Returns a serializable snapshot of column order, widths, visibility, sort, filters, search, selection, paging.',
       },
       {
         name: 'setState',
-        description:
-          'Restores a previously captured state. Unknown column ids are ignored; omitted keys are left unchanged.',
         parameters: [
           {
             name: 'state',
@@ -4589,116 +4515,80 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'resetState',
-        description:
-          "Resets all user-adjusted view state (order, widths, visibility, pinning, sort, filters, search, expansion) to the\ncolumn defaults. Selection and paging are left alone — clearing a user's selection is destructive.",
       },
       {
         name: 'resetColumns',
-        description:
-          'Resets column order, widths, visibility, and pinning to the column definitions\' defaults, leaving sort,\nfilters, search, selection, and paging untouched (the columns menu\'s "Reset columns" action).',
       },
     ],
     fields: [
       {
         name: 'data',
-        description:
-          'The row objects to display. In client mode this is the full set.',
         type: 'Row[]',
       },
       {
         name: 'columns',
-        description: 'The column definitions.',
         type: 'DataGridColumn[]',
       },
       {
         name: 'selectableRows',
-        description:
-          "A predicate deciding whether a row can be selected. Return `false` to lock a row: its checkbox is disabled and it's\nskipped by select-all and range selection. When unset, every row is selectable (subject to `selectable`).",
         type: '((row: Row) => boolean) | null',
       },
       {
         name: 'pageSizeOptions',
-        description:
-          "The page sizes offered by the pager's page-size selector.",
         type: 'number[]',
       },
       {
         name: 'searchTerm',
-        description: 'The current global search term.',
         type: 'string',
       },
       {
         name: 'rowDetail',
-        description:
-          'Renders an expandable detail panel for a row. When set, each row shows an expand toggle. Return a string (escaped\ntext), a Lit `TemplateResult`, or a `Node`.',
         type: '((row: Row) => string | TemplateResult | Node) | null',
       },
       {
         name: 'rowClass',
-        description:
-          'Returns extra CSS class names for a row (space-separated; falsy for none) — e.g. to flag overdue or archived\nrows. Classes land on the row element inside the grid\'s shadow root, so style them with an adopted stylesheet\n(see the docs\' "Styling Rendered Components"). Group rows are skipped.',
         type: '((row: Row) => string | null | undefined) | null',
       },
       {
         name: 'dataSource',
-        description:
-          'An async function that loads data from a server. When set, the grid switches to manual mode: client-side\nsorting/filtering/pagination are disabled and this runs on any sort/filter/search/page change. Return `rows` and\n`total`.',
         type: '((request: DataGridRequest) => Promise<DataGridResponse>) | null',
       },
       {
         name: 'searchFn',
-        description:
-          'A custom predicate for the global search box. Receives the cell value, the search term, and the row; return\n`true` to keep the row (a row matches when any searchable column matches). Client mode only.',
         type: '((value: unknown, searchTerm: string, row: Row) => boolean) | null',
       },
       {
         name: 'sort',
-        description:
-          "Get/set the sort state declaratively, e.g. `[{ id: 'name', desc: false }]`.",
         type: 'SortingState',
       },
       {
         name: 'columnOrder',
-        description:
-          'Get/set the column display order as an array of column ids. Empty array = natural order.',
         type: 'string[]',
       },
       {
         name: 'selectedKeys',
-        description:
-          'The `rowKey` values of the currently selected rows. The source of truth for selection.',
         type: '(string | number)[]',
       },
       {
         name: 'selectedRows',
-        description:
-          'The selected row objects resolvable from the currently loaded `data` (best-effort, any tree depth). Settable,\nresolved by key.',
         type: 'Row[]',
       },
       {
         name: 'expandedKeys',
-        description:
-          "The row keys of the currently expanded rows. Settable. Without a `row-key`, ids follow table-core's convention:\na top-level row's index (`'0'`), then dotted index paths for children (`'0.1'`).",
         type: '(string | number)[]',
       },
       {
         name: 'pageCount',
-        description:
-          'The number of pages in the current result set (always `1` when `paginate` is off). Read-only.',
         type: 'number',
         readonly: true,
       },
       {
         name: 'filteredCount',
-        description:
-          'The number of rows in the current result set after filtering and search, across every page (top-level rows for\ntree and grouped data; the server-reported `total` in server mode). Read-only.',
         type: 'number',
         readonly: true,
       },
       {
         name: 'filters',
-        description:
-          "Get/set the column filters declaratively, e.g. `[{ id: 'category', value: 'Lighting' }]`.",
         type: '{ id: string; value: unknown }[]',
       },
     ],
