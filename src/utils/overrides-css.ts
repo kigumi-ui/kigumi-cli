@@ -77,7 +77,7 @@ export function generateOverridesCSS(): string {
  * Use theme.css for design tokens (--wa-* custom properties) and this file
  * for rules no token expresses, for example:
  *
- *   wa-button::part(base) {
+ *   wa-button::part(button) {
  *     text-transform: uppercase;
  *   }
  */

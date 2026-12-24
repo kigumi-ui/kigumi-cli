@@ -6,15 +6,15 @@ Form validation patterns for Kigumi form controls.
 
 Web Awesome form controls support native constraint validation via props:
 
-| Prop | Purpose | Components |
-|------|---------|-----------|
-| `required` | Field must have a value | All form controls |
-| `minlength` | Minimum character count | Input, Textarea |
-| `maxlength` | Maximum character count | Input, Textarea |
-| `pattern` | Regex the value must match | Input |
-| `min` | Minimum numeric/date value | Input (number/date), Slider |
-| `max` | Maximum numeric/date value | Input (number/date), Slider |
-| `step` | Valid increment | Input (number), Slider |
+| Prop        | Purpose                    | Components                  |
+| ----------- | -------------------------- | --------------------------- |
+| `required`  | Field must have a value    | All form controls           |
+| `minlength` | Minimum character count    | Input, Textarea             |
+| `maxlength` | Maximum character count    | Input, Textarea             |
+| `pattern`   | Regex the value must match | Input                       |
+| `min`       | Minimum numeric/date value | Input (number/date), Slider |
+| `max`       | Maximum numeric/date value | Input (number/date), Slider |
+| `step`      | Valid increment            | Input (number), Slider      |
 
 ```tsx
 // React: native validation via props
@@ -30,6 +30,7 @@ Web Awesome form controls expose custom states for CSS styling. These
 appear **only after user interaction**, not immediately on page load.
 
 **Custom states:**
+
 - `:state(required)` / `:state(optional)`
 - `:state(invalid)` / `:state(valid)`
 - `:state(user-invalid)` / `:state(user-valid)` (after interaction)
@@ -40,12 +41,12 @@ Kigumi components use `.ComponentName` as their CSS class (e.g., `.Input`, `.Sel
 
 ```css
 /* Style invalid Input after user interaction */
-.Input:state(user-invalid)::part(base) {
+.Input:state(user-invalid)::part(input-wrapper) {
   border-color: var(--wa-color-danger-border-normal);
 }
 
 /* Style valid Input after user interaction */
-.Input:state(user-valid)::part(base) {
+.Input:state(user-valid)::part(input-wrapper) {
   border-color: var(--wa-color-success-border-normal);
 }
 ```
@@ -81,7 +82,13 @@ function PasswordForm() {
 
   return (
     <form className="wa-stack wa-gap-m">
-      <Input label="Password" name="password" type="password" required minlength={8} />
+      <Input
+        label="Password"
+        name="password"
+        type="password"
+        required
+        minlength={8}
+      />
       <Input
         ref={confirmRef}
         label="Confirm password"
@@ -90,7 +97,9 @@ function PasswordForm() {
         required
         onInput={validateConfirm}
       />
-      <Button variant="brand" type="submit">Update</Button>
+      <Button variant="brand" type="submit">
+        Update
+      </Button>
     </form>
   );
 }
@@ -119,8 +128,20 @@ function validateConfirm(e: Event) {
 
 <template>
   <form class="wa-stack wa-gap-m">
-    <Input label="Password" name="password" type="password" required :minlength="8" />
-    <Input ref="confirmEl" label="Confirm password" type="password" required @input="validateConfirm" />
+    <Input
+      label="Password"
+      name="password"
+      type="password"
+      required
+      :minlength="8"
+    />
+    <Input
+      ref="confirmEl"
+      label="Confirm password"
+      type="password"
+      required
+      @input="validateConfirm"
+    />
     <Button variant="brand" type="submit">Update</Button>
   </form>
 </template>
@@ -190,7 +211,11 @@ Use the `hint` prop for inline error messages:
   label="Email"
   type="email"
   required
-  hint={error ? 'Please enter a valid email address' : 'We will never share your email'}
+  hint={
+    error
+      ? 'Please enter a valid email address'
+      : 'We will never share your email'
+  }
 />
 ```
 
@@ -199,12 +224,15 @@ Use the `hint` prop for inline error messages:
 Use `Callout` for errors that affect the entire form:
 
 ```tsx
-{error && (
-  <Callout variant="danger">
-    <strong>Submission failed</strong><br />
-    {error}
-  </Callout>
-)}
+{
+  error && (
+    <Callout variant="danger">
+      <strong>Submission failed</strong>
+      <br />
+      {error}
+    </Callout>
+  );
+}
 ```
 
 ## Submit Handling

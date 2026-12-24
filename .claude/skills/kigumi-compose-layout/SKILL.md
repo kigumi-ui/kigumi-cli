@@ -28,7 +28,7 @@ Build page-level layouts using Kigumi components and Web Awesome CSS layout util
 1. Read `kigumi.config.json` for framework, tier, and `componentsDir`.
 2. Check installed components via `ls {componentsDir}/`.
 3. **Install missing components BEFORE generating code:** `npx kigumi add <component>`. Never use raw `<wa-*>` tags directly.
-4. Check tier: if Pro, prefer `<Page>` for app shells/dashboards over manual `.wa-flank` layouts.
+4. Prefer `<Page>` for app shells and dashboards over manual `.wa-flank` layouts. Page is in both tiers.
 
 ## Critical Rules
 
@@ -105,7 +105,7 @@ Apply `.wa-dark` to any container to auto-invert all `--wa-color-*` tokens. Work
 ```
 User describes a page
 |
-+-- Is Page installed? (Pro tier)
++-- Is Page installed? (Free and Pro)
 |   +-- YES --> Page Shell (F) -- handles navigation, mobile drawer, header/footer automatically
 |   +-- NO  --> continue below
 |
@@ -118,7 +118,7 @@ User describes a page
     +-- Filterable data --> Data Browser (E)
 ```
 
-**Pro users:** Always check if `Page` is installed first. It provides responsive navigation, mobile hamburger drawer, header/subheader/footer slots, and skip-to-content -- all for free. Manual `.wa-flank` layouts cannot match this.
+**All tiers:** Always check if `Page` is installed first. It provides responsive navigation, mobile hamburger drawer, header/subheader/footer slots, and skip-to-content -- all for free. Manual `.wa-flank` layouts cannot match this.
 
 ## Framework Notes
 

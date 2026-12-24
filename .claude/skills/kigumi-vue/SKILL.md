@@ -117,6 +117,14 @@ WA docs/examples use variant names that differ from Kigumi's prop values:
 | `variant="danger"`  | `variant="danger"`  | Same                               |
 | `variant="neutral"` | `variant="neutral"` | Same                               |
 
+Older WA examples also use long `size` values. Kigumi still accepts them but they are deprecated and Web Awesome logs a warning, so always write the short form:
+
+| WA HTML         | Kigumi     |
+| --------------- | ---------- |
+| `size="small"`  | `size="s"` |
+| `size="medium"` | `size="m"` |
+| `size="large"`  | `size="l"` |
+
 ## Event Mapping
 
 **Form controls -- native events (NOT CustomEvent):**

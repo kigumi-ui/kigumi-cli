@@ -85,6 +85,8 @@ For deeper AI-assisted workflows, install Kigumi agent skills:
 - **kigumi-compose-overlay**: Build modals, drawers, dropdown menus, toasts
 - **kigumi-compose-data**: Build data tables, stats dashboards, list views
 
+The Web Awesome package ships its own skills (`webawesome`, `webawesome-design`), which write raw `wa-*` markup. In a Kigumi project the Kigumi skills take precedence; `webawesome-design` is a supplement for design decisions, built with Kigumi components.
+
 ---
 
 ## Component Reference

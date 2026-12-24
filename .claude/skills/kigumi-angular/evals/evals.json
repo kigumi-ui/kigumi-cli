@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Convert this WA HTML to an Angular component:\n<wa-button variant=\"primary\" size=\"large\">Submit</wa-button>",
-      "expected_output": "A standalone Angular component using <k-button> with variant=\"brand\" and size=\"large\"",
+      "expected_output": "A standalone Angular component using <k-button> with variant=\"brand\" and size=\"l\" (the short form of the long size)",
       "files": [],
       "expectations": [
         "Uses <k-button> not <wa-button>",
@@ -127,12 +127,12 @@
     },
     {
       "id": 11,
-      "prompt": "Convert this to Angular:\n<wa-number-input label=\"Quantity\" min=\"0\" max=\"100\" value=\"1\"></wa-number-input>\n<wa-button variant=\"primary\">Add to Cart</wa-button>\nNote: wa-number-input is a Pro component.",
+      "prompt": "Convert this to Angular:\n<wa-file-input label=\"Receipt\" accept=\"image/*\"></wa-file-input>\n<wa-button variant=\"primary\">Upload</wa-button>\nNote: wa-file-input is a Pro component.",
       "expected_output": "Angular component noting Pro tier, with ElementRef cast for direct element access",
       "files": [],
       "expectations": [
-        "Notes that NumberInput is a Pro/paid-tier component",
-        "Uses <k-number-input> wrapper with correct props",
+        "Notes that FileInput is a Pro/paid-tier component",
+        "Uses <k-file-input> wrapper with correct props",
         "Uses ElementRef.nativeElement as unknown as HTMLElement cast if accessing element directly",
         "Maps variant=\"primary\" to variant=\"brand\" on Button"
       ]

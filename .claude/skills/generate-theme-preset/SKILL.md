@@ -231,8 +231,8 @@ Beyond the 43 Studio tokens, you can include additional Web Awesome tokens in a 
 
 **Where to find them:**
 
-- `docs/node_modules/.pnpm/@awesome.me+webawesome-pro@3.2.1_.../dist/llms.txt`
-- Default theme: `docs/node_modules/.pnpm/@awesome.me+webawesome-pro@3.2.1_.../dist/styles/themes/default.css`
+- `docs/node_modules/@awesome.me/webawesome-pro/dist/llms.txt` (the version `docs/package.json` pins; run `pnpm run setup:npmrc` and install `docs/` first)
+- Default theme: `docs/node_modules/@awesome.me/webawesome-pro/dist/styles/themes/default.css`
 
 ## File Path References
 

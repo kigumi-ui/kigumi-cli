@@ -2,32 +2,32 @@
 
 ## The 6 Primitives
 
-| Utility | CSS | Purpose |
-|---------|-----|---------|
-| `.wa-stack` | `flex-direction: column` | Vertical stacking with gap |
-| `.wa-grid` | `display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--min-column-size, 20ch), 1fr))` | Responsive auto-fit grid |
-| `.wa-cluster` | `display: flex; flex-wrap: wrap` | Horizontal wrapping group |
-| `.wa-flank` | `display: flex` (first child fixed, second fills) | Sidebar + main content |
-| `.wa-frame` | `aspect-ratio + overflow: hidden + object-fit: cover` | Aspect-ratio container |
-| `.wa-split` | `display: flex; justify-content: space-between` | Space-between distribution |
+| Utility       | CSS                                                                                                 | Purpose                    |
+| ------------- | --------------------------------------------------------------------------------------------------- | -------------------------- |
+| `.wa-stack`   | `flex-direction: column`                                                                            | Vertical stacking with gap |
+| `.wa-grid`    | `display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--min-column-size, 20ch), 1fr))` | Responsive auto-fit grid   |
+| `.wa-cluster` | `display: flex; flex-wrap: wrap`                                                                    | Horizontal wrapping group  |
+| `.wa-flank`   | `display: flex` (first child fixed, second fills)                                                   | Sidebar + main content     |
+| `.wa-frame`   | `aspect-ratio + overflow: hidden + object-fit: cover`                                               | Aspect-ratio container     |
+| `.wa-split`   | `display: flex; justify-content: space-between`                                                     | Space-between distribution |
 
 ## Gap Scale
 
 All primitives default to `--wa-space-m` gap. Override with:
 
-| Class | Token | Approx px |
-|-------|-------|-----------|
-| `.wa-gap-0` | 0 | 0 |
-| `.wa-gap-3xs` | `--wa-space-3xs` | ~2px |
-| `.wa-gap-2xs` | `--wa-space-2xs` | ~4px |
-| `.wa-gap-xs` | `--wa-space-xs` | ~8px |
-| `.wa-gap-s` | `--wa-space-s` | ~12px |
-| `.wa-gap-m` | `--wa-space-m` | ~16px |
-| `.wa-gap-l` | `--wa-space-l` | ~24px |
-| `.wa-gap-xl` | `--wa-space-xl` | ~32px |
-| `.wa-gap-2xl` | `--wa-space-2xl` | ~40px |
-| `.wa-gap-3xl` | `--wa-space-3xl` | ~48px |
-| `.wa-gap-4xl` | `--wa-space-4xl` | ~64px |
+| Class         | Token            | Approx px |
+| ------------- | ---------------- | --------- |
+| `.wa-gap-0`   | 0                | 0         |
+| `.wa-gap-3xs` | `--wa-space-3xs` | ~2px      |
+| `.wa-gap-2xs` | `--wa-space-2xs` | ~4px      |
+| `.wa-gap-xs`  | `--wa-space-xs`  | ~8px      |
+| `.wa-gap-s`   | `--wa-space-s`   | ~12px     |
+| `.wa-gap-m`   | `--wa-space-m`   | ~16px     |
+| `.wa-gap-l`   | `--wa-space-l`   | ~24px     |
+| `.wa-gap-xl`  | `--wa-space-xl`  | ~32px     |
+| `.wa-gap-2xl` | `--wa-space-2xl` | ~40px     |
+| `.wa-gap-3xl` | `--wa-space-3xl` | ~48px     |
+| `.wa-gap-4xl` | `--wa-space-4xl` | ~64px     |
 
 Note: `.wa-gap-*` classes implicitly set `display: flex`.
 
@@ -53,11 +53,11 @@ Main-axis:
 
 ## Custom Properties
 
-| Property | Applies To | Default | Purpose |
-|----------|-----------|---------|---------|
-| `--min-column-size` | `.wa-grid` | `20ch` | Min column width before wrapping |
-| `--flank-size` | `.wa-flank` | auto | Target width of the flanking element |
-| `--content-percentage` | `.wa-flank` | `50%` | Min main content width before wrap |
+| Property               | Applies To  | Default | Purpose                              |
+| ---------------------- | ----------- | ------- | ------------------------------------ |
+| `--min-column-size`    | `.wa-grid`  | `20ch`  | Min column width before wrapping     |
+| `--flank-size`         | `.wa-flank` | auto    | Target width of the flanking element |
+| `--content-percentage` | `.wa-flank` | `50%`   | Min main content width before wrap   |
 
 ## Variants
 
@@ -72,23 +72,34 @@ Main-axis:
 ### Dark Sections with `.wa-dark`
 
 `.wa-dark` applies the dark color scheme to a subtree, auto-inverting all `--wa-color-*` tokens. Use it for:
+
 - Hero sections with dark backgrounds
 - CTA banners
 - Footer sections
 - Feature highlights
 
 ```tsx
-{/* React */}
-<section className="wa-dark" style={{ padding: 'var(--wa-space-2xl) var(--wa-space-l)' }}>
+{
+  /* React */
+}
+<section
+  className="wa-dark"
+  style={{ padding: 'var(--wa-space-2xl) var(--wa-space-l)' }}
+>
   {/* All tokens auto-invert: text becomes light, surfaces become dark */}
-  <div className="wa-stack wa-gap-m wa-align-items-center" style={{ textAlign: 'center' }}>
+  <div
+    className="wa-stack wa-gap-m wa-align-items-center"
+    style={{ textAlign: 'center' }}
+  >
     <h2>Ready to get started?</h2>
     <p style={{ color: 'var(--wa-color-text-quiet)' }}>
       Join thousands of developers building with Kigumi.
     </p>
-    <Button variant="brand" size="large">Get Started</Button>
+    <Button variant="brand" size="l">
+      Get Started
+    </Button>
   </div>
-</section>
+</section>;
 ```
 
 ```vue
@@ -99,7 +110,7 @@ Main-axis:
     <p style="color: var(--wa-color-text-quiet)">
       Join thousands of developers building with Kigumi.
     </p>
-    <Button variant="brand" size="large">Get Started</Button>
+    <Button variant="brand" size="l">Get Started</Button>
   </div>
 </section>
 ```
@@ -149,16 +160,16 @@ These define generic color tokens for the subtree: `--wa-color-fill-quiet`, `--w
 
 ## Decision Matrix
 
-| I want to... | Use |
-|---|---|
-| Stack items vertically | `.wa-stack` |
-| Create a responsive card grid | `.wa-grid` + `--min-column-size` |
-| Wrap items horizontally (tags, buttons) | `.wa-cluster` |
-| Create sidebar + content layout | `.wa-flank` + `--flank-size` |
-| Constrain an image to aspect ratio | `.wa-frame` + variant |
-| Push items to opposite ends | `.wa-split` |
-| Add space between items | `.wa-gap-{size}` |
-| Center items | `.wa-align-items-center` + `.wa-justify-content-center` |
+| I want to...                            | Use                                                     |
+| --------------------------------------- | ------------------------------------------------------- |
+| Stack items vertically                  | `.wa-stack`                                             |
+| Create a responsive card grid           | `.wa-grid` + `--min-column-size`                        |
+| Wrap items horizontally (tags, buttons) | `.wa-cluster`                                           |
+| Create sidebar + content layout         | `.wa-flank` + `--flank-size`                            |
+| Constrain an image to aspect ratio      | `.wa-frame` + variant                                   |
+| Push items to opposite ends             | `.wa-split`                                             |
+| Add space between items                 | `.wa-gap-{size}`                                        |
+| Center items                            | `.wa-align-items-center` + `.wa-justify-content-center` |
 
 ## Custom CSS with WA Design Tokens
 
@@ -166,14 +177,14 @@ When building custom layouts (timelines, steppers, hero sections) that need raw 
 
 ### Token Categories for Custom CSS
 
-| Need | Token Pattern | Example |
-|------|--------------|---------|
-| Colors | `var(--wa-color-*)` | `var(--wa-color-brand)`, `var(--wa-color-surface-border)` |
-| Spacing | `var(--wa-space-*)` | `var(--wa-space-m)`, `var(--wa-space-xl)` |
-| Typography | `var(--wa-font-size-*)`, `var(--wa-font-weight-*)` | `var(--wa-font-size-l)` |
-| Radii | `var(--wa-border-radius-*)` | `var(--wa-border-radius-m)` |
-| Shadows | `var(--wa-shadow-*)` | `var(--wa-shadow-m)` |
-| Transitions | `var(--wa-transition-*)` | `var(--wa-transition-fast)` |
+| Need        | Token Pattern                                      | Example                                                   |
+| ----------- | -------------------------------------------------- | --------------------------------------------------------- |
+| Colors      | `var(--wa-color-*)`                                | `var(--wa-color-brand)`, `var(--wa-color-surface-border)` |
+| Spacing     | `var(--wa-space-*)`                                | `var(--wa-space-m)`, `var(--wa-space-xl)`                 |
+| Typography  | `var(--wa-font-size-*)`, `var(--wa-font-weight-*)` | `var(--wa-font-size-l)`                                   |
+| Radii       | `var(--wa-border-radius-*)`                        | `var(--wa-border-radius-m)`                               |
+| Shadows     | `var(--wa-shadow-*)`                               | `var(--wa-shadow-m)`                                      |
+| Transitions | `var(--wa-transition-*)`                           | `var(--wa-transition-fast)`                               |
 
 ### Example: Custom Timeline
 
@@ -201,16 +212,31 @@ const nodeStyle: React.CSSProperties = {
   marginTop: 'var(--wa-space-xs)',
 };
 
-export function Timeline({ items }: { items: { title: string; date: string; description: string }[] }) {
+export function Timeline({
+  items,
+}: {
+  items: { title: string; date: string; description: string }[];
+}) {
   return (
     <div style={timelineStyles}>
       {items.map((item, i) => (
         <React.Fragment key={i}>
           <div style={nodeStyle} />
-          <div style={i < items.length - 1 ? railStyle : { ...railStyle, visibility: 'hidden' }} />
-          <div className="wa-stack wa-gap-2xs" style={{ paddingBottom: 'var(--wa-space-l)' }}>
+          <div
+            style={
+              i < items.length - 1
+                ? railStyle
+                : { ...railStyle, visibility: 'hidden' }
+            }
+          />
+          <div
+            className="wa-stack wa-gap-2xs"
+            style={{ paddingBottom: 'var(--wa-space-l)' }}
+          >
             <strong>{item.title}</strong>
-            <small style={{ color: 'var(--wa-color-text-quiet)' }}>{item.date}</small>
+            <small style={{ color: 'var(--wa-color-text-quiet)' }}>
+              {item.date}
+            </small>
             <p>{item.description}</p>
           </div>
         </React.Fragment>

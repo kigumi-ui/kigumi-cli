@@ -295,9 +295,9 @@ On Escape the popover returns focus to its anchor, and a `span` cannot take focu
     class="wa-stack wa-gap-s"
     style="padding: var(--wa-space-m); min-width: 200px"
   >
-    <k-input label="Search" type="search" size="small" />
+    <k-input label="Search" type="search" size="s" />
     <k-checkbox>Active only</k-checkbox>
-    <k-button variant="brand" size="small" style="width: 100%">Apply</k-button>
+    <k-button variant="brand" size="s" style="width: 100%">Apply</k-button>
   </div>
 </k-popover>
 ```
@@ -313,9 +313,9 @@ On Escape the popover returns focus to its anchor, and a `span` cannot take focu
 
 ---
 
-## G: Toast Notifications (Pro)
+## G: Toast Notifications
 
-**Components:** `npx kigumi add toast` (Pro tier)
+**Components:** `npx kigumi add toast`
 
 Toast is a wrapper around WA's toast utility. Usage in Angular:
 
@@ -376,12 +376,7 @@ export class ToastExampleComponent {
 ### Dialog
 
 ```css
-/* Set dialog width via custom property */
-k-dialog::part(panel) {
-  --width: 600px;
-}
-
-/* Or use the --width CSS prop directly */
+/* Set the dialog width through its custom property; it inherits into wa-dialog */
 k-dialog {
   --width: 80vw;
   --show-duration: 200ms;

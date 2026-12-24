@@ -181,20 +181,22 @@ Override specific colors for your brand:
 
 Web Awesome components expose their internal structure through CSS Parts. This is the public API for styling individual components. There are NO `--wa-button-*`, `--wa-input-*`, or `--wa-card-*` tokens.
 
-Put these rules in `overrides.css`. Select components by their tag (`wa-button::part(base)`), which works in React, Vue and Angular alike. Only the React wrappers also put a PascalCase class on the host (`<wa-button class="Button ...">`), so `.Button::part(base)` is React-only.
+Style through the part named after what it draws (`button` on Button, `input-wrapper` on Input). The `base` part, and the `label` part of form controls, are deprecated by Web Awesome and go away in its next major.
+
+Put these rules in `overrides.css`. Select components by their tag (`wa-button::part(button)`), which works in React, Vue and Angular alike. Only the React wrappers also put a PascalCase class on the host (`<wa-button class="Button ...">`), so `.Button::part(button)` is React-only.
 
 ```css
 /* src/styles/overrides.css */
 
 /* Make buttons uppercase with sharp corners */
-wa-button::part(base) {
+wa-button::part(button) {
   border-radius: 0;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 /* Custom input background */
-wa-input::part(base) {
+wa-input::part(input-wrapper) {
   background: var(--wa-color-surface-raised);
 }
 
@@ -251,7 +253,7 @@ A later layer beats an earlier one regardless of selector specificity, so your f
 
 ```css
 /* src/styles/overrides.css: rules */
-wa-button::part(base) {
+wa-button::part(button) {
   text-transform: uppercase;
 }
 ```
@@ -377,7 +379,7 @@ Component-specific styling via `::part()` goes in `overrides.css`:
 
 ```css
 /* src/styles/overrides.css */
-wa-button::part(base) {
+wa-button::part(button) {
   font-weight: 600;
 }
 

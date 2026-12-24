@@ -99,7 +99,7 @@ import { Button } from '@/components/Button';
 
 function MyComponent() {
   return (
-    <Button variant="brand" size="large">
+    <Button variant="brand" size="l">
       Click me
     </Button>
   );
@@ -111,7 +111,7 @@ function MyComponent() {
 
 ```vue
 <template>
-  <Button variant="brand" size="large">Click me</Button>
+  <Button variant="brand" size="l">Click me</Button>
 </template>
 ```
 
