@@ -22,7 +22,7 @@
       "files": [],
       "expectations": [
         "Dialog has label prop (e.g., 'Edit Profile')",
-        "Form fields inside dialog use native events (e.target), NOT CustomEvent/e.detail",
+        "Form values are read with native means (FormData or e.target), NOT CustomEvent/e.detail",
         "Footer buttons are in a slot='footer' container",
         "Cancel uses requestClose() or state setter, NOT hide()",
         "Save button has loading state during submission",
@@ -39,7 +39,7 @@
         "Trigger has slot='trigger' attribute",
         "Uses DropdownItem for each menu option",
         "Delete item uses variant='danger' or similar danger styling",
-        "Does NOT fabricate onSelect or onMenuSelect events",
+        "Handles the choice with Dropdown's onSelect (WaSelectEvent), and does NOT fabricate onMenuSelect or per-item onClick-only wiring",
         "Includes proper install commands for dropdown + dropdown-item"
       ]
     }

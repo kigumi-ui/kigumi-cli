@@ -80,11 +80,11 @@
     {
       "id": 7,
       "prompt": "Convert this to Angular:\n<wa-input label=\"Search\">\n  <wa-icon slot=\"prefix\" name=\"search\"></wa-icon>\n</wa-input>",
-      "expected_output": "Angular component with Input wrapper, correct event names, and Icon in prefix slot",
+      "expected_output": "Angular component with Input wrapper, correct event names, and the Icon in the start slot (Web Awesome 3 renamed prefix to start)",
       "files": [],
       "expectations": [
         "Uses (inputEvent) not (input) for the input event if handled (collision suffix)",
-        "Preserves slot=\"prefix\" on the Icon",
+        "Moves the Icon to slot=\"start\" (Input has no prefix slot)",
         "Uses <k-input> and <k-icon> wrappers"
       ]
     },
@@ -120,9 +120,9 @@
       "expectations": [
         "Converts all *ngIf to @if blocks",
         "Uses @if (loading) { <k-spinner /> } or similar",
-        "Uses @if (error) { <k-alert variant=\"danger\"> }",
+        "Uses @if (error) { <k-callout variant=\"danger\"> } (Kigumi has no Alert; Callout replaces it)",
         "Uses @if (data) { ... } for the data block",
-        "Uses Kigumi wrappers (k-spinner, k-alert, k-badge)"
+        "Uses Kigumi wrappers (k-spinner, k-callout, k-badge)"
       ]
     },
     {

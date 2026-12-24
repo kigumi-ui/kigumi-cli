@@ -4,10 +4,10 @@
     {
       "id": 1,
       "prompt": "Build me a contact form with fields for name, email, and message. Include validation -- name and email are required, email must be valid. Show a submit button that shows loading state while submitting.",
-      "expected_output": "React form component with Input, Textarea, Button. Native event handling via e.target. Loading state on submit button. wa-stack layout.",
+      "expected_output": "React form component with Input, Textarea, Button. Values read natively (FormData or e.target). Loading state on submit button. wa-stack layout.",
       "files": [],
       "expectations": [
-        "Uses native events: (e.target as HTMLInputElement).value, NOT e.detail.value or CustomEvent",
+        "Reads values natively (FormData or (e.target as HTMLInputElement).value), NOT e.detail.value or CustomEvent",
         "Uses wa-stack or wa-gap utility classes for vertical layout",
         "Has required prop on name and email inputs",
         "Uses type='email' on the email Input",
@@ -40,7 +40,7 @@
         "Uses wa-stack for vertical field flow",
         "Select has Option children with value props (Daily, Weekly, Monthly)",
         "Installs all needed components via npx kigumi add",
-        "Every form control has a label prop"
+        "Every form control is labelled: a label prop, or for Switch its default slot text (Switch has no label prop)"
       ]
     }
   ]
