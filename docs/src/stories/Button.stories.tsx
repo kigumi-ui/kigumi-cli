@@ -22,7 +22,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Button size',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -182,9 +182,9 @@ export const Appearances: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-      <Button size="small">Small</Button>
-      <Button size="medium">Medium</Button>
-      <Button size="large">Large</Button>
+      <Button size="s">Small</Button>
+      <Button size="m">Medium</Button>
+      <Button size="l">Large</Button>
     </div>
   ),
 };
@@ -285,9 +285,9 @@ export const ChromaticOnly: Story = {
         <Button appearance="plain">Plain</Button>
       </div>
       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-        <Button size="small">Small</Button>
-        <Button size="medium">Medium</Button>
-        <Button size="large">Large</Button>
+        <Button size="s">Small</Button>
+        <Button size="m">Medium</Button>
+        <Button size="l">Large</Button>
       </div>
       <div style={{ display: 'flex', gap: '0.5rem' }}>
         <Button loading>Loading</Button>

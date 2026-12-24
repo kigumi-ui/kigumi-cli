@@ -13,6 +13,7 @@ function ensureLoaded() {
  */
 const props = defineProps({
   variant: { type: String, required: false },
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size: { type: String, required: false },
   duration: { type: Number, required: false },
 });

@@ -32,7 +32,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Color picker size',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -170,9 +170,9 @@ export const Formats: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-      <ColorPicker label="Small" size="small" value="#22c55e" />
-      <ColorPicker label="Medium" size="medium" value="#22c55e" />
-      <ColorPicker label="Large" size="large" value="#22c55e" />
+      <ColorPicker label="Small" size="s" value="#22c55e" />
+      <ColorPicker label="Medium" size="m" value="#22c55e" />
+      <ColorPicker label="Large" size="l" value="#22c55e" />
     </div>
   ),
 };

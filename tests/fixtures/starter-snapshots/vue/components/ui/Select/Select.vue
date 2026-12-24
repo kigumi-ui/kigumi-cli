@@ -21,6 +21,7 @@ function ensureLoaded() {
 export interface SelectProps {
   name?: string;
   appearance?: 'filled' | 'outlined' | 'filled-outlined';
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   placeholder?: string;
   multiple?: boolean;

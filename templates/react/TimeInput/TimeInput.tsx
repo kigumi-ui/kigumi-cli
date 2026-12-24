@@ -69,7 +69,11 @@ export interface TimeInputProps extends Omit<
   /** Whether the control is read-only */
   readonly?: boolean;
 
-  /** Controls the overall dimensions of the control */
+  /**
+   * Controls the overall dimensions of the control
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** The visual style of the control */

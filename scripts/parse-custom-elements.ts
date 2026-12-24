@@ -42,6 +42,13 @@ export interface CemParameter {
   optional?: boolean;
 }
 
+/** One CSS part as the CEM declares it. */
+interface CemCssPart {
+  name?: string;
+  description?: string;
+  deprecated?: boolean | string;
+}
+
 export interface CustomElementDeclaration {
   kind?: string;
   name?: string;
@@ -70,10 +77,7 @@ export interface CustomElementDeclaration {
     name?: string;
     description?: string;
   }>;
-  cssParts?: Array<{
-    name?: string;
-    description?: string;
-  }>;
+  cssParts?: CemCssPart[];
   cssProperties?: Array<{
     name?: string;
     description?: string;
@@ -157,8 +161,12 @@ export function extractCssMetadata(
   declaration: CustomElementDeclaration
 ): ComponentCSSMetadata | null {
   const parts: CSSPart[] = (declaration.cssParts || [])
-    .filter((p): p is { name: string; description?: string } => !!p.name)
-    .map((p) => ({ name: p.name, description: p.description || '' }));
+    .filter((p): p is CemCssPart & { name: string } => !!p.name)
+    .map((p) => ({
+      name: p.name,
+      description: p.description || '',
+      ...(p.deprecated ? { deprecated: true as const } : {}),
+    }));
 
   const customProperties: CSSCustomProperty[] = (
     declaration.cssProperties || []
@@ -225,14 +233,11 @@ const PRO_COMPONENTS = new Set([
   'doughnut-chart',
   'file-input',
   'line-chart',
-  'number-input',
   'pie-chart',
   'polar-area-chart',
   'radar-chart',
   'scatter-chart',
   'sparkline',
-  'toast',
-  'toast-item',
   'video',
   'video-playlist',
 ]);

@@ -19,6 +19,7 @@ export interface KnownDateProps {
   disabled?: boolean;
   required?: boolean;
   readonly?: boolean;
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   appearance?: 'filled' | 'outlined' | 'filled-outlined';
   pill?: boolean;

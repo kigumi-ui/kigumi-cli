@@ -28,6 +28,7 @@ export interface InputProps {
   hint?: string;
   placeholder?: string;
   appearance?: 'filled' | 'filled-outlined' | 'outlined';
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   pill?: boolean;
   disabled?: boolean;

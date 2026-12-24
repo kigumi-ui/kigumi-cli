@@ -63,7 +63,11 @@ export interface SelectProps extends Omit<
   /** Visual appearance */
   appearance?: 'filled' | 'outlined' | 'filled-outlined';
 
-  /** Select size */
+  /**
+   * Select size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Placeholder text */

@@ -161,7 +161,7 @@ export const HorizontalOrientation: Story = {
         In horizontal orientation, media is placed to the left of the content.
       </p>
       <div slot="footer">
-        <Button size="small" variant="brand">
+        <Button size="s" variant="brand">
           Learn more
         </Button>
       </div>
@@ -189,10 +189,10 @@ export const ProfileCard: Story = {
         Passionate about creating user-centered designs that make a difference.
       </p>
       <div slot="footer" style={{ display: 'flex', gap: '0.5rem' }}>
-        <Button size="small" appearance="outlined">
+        <Button size="s" appearance="outlined">
           Message
         </Button>
-        <Button size="small" variant="brand">
+        <Button size="s" variant="brand">
           Follow
         </Button>
       </div>
@@ -298,8 +298,8 @@ export const ChromaticOnly: Story = {
           slot="footer"
           style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}
         >
-          <Button size="small">Cancel</Button>
-          <Button size="small" variant="brand">
+          <Button size="s">Cancel</Button>
+          <Button size="s" variant="brand">
             Save
           </Button>
         </div>

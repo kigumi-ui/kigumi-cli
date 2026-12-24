@@ -21,14 +21,11 @@ import type WaDatePicker from '@awesome.me/webawesome/dist/components/date-picke
 import type WaDoughnutChart from '@awesome.me/webawesome/dist/components/doughnut-chart/doughnut-chart.js';
 import type WaFileInput from '@awesome.me/webawesome/dist/components/file-input/file-input.js';
 import type WaLineChart from '@awesome.me/webawesome/dist/components/line-chart/line-chart.js';
-import type WaNumberInput from '@awesome.me/webawesome/dist/components/number-input/number-input.js';
 import type WaPieChart from '@awesome.me/webawesome/dist/components/pie-chart/pie-chart.js';
 import type WaPolarAreaChart from '@awesome.me/webawesome/dist/components/polar-area-chart/polar-area-chart.js';
 import type WaRadarChart from '@awesome.me/webawesome/dist/components/radar-chart/radar-chart.js';
 import type WaScatterChart from '@awesome.me/webawesome/dist/components/scatter-chart/scatter-chart.js';
 import type WaSparkline from '@awesome.me/webawesome/dist/components/sparkline/sparkline.js';
-import type WaToast from '@awesome.me/webawesome/dist/components/toast/toast.js';
-import type WaToastItem from '@awesome.me/webawesome/dist/components/toast-item/toast-item.js';
 import type WaVideo from '@awesome.me/webawesome/dist/components/video/video.js';
 import type WaVideoPlaylist from '@awesome.me/webawesome/dist/components/video-playlist/video-playlist.js';
 
@@ -833,103 +830,6 @@ export type WaLineChartProps = {
   internals?: WaLineChart["internals"];
 };
 
-export type WaNumberInputProps = {
-  title?: WaNumberInput["title"];
-  
-  value?: WaNumberInput["defaultValue"];
-  
-  defaultValue?: WaNumberInput["defaultValue"];
-  
-  size?: WaNumberInput["size"];
-  
-  appearance?: WaNumberInput["appearance"];
-  
-  pill?: WaNumberInput["pill"];
-  
-  label?: WaNumberInput["label"];
-  
-  hint?: WaNumberInput["hint"];
-  
-  placeholder?: WaNumberInput["placeholder"];
-  
-  readonly?: WaNumberInput["readonly"];
-  
-  required?: WaNumberInput["required"];
-  
-  min?: WaNumberInput["min"];
-  
-  max?: WaNumberInput["max"];
-  
-  step?: WaNumberInput["step"];
-  
-  "without-steppers"?: WaNumberInput["withoutSteppers"];
-  
-  withoutSteppers?: WaNumberInput["withoutSteppers"];
-  
-  autocomplete?: WaNumberInput["autocomplete"];
-  
-  autofocus?: WaNumberInput["autofocus"];
-  
-  enterkeyhint?: WaNumberInput["enterkeyhint"];
-  
-  inputmode?: WaNumberInput["inputmode"];
-  
-  "with-label"?: WaNumberInput["withLabel"];
-  
-  withLabel?: WaNumberInput["withLabel"];
-  
-  "with-hint"?: WaNumberInput["withHint"];
-  
-  withHint?: WaNumberInput["withHint"];
-  
-  name?: WaNumberInput["name"];
-  
-  disabled?: WaNumberInput["disabled"];
-  
-  "custom-error"?: WaNumberInput["customError"];
-  
-  customError?: WaNumberInput["customError"];
-  
-  dir?: WaNumberInput["dir"];
-  
-  lang?: WaNumberInput["lang"];
-  
-  "did-ssr"?: WaNumberInput["didSSR"];
-  
-  didSSR?: WaNumberInput["didSSR"];
-  
-  assumeInteractionOn?: WaNumberInput["assumeInteractionOn"];
-  
-  input?: WaNumberInput["input"];
-  
-  valueHasChanged?: WaNumberInput["valueHasChanged"];
-  
-  hasInteracted?: WaNumberInput["hasInteracted"];
-  
-  states?: WaNumberInput["states"];
-  
-  emitInvalid?: WaNumberInput["emitInvalid"];
-  
-  form?: WaNumberInput["form"];
-  
-  initialReflectedProperties?: WaNumberInput["initialReflectedProperties"];
-  
-  internals?: WaNumberInput["internals"];
-
-  
-  oninput?: (e: InputEvent) => void;
-  
-  onchange?: (e: Event) => void;
-  
-  onblur?: (e: Event) => void;
-  
-  onfocus?: (e: Event) => void;
-  
-  onbeforeinput?: (e: Event) => void;
-  
-  "onwa-invalid"?: (e: Event) => void;
-};
-
 export type WaPieChartProps = {
   type?: WaPieChart["type"];
   
@@ -1202,59 +1102,6 @@ export type WaSparklineProps = {
   internals?: WaSparkline["internals"];
 };
 
-export type WaToastItemProps = {
-  variant?: WaToastItem["variant"];
-  
-  size?: WaToastItem["size"];
-  
-  duration?: WaToastItem["duration"];
-  
-  "with-icon"?: WaToastItem["withIcon"];
-  
-  withIcon?: WaToastItem["withIcon"];
-  
-  dir?: WaToastItem["dir"];
-  
-  lang?: WaToastItem["lang"];
-  
-  "did-ssr"?: WaToastItem["didSSR"];
-  
-  didSSR?: WaToastItem["didSSR"];
-  
-  toastItemElement?: WaToastItem["toastItemElement"];
-  
-  initialReflectedProperties?: WaToastItem["initialReflectedProperties"];
-  
-  internals?: WaToastItem["internals"];
-
-  
-  "onwa-show"?: (e: Event) => void;
-  
-  "onwa-after-show"?: (e: Event) => void;
-  
-  "onwa-hide"?: (e: Event) => void;
-  
-  "onwa-after-hide"?: (e: Event) => void;
-};
-
-export type WaToastProps = {
-  placement?: WaToast["placement"];
-  
-  dir?: WaToast["dir"];
-  
-  lang?: WaToast["lang"];
-  
-  "did-ssr"?: WaToast["didSSR"];
-  
-  didSSR?: WaToast["didSSR"];
-  
-  stack?: WaToast["stack"];
-  
-  initialReflectedProperties?: WaToast["initialReflectedProperties"];
-  
-  internals?: WaToast["internals"];
-};
-
 export type WaVideoPlaylistProps = {
   controls?: WaVideoPlaylist["controls"];
   
@@ -1379,9 +1226,6 @@ interface WaProIntrinsicElements {
   'wa-line-chart': Partial<
     WaLineChartProps & BaseProps<WaLineChart> & BaseEvents
   >;
-  'wa-number-input': Partial<
-    WaNumberInputProps & BaseProps<WaNumberInput> & BaseEvents
-  >;
   'wa-pie-chart': Partial<WaPieChartProps & BaseProps<WaPieChart> & BaseEvents>;
   'wa-polar-area-chart': Partial<
     WaPolarAreaChartProps & BaseProps<WaPolarAreaChart> & BaseEvents
@@ -1394,10 +1238,6 @@ interface WaProIntrinsicElements {
   >;
   'wa-sparkline': Partial<
     WaSparklineProps & BaseProps<WaSparkline> & BaseEvents
-  >;
-  'wa-toast': Partial<WaToastProps & BaseProps<WaToast> & BaseEvents>;
-  'wa-toast-item': Partial<
-    WaToastItemProps & BaseProps<WaToastItem> & BaseEvents
   >;
   'wa-video': Partial<WaVideoProps & BaseProps<WaVideo> & BaseEvents>;
   'wa-video-playlist': Partial<

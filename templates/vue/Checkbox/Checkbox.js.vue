@@ -17,6 +17,7 @@ const props = defineProps({
   indeterminate: { type: Boolean, required: false },
   name: { type: String, required: false },
   required: { type: Boolean, required: false },
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size: { type: String, required: false },
   value: { type: String, required: false },
   title: { type: String, required: false },

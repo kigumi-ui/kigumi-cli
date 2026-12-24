@@ -26,6 +26,24 @@ const TEMPLATES_DIR = path.join(__dirname, '..', '..', 'templates');
 // ── 1. Pure extractor contract ───────────────────────────────────────────────
 
 describe('extractCssMetadata (pure)', () => {
+  it('flags a part the CEM deprecates, and only that part', () => {
+    const result = extractCssMetadata({
+      tagName: 'wa-button',
+      cssParts: [
+        {
+          name: 'base',
+          description: 'Old wrapper.',
+          deprecated: 'Use button.',
+        },
+        { name: 'button', description: 'The button.' },
+      ],
+    });
+    expect(result?.parts).toEqual([
+      { name: 'base', description: 'Old wrapper.', deprecated: true },
+      { name: 'button', description: 'The button.' },
+    ]);
+  });
+
   it('maps CEM parts + properties onto the CSS_METADATA shape', () => {
     const result = extractCssMetadata({
       tagName: 'wa-dialog',

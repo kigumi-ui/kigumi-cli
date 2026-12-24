@@ -23,6 +23,7 @@ export interface OtpInputProps {
   type?: 'numeric' | 'alpha' | 'alphanumeric';
   case?: 'preserve' | 'upper' | 'lower';
   appearance?: 'outlined' | 'filled' | 'filled-outlined' | 'contained';
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   mask?: boolean;
   'with-mask'?: boolean;

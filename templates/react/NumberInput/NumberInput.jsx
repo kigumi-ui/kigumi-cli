@@ -40,7 +40,7 @@ function ensureLoaded() {
  * @property {number} [step] - Step increment
  * @property {string} [placeholder] - Placeholder text
  * @property {string} [appearance] - Visual appearance: filled | outlined | filled-outlined
- * @property {string} [size] - Input size: small | medium | large
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Input size. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @property {boolean} [pill] - Gives the input rounded edges
  * @property {boolean} [disabled] - Disables the input
  * @property {boolean} [required] - Makes field mandatory

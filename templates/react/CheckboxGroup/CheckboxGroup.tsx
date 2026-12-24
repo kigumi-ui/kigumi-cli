@@ -42,7 +42,11 @@ export interface CheckboxGroupProps extends Omit<
   /** Layout direction of the grouped checkboxes */
   orientation?: 'horizontal' | 'vertical';
 
-  /** Size applied to all checkboxes in the group */
+  /**
+   * Size applied to all checkboxes in the group
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Requires at least one option to be selected */

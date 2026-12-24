@@ -90,7 +90,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Slider size',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -254,9 +254,9 @@ export const Sizes: Story = {
         maxWidth: '400px',
       }}
     >
-      <Slider label="Small" size="small" value={40} />
-      <Slider label="Medium" size="medium" value={60} />
-      <Slider label="Large" size="large" value={80} />
+      <Slider label="Small" size="s" value={40} />
+      <Slider label="Medium" size="m" value={60} />
+      <Slider label="Large" size="l" value={80} />
     </div>
   ),
 };
@@ -297,9 +297,9 @@ export const ChromaticOnly: Story = {
       <Slider label="Step" min={0} max={100} step={25} value={50} />
       <Slider label="Disabled" value={40} disabled />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <Slider label="Small" size="small" value={30} />
-        <Slider label="Medium" size="medium" value={50} />
-        <Slider label="Large" size="large" value={70} />
+        <Slider label="Small" size="s" value={30} />
+        <Slider label="Medium" size="m" value={50} />
+        <Slider label="Large" size="l" value={70} />
       </div>
     </div>
   ),

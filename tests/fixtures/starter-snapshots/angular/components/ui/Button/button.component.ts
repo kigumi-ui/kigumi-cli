@@ -67,7 +67,11 @@ export class ButtonComponent implements AfterViewInit, OnDestroy {
   /** Visual appearance style */
   @Input() appearance?:
     'accent' | 'filled-outlined' | 'filled' | 'outlined' | 'plain';
-  /** Button size */
+  /**
+   * Button size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** Gives the button rounded edges */
   @Input() pill?: boolean;

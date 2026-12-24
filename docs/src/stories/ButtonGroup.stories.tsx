@@ -105,19 +105,19 @@ export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <ButtonGroup label="Small">
-        <Button size="small">Small</Button>
-        <Button size="small">Small</Button>
-        <Button size="small">Small</Button>
+        <Button size="s">Small</Button>
+        <Button size="s">Small</Button>
+        <Button size="s">Small</Button>
       </ButtonGroup>
       <ButtonGroup label="Medium">
-        <Button size="medium">Medium</Button>
-        <Button size="medium">Medium</Button>
-        <Button size="medium">Medium</Button>
+        <Button size="m">Medium</Button>
+        <Button size="m">Medium</Button>
+        <Button size="m">Medium</Button>
       </ButtonGroup>
       <ButtonGroup label="Large">
-        <Button size="large">Large</Button>
-        <Button size="large">Large</Button>
-        <Button size="large">Large</Button>
+        <Button size="l">Large</Button>
+        <Button size="l">Large</Button>
+        <Button size="l">Large</Button>
       </ButtonGroup>
     </div>
   ),

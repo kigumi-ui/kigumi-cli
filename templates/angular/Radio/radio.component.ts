@@ -50,7 +50,11 @@ export class RadioComponent implements AfterViewInit, OnDestroy {
   @Input() value?: string;
   /** Disables the radio */
   @Input() disabled?: boolean;
-  /** Radio size */
+  /**
+   * Radio size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** Radio appearance style */
   @Input() appearance?: 'default' | 'button';

@@ -84,7 +84,11 @@ export interface DropdownProps extends Omit<
    */
   hoist?: boolean;
 
-  /** Dropdown size */
+  /**
+   * Dropdown size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Emitted when the dropdown is about to show. */

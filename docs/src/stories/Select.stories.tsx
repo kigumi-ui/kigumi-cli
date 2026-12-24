@@ -19,7 +19,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Select size',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -230,15 +230,15 @@ export const Sizes: Story = {
         maxWidth: '400px',
       }}
     >
-      <Select label="Small" size="small" placeholder="Small">
+      <Select label="Small" size="s" placeholder="Small">
         <Option value="a">Option A</Option>
         <Option value="b">Option B</Option>
       </Select>
-      <Select label="Medium" size="medium" placeholder="Medium">
+      <Select label="Medium" size="m" placeholder="Medium">
         <Option value="a">Option A</Option>
         <Option value="b">Option B</Option>
       </Select>
-      <Select label="Large" size="large" placeholder="Large">
+      <Select label="Large" size="l" placeholder="Large">
         <Option value="a">Option A</Option>
         <Option value="b">Option B</Option>
       </Select>
@@ -368,13 +368,13 @@ export const ChromaticOnly: Story = {
         <Option value="1">Option 1</Option>
       </Select>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <Select size="small" placeholder="Small">
+        <Select size="s" placeholder="Small">
           <Option value="a">A</Option>
         </Select>
-        <Select size="medium" placeholder="Medium">
+        <Select size="m" placeholder="Medium">
           <Option value="a">A</Option>
         </Select>
-        <Select size="large" placeholder="Large">
+        <Select size="l" placeholder="Large">
           <Option value="a">A</Option>
         </Select>
       </div>

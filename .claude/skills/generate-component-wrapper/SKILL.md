@@ -88,9 +88,9 @@ Parse the HTML to extract structured data. Web Awesome docs follow a consistent 
 
 ### CSS Parts table
 
-| Name   | Description    | CSS selector   |
-| ------ | -------------- | -------------- |
-| `base` | "Base wrapper" | `::part(base)` |
+| Name     | Description  | CSS selector     |
+| -------- | ------------ | ---------------- |
+| `button` | "The button" | `::part(button)` |
 
 ### Dependencies
 

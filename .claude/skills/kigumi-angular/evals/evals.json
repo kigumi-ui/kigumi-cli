@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Convert this WA HTML to an Angular component:\n<wa-button variant=\"primary\" size=\"large\">Submit</wa-button>",
-      "expected_output": "A standalone Angular component using <k-button> with variant=\"brand\" and size=\"large\"",
+      "expected_output": "A standalone Angular component using <k-button> with variant=\"brand\" and size=\"l\" (the short form of the long size)",
       "files": [],
       "expectations": [
         "Uses <k-button> not <wa-button>",
@@ -80,11 +80,11 @@
     {
       "id": 7,
       "prompt": "Convert this to Angular:\n<wa-input label=\"Search\">\n  <wa-icon slot=\"prefix\" name=\"search\"></wa-icon>\n</wa-input>",
-      "expected_output": "Angular component with Input wrapper, correct event names, and Icon in prefix slot",
+      "expected_output": "Angular component with Input wrapper, correct event names, and the Icon in the start slot (Web Awesome 3 renamed prefix to start)",
       "files": [],
       "expectations": [
         "Uses (inputEvent) not (input) for the input event if handled (collision suffix)",
-        "Preserves slot=\"prefix\" on the Icon",
+        "Moves the Icon to slot=\"start\" (Input has no prefix slot)",
         "Uses <k-input> and <k-icon> wrappers"
       ]
     },
@@ -120,19 +120,19 @@
       "expectations": [
         "Converts all *ngIf to @if blocks",
         "Uses @if (loading) { <k-spinner /> } or similar",
-        "Uses @if (error) { <k-alert variant=\"danger\"> }",
+        "Uses @if (error) { <k-callout variant=\"danger\"> } (Kigumi has no Alert; Callout replaces it)",
         "Uses @if (data) { ... } for the data block",
-        "Uses Kigumi wrappers (k-spinner, k-alert, k-badge)"
+        "Uses Kigumi wrappers (k-spinner, k-callout, k-badge)"
       ]
     },
     {
       "id": 11,
-      "prompt": "Convert this to Angular:\n<wa-number-input label=\"Quantity\" min=\"0\" max=\"100\" value=\"1\"></wa-number-input>\n<wa-button variant=\"primary\">Add to Cart</wa-button>\nNote: wa-number-input is a Pro component.",
+      "prompt": "Convert this to Angular:\n<wa-file-input label=\"Receipt\" accept=\"image/*\"></wa-file-input>\n<wa-button variant=\"primary\">Upload</wa-button>\nNote: wa-file-input is a Pro component.",
       "expected_output": "Angular component noting Pro tier, with ElementRef cast for direct element access",
       "files": [],
       "expectations": [
-        "Notes that NumberInput is a Pro/paid-tier component",
-        "Uses <k-number-input> wrapper with correct props",
+        "Notes that FileInput is a Pro/paid-tier component",
+        "Uses <k-file-input> wrapper with correct props",
         "Uses ElementRef.nativeElement as unknown as HTMLElement cast if accessing element directly",
         "Maps variant=\"primary\" to variant=\"brand\" on Button"
       ]

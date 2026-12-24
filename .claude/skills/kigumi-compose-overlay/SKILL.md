@@ -74,7 +74,7 @@ const [open, setOpen] = useState(false);
 | Actions menu                 | **Dropdown** + **DropdownItem** | `npx kigumi add dropdown dropdown-item` |
 | Brief hint on hover          | **Tooltip**                     | `npx kigumi add tooltip`                |
 | Interactive floating content | **Popover**                     | `npx kigumi add popover`                |
-| Transient notification       | **Toast** (Pro)                 | `npx kigumi add toast`                  |
+| Transient notification       | **Toast**                       | `npx kigumi add toast`                  |
 
 ## Decision Tree
 
@@ -87,7 +87,7 @@ User needs overlay
 +-- List of actions? --> Dropdown Menu (D)
 +-- Brief non-interactive hint? --> Tooltip (E)
 +-- Interactive floating content? --> Popover (F)
-+-- Transient status feedback? --> Toast (G, Pro)
++-- Transient status feedback? --> Toast (G)
 ```
 
 ## Framework Adaptation

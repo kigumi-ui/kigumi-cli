@@ -14,7 +14,7 @@ Quick reference: which Kigumi component for which input type.
 | Search                     | `<Input type="search" with-clear>`        | free    | `npx kigumi add input`                   |
 | Date                       | `<Input type="date">`                     | free    | `npx kigumi add input`                   |
 | Number (basic)             | `<Input type="number">`                   | free    | `npx kigumi add input`                   |
-| Number (steppers)          | `<NumberInput>`                           | **pro** | `npx kigumi add number-input`            |
+| Number (steppers)          | `<NumberInput>`                           | free    | `npx kigumi add number-input`            |
 | Multi-line text            | `<Textarea resize="auto">`                | free    | `npx kigumi add textarea`                |
 | Single select              | `<Select>` + `<Option>`                   | free    | `npx kigumi add select option`           |
 | Multi select               | `<Select multiple>` + `<Option>`          | free    | `npx kigumi add select option`           |
@@ -37,7 +37,7 @@ Quick reference: which Kigumi component for which input type.
 
 ### Input
 
-`label` `hint` `type` `placeholder` `value` `required` `disabled` `readonly` `minlength` `maxlength` `pattern` `min` `max` `step` `size` (small|medium|large) `appearance` (filled|outlined|filled-outlined) `pill` `with-clear` `password-toggle` `name`
+`label` `hint` `type` `placeholder` `value` `required` `disabled` `readonly` `minlength` `maxlength` `pattern` `min` `max` `step` `size` (xs|s|m|l|xl) `appearance` (filled|outlined|filled-outlined) `pill` `with-clear` `password-toggle` `name`
 
 ### Textarea
 
@@ -83,7 +83,7 @@ Quick reference: which Kigumi component for which input type.
 
 `label` `hint` `value` `min` `max` `locale` `required` `disabled` `readonly` `name` `size` `appearance`
 
-### NumberInput (Pro)
+### NumberInput
 
 `label` `hint` `value` `min` `max` `step` `placeholder` `required` `disabled` `without-steppers` `size` `appearance` `pill`
 

@@ -33,13 +33,13 @@ function QuietTextEditor() {
   return (
     <div className="wa-cluster wa-gap-xs">
       <Button
-        size="small"
+        size="s"
         onClick={() => setProperty('--wa-color-text-quiet', '#949494')}
       >
         Light quiet text
       </Button>
       <Button
-        size="small"
+        size="s"
         onClick={() => setProperty('--wa-color-text-quiet', '#595959')}
       >
         Dark quiet text

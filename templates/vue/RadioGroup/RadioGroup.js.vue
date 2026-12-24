@@ -15,6 +15,7 @@ const props = defineProps({
   label: { type: String, required: false },
   hint: { type: String, required: false },
   name: { type: String, required: false },
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size: { type: String, required: false },
   required: { type: Boolean, required: false },
   orientation: { type: String, required: false },

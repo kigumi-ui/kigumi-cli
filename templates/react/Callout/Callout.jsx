@@ -11,7 +11,7 @@ function ensureLoaded() {
 /**
  * @typedef {Object} CalloutProps
  * @property {'accent' | 'filled' | 'outlined' | 'plain' | 'filled-outlined'} [appearance] - The callout's visual appearance
- * @property {'small' | 'medium' | 'large'} [size] - The callout's size
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - The callout's size. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @property {'brand' | 'neutral' | 'success' | 'warning' | 'danger'} [variant] - The callout's theme variant
  * @property {React.ReactNode} [children] - The callout's content
  * @property {string} [className] - Additional CSS classes

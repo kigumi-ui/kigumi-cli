@@ -51,7 +51,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: "The tag input's size",
       table: { defaultValue: { summary: 'm' } },
     },
@@ -241,7 +241,7 @@ export const ChromaticOnly: Story = {
       />
       <TagInput label="Pill" pill value="one, two" />
       <TagInput label="Disabled" disabled value="locked" />
-      <TagInput label="Small" size="small" value="xs" />
+      <TagInput label="Small" size="s" value="xs" />
     </div>
   ),
 };

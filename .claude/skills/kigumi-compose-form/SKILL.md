@@ -92,28 +92,28 @@ User needs a form
 
 ## Form Component Selection
 
-| Need              | Component                                           | Tier  | Key Props                    |
-| ----------------- | --------------------------------------------------- | ----- | ---------------------------- |
-| Text input        | `Input`                                             | free  | type, label, hint, required  |
-| Email             | `Input type="email"`                                | free  | required, pattern            |
-| Password          | `Input type="password"`                             | free  | password-toggle              |
-| Number            | `Input type="number"` (free) or `NumberInput` (pro) | mixed | min, max, step               |
-| Multi-line text   | `Textarea`                                          | free  | rows, resize="auto"          |
-| Single select     | `Select` + `Option`                                 | free  | label, required              |
-| Searchable select | `Combobox` + `Option`                               | pro   | allow-custom-value           |
-| Toggle            | `Switch`                                            | free  | checked                      |
-| Checkbox          | `Checkbox`                                          | free  | checked, indeterminate       |
-| Checkbox set      | `CheckboxGroup` + `Checkbox`                        | free  | label, hint, orientation     |
-| Exclusive choice  | `RadioGroup` + `Radio`                              | free  | value, orientation           |
-| File upload       | `FileInput`                                         | pro   | accept, multiple             |
-| Color             | `ColorPicker`                                       | free  | format, opacity              |
-| Range             | `Slider`                                            | free  | min, max, step               |
-| Rating            | `Rating`                                            | free  | max, precision               |
-| Time of day       | `TimeInput`                                         | free  | label, hour-format, with-now |
-| Known date (DOB)  | `KnownDate`                                         | free  | label, min, max, locale      |
-| One-time code     | `OtpInput`                                          | free  | length, type, format, mask   |
-| Keyword tags      | `TagInput`                                          | free  | delimiter, max-tags, value   |
-| Wizard progress   | `Stepper` + `Step`                                  | free  | active, linear, completed    |
+| Need              | Component                                         | Tier | Key Props                    |
+| ----------------- | ------------------------------------------------- | ---- | ---------------------------- |
+| Text input        | `Input`                                           | free | type, label, hint, required  |
+| Email             | `Input type="email"`                              | free | required, pattern            |
+| Password          | `Input type="password"`                           | free | password-toggle              |
+| Number            | `NumberInput` (steppers) or `Input type="number"` | free | min, max, step               |
+| Multi-line text   | `Textarea`                                        | free | rows, resize="auto"          |
+| Single select     | `Select` + `Option`                               | free | label, required              |
+| Searchable select | `Combobox` + `Option`                             | pro  | allow-custom-value           |
+| Toggle            | `Switch`                                          | free | checked                      |
+| Checkbox          | `Checkbox`                                        | free | checked, indeterminate       |
+| Checkbox set      | `CheckboxGroup` + `Checkbox`                      | free | label, hint, orientation     |
+| Exclusive choice  | `RadioGroup` + `Radio`                            | free | value, orientation           |
+| File upload       | `FileInput`                                       | pro  | accept, multiple             |
+| Color             | `ColorPicker`                                     | free | format, opacity              |
+| Range             | `Slider`                                          | free | min, max, step               |
+| Rating            | `Rating`                                          | free | max, precision               |
+| Time of day       | `TimeInput`                                       | free | label, hour-format, with-now |
+| Known date (DOB)  | `KnownDate`                                       | free | label, min, max, locale      |
+| One-time code     | `OtpInput`                                        | free | length, type, format, mask   |
+| Keyword tags      | `TagInput`                                        | free | delimiter, max-tags, value   |
+| Wizard progress   | `Stepper` + `Step`                                | free | active, linear, completed    |
 
 ## Layout
 

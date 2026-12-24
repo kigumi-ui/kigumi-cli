@@ -397,7 +397,7 @@ import { Button, Icon, Input, Popover } from '@/components/ui';
       style={{ padding: 'var(--wa-space-m)', minWidth: '250px' }}
     >
       <Input label="Search" type="search" />
-      <Button variant="brand" size="small" style={{ width: '100%' }}>
+      <Button variant="brand" size="s" style={{ width: '100%' }}>
         Apply
       </Button>
     </div>
@@ -451,9 +451,9 @@ Unlike Dialog and Drawer, Popover's `wa-show` event is cancelable. You can preve
 
 ---
 
-## G: Toast Notifications (Pro)
+## G: Toast Notifications
 
-**Components:** `npx kigumi add toast` (Pro tier)
+**Components:** `npx kigumi add toast`
 
 ```tsx
 import { useRef } from 'react';

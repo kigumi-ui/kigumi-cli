@@ -145,7 +145,7 @@ interface User {
       <div class="wa-stack wa-gap-m">
         <div class="wa-split wa-align-items-center">
           <h2>Users ({{ users.length }})</h2>
-          <k-button variant="brand" size="small">
+          <k-button variant="brand" size="s">
             <k-icon slot="start" name="plus" />Add User
           </k-button>
         </div>
@@ -185,7 +185,7 @@ interface User {
                   <td class="cell">
                     <k-button
                       variant="neutral"
-                      size="small"
+                      size="s"
                       appearance="plain"
                       aria-label="Edit"
                     >
@@ -416,7 +416,7 @@ interface ListItem {
           }
           <k-button
             variant="neutral"
-            size="small"
+            size="s"
             appearance="plain"
             (click)="select.emit(item.id)"
           >

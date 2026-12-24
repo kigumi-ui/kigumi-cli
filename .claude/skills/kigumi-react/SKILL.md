@@ -127,6 +127,14 @@ WA docs/examples use variant names that differ from Kigumi's prop values:
 | `variant="danger"`  | `variant="danger"`  | Same                               |
 | `variant="neutral"` | `variant="neutral"` | Same                               |
 
+Older WA examples also use long `size` values. Kigumi still accepts them but they are deprecated and Web Awesome logs a warning, so always write the short form:
+
+| WA HTML         | Kigumi     |
+| --------------- | ---------- |
+| `size="small"`  | `size="s"` |
+| `size="medium"` | `size="m"` |
+| `size="large"`  | `size="l"` |
+
 **Critical rule:** In React, ALWAYS use `className` -- on both standard HTML elements (`<div>`, `<span>`) AND Kigumi wrapper components (`<Button>`, `<Card>`, etc.). The Kigumi wrapper accepts `className` via its `HTMLAttributes` interface and internally passes it to the web component as `class={clsx('ComponentName', className)}`. Using `class` on a Kigumi React wrapper causes TS2322.
 
 > **Note on CLAUDE.md rule #2:** CLAUDE.md says "`class` not `className` on `<wa-*>` elements." That rule applies to **template/wrapper source code** (the `.tsx` files in `templates/react/` that generate the wrapper internals). In **consumer code** (your app code using `<Button>`, `<Card>`, etc.), always use `className` because you are using React wrapper components, not raw `<wa-*>` elements.

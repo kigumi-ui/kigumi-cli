@@ -43,7 +43,11 @@ export class CalloutComponent implements AfterViewInit {
   /** The callout's visual appearance */
   @Input() appearance?:
     'accent' | 'filled' | 'outlined' | 'plain' | 'filled-outlined';
-  /** The callout's size */
+  /**
+   * The callout's size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** The callout's theme variant */
   @Input() variant?: 'brand' | 'neutral' | 'success' | 'warning' | 'danger';

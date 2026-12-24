@@ -5827,31 +5827,40 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [
       {
         name: 'input',
+        description: 'Emitted when the control receives input.',
         reactName: 'onInput',
         eventType: 'InputEvent',
       },
       {
         name: 'change',
+        description:
+          "Emitted when an alteration to the control's value is committed by the user.",
         reactName: 'onChange',
         eventType: 'Event',
       },
       {
         name: 'blur',
+        description: 'Emitted when the control loses focus.',
         reactName: 'onBlur',
         eventType: 'FocusEvent',
       },
       {
         name: 'focus',
+        description: 'Emitted when the control gains focus.',
         reactName: 'onFocus',
         eventType: 'FocusEvent',
       },
       {
         name: 'beforeinput',
+        description:
+          'Emitted before the value changes. Can be cancelled with `event.preventDefault()` to prevent the value from changing.',
         reactName: 'onBeforeinput',
         eventType: 'InputEvent',
       },
       {
         name: 'wa-invalid',
+        description:
+          "Emitted when the form control has been checked for validity and its constraints aren't satisfied.",
         reactName: 'onInvalid',
         eventType: 'WaInvalidEvent',
         eventTypeModule: 'invalid',
@@ -5860,26 +5869,37 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     slots: [
       {
         name: 'label',
+        description:
+          "The input's label. Alternatively, you can use the `label` attribute.",
       },
       {
         name: 'start',
+        description:
+          'An element, such as `<wa-icon>`, placed at the start of the input control.',
       },
       {
         name: 'end',
+        description:
+          'An element, such as `<wa-icon>`, placed at the end of the input control (before steppers).',
       },
       {
         name: 'increment-icon',
+        description: 'An icon to use in lieu of the default increment icon.',
       },
       {
         name: 'decrement-icon',
+        description: 'An icon to use in lieu of the default decrement icon.',
       },
       {
         name: 'hint',
+        description:
+          'Text that describes how to use the input. Alternatively, you can use the `hint` attribute.',
       },
     ],
     methods: [
       {
         name: 'focus',
+        description: 'Sets focus on the input.',
         parameters: [
           {
             name: 'options',
@@ -5890,18 +5910,24 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'blur',
+        description: 'Removes focus from the input.',
       },
       {
         name: 'select',
+        description: 'Selects all the text in the input.',
       },
       {
         name: 'stepUp',
+        description: 'Increments the value by the step amount.',
       },
       {
         name: 'stepDown',
+        description: 'Decrements the value by the step amount.',
       },
       {
         name: 'setCustomValidity',
+        description:
+          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
         parameters: [
           {
             name: 'message',
@@ -5911,6 +5937,8 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'formStateRestoreCallback',
+        description:
+          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
         parameters: [
           {
             name: 'state',
@@ -5924,6 +5952,8 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'resetValidity',
+        description:
+          'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
   },
@@ -9020,24 +9050,28 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [
       {
         name: 'wa-show',
+        description: 'Emitted when the toast item begins to show.',
         reactName: 'onShow',
         eventType: 'WaShowEvent',
         eventTypeModule: 'show',
       },
       {
         name: 'wa-after-show',
+        description: 'Emitted after the toast item has finished showing.',
         reactName: 'onAfterShow',
         eventType: 'WaAfterShowEvent',
         eventTypeModule: 'after-show',
       },
       {
         name: 'wa-hide',
+        description: 'Emitted when the toast item begins to hide.',
         reactName: 'onHide',
         eventType: 'WaHideEvent',
         eventTypeModule: 'hide',
       },
       {
         name: 'wa-after-hide',
+        description: 'Emitted after the toast item has finished hiding.',
         reactName: 'onAfterHide',
         eventType: 'WaAfterHideEvent',
         eventTypeModule: 'after-hide',
@@ -9046,14 +9080,18 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     slots: [
       {
         name: '',
+        description: "The toast item's message content.",
       },
       {
         name: 'icon',
+        description: 'An optional icon to show at the start of the toast item.',
       },
     ],
     methods: [
       {
         name: 'hide',
+        description:
+          'Hides the toast item with animation and removes it from the DOM.',
       },
     ],
   },
@@ -9081,11 +9119,15 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     slots: [
       {
         name: '',
+        description:
+          'Place `<wa-toast-item>` elements here to show them as notifications.',
       },
     ],
     methods: [
       {
         name: 'create',
+        description:
+          'Creates a toast notification programmatically and adds it to the stack. Returns a reference to the created toast\nitem element.',
         parameters: [
           {
             name: 'message',

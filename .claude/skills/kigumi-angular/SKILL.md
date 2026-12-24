@@ -124,6 +124,14 @@ Always output install commands BEFORE the component code.
 | `variant="success"` | `variant="success"` (same) |
 | `variant="warning"` | `variant="warning"` (same) |
 | `variant="danger"`  | `variant="danger"` (same)  |
+
+Older WA examples also use long `size` values. Kigumi still accepts them but they are deprecated and Web Awesome logs a warning, so always write the short form:
+
+| WA HTML             | Kigumi                     |
+| ------------------- | -------------------------- |
+| `size="small"`      | `size="s"`                 |
+| `size="medium"`     | `size="m"`                 |
+| `size="large"`      | `size="l"`                 |
 | `variant="neutral"` | `variant="neutral"` (same) |
 
 ## Event Mapping
@@ -309,6 +317,7 @@ Before outputting the converted component, verify:
 - [ ] All `<wa-*>` tags converted to `<k-*>` equivalents
 - [ ] `variant="primary"` mapped to `variant="brand"`
 - [ ] `variant="default"` removed entirely
+- [ ] Long sizes (`small`, `medium`, `large`) written as `s`, `m`, `l`
 - [ ] Event names use correct collision suffixes (check API surface)
 - [ ] Form controls use `[(ngModel)]` with FormsModule, not manual event wiring
 - [ ] `slot="..."` attributes preserved as-is

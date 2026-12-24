@@ -93,7 +93,7 @@ export const Default: Story = {
             </ul>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               <Button
-                size="small"
+                size="s"
                 onClick={() =>
                   setItems((prev) => [...prev, `Item ${prev.length + 1}`])
                 }
@@ -101,7 +101,7 @@ export const Default: Story = {
                 Add Item
               </Button>
               <Button
-                size="small"
+                size="s"
                 variant="danger"
                 appearance="outlined"
                 onClick={() => setItems((prev) => prev.slice(0, -1))}
@@ -152,7 +152,7 @@ export const AttributeObserver: Story = {
             Observed element: style changes trigger mutation events
           </div>
         </MutationObserver>
-        <Button size="small" onClick={() => setHighlighted((h) => !h)}>
+        <Button size="s" onClick={() => setHighlighted((h) => !h)}>
           Toggle Highlight
         </Button>
       </div>

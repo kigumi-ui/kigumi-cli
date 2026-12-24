@@ -13,7 +13,7 @@ const meta = {
     value: { control: 'text', description: 'Form value when checked' },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Switch size',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -113,9 +113,9 @@ export const Disabled: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <Switch size="small">Small</Switch>
-      <Switch size="medium">Medium</Switch>
-      <Switch size="large">Large</Switch>
+      <Switch size="s">Small</Switch>
+      <Switch size="m">Medium</Switch>
+      <Switch size="l">Large</Switch>
     </div>
   ),
 };
@@ -171,11 +171,11 @@ export const ChromaticOnly: Story = {
         </Switch>
       </div>
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-        <Switch size="small">Small</Switch>
-        <Switch size="medium" checked>
+        <Switch size="s">Small</Switch>
+        <Switch size="m" checked>
           Medium
         </Switch>
-        <Switch size="large" checked>
+        <Switch size="l" checked>
           Large
         </Switch>
       </div>

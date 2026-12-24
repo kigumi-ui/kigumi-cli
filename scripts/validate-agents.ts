@@ -15,6 +15,8 @@
  *   row names a file that exists, and no file count is stated
  * - Component-count claims in templates/AGENTS.md prose match the registry
  * - No AGENTS.md or CLAUDE.md carries a "Last Updated" stamp or a changelog
+ * - llms.txt has an entry for every registry component with its tier, and
+ *   names no deprecated value or part anywhere
  *
  * USAGE:
  *   pnpm validate:agents
@@ -26,7 +28,12 @@ import fs from 'fs-extra';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import pc from 'picocolors';
-import { getAllComponents } from '../src/utils/registry.js';
+import {
+  getAllComponents,
+  type ComponentDefinition,
+} from '../src/utils/registry.js';
+import { deprecatedValueEntries } from '../src/utils/registry/deprecated-values.js';
+import { CSS_METADATA } from './css-metadata.js';
 import { toKebabCase } from '../src/utils/naming.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -559,6 +566,177 @@ export async function checkTestFiles(root = PROJECT_ROOT): Promise<string[]> {
 }
 
 // ---------------------------------------------------------------------------
+// llms.txt
+// ---------------------------------------------------------------------------
+
+/** The `### Name` sections of llms.txt, each with the line it starts on. */
+function llmsSections(
+  lines: string[]
+): Array<{ start: number; lines: string[] }> {
+  const sections: Array<{ start: number; lines: string[] }> = [];
+  lines.forEach((line, index) => {
+    if (line.startsWith('### ')) sections.push({ start: index, lines: [line] });
+    else if (line.startsWith('## ')) sections.push({ start: index, lines: [] });
+    else sections.at(-1)?.lines.push(line);
+  });
+  return sections;
+}
+
+const escapeRegExp = (text: string): string =>
+  text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * What `llms.txt` gets wrong against the registry and the deprecated parts
+ * (tag to part names): a component without an entry, an entry with the wrong
+ * tier, a Key Props value or CSS Part that is deprecated, and anywhere in the
+ * file a deprecated value passed as an attribute or a deprecated part styled.
+ * `llms.txt` is hand-maintained and agents copy from it, so it may only teach
+ * what is current.
+ */
+export function findLlmsTxtDrift(
+  content: string,
+  components: readonly ComponentDefinition[],
+  deprecatedParts: ReadonlyMap<string, ReadonlySet<string>>
+): string[] {
+  const errors: string[] = [];
+  const lines = content.split('\n');
+  const sections = llmsSections(lines);
+
+  for (const component of components) {
+    const tagLine = `**Tag:** \`${component.tagName}\``;
+    const section = sections.find((s) =>
+      s.lines.some((line) => line.startsWith(tagLine))
+    );
+    if (!section) {
+      errors.push(
+        `llms.txt has no entry for ${component.name} (${component.tagName})`
+      );
+      continue;
+    }
+    const at = `llms.txt ${component.name}`;
+    const tier = /\*\*Tier:\*\* (\w+)/.exec(section.lines.join('\n'))?.[1];
+    if (tier !== component.tier) {
+      errors.push(
+        `${at}: tier is ${tier}, the registry says ${component.tier}`
+      );
+    }
+    const keyProps =
+      section.lines.find((line) => line.startsWith('**Key Props:**')) ?? '';
+    for (const prop of component.props) {
+      const listed = new RegExp(
+        `(?:^|[ ,])${escapeRegExp(prop.name)} \\(([^)]*)\\)`
+      ).exec(keyProps.slice('**Key Props:**'.length))?.[1];
+      if (!listed) continue;
+      const values = listed.split('/');
+      for (const [value, replacement] of deprecatedValueEntries(prop)) {
+        if (values.includes(value)) {
+          errors.push(
+            `${at}: ${prop.name} lists the deprecated value '${value}' (use '${replacement}')`
+          );
+        }
+      }
+    }
+    const partsLine =
+      section.lines.find((line) => line.startsWith('**CSS Parts:**')) ?? '';
+    const parts = partsLine
+      .slice('**CSS Parts:**'.length)
+      .split(',')
+      .map((part) => part.trim());
+    for (const part of deprecatedParts.get(component.tagName) ?? []) {
+      if (parts.includes(part)) {
+        errors.push(`${at}: CSS Parts lists the deprecated part ${part}`);
+      }
+    }
+  }
+
+  const proLine = lines.find((line) => line.startsWith('Pro-only components:'));
+  if (proLine !== undefined) {
+    const listed = new Set(
+      proLine
+        .slice('Pro-only components:'.length)
+        .split(',')
+        .map((name) => name.trim())
+    );
+    const pro = components.filter((c) => c.tier === 'pro').map((c) => c.name);
+    const wrong = [...listed].filter((name) => !pro.includes(name));
+    const absent = pro.filter((name) => !listed.has(name));
+    if (wrong.length > 0 || absent.length > 0) {
+      errors.push(
+        `llms.txt Pro-only components: not Pro [${wrong.join(', ')}], missing [${absent.join(', ')}]`
+      );
+    }
+  }
+
+  const attributes = new Map<string, string>();
+  for (const component of components) {
+    for (const prop of component.props) {
+      for (const [value] of deprecatedValueEntries(prop)) {
+        attributes.set(
+          `${prop.name}="${value}"`,
+          `${prop.name}=(["'])${escapeRegExp(value)}\\1`
+        );
+      }
+    }
+  }
+  const styledParts: Array<[label: string, pattern: RegExp]> = [];
+  for (const component of components) {
+    for (const part of deprecatedParts.get(component.tagName) ?? []) {
+      const call = `::part(${part})`;
+      for (const selector of [component.tagName, `.${component.name}`]) {
+        styledParts.push([
+          `${component.tagName}${call}`,
+          new RegExp(
+            `${escapeRegExp(selector)}(?::[\\w-]+(?:\\([^)]*\\))?)*${escapeRegExp(call)}`
+          ),
+        ]);
+      }
+    }
+  }
+  lines.forEach((line, index) => {
+    for (const [label, pattern] of attributes) {
+      if (new RegExp(`\\b${pattern}`).test(line)) {
+        errors.push(
+          `llms.txt line ${index + 1} passes ${label}, a deprecated value`
+        );
+      }
+    }
+    for (const [label, pattern] of styledParts) {
+      if (pattern.test(line)) {
+        errors.push(
+          `llms.txt line ${index + 1} styles ${label}, a deprecated part`
+        );
+      }
+    }
+  });
+
+  return errors;
+}
+
+/** The parts the CEM deprecates, by tag, from the generated CSS metadata. */
+function deprecatedPartsByTag(): Map<string, Set<string>> {
+  const byTag = new Map<string, Set<string>>();
+  for (const [key, metadata] of Object.entries(CSS_METADATA)) {
+    const names = metadata.parts.filter((p) => p.deprecated).map((p) => p.name);
+    if (names.length > 0) byTag.set(`wa-${key}`, new Set(names));
+  }
+  return byTag;
+}
+
+export async function checkLlmsTxt(): Promise<string[]> {
+  const content = await fs.readFile(
+    path.join(PROJECT_ROOT, 'llms.txt'),
+    'utf-8'
+  );
+  const byTag = deprecatedPartsByTag();
+  if (byTag.size === 0) {
+    return [
+      'scripts/css-metadata.ts marks no part deprecated, so no part was checked',
+    ];
+  }
+  return findLlmsTxtDrift(content, Object.values(getAllComponents()), byTag);
+}
+
+// ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
 
@@ -571,6 +749,7 @@ export const AGENTS_CHECKS = [
   { name: 'Test files', fn: checkTestFiles },
   { name: 'Template guide counts', fn: checkTemplateGuideCounts },
   { name: 'No history in agent context', fn: checkNoHistory },
+  { name: 'llms.txt coverage', fn: checkLlmsTxt },
 ];
 
 export async function validateAgents(): Promise<ValidationResult> {

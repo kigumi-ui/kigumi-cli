@@ -15,6 +15,7 @@ function ensureLoaded() {
 export interface RadioProps {
   value?: string;
   disabled?: boolean;
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   appearance?: 'default' | 'button';
   name?: string;

@@ -185,7 +185,7 @@ function RoadmapCard({ item }: { item: RoadmapItem }) {
           </span>
         )}
         <div>
-          <Tag size="small" variant={cat.variant} appearance="filled">
+          <Tag size="s" variant={cat.variant} appearance="filled">
             {cat.label}
           </Tag>
         </div>

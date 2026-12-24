@@ -16,7 +16,8 @@
  * - Components in CEM metadata but not in registry (warning)
  * - Components in registry but not in CEM metadata (error)
  * - Registry enum prop values that CEM no longer accepts (error) — a value the
- *   registry advertises but Web Awesome rejects is a user-facing defect.
+ *   registry advertises but Web Awesome rejects is a user-facing defect,
+ *   unless the registry marks it in `deprecatedValues`.
  * - CEM enum values the registry has not surfaced yet (warning) — additive,
  *   e.g. the XS/XL/short-form `size` tokens added in WA 3.6.0.
  * - CEM attribute names with no registry prop (warning), and registry props
@@ -774,8 +775,10 @@ function checkComponentPresence(
  * Compare each registry enum prop's `values` against the corresponding CEM
  * attribute enum, in both directions. This is the check that would have caught
  * the WA 3.6.0 `size` widening (xs/s/m/l/xl) instead of letting it pass silently.
+ * A value the CEM no longer declares is an error unless the registry marks it
+ * in `deprecatedValues`; a deprecated value the CEM still declares is fine.
  */
-function checkPropValueDrift(
+export function checkPropValueDrift(
   registryMap: Map<string, ComponentDefinition>,
   cemAttrTypes: Map<string, Record<string, string | undefined>>
 ): SyncFinding[] {
@@ -793,9 +796,12 @@ function checkPropValueDrift(
 
       const cemSet = new Set(cemEnum);
       const regSet = new Set(prop.values);
-      const allowed = new Set(
-        REGISTRY_VALUE_ALLOWLIST[`${regKey}.${prop.name}`] ?? []
-      );
+      // A value the registry marks deprecated may leave the CEM: Kigumi
+      // keeps accepting it until its own next major (issue #153).
+      const allowed = new Set([
+        ...(REGISTRY_VALUE_ALLOWLIST[`${regKey}.${prop.name}`] ?? []),
+        ...Object.keys(prop.deprecatedValues ?? {}),
+      ]);
 
       const extraInRegistry = prop.values.filter(
         (v) => !cemSet.has(v) && !allowed.has(v)

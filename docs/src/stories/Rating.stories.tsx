@@ -48,7 +48,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Rating size',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -130,9 +130,9 @@ export const Disabled: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <Rating size="small" value={4} label="Small" />
-      <Rating size="medium" value={4} label="Medium" />
-      <Rating size="large" value={4} label="Large" />
+      <Rating size="s" value={4} label="Small" />
+      <Rating size="m" value={4} label="Medium" />
+      <Rating size="l" value={4} label="Large" />
     </div>
   ),
 };

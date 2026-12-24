@@ -120,12 +120,12 @@ Put these rules in `overrides.css`, as plain CSS:
 
 ```css
 /* src/styles/overrides.css */
-wa-button::part(base) {
+wa-button::part(button) {
   border-radius: 0;
   text-transform: uppercase;
 }
 
-wa-input::part(base) {
+wa-input::part(input-wrapper) {
   background: var(--wa-color-surface-raised);
 }
 
@@ -134,7 +134,9 @@ wa-card::part(header) {
 }
 ```
 
-Select components by their tag (`wa-button::part(base)`): that works in React, Vue and Angular alike. Only the React wrappers also put a PascalCase class on the host (`<wa-button class="Button ...">`), so `.Button::part(base)` is React-only.
+Use the part named after what it draws (`button` on Button, `input-wrapper` on Input). Many components still list a `base` part, and form controls a `label` part, but Web Awesome deprecates both: never style through them. The API surface lists only current parts.
+
+Select components by their tag (`wa-button::part(button)`): that works in React, Vue and Angular alike. Only the React wrappers also put a PascalCase class on the host (`<wa-button class="Button ...">`), so `.Button::part(button)` is React-only.
 
 ### 6. CSS Variables
 

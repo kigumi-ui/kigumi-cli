@@ -606,7 +606,7 @@ function DarkerQuietText() {
   useEffect(() => setEditMode('light'), [setEditMode]);
   return (
     <Button
-      size="small"
+      size="s"
       onClick={() => setProperty('--wa-color-text-quiet', '#595959')}
     >
       Darker quiet text

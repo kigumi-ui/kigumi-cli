@@ -14,7 +14,7 @@ function ensureLoaded() {
  * @property {string} [hint] - Hint text
  * @property {string} [name] - Form field name
  * @property {string} [value] - Selected value
- * @property {string} [size] - Radio size: small | medium | large | xs | s | m | l | xl
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Radio size. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @property {boolean} [required] - Makes selection required
  * @property {string} [orientation] - Layout direction: horizontal | vertical
  * @property {boolean} [disabled] - Disables the group

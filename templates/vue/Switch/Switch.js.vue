@@ -14,6 +14,7 @@ function ensureLoaded() {
 const props = defineProps({
   name: { type: String, required: false },
   value: { type: String, required: false },
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size: { type: String, required: false },
   disabled: { type: Boolean, required: false },
   required: { type: Boolean, required: false },

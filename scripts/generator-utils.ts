@@ -11,6 +11,7 @@
 import { CSS_METADATA } from './css-metadata.js';
 import { toKebabCase } from '../src/utils/naming.js';
 import type { ComponentProp } from '../src/utils/registry/types.js';
+import { deprecatedValuesNote } from '../src/utils/registry/deprecated-values.js';
 import type { MethodParameter } from '../src/utils/metadata-types.js';
 
 export const DOM_GLOBALS = new Set([
@@ -336,38 +337,46 @@ export function keywordExpression(
  * The JSDoc lines a Template writes above one prop declaration, at `indent`
  * (issue #129). Without a deprecation this is the one-line
  * `/** description *\/` the React and Angular generators already wrote,
- * unchanged; a prop whose registry entry is `deprecated` gets a block ending
- * in a `@deprecated <message>` tag, which is what makes a consumer's editor
- * strike the prop through.
+ * unchanged. A prop with `deprecatedValues` gets `deprecatedValuesNote()` as
+ * a paragraph of its own (issue #153), and a prop whose registry entry is
+ * `deprecated` a block ending in a `@deprecated <message>` tag, which is what
+ * makes a consumer's editor strike the prop through.
  *
  * `describe: false` is for a Template that does not document its props
- * (Vue): the description is left out, so an undeprecated prop gets no
- * comment and a deprecated one a tag-only `/** @deprecated ... *\/` line.
+ * (Vue): the description is left out, so a prop with neither kind of
+ * deprecation gets no comment.
  *
- * Throws on a `*\/` in either text: it would close the comment early and
- * leave the rest of the message as code.
+ * Throws on a `*\/` in any text: it would close the comment early and leave
+ * the rest of the message as code.
  */
 export function propJsdocLines(
-  prop: Pick<ComponentProp, 'description' | 'deprecated'>,
+  prop: Pick<
+    ComponentProp,
+    'description' | 'deprecated' | 'values' | 'deprecatedValues'
+  >,
   indent: string,
   { describe = true }: { describe?: boolean } = {}
 ): string[] {
   const description = describe ? prop.description : undefined;
+  const note = deprecatedValuesNote(prop);
   const { deprecated } = prop;
-  for (const text of [description, deprecated]) {
+  for (const text of [description, note, deprecated]) {
     if (text?.includes('*/')) {
       throw new Error(`Prop JSDoc text cannot contain "*/": ${text}`);
     }
   }
-  if (!deprecated) {
-    return description ? [`${indent}/** ${description} */`] : [];
-  }
-  if (!description) return [`${indent}/** @deprecated ${deprecated} */`];
+  const paragraphs = [description, note].filter(
+    (text): text is string => !!text
+  );
+  if (deprecated) paragraphs.push(`@deprecated ${deprecated}`);
+  if (paragraphs.length === 0) return [];
+  if (paragraphs.length === 1) return [`${indent}/** ${paragraphs[0]} */`];
   return [
     `${indent}/**`,
-    `${indent} * ${description}`,
-    `${indent} *`,
-    `${indent} * @deprecated ${deprecated}`,
+    ...paragraphs.flatMap((text, i) => [
+      ...(i > 0 ? [`${indent} *`] : []),
+      `${indent} * ${text}`,
+    ]),
     `${indent} */`,
   ];
 }

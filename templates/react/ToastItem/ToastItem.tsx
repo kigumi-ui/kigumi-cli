@@ -45,22 +45,31 @@ export interface ToastItemProps extends Omit<
   /** Colour scheme reflecting the notification intent */
   variant?: 'brand' | 'success' | 'warning' | 'danger' | 'neutral';
 
-  /** Controls the overall dimensions of the notification */
+  /**
+   * Controls the overall dimensions of the notification
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Milliseconds before auto-dismiss. Use 0 to keep the notification visible until closed. */
   duration?: number;
 
+  /** Emitted when the toast item begins to show. */
   onShow?: (event: WaShowEvent) => void;
 
+  /** Emitted after the toast item has finished showing. */
   onAfterShow?: (event: WaAfterShowEvent) => void;
 
+  /** Emitted when the toast item begins to hide. */
   onHide?: (event: WaHideEvent) => void;
 
+  /** Emitted after the toast item has finished hiding. */
   onAfterHide?: (event: WaAfterHideEvent) => void;
 }
 
 export interface ToastItemRef {
+  /** Hides the toast item with animation and removes it from the DOM. */
   hide: () => void;
   /** Reference to the underlying HTML element */
   element: WaToastItem | null;

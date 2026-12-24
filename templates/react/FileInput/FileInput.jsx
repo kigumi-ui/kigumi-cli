@@ -36,7 +36,7 @@ function ensureLoaded() {
  * @property {string} [accept] - Accepted file types (MIME types or extensions)
  * @property {string} [capture] - Mobile capture device: user (front) | environment (rear)
  * @property {boolean} [multiple] - Allow multiple file selection
- * @property {string} [size] - Input size: small | medium | large
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Input size. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @property {boolean} [disabled] - Disables the input
  * @property {boolean} [required] - Makes field mandatory
  * @property {string} [name] - The name of the control, submitted with form data

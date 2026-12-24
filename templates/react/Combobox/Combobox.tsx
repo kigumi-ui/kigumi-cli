@@ -138,7 +138,11 @@ export interface ComboboxProps extends Omit<
   /** Makes field mandatory */
   required?: boolean;
 
-  /** Combobox size */
+  /**
+   * Combobox size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Turns spell checking on or off; on when unset */

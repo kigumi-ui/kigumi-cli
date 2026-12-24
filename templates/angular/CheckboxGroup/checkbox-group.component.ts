@@ -50,7 +50,11 @@ export class CheckboxGroupComponent implements AfterViewInit {
   @Input() hint?: string;
   /** Layout direction of the grouped checkboxes */
   @Input() orientation?: 'horizontal' | 'vertical';
-  /** Size applied to all checkboxes in the group */
+  /**
+   * Size applied to all checkboxes in the group
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** Requires at least one option to be selected */
   @Input() required?: boolean;

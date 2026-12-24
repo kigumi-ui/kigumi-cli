@@ -21,6 +21,7 @@ const props = defineProps({
   skidding: { type: Number, required: false },
   /** @deprecated The panel already renders in the top layer, where no ancestor can clip it, so remove this prop. Removed in the next major. */
   hoist: { type: Boolean, required: false },
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size: { type: String, required: false },
 });
 

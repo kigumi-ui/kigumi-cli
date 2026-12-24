@@ -54,7 +54,11 @@ export interface FileInputProps extends Omit<
   /** Makes field mandatory */
   required?: boolean;
 
-  /** Input size */
+  /**
+   * Input size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** The name of the control, submitted with form data */

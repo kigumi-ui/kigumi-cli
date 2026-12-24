@@ -31,7 +31,7 @@ function ensureLoaded() {
  * @param {boolean} [props.disabled] - Whether the control is disabled
  * @param {boolean} [props.required] - Whether a value is required before form submission
  * @param {boolean} [props.readonly] - Whether the control is read-only
- * @param {'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl'} [props.size] - Controls the overall dimensions of the control
+ * @param {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [props.size] - Controls the overall dimensions of the control. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @param {'filled' | 'outlined' | 'filled-outlined'} [props.appearance] - The visual style of the control
  * @param {boolean} [props.pill] - Draws the control with rounded edges
  * @param {string} [props.label] - The control label. Use the `label` slot for rich labels.

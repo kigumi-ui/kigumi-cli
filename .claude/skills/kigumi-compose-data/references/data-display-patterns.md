@@ -213,7 +213,7 @@ export function UserTable({
     <div className="wa-stack wa-gap-m">
       <div className="wa-split wa-align-items-center">
         <h2>Users ({users.length})</h2>
-        <Button variant="brand" size="small">
+        <Button variant="brand" size="s">
           <Icon slot="start" name="plus" />
           Add User
         </Button>
@@ -267,7 +267,7 @@ export function UserTable({
                 <td style={cellStyle}>
                   <Button
                     variant="neutral"
-                    size="small"
+                    size="s"
                     appearance="plain"
                     aria-label="Edit"
                   >
@@ -327,7 +327,7 @@ const headerStyle = {
   <div v-else class="wa-stack wa-gap-m">
     <div class="wa-split wa-align-items-center">
       <h2>Users ({{ users.length }})</h2>
-      <Button variant="brand" size="small"
+      <Button variant="brand" size="s"
         ><Icon slot="start" name="plus" />Add User</Button
       >
     </div>
@@ -368,7 +368,7 @@ const headerStyle = {
             <td :style="cellStyle">
               <Button
                 variant="neutral"
-                size="small"
+                size="s"
                 appearance="plain"
                 aria-label="Edit"
               >
@@ -549,7 +549,7 @@ export function SortableUserTable({ users }: { users: User[] }) {
               <td style={cellStyle}>
                 <Button
                   variant="neutral"
-                  size="small"
+                  size="s"
                   appearance="plain"
                   aria-label="Edit"
                 >
@@ -716,7 +716,7 @@ const headerStyle = {
           <td :style="cellStyle">
             <Button
               variant="neutral"
-              size="small"
+              size="s"
               appearance="plain"
               aria-label="Edit"
             >
@@ -835,7 +835,7 @@ export function PaginatedUserTable({ users }: { users: User[] }) {
           onChange={(e) =>
             handlePageSizeChange(Number((e.target as HTMLSelectElement).value))
           }
-          size="small"
+          size="s"
           style={{ width: '80px' }}
         >
           {PAGE_SIZE_OPTIONS.map((size) => (
@@ -950,7 +950,7 @@ const headerStyle = {
     <div class="wa-split wa-align-items-center">
       <Select
         :value="String(pageSize)"
-        size="small"
+        size="s"
         style="width: 80px"
         @change="handlePageSizeChange"
       >
@@ -1285,7 +1285,7 @@ export function ListView({ items }: { items: Item[] }) {
                 </Badge>
                 <Button
                   variant="neutral"
-                  size="small"
+                  size="s"
                   appearance="plain"
                   aria-label="More actions"
                 >
@@ -1348,7 +1348,7 @@ defineProps<{ items: Item[] }>();
             >
             <Button
               variant="neutral"
-              size="small"
+              size="s"
               appearance="plain"
               aria-label="More actions"
             >
@@ -1380,7 +1380,7 @@ export function DetailView({ data }: { data: Record<string, string> }) {
     <Card>
       <div slot="header" className="wa-split wa-align-items-center">
         <h3>Details</h3>
-        <Button variant="neutral" size="small">
+        <Button variant="neutral" size="s">
           Edit
         </Button>
       </div>
@@ -1403,10 +1403,10 @@ export function DetailView({ data }: { data: Record<string, string> }) {
       </div>
 
       <div slot="footer" className="wa-cluster wa-justify-content-end wa-gap-s">
-        <Button variant="neutral" size="small">
+        <Button variant="neutral" size="s">
           Cancel
         </Button>
-        <Button variant="brand" size="small">
+        <Button variant="brand" size="s">
           Save
         </Button>
       </div>
@@ -1428,7 +1428,7 @@ defineProps<{ data: Record<string, string> }>();
   <Card>
     <div slot="header" class="wa-split wa-align-items-center">
       <h3>Details</h3>
-      <Button variant="neutral" size="small">Edit</Button>
+      <Button variant="neutral" size="s">Edit</Button>
     </div>
 
     <div
@@ -1442,8 +1442,8 @@ defineProps<{ data: Record<string, string> }>();
     </div>
 
     <div slot="footer" class="wa-cluster wa-justify-content-end wa-gap-s">
-      <Button variant="neutral" size="small">Cancel</Button>
-      <Button variant="brand" size="small">Save</Button>
+      <Button variant="neutral" size="s">Cancel</Button>
+      <Button variant="brand" size="s">Save</Button>
     </div>
   </Card>
 </template>

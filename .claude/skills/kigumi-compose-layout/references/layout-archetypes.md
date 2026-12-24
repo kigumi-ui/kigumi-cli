@@ -68,7 +68,7 @@ export function AppShell({ children, currentPage, onNavigate }: AppShellProps) {
           <Button
             variant="neutral"
             appearance="plain"
-            size="small"
+            size="s"
             onClick={() => setSidebarOpen(!sidebarOpen)}
             aria-label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
           >
@@ -147,7 +147,7 @@ const navItems = [
         <Button
           variant="neutral"
           appearance="plain"
-          size="small"
+          size="s"
           :aria-label="sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'"
           @click="sidebarOpen = !sidebarOpen"
         >
@@ -562,10 +562,10 @@ export function LandingPage() {
             Ready-made Web Awesome components for React and Vue.
           </p>
           <div className="wa-cluster wa-gap-s">
-            <Button variant="brand" size="large">
+            <Button variant="brand" size="l">
               Get Started
             </Button>
-            <Button variant="neutral" size="large" appearance="outlined">
+            <Button variant="neutral" size="l" appearance="outlined">
               View Docs
             </Button>
           </div>
@@ -637,7 +637,7 @@ export function LandingPage() {
           >
             Join thousands of developers building with Kigumi.
           </p>
-          <Button variant="brand" size="large">
+          <Button variant="brand" size="l">
             Get Started Free
           </Button>
         </div>
@@ -687,8 +687,8 @@ const features = [
           Ready-made Web Awesome components for React and Vue.
         </p>
         <div class="wa-cluster wa-gap-s">
-          <Button variant="brand" size="large">Get Started</Button>
-          <Button variant="neutral" size="large" appearance="outlined"
+          <Button variant="brand" size="l">Get Started</Button>
+          <Button variant="neutral" size="l" appearance="outlined"
             >View Docs</Button
           >
         </div>
@@ -738,7 +738,7 @@ const features = [
         <p class="wa-body-l" style="color: var(--wa-color-text-quiet)">
           Join thousands of developers building with Kigumi.
         </p>
-        <Button variant="brand" size="large">Get Started Free</Button>
+        <Button variant="brand" size="l">Get Started Free</Button>
       </div>
     </section>
   </div>
@@ -799,7 +799,7 @@ export function DataBrowser() {
         </fieldset>
         <Divider />
         <Slider label="Max price" min={0} max={1000} value={500} with-tooltip />
-        <Button variant="brand" size="small" style={{ width: '100%' }}>
+        <Button variant="brand" size="s" style={{ width: '100%' }}>
           Apply Filters
         </Button>
       </aside>
@@ -870,7 +870,7 @@ import {
         :value="500"
         with-tooltip
       />
-      <Button variant="brand" size="small" style="width: 100%"
+      <Button variant="brand" size="s" style="width: 100%"
         >Apply Filters</Button
       >
     </aside>
@@ -897,9 +897,9 @@ import {
 
 ---
 
-## F: Page Shell (Pro)
+## F: Page Shell
 
-Full-page layout using the `<Page>` component (Pro tier). Provides header, navigation (with automatic mobile hamburger), and main content slots. **This is the recommended approach for Pro users building app shells and dashboards.**
+Full-page layout using the `<Page>` component (Free and Pro). Provides header, navigation (with automatic mobile hamburger), and main content slots. **When Page is installed, this is the recommended approach for app shells and dashboards.**
 
 **Required components:** `npx kigumi add page avatar button divider icon`
 
@@ -948,7 +948,7 @@ export function AppPageShell({ children }: { children: React.ReactNode }) {
       >
         <strong className="wa-heading-s">My App</strong>
         <div className="wa-cluster wa-gap-s wa-align-items-center">
-          <Button variant="neutral" appearance="plain" size="small">
+          <Button variant="neutral" appearance="plain" size="s">
             Docs
           </Button>
           <Avatar initials="M" shape="circle" />
@@ -1032,7 +1032,7 @@ import { Avatar, Button, Divider, Icon, Page } from '@/components/ui';
     >
       <strong class="wa-heading-s">My App</strong>
       <div class="wa-cluster wa-gap-s wa-align-items-center">
-        <Button variant="neutral" appearance="plain" size="small">Docs</Button>
+        <Button variant="neutral" appearance="plain" size="s">Docs</Button>
         <Avatar initials="M" shape="circle" />
       </div>
     </div>

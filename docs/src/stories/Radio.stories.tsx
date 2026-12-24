@@ -17,7 +17,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Radio size',
     },
     appearance: {
@@ -100,7 +100,7 @@ export const ButtonAppearance: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      {(['small', 'medium', 'large'] as const).map((size) => (
+      {(['s', 'm', 'l'] as const).map((size) => (
         <RadioGroup key={size} label={`Size: ${size}`}>
           <Radio value="a" size={size}>
             Option A
@@ -134,7 +134,7 @@ export const Disabled: Story = {
 export const ButtonSizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      {(['small', 'medium', 'large'] as const).map((size) => (
+      {(['s', 'm', 'l'] as const).map((size) => (
         <RadioGroup key={size} label={`Button size: ${size}`}>
           <Radio value="a" appearance="button" size={size}>
             Alpha

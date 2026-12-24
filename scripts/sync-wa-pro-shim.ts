@@ -35,7 +35,7 @@ let PRO_PKG = '';
 const SHIMS_DIR = path.join(PROJECT_ROOT, 'typecheck-shims');
 const FREE_PATH_PREFIX = '@awesome.me/webawesome/dist/components';
 
-// 15 Pro component tags (kebab-case file names).
+// The 16 Pro-only component tags (kebab-case file names).
 // Identical to current wa-pro-paths.d.ts coverage.
 const PRO_COMPONENTS = [
   'bar-chart',
@@ -47,14 +47,11 @@ const PRO_COMPONENTS = [
   'doughnut-chart',
   'file-input',
   'line-chart',
-  'number-input',
   'pie-chart',
   'polar-area-chart',
   'radar-chart',
   'scatter-chart',
   'sparkline',
-  'toast',
-  'toast-item',
   'video',
   'video-playlist',
 ] as const;

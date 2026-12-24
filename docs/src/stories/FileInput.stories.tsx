@@ -37,7 +37,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Input size',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -141,7 +141,7 @@ export const Disabled: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      {(['small', 'medium', 'large'] as const).map((size) => (
+      {(['s', 'm', 'l'] as const).map((size) => (
         <FileInput
           key={size}
           label={`${size.charAt(0).toUpperCase() + size.slice(1)} size`}
@@ -179,8 +179,8 @@ export const ChromaticOnly: Story = {
       <FileInput label="Images only" accept="image/*" />
       <FileInput label="Disabled" disabled />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <FileInput label="Small" size="small" />
-        <FileInput label="Large" size="large" />
+        <FileInput label="Small" size="s" />
+        <FileInput label="Large" size="l" />
       </div>
     </div>
   ),

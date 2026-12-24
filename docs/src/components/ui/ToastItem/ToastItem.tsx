@@ -44,7 +44,11 @@ export interface ToastItemProps extends Omit<
   /** Colour scheme reflecting the notification intent */
   variant?: 'brand' | 'success' | 'warning' | 'danger' | 'neutral';
 
-  /** Controls the overall dimensions of the notification */
+  /**
+   * Controls the overall dimensions of the notification
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Milliseconds before auto-dismiss. Use 0 to keep it visible until closed. */

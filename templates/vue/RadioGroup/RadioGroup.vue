@@ -17,6 +17,7 @@ export interface RadioGroupProps {
   label?: string;
   hint?: string;
   name?: string;
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   required?: boolean;
   orientation?: 'horizontal' | 'vertical';

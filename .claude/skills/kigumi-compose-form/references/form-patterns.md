@@ -736,7 +736,7 @@ Override form control appearance globally via CSS custom properties:
 For component-specific styling, use `::part()`:
 
 ```css
-wa-input::part(base) {
+wa-input::part(input-wrapper) {
   background: var(--wa-color-surface-raised);
 }
 

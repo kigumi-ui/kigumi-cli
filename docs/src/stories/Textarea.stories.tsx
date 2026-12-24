@@ -19,7 +19,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Textarea size',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -203,9 +203,9 @@ export const Sizes: Story = {
         maxWidth: '400px',
       }}
     >
-      <Textarea size="small" label="Small" rows={2} />
-      <Textarea size="medium" label="Medium" rows={3} />
-      <Textarea size="large" label="Large" rows={4} />
+      <Textarea size="s" label="Small" rows={2} />
+      <Textarea size="m" label="Medium" rows={3} />
+      <Textarea size="l" label="Large" rows={4} />
     </div>
   ),
 };
@@ -293,9 +293,9 @@ export const ChromaticOnly: Story = {
       <Textarea label="Disabled" disabled value="Disabled textarea" />
       <Textarea label="Invalid" hint="This field is required." />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <Textarea size="small" placeholder="Small" rows={2} />
-        <Textarea size="medium" placeholder="Medium" rows={3} />
-        <Textarea size="large" placeholder="Large" rows={4} />
+        <Textarea size="s" placeholder="Small" rows={2} />
+        <Textarea size="m" placeholder="Medium" rows={3} />
+        <Textarea size="l" placeholder="Large" rows={4} />
       </div>
     </div>
   ),

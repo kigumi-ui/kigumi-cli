@@ -124,6 +124,51 @@ describe('validateProps', () => {
     );
   });
 
+  it('flags deprecated values that are not values, point at a deprecated value, or hold the default', () => {
+    const errors = validateProps(
+      makeComponent({
+        props: [
+          {
+            name: 'size',
+            type: 'string',
+            values: ['small', 'medium', 's', 'm'],
+            default: 'medium',
+            deprecatedValues: { small: 'medium', medium: 'm', huge: 'xl' },
+          },
+        ],
+      }),
+      'button'
+    );
+    expect(errors).toEqual([
+      expect.stringContaining(
+        "'small' is replaced by 'medium', which is not a current value"
+      ),
+      expect.stringContaining("'huge' is deprecated but not in values"),
+      expect.stringContaining(
+        "'huge' is replaced by 'xl', which is not a current value"
+      ),
+      expect.stringContaining("default 'medium' is a deprecated value"),
+    ]);
+  });
+
+  it('passes deprecated values that map onto current ones', () => {
+    const errors = validateProps(
+      makeComponent({
+        props: [
+          {
+            name: 'size',
+            type: 'string',
+            values: ['medium', 'm'],
+            default: 'm',
+            deprecatedValues: { medium: 'm' },
+          },
+        ],
+      }),
+      'button'
+    );
+    expect(errors).toEqual([]);
+  });
+
   it('flags a default that is not in the declared values', () => {
     const errors = validateProps(
       makeComponent({

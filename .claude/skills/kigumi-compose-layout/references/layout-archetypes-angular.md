@@ -47,7 +47,7 @@ import { IconComponent } from '@/components/ui/Icon/icon.component';
           <k-button
             variant="neutral"
             appearance="plain"
-            size="small"
+            size="s"
             [attr.aria-label]="
               sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'
             "
@@ -305,8 +305,8 @@ import { IconComponent } from '@/components/ui/Icon/icon.component';
             Next.js.
           </p>
           <div class="wa-cluster wa-gap-s">
-            <k-button variant="brand" size="large">Get Started</k-button>
-            <k-button variant="neutral" size="large" appearance="outlined"
+            <k-button variant="brand" size="l">Get Started</k-button>
+            <k-button variant="neutral" size="l" appearance="outlined"
               >View Docs</k-button
             >
           </div>
@@ -358,7 +358,7 @@ import { IconComponent } from '@/components/ui/Icon/icon.component';
           <p class="wa-body-l" style="color: var(--wa-color-text-quiet)">
             Join thousands of developers building with Kigumi.
           </p>
-          <k-button variant="brand" size="large">Get Started Free</k-button>
+          <k-button variant="brand" size="l">Get Started Free</k-button>
         </div>
       </section>
     </div>
@@ -439,7 +439,7 @@ import { TabPanelComponent } from '@/components/ui/TabPanel/tab-panel.component'
           [value]="500"
           [withTooltip]="true"
         />
-        <k-button variant="brand" size="small" style="width: 100%">
+        <k-button variant="brand" size="s" style="width: 100%">
           Apply Filters
         </k-button>
       </aside>
@@ -468,9 +468,9 @@ export class DataBrowserComponent {}
 
 ---
 
-## F: Page Shell (Pro)
+## F: Page Shell
 
-Full-page layout using the `<Page>` component (Pro tier). Provides header, navigation (with automatic mobile hamburger), and main content slots. **This is the recommended approach for Pro users building app shells and dashboards.**
+Full-page layout using the `<Page>` component (Free and Pro). Provides header, navigation (with automatic mobile hamburger), and main content slots. **When Page is installed, this is the recommended approach for app shells and dashboards.**
 
 **Required components:** `npx kigumi add page avatar button divider icon`
 
@@ -496,7 +496,7 @@ import { PageComponent } from '@/components/ui/Page/page.component';
       >
         <strong class="wa-heading-s">My App</strong>
         <div class="wa-cluster wa-gap-s wa-align-items-center">
-          <k-button variant="neutral" appearance="plain" size="small"
+          <k-button variant="neutral" appearance="plain" size="s"
             >Docs</k-button
           >
           <k-avatar initials="M" shape="circle" />

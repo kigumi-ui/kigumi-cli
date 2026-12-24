@@ -28,10 +28,10 @@
     {
       "id": 3,
       "prompt": "How do I customize the look of a specific Button component in my Kigumi project? I want to change its background and add uppercase text.",
-      "expected_output": "Should use ::part(base) CSS selector, not fabricated --wa-button-* tokens.",
+      "expected_output": "Should use the ::part(button) CSS selector (not the deprecated base part), not fabricated --wa-button-* tokens.",
       "files": [],
       "expectations": [
-        "Uses wa-button::part(base) or similar ::part() selector",
+        "Uses wa-button::part(button) or another current ::part() selector, not the deprecated ::part(base)",
         "Does NOT recommend --wa-button-background or --wa-button-* tokens (these don't exist)",
         "Shows valid CSS properties like text-transform, background-color",
         "Puts the rule in overrides.css (the overrides layer), not inside an @layer wa-theme-overrides block"
