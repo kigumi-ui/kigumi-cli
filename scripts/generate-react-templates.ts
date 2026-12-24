@@ -24,8 +24,11 @@ import {
   enumeratedProps,
   generateCssTemplate,
   handlerArgument,
+  javascriptOnlyProps,
+  javascriptOnlyPropType,
   OWN_TARGET_GUARD,
   keywordPairLiteral,
+  restorePropertyHelper,
   writeFormatted,
   propJsdocLines,
 } from './generator-utils.js';
@@ -86,7 +89,9 @@ export function generateReactTypescriptTemplate(
   const propsFromRegistry = component.props
     .map((prop) => {
       const quotedName = prop.name.includes('-') ? `'${prop.name}'` : prop.name;
-      const type = convertToReactPropType(prop.type, prop.values);
+      const type = prop.javascriptOnly
+        ? javascriptOnlyPropType(`Wa${component.name}`, prop.name)
+        : convertToReactPropType(prop.type, prop.values);
       const optional = prop.required ? '' : '?';
       const comment = propJsdocLines(prop, '  ')
         .map((line) => `\n${line}`)
@@ -254,6 +259,31 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
 `
       : '';
 
+  // 8c. JavaScript-only props (Slider's `valueFormatter`). Neither React 18
+  // nor 19 can be trusted with them: 18 writes every prop as an attribute,
+  // and 19 sets a property only once the element is registered, which
+  // happens after mount here. So they leave the rest spread, and one effect
+  // per prop sets it on the element and, when the prop goes away, gives the
+  // element its own default back.
+  const javascriptOnly = javascriptOnlyProps(component.props);
+  const javascriptOnlyDestructure = javascriptOnly
+    .map((p) => `, ${p.name}`)
+    .join('');
+  const javascriptOnlyHelper =
+    javascriptOnly.length > 0 ? restorePropertyHelper(true) : '';
+  const javascriptOnlyEffects = javascriptOnly
+    .map(
+      (p) => `
+    useEffect(() => {
+      const el = ${refName}.current;
+      if (!el || ${p.name} === undefined) return;
+      el.${p.name} = ${p.name};
+      return () => restoreProperty(el, '${p.name}');
+    }, [${p.name}]);
+`
+    )
+    .join('');
+
   // 9. Component-specific type imports for non-primitive parameter types.
   // Sibling `Wa*` element types (WaCarouselItem) default-import from their
   // own module; other names named-import from this component's importPath.
@@ -279,7 +309,7 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??= import('${component.importPath}'));
 }
-${enumeratedHelper}
+${enumeratedHelper}${javascriptOnlyHelper}
 /**
  * ${component.description}
  *
@@ -308,7 +338,7 @@ ${refInterface}
 }
 
 export const ${component.name} = forwardRef<${component.name}Ref, ${component.name}Props>(
-  ({ children, className${eventPropsDestructure}${enumeratedDestructure}, ...props }, ref) => {
+  ({ children, className${eventPropsDestructure}${enumeratedDestructure}${javascriptOnlyDestructure}, ...props }, ref) => {
     const ${component.name.toLowerCase()}Ref = useRef<Wa${component.name} | null>(null);
     const set${component.name}Ref = useCallback((el: Wa${component.name} | null) => {
       ${component.name.toLowerCase()}Ref.current = el;
@@ -343,7 +373,7 @@ ${removeEventListeners}
       ensureLoaded();
     }, []);
 `
-}${enumeratedEffect}
+}${enumeratedEffect}${javascriptOnlyEffects}
     return (
       <${component.tagName}
         ref={set${component.name}Ref}

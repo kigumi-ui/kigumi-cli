@@ -24,6 +24,8 @@
  *   the CEM does not declare (error), see `checkAttributeDrift`.
  * - Deprecations the CEM and the registry disagree on, see `checkDeprecationDrift`.
  * - Registry defaults that differ from the element's, see `checkDefaultDrift`.
+ * - JavaScript-only registry props the CEM has no such field for (error), see
+ *   `checkPropertyDrift`. The attribute checks skip these props.
  *
  * Prop-value drift is what silently slipped through before: `component-metadata.ts`
  * does not carry attribute value enums, so this check reads the CEM directly.
@@ -53,6 +55,10 @@ import {
   skipPermitted,
   type GuardSummary,
 } from './guard-outcome.js';
+import {
+  extractFields,
+  type CustomElementDeclaration,
+} from './parse-custom-elements.js';
 
 const PROJECT_ROOT = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -70,6 +76,7 @@ export interface SyncFinding {
     | 'allowlisted-but-wrapped'
     | 'attribute-missing-from-registry'
     | 'prop-missing-from-cem'
+    | 'property-missing-from-cem'
     | 'stale-allowlist-entry'
     | 'stale-kigumi-deprecation'
     | 'deprecation-missing-from-registry'
@@ -591,6 +598,11 @@ interface SyncResult {
      */
     attributeDrift: number;
     /**
+     * JavaScript-only registry props whose name the CEM declares no public
+     * field for.
+     */
+    propertyDrift: number;
+    /**
      * Registry props whose deprecation disagrees with the CEM, in either
      * direction. Stale `KIGUMI_DEPRECATIONS` entries are errors listed with
      * the stale allowlist entries, not counted here.
@@ -655,6 +667,11 @@ export interface CemAttributes {
    * holding only the attributes that state one.
    */
   defaults: Map<string, Record<string, string>>;
+  /**
+   * The described public fields with no attribute, the ones only JavaScript
+   * can set, read as the parser reads them for the component metadata.
+   */
+  fields: Map<string, ReadonlySet<string>>;
 }
 
 export interface CemManifest {
@@ -668,6 +685,7 @@ export interface CemManifest {
         deprecated?: boolean | string;
         default?: string;
       }>;
+      members?: CustomElementDeclaration['members'];
     }>;
   }>;
 }
@@ -682,6 +700,7 @@ export function parseCemAttributes(cem: CemManifest): CemAttributes {
   const types: CemAttributes['types'] = new Map();
   const deprecations: CemAttributes['deprecations'] = new Map();
   const defaults: CemAttributes['defaults'] = new Map();
+  const fields: CemAttributes['fields'] = new Map();
 
   for (const mod of cem.modules ?? []) {
     for (const dec of mod.declarations ?? []) {
@@ -707,9 +726,13 @@ export function parseCemAttributes(cem: CemManifest): CemAttributes {
       if (stated.length > 0) {
         defaults.set(dec.tagName, Object.fromEntries(stated));
       }
+      fields.set(
+        dec.tagName,
+        new Set(extractFields({ members: dec.members }).map((f) => f.name))
+      );
     }
   }
-  return { types, deprecations, defaults };
+  return { types, deprecations, defaults, fields };
 }
 
 /**
@@ -790,6 +813,7 @@ export function checkPropValueDrift(
     if (!attrs) continue;
 
     for (const prop of def.props) {
+      if (prop.javascriptOnly) continue;
       if (!prop.values || prop.values.length === 0) continue;
       const cemEnum = parseStringEnum(attrs[prop.name]);
       if (!cemEnum) continue; // attribute is not an enum upstream
@@ -881,6 +905,8 @@ function unregisteredAllowlistKeys(
  *   a warning: additive drift, the same as a newly added enum value.
  * - A registry prop with no matching CEM attribute is an error: every
  *   Template types it and forwards it to the host, which ignores it. A
+ *   `javascriptOnly` prop is no attribute and is skipped on both sides here;
+ *   `checkPropertyDrift` holds it to the CEM's fields instead. A
  *   deprecated prop is left to `checkDeprecationDrift`, which errors on it
  *   unless `KIGUMI_DEPRECATIONS` records why it stays until the next major.
  * - A per-component allowlist entry is an error when it no longer describes a
@@ -913,7 +939,8 @@ export function checkAttributeDrift(
         name,
       ])
     );
-    const propAttrs = new Set(def.props.map((p) => toKebabCase(p.name)));
+    const attributeProps = def.props.filter((p) => !p.javascriptOnly);
+    const propAttrs = new Set(attributeProps.map((p) => toKebabCase(p.name)));
     const allowlist = policy.perComponent[regKey] ?? {};
 
     for (const [attr, cemName] of cemAttrs) {
@@ -933,7 +960,7 @@ export function checkAttributeDrift(
       });
     }
 
-    for (const prop of def.props) {
+    for (const prop of attributeProps) {
       if (prop.deprecated || cemAttrs.has(toKebabCase(prop.name))) continue;
       findings.push({
         component: regKey,
@@ -967,6 +994,40 @@ export function checkAttributeDrift(
     )
   );
 
+  return findings;
+}
+
+/**
+ * Hold each `javascriptOnly` registry prop to the CEM: it must name a
+ * described public field the element declares no attribute for, matched
+ * exactly, since a property name is never kebab-cased. Otherwise every
+ * Template sets a property the element never reads. The message tells an
+ * attribute apart from an unknown name, since the fix differs.
+ *
+ * Pure and exported so each case is tested against literal fixtures.
+ */
+export function checkPropertyDrift(
+  registryMap: Map<string, ComponentDefinition>,
+  cem: Pick<CemAttributes, 'types' | 'fields'>
+): SyncFinding[] {
+  const findings: SyncFinding[] = [];
+  for (const [regKey, def] of registryMap) {
+    const fields = cem.fields.get(`wa-${regKey}`) ?? new Set<string>();
+    const attributes = new Set(
+      Object.keys(cem.types.get(`wa-${regKey}`) ?? {}).map(toKebabCase)
+    );
+    for (const prop of def.props) {
+      if (!prop.javascriptOnly || fields.has(prop.name)) continue;
+      findings.push({
+        component: regKey,
+        category: 'property-missing-from-cem',
+        severity: 'error',
+        message: attributes.has(toKebabCase(prop.name))
+          ? `${regKey}.${prop.name} is javascriptOnly, but wa-${regKey} declares it as an attribute; drop \`javascriptOnly\``
+          : `${regKey}.${prop.name} is javascriptOnly, but wa-${regKey} declares no such described public field in the CEM; use the field name Web Awesome declares`,
+      });
+    }
+  }
   return findings;
 }
 
@@ -1192,6 +1253,7 @@ export function countDrift(
   | 'onlyInRegistry'
   | 'propValueDrift'
   | 'attributeDrift'
+  | 'propertyDrift'
   | 'deprecationDrift'
   | 'defaultDrift'
 > {
@@ -1205,6 +1267,7 @@ export function countDrift(
       'attribute-missing-from-registry',
       'prop-missing-from-cem'
     ),
+    propertyDrift: count('property-missing-from-cem'),
     deprecationDrift: count(
       'deprecation-missing-from-registry',
       'deprecation-missing-from-cem'
@@ -1245,6 +1308,9 @@ export async function validateCemSync(
         perComponent: COMPONENT_ATTRIBUTE_ALLOWLIST,
       })
     : [];
+  const propertyDriftFindings = cemAttributes
+    ? checkPropertyDrift(registryMap, cemAttributes)
+    : [];
   const deprecationDriftFindings = cemAttributes
     ? checkDeprecationDrift(registryMap, cemAttributes, KIGUMI_DEPRECATIONS)
     : [];
@@ -1256,6 +1322,7 @@ export async function validateCemSync(
     ...checkComponentPresence(cemKeys, registryMap),
     ...propValueFindings,
     ...attributeDriftFindings,
+    ...propertyDriftFindings,
     ...deprecationDriftFindings,
     ...defaultDriftFindings,
   ];
@@ -1291,6 +1358,7 @@ function printResults(result: SyncResult): void {
     : pc.yellow(`NOT RUN - ${result.cem.reason}`);
   console.log(`  Prop-value drift:    ${cemCoverage}`);
   console.log(`  Attribute drift:     ${cemCoverage}`);
+  console.log(`  Property drift:      ${cemCoverage}`);
   console.log(`  Deprecation drift:   ${cemCoverage}`);
   console.log(`  Default drift:       ${cemCoverage}`);
   console.log('');
@@ -1309,6 +1377,11 @@ function printResults(result: SyncResult): void {
   console.log(
     `  Attribute drift:     ${
       result.cem.usable ? result.stats.attributeDrift : pc.yellow('not checked')
+    }`
+  );
+  console.log(
+    `  Property drift:      ${
+      result.cem.usable ? result.stats.propertyDrift : pc.yellow('not checked')
     }`
   );
   console.log(
@@ -1380,7 +1453,7 @@ export function summarizeSync(
     },
     {
       allowSkip: options.allowSkip ?? false,
-      label: 'Prop-value, attribute, deprecation and default drift',
+      label: 'Prop-value, attribute, property, deprecation and default drift',
       passHeadline: 'CEM sync validation passed!',
       fixHint:
         'Install the Web Awesome Pro package so the manifest half can compare\n' +

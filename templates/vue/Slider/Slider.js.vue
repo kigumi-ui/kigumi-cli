@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty(el, name) {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = document.createElement(el.localName)[name];
+  }
+}
+
+/**
  * Sliders allow the user to select a value within a range
  */
 const props = defineProps({
@@ -33,9 +46,13 @@ const props = defineProps({
   size: { type: String, required: false },
   autofocus: { type: Boolean, required: false },
   'custom-error': { type: String, required: false },
+  valueFormatter: { type: Function, required: false },
 });
 
 defineOptions({ inheritAttrs: false });
+
+// Set on the element as properties below, never written as attributes.
+const JAVASCRIPT_ONLY = new Set(['valueFormatter']);
 
 // Forward props and fallthrough attributes to the web component yourself,
 // rather than through Vue's default fallthrough:
@@ -58,6 +75,7 @@ function hostAttributes() {
     result[key] = value;
   }
   for (const [key, value] of Object.entries(props)) {
+    if (JAVASCRIPT_ONLY.has(key)) continue;
     if (value === undefined || value === false) continue;
     result[key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)] = value;
   }
@@ -78,6 +96,23 @@ watch(model, (val) => {
 onMounted(() => {
   ensureLoaded();
 });
+
+onMounted(() => {
+  const el = elementRef.value;
+  if (!el) return;
+  if (props.valueFormatter !== undefined)
+    el.valueFormatter = props.valueFormatter;
+});
+
+watch(
+  () => props.valueFormatter,
+  (value) => {
+    const el = elementRef.value;
+    if (!el) return;
+    if (value === undefined) restoreProperty(el, 'valueFormatter');
+    else el.valueFormatter = value;
+  }
+);
 
 const handleChange = (e) => {
   if (e.target !== e.currentTarget) return;

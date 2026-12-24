@@ -50,6 +50,21 @@ export interface ComponentMetadata {
     description?: string;
     parameters?: MethodParameter[];
   }>;
+  /**
+   * Public instance fields Web Awesome describes but declares no attribute
+   * for: a consumer can only set them from JavaScript (Slider's
+   * `valueFormatter`). A registry prop marked `javascriptOnly` names one of
+   * these.
+   */
+  fields: Array<{
+    name: string;
+    /** Absent for Pro components, as for events, slots and methods. */
+    description?: string;
+    /** The type as the CEM writes it, e.g. `(value: number) => string`. */
+    type?: string;
+    /** Present when the field cannot be assigned, e.g. Slider's `isRange`. */
+    readonly?: true;
+  }>;
 }
 
 /**

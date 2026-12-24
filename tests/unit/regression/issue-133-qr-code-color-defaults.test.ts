@@ -33,6 +33,7 @@ describe('QrCode color defaults leave the CSS fallback in effect', () => {
         attributes: { value: 'https://kigumi.style' },
         className: 'probe',
         handlers: {},
+        properties: {},
       });
       try {
         const host = mounted.container.querySelector('wa-qr-code');

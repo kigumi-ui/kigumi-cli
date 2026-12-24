@@ -18,6 +18,19 @@ function ensureLoaded() {
 }
 
 /**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = (document.createElement(el.localName) as E)[name];
+  }
+}
+
+/**
  * Sliders allow the user to select a value within a range
  *
  * @example
@@ -106,6 +119,9 @@ export interface SliderProps extends Omit<
   /** Custom validation message; the control is invalid while it is set */
   'custom-error'?: string;
 
+  /** Turns a value into the text the tooltip shows and screen readers announce, such as "20 °C" for 20; without it, the value appears as a locale-formatted number */
+  valueFormatter?: WaSlider['valueFormatter'];
+
   /** Emitted when an alteration to the control's value is committed by the user. */
   onChange?: (event: Event) => void;
 
@@ -165,6 +181,7 @@ export const Slider = forwardRef<SliderRef, SliderProps>(
       onFocus,
       onInput,
       onInvalid,
+      valueFormatter,
       ...props
     },
     ref
@@ -287,6 +304,13 @@ export const Slider = forwardRef<SliderRef, SliderProps>(
         el.removeEventListener('wa-invalid', handleWaInvalid);
       };
     }, [onChange, onBlur, onFocus, onInput, onInvalid]);
+
+    useEffect(() => {
+      const el = sliderRef.current;
+      if (!el || valueFormatter === undefined) return;
+      el.valueFormatter = valueFormatter;
+      return () => restoreProperty(el, 'valueFormatter');
+    }, [valueFormatter]);
 
     return (
       <wa-slider

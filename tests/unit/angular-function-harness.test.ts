@@ -253,6 +253,7 @@ describe('proveAngularTemplate', () => {
       attributes: 1,
       events: 1,
       methods: 0,
+      properties: 0,
       formControl: 0,
     });
   });

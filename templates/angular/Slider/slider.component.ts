@@ -9,6 +9,8 @@ import {
   Output,
   EventEmitter,
   OnDestroy,
+  OnChanges,
+  type SimpleChanges,
   forwardRef,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
@@ -19,6 +21,19 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/slider/slider.js'));
+}
+
+/**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = (document.createElement(el.localName) as E)[name];
+  }
 }
 
 /**
@@ -68,7 +83,7 @@ function ensureLoaded() {
   ],
 })
 export class SliderComponent
-  implements AfterViewInit, OnDestroy, ControlValueAccessor
+  implements AfterViewInit, OnDestroy, OnChanges, ControlValueAccessor
 {
   @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
@@ -119,6 +134,8 @@ export class SliderComponent
   @Input() autofocus?: boolean;
   /** Custom validation message; the control is invalid while it is set */
   @Input() customError?: string;
+  /** Turns a value into the text the tooltip shows and screen readers announce, such as "20 °C" for 20; without it, the value appears as a locale-formatted number */
+  @Input() valueFormatter?: WaElement['valueFormatter'];
 
   @Output() change = new EventEmitter<Event>();
   @Output() blurEvent = new EventEmitter<FocusEvent>();
@@ -130,6 +147,18 @@ export class SliderComponent
   private onTouchedCallback: () => void = () => {};
 
   private cleanups: (() => void)[] = [];
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const el = this.elementRef.nativeElement;
+    // Only JavaScript can set these: no attribute carries them.
+    const valueFormatterChange = changes['valueFormatter'];
+    if (valueFormatterChange) {
+      if (this.valueFormatter !== undefined)
+        el.valueFormatter = this.valueFormatter;
+      else if (!valueFormatterChange.firstChange)
+        restoreProperty(el, 'valueFormatter');
+    }
+  }
 
   ngAfterViewInit(): void {
     ensureLoaded();

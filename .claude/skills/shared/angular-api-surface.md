@@ -3,6 +3,7 @@
 > Auto-generated from registry + custom-elements.json + Angular templates.
 > Angular events use (outputName) syntax. Collision suffixes: blur->blurEvent, focus->focusEvent, show->showEvent, input->inputEvent.
 > Prop flags `required` and `deprecated` mark the prop itself, not a value; e.g. `min(number, deprecated)` means `min` accepts a number and is deprecated. `deprecated values medium->m` names a value that still works but is on its way out, with the one to use instead; never write it in new code.
+> `javascript-only` marks a prop with no HTML attribute: bind it from code, as a function or object, never write it as a string attribute.
 > Parts Web Awesome deprecates are left out.
 
 ## Transformation Rules
@@ -496,7 +497,7 @@ wa-skeleton -> <Skeleton> (selector: k-skeleton)
 Form Controls | free | Sliders allow the user to select a value within a range
 wa-slider -> <Slider> (selector: k-slider)
 
-**Props:** name(string), value(number), label(string=''), hint(string=''), min(number=0), max(number=100), step(number=1), orientation(horizontal|vertical=horizontal), disabled(boolean=false), readonly(boolean=false), range(boolean=false), min-value(number), max-value(number), indicator-offset(number), with-markers(boolean=false), with-tooltip(boolean=false), tooltip-distance(number=8), tooltip-placement(top|right|bottom|left=top), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), autofocus(boolean=false), custom-error(string)
+**Props:** name(string), value(number), label(string=''), hint(string=''), min(number=0), max(number=100), step(number=1), orientation(horizontal|vertical=horizontal), disabled(boolean=false), readonly(boolean=false), range(boolean=false), min-value(number), max-value(number), indicator-offset(number), with-markers(boolean=false), with-tooltip(boolean=false), tooltip-distance(number=8), tooltip-placement(top|right|bottom|left=top), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), autofocus(boolean=false), custom-error(string), valueFormatter(function, javascript-only)
 **Outputs:** (change), (blurEvent), (focusEvent), (inputEvent), (invalid)
 **Slots:** label, hint, reference
 **Methods:** focus(), blur(), stepDown(), stepUp()

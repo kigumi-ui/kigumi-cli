@@ -7,7 +7,7 @@
  * for use in template generators.
  *
  * Outputs:
- * - src/utils/component-metadata.ts — runtime component metadata (attributes, events, slots, methods)
+ * - src/utils/component-metadata.ts — runtime component metadata (attributes, events, slots, methods, JavaScript-only fields)
  * - scripts/css-metadata.ts — build-time CSS parts / custom-properties data
  */
 
@@ -59,6 +59,8 @@ export interface CustomElementDeclaration {
     description?: string;
     privacy?: string;
     static?: boolean;
+    readonly?: boolean;
+    attribute?: string;
     type?: { text?: string };
     parameters?: CemParameter[];
   }>;
@@ -215,6 +217,39 @@ export function extractAttributes(
 }
 
 /**
+ * Public instance fields that carry a description and no attribute: what a
+ * consumer can set only from JavaScript. Private, protected and static
+ * members are dropped, and so are undescribed ones, which Web Awesome leaves
+ * undocumented on purpose (internal element references such as `slider`).
+ *
+ * Exported for unit testing.
+ */
+export function extractFields(
+  declaration: CustomElementDeclaration
+): ComponentMetadata['fields'] {
+  return (declaration.members || []).flatMap((member) => {
+    if (
+      member.kind !== 'field' ||
+      !member.name ||
+      !member.description ||
+      member.attribute !== undefined ||
+      member.static ||
+      (member.privacy !== undefined && member.privacy !== 'public')
+    ) {
+      return [];
+    }
+    return [
+      {
+        name: member.name,
+        description: member.description,
+        ...(member.type?.text ? { type: member.type.text } : {}),
+        ...(member.readonly ? { readonly: true as const } : {}),
+      },
+    ];
+  });
+}
+
+/**
  * Web Awesome Pro components whose documentation prose must not be committed.
  *
  * Pro is commercial software: its license permits a seat holder to use it but
@@ -262,6 +297,7 @@ function stripProDescriptions(
       events: component.events.map(({ description: _drop, ...rest }) => rest),
       slots: component.slots.map(({ description: _drop, ...rest }) => rest),
       methods: component.methods.map(({ description: _drop, ...rest }) => rest),
+      fields: component.fields.map(({ description: _drop, ...rest }) => rest),
     };
   }
 
@@ -421,6 +457,7 @@ export function buildMetadata(
         events,
         slots,
         methods,
+        fields: extractFields(declaration),
       };
 
       // Extract CSS parts and custom properties. Components where CEM

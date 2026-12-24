@@ -258,11 +258,12 @@ async function loadCustomElementsMetadata(): Promise<
 
 /** The legend every API surface prints under its title. */
 const PROP_FLAGS_NOTE =
-  '> Prop flags `required` and `deprecated` mark the prop itself, not a value; e.g. `min(number, deprecated)` means `min` accepts a number and is deprecated. `deprecated values medium->m` names a value that still works but is on its way out, with the one to use instead; never write it in new code.\n> Parts Web Awesome deprecates are left out.\n\n';
+  '> Prop flags `required` and `deprecated` mark the prop itself, not a value; e.g. `min(number, deprecated)` means `min` accepts a number and is deprecated. `deprecated values medium->m` names a value that still works but is on its way out, with the one to use instead; never write it in new code.\n> `javascript-only` marks a prop with no HTML attribute: bind it from code, as a function or object, never write it as a string attribute.\n> Parts Web Awesome deprecates are left out.\n\n';
 
 /**
  * Format props as a compact inline list: open(bool=false), label(string, required),
- * min(number, deprecated), size(xs|s|m=m, deprecated values medium->m)
+ * min(number, deprecated), size(xs|s|m=m, deprecated values medium->m),
+ * valueFormatter(function, javascript-only)
  */
 function formatCompactProps(props: readonly ComponentProp[]): string {
   if (props.length === 0) return 'none';
@@ -277,7 +278,8 @@ function formatCompactProps(props: readonly ComponentProp[]): string {
         stale.length > 0
           ? `, deprecated values ${stale.map(([v, r]) => `${v}->${r}`).join('|')}`
           : '';
-      return `${p.name}(${type}${def}${req}${dep}${depValues})`;
+      const js = p.javascriptOnly ? ', javascript-only' : '';
+      return `${p.name}(${type}${def}${req}${dep}${depValues}${js})`;
     })
     .join(', ');
 }
