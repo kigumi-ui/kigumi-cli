@@ -284,6 +284,10 @@ async function loadCustomElementsMetadata(): Promise<
   return metadata;
 }
 
+/** The legend every API surface prints under its title. */
+const PROP_FLAGS_NOTE =
+  '> Prop flags `required` and `deprecated` mark the prop itself, not a value; e.g. `min(number, deprecated)` means `min` accepts a number and is deprecated. `deprecated values medium->m` names a value that still works but is on its way out, with the one to use instead; never write it in new code.\n> Parts Web Awesome deprecates are left out.\n\n';
+
 /**
  * Format props as a compact inline list: open(bool=false), label(string, required),
  * min(number, deprecated), size(xs|s|m=m, deprecated values medium->m)
@@ -316,7 +320,7 @@ function generateCompactReactSurface(
   let md = `# Kigumi React API Surface\n\n`;
   md += `> Auto-generated from registry + custom-elements.json + templates.\n`;
   md += `> Event handler names derived from templates (wa-hide -> onHide, not onWaHide).\n`;
-  md += `> Prop flags \`required\` and \`deprecated\` mark the prop itself, not a value; e.g. \`min(number, deprecated)\` means \`min\` accepts a number and is deprecated. \`deprecated values medium->m\` names a value that still works but is on its way out, with the one to use instead; never write it in new code.\n> Parts Web Awesome deprecates are left out.\n\n`;
+  md += PROP_FLAGS_NOTE;
 
   // Transformation quick-ref
   md += `## Transformation Rules\n\n`;
@@ -410,7 +414,7 @@ function generateCompactVueSurface(
   let md = `# Kigumi Vue API Surface\n\n`;
   md += `> Auto-generated from registry + custom-elements.json + templates.\n`;
   md += `> Vue uses @event-name syntax. Custom events keep the wa- prefix.\n`;
-  md += `> Prop flags \`required\` and \`deprecated\` mark the prop itself, not a value; e.g. \`min(number, deprecated)\` means \`min\` accepts a number and is deprecated. \`deprecated values medium->m\` names a value that still works but is on its way out, with the one to use instead; never write it in new code.\n> Parts Web Awesome deprecates are left out.\n\n`;
+  md += PROP_FLAGS_NOTE;
 
   // Transformation quick-ref
   md += `## Transformation Rules\n\n`;
@@ -666,7 +670,7 @@ function generateCompactAngularSurface(
   let md = `# Kigumi Angular API Surface\n\n`;
   md += `> Auto-generated from registry + custom-elements.json + Angular templates.\n`;
   md += `> Angular events use (outputName) syntax. Collision suffixes: blur->blurEvent, focus->focusEvent, show->showEvent, input->inputEvent.\n`;
-  md += `> Prop flags \`required\` and \`deprecated\` mark the prop itself, not a value; e.g. \`min(number, deprecated)\` means \`min\` accepts a number and is deprecated. \`deprecated values medium->m\` names a value that still works but is on its way out, with the one to use instead; never write it in new code.\n> Parts Web Awesome deprecates are left out.\n\n`;
+  md += PROP_FLAGS_NOTE;
 
   // Transformation quick-ref
   md += `## Transformation Rules\n\n`;

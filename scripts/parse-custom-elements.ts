@@ -42,6 +42,13 @@ export interface CemParameter {
   optional?: boolean;
 }
 
+/** One CSS part as the CEM declares it. */
+interface CemCssPart {
+  name?: string;
+  description?: string;
+  deprecated?: boolean | string;
+}
+
 export interface CustomElementDeclaration {
   kind?: string;
   name?: string;
@@ -70,11 +77,7 @@ export interface CustomElementDeclaration {
     name?: string;
     description?: string;
   }>;
-  cssParts?: Array<{
-    name?: string;
-    description?: string;
-    deprecated?: boolean | string;
-  }>;
+  cssParts?: CemCssPart[];
   cssProperties?: Array<{
     name?: string;
     description?: string;
@@ -158,15 +161,7 @@ export function extractCssMetadata(
   declaration: CustomElementDeclaration
 ): ComponentCSSMetadata | null {
   const parts: CSSPart[] = (declaration.cssParts || [])
-    .filter(
-      (
-        p
-      ): p is {
-        name: string;
-        description?: string;
-        deprecated?: boolean | string;
-      } => !!p.name
-    )
+    .filter((p): p is CemCssPart & { name: string } => !!p.name)
     .map((p) => ({
       name: p.name,
       description: p.description || '',

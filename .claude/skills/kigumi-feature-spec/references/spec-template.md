@@ -71,10 +71,10 @@ Map Web Awesome events to framework-idiomatic names:
 
 #### CSS Parts
 
-| Part    | Description              |
-| ------- | ------------------------ |
-| `base`  | The root wrapper element |
-| `label` | The text label           |
+| Part     | Description                                     |
+| -------- | ----------------------------------------------- |
+| `button` | The internal element, named after the component |
+| `label`  | The text label                                  |
 
 #### CSS Custom Properties
 

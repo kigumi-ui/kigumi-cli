@@ -156,10 +156,11 @@ function validateDeprecatedValues(prop: ComponentProp, ref: string): string[] {
       );
     }
   }
-  if (prop.default !== undefined && !current.has(prop.default)) {
-    if (values.includes(prop.default)) {
-      errors.push(`${ref} default '${prop.default}' is a deprecated value`);
-    }
+  if (
+    prop.default !== undefined &&
+    Object.hasOwn(prop.deprecatedValues, prop.default)
+  ) {
+    errors.push(`${ref} default '${prop.default}' is a deprecated value`);
   }
   return errors;
 }

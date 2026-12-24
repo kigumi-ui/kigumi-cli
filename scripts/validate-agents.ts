@@ -566,10 +566,8 @@ export async function checkTestFiles(root = PROJECT_ROOT): Promise<string[]> {
 }
 
 // ---------------------------------------------------------------------------
-// Main
+// llms.txt
 // ---------------------------------------------------------------------------
-
-// ── llms.txt ───────────────────────────────────────────────────────────────
 
 /** The `### Name` sections of llms.txt, each with the line it starts on. */
 function llmsSections(
@@ -737,6 +735,10 @@ export async function checkLlmsTxt(): Promise<string[]> {
   }
   return findLlmsTxtDrift(content, Object.values(getAllComponents()), byTag);
 }
+
+// ---------------------------------------------------------------------------
+// Main
+// ---------------------------------------------------------------------------
 
 /** Every check `validate:agents` runs, exported so the wiring is testable. */
 export const AGENTS_CHECKS = [
