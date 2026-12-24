@@ -86,7 +86,11 @@ export class TextareaComponent
   @Input() value?: string;
   /** Visual appearance */
   @Input() appearance?: 'filled' | 'outlined' | 'filled-outlined';
-  /** Textarea size */
+  /**
+   * Textarea size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** Label text */
   @Input() label?: string;

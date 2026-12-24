@@ -16,6 +16,7 @@ function ensureLoaded() {
 export interface SwitchProps {
   name?: string;
   value?: string;
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   disabled?: boolean;
   required?: boolean;
