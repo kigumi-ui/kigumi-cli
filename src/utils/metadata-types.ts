@@ -66,6 +66,11 @@ export interface MethodParameter {
 export interface CSSPart {
   name: string;
   description: string;
+  /**
+   * Present when the CEM marks the part deprecated. Kigumi's skills and
+   * `llms.txt` never teach such a part (`validate:agents`).
+   */
+  deprecated?: true;
 }
 
 export interface CSSCustomProperty {

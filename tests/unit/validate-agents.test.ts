@@ -11,9 +11,12 @@ import fs from 'fs-extra';
 import os from 'os';
 import path from 'path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import type { ComponentDefinition } from '../../src/utils/registry.js';
 
 import {
   AGENTS_CHECKS,
+  checkLlmsTxt,
+  findLlmsTxtDrift,
   checkHistoryFree,
   checkNoHistory,
   checkTemplateCountClaims,
@@ -492,5 +495,114 @@ describe('checkTestFiles', () => {
 
   it('is one of the checks validate:agents runs', () => {
     expect(AGENTS_CHECKS.map((check) => check.fn)).toContain(checkTestFiles);
+  });
+});
+
+describe('findLlmsTxtDrift', () => {
+  const button: ComponentDefinition = {
+    name: 'Button',
+    tagName: 'wa-button',
+    category: 'Actions',
+    description: '',
+    dependencies: [],
+    files: {},
+    importPath: '',
+    tier: 'free',
+    props: [
+      {
+        name: 'size',
+        type: 'string',
+        values: ['medium', 's', 'm'],
+        deprecatedValues: { medium: 'm' },
+      },
+    ],
+  };
+  const badge: ComponentDefinition = {
+    ...button,
+    name: 'Badge',
+    tagName: 'wa-badge',
+    props: [],
+  };
+  const deprecatedParts = new Map([['wa-button', new Set(['base'])]]);
+  const entry = (name: string, tag: string, lines: string[]): string =>
+    [
+      `### ${name}`,
+      '',
+      `**Tag:** \`${tag}\` | **Category:** Actions | **Tier:** free`,
+      ...lines,
+      '',
+    ].join('\n');
+  const current = entry('Button', 'wa-button', [
+    '**Key Props:** size (s/m), pill (boolean)',
+    '**CSS Parts:** button, label',
+  ]);
+
+  it('passes an entry per component that names only current values and parts', () => {
+    const llms = [current, entry('Badge', 'wa-badge', [])].join('\n');
+    expect(findLlmsTxtDrift(llms, [button, badge], deprecatedParts)).toEqual(
+      []
+    );
+  });
+
+  it('names a component without an entry', () => {
+    expect(findLlmsTxtDrift(current, [button, badge], deprecatedParts)).toEqual(
+      ['llms.txt has no entry for Badge (wa-badge)']
+    );
+  });
+
+  it('names an entry that lists a deprecated part or size, or the wrong tier', () => {
+    const stale = entry('Button', 'wa-button', [
+      '**Key Props:** size (medium/s/m)',
+      '**CSS Parts:** base, button',
+    ]).replace('**Tier:** free', '**Tier:** pro');
+    expect(findLlmsTxtDrift(stale, [button], deprecatedParts)).toEqual([
+      'llms.txt Button: tier is pro, the registry says free',
+      "llms.txt Button: size lists the deprecated value 'medium' (use 'm')",
+      'llms.txt Button: CSS Parts lists the deprecated part base',
+    ]);
+  });
+
+  it('holds the Pro-only list to the registry tiers', () => {
+    const llms = [current, 'Pro-only components: Button, Video'].join('\n');
+    const video = {
+      ...badge,
+      name: 'Video',
+      tagName: 'wa-video',
+      tier: 'pro' as const,
+    };
+    const chart = {
+      ...badge,
+      name: 'Chart',
+      tagName: 'wa-chart',
+      tier: 'pro' as const,
+    };
+    expect(
+      findLlmsTxtDrift(llms, [button, video, chart], deprecatedParts).filter(
+        (e) => e.startsWith('llms.txt Pro-only')
+      )
+    ).toEqual([
+      'llms.txt Pro-only components: not Pro [Button], missing [Chart]',
+    ]);
+  });
+
+  it('names a deprecated size or part used anywhere in the file', () => {
+    const llms = [
+      current,
+      '```tsx',
+      '<Button size="medium">Save</Button>',
+      '```',
+      '```css',
+      'wa-button::part(base) { color: red; }',
+      '```',
+    ].join('\n');
+    expect(findLlmsTxtDrift(llms, [button], deprecatedParts)).toEqual([
+      'llms.txt line 8 passes size="medium", a deprecated value',
+      'llms.txt line 11 styles wa-button::part(base), a deprecated part',
+    ]);
+  });
+
+  it('runs as part of validate:agents and passes on the committed llms.txt', async () => {
+    expect(AGENTS_CHECKS.map((check) => check.fn)).toContain(checkLlmsTxt);
+    expect(await checkLlmsTxt()).toEqual([]);
   });
 });

@@ -20,6 +20,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `accordion-item` part instead.',
+        deprecated: true,
       },
       {
         name: 'accordion-item',
@@ -125,6 +126,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `badge` part instead.',
+        deprecated: true,
       },
       {
         name: 'badge',
@@ -253,6 +255,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `breadcrumb` part instead.',
+        deprecated: true,
       },
       {
         name: 'breadcrumb',
@@ -389,6 +392,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `button` part instead.',
+        deprecated: true,
       },
       {
         name: 'button',
@@ -424,6 +428,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Style the host element instead.',
+        deprecated: true,
       },
     ],
     customProperties: [],
@@ -481,6 +486,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `carousel` part instead.',
+        deprecated: true,
       },
       {
         name: 'carousel',
@@ -654,6 +660,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `checkbox` part instead.',
+        deprecated: true,
       },
       {
         name: 'checkbox',
@@ -728,6 +735,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `color-picker` part instead.',
+        deprecated: true,
       },
       {
         name: 'color-picker',
@@ -892,6 +900,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'label',
         description: 'Deprecated. Use the `form-control-label` part instead.',
+        deprecated: true,
       },
       {
         name: 'form-control-input',
@@ -1007,6 +1016,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `comparison` part instead.',
+        deprecated: true,
       },
       {
         name: 'comparison',
@@ -1360,6 +1370,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'label',
         description: 'Deprecated. Use the `form-control-label` part instead.',
+        deprecated: true,
       },
       {
         name: 'form-control-input',
@@ -1372,6 +1383,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `date-input` part instead.',
+        deprecated: true,
       },
       {
         name: 'date-input',
@@ -1447,6 +1459,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `date-picker` part instead.',
+        deprecated: true,
       },
       {
         name: 'date-picker',
@@ -1608,6 +1621,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `details` part instead.',
+        deprecated: true,
       },
       {
         name: 'details',
@@ -1923,6 +1937,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Style the host element instead.',
+        deprecated: true,
       },
       {
         name: 'menu',
@@ -1981,6 +1996,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'label',
         description: 'Deprecated. Use the `form-control-label` part instead.',
+        deprecated: true,
       },
       {
         name: 'hint',
@@ -1989,6 +2005,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `file-input` part instead.',
+        deprecated: true,
       },
       {
         name: 'file-input',
@@ -2270,6 +2287,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'label',
         description: 'Deprecated. Use the `form-control-label` part instead.',
+        deprecated: true,
       },
       {
         name: 'hint',
@@ -2278,6 +2296,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `input-wrapper` part instead.',
+        deprecated: true,
       },
       {
         name: 'input-wrapper',
@@ -2329,10 +2348,12 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'label',
         description: 'Deprecated. Use the `form-control-label` part instead.',
+        deprecated: true,
       },
       {
         name: 'base',
         description: 'Deprecated. Use the `known-date` part instead.',
+        deprecated: true,
       },
       {
         name: 'known-date',
@@ -2488,6 +2509,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'label',
         description: 'Deprecated. Use the `form-control-label` part instead.',
+        deprecated: true,
       },
       {
         name: 'hint',
@@ -2496,6 +2518,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `number-input` part instead.',
+        deprecated: true,
       },
       {
         name: 'number-input',
@@ -2612,6 +2635,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `page` part instead.',
+        deprecated: true,
       },
       {
         name: 'page',
@@ -2747,6 +2771,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `pagination` part instead.',
+        deprecated: true,
       },
       {
         name: 'pagination',
@@ -3121,6 +3146,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `progress-bar` part instead.',
+        deprecated: true,
       },
       {
         name: 'progress-bar',
@@ -3159,6 +3185,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `progress-ring` part instead.',
+        deprecated: true,
       },
       {
         name: 'progress-ring',
@@ -3212,6 +3239,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `qr-code` part instead.',
+        deprecated: true,
       },
       {
         name: 'qr-code',
@@ -3397,6 +3425,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `rating` part instead.',
+        deprecated: true,
       },
       {
         name: 'rating',
@@ -3563,6 +3592,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'label',
         description: 'Deprecated. Use the `form-control-label` part instead.',
+        deprecated: true,
       },
       {
         name: 'form-control-input',
@@ -3767,6 +3797,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `sparkline` part instead.',
+        deprecated: true,
       },
       {
         name: 'sparkline',
@@ -3803,6 +3834,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `spinner` part instead.',
+        deprecated: true,
       },
       {
         name: 'spinner',
@@ -3987,6 +4019,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `switch` part instead.',
+        deprecated: true,
       },
       {
         name: 'switch',
@@ -4030,6 +4063,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `tab` part instead.',
+        deprecated: true,
       },
       {
         name: 'tab',
@@ -4044,6 +4078,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `tab-group` part instead.',
+        deprecated: true,
       },
       {
         name: 'tab-group',
@@ -4103,6 +4138,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Style the host element instead.',
+        deprecated: true,
       },
     ],
     customProperties: [
@@ -4118,6 +4154,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Style the host element instead.',
+        deprecated: true,
       },
       {
         name: 'content',
@@ -4199,6 +4236,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'label',
         description: 'Deprecated. Use the `form-control-label` part instead.',
+        deprecated: true,
       },
       {
         name: 'hint',
@@ -4211,6 +4249,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `textarea-wrapper` part instead.',
+        deprecated: true,
       },
       {
         name: 'textarea-wrapper',
@@ -4243,6 +4282,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'label',
         description: 'Deprecated. Use the `form-control-label` part instead.',
+        deprecated: true,
       },
       {
         name: 'form-control-input',
@@ -4255,6 +4295,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `time-input` part instead.',
+        deprecated: true,
       },
       {
         name: 'time-input',
@@ -4448,6 +4489,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `tooltip` part instead.',
+        deprecated: true,
       },
       {
         name: 'tooltip',
@@ -4482,6 +4524,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `tree` part instead.',
+        deprecated: true,
       },
       {
         name: 'tree',
@@ -4524,6 +4567,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `tree-item` part instead.',
+        deprecated: true,
       },
       {
         name: 'tree-item',
@@ -4605,6 +4649,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `video-wrapper` part instead.',
+        deprecated: true,
       },
       {
         name: 'video-wrapper',
@@ -4690,6 +4735,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'base',
         description: 'Deprecated. Use the `video-playlist` part instead.',
+        deprecated: true,
       },
       {
         name: 'video-playlist',

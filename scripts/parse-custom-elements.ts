@@ -73,6 +73,7 @@ export interface CustomElementDeclaration {
   cssParts?: Array<{
     name?: string;
     description?: string;
+    deprecated?: boolean | string;
   }>;
   cssProperties?: Array<{
     name?: string;
@@ -157,8 +158,20 @@ export function extractCssMetadata(
   declaration: CustomElementDeclaration
 ): ComponentCSSMetadata | null {
   const parts: CSSPart[] = (declaration.cssParts || [])
-    .filter((p): p is { name: string; description?: string } => !!p.name)
-    .map((p) => ({ name: p.name, description: p.description || '' }));
+    .filter(
+      (
+        p
+      ): p is {
+        name: string;
+        description?: string;
+        deprecated?: boolean | string;
+      } => !!p.name
+    )
+    .map((p) => ({
+      name: p.name,
+      description: p.description || '',
+      ...(p.deprecated ? { deprecated: true as const } : {}),
+    }));
 
   const customProperties: CSSCustomProperty[] = (
     declaration.cssProperties || []
