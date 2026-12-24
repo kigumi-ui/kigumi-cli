@@ -470,7 +470,7 @@ export class DataBrowserComponent {}
 
 ## F: Page Shell
 
-Full-page layout using the `<Page>` component (Free and Pro). Provides header, navigation (with automatic mobile hamburger), and main content slots. **This is the recommended approach for app shells and dashboards.**
+Full-page layout using the `<Page>` component (Free and Pro). Provides header, navigation (with automatic mobile hamburger), and main content slots. **When Page is installed, this is the recommended approach for app shells and dashboards.**
 
 **Required components:** `npx kigumi add page avatar button divider icon`
 
