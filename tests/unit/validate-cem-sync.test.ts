@@ -12,6 +12,7 @@ import { describe, it, expect } from 'vitest';
 import {
   validateCemSync,
   parseStringEnum,
+  checkPropValueDrift,
   allowlistedKeysInRegistry,
   checkAttributeDrift,
   checkDeprecationDrift,
@@ -171,6 +172,51 @@ describe('parseStringEnum (prop-value drift discriminator)', () => {
 
   it('handles double-quoted literals', () => {
     expect(parseStringEnum('"a" | "b"')).toEqual(['a', 'b']);
+  });
+});
+
+describe('checkPropValueDrift', () => {
+  const sizedButton = (
+    deprecatedValues?: Record<string, string>
+  ): Map<string, ComponentDefinition> =>
+    new Map([
+      [
+        'button',
+        {
+          ...LOCAL_REGISTRY.button,
+          props: [
+            {
+              name: 'size',
+              type: 'string',
+              values: ['medium', 's', 'm'],
+              default: 'm',
+              ...(deprecatedValues ? { deprecatedValues } : {}),
+            },
+          ],
+        },
+      ],
+    ]);
+  const cemWithout = new Map([['wa-button', { size: "'s' | 'm'" }]]);
+  const cemWith = new Map([['wa-button', { size: "'medium' | 's' | 'm'" }]]);
+  const errors = (findings: SyncFinding[]): string[] =>
+    findings.filter((f) => f.severity === 'error').map((f) => f.message);
+
+  it('fails when the registry offers a value the CEM no longer declares', () => {
+    expect(errors(checkPropValueDrift(sizedButton(), cemWithout))).toEqual([
+      expect.stringContaining('button.size advertises value(s) [medium]'),
+    ]);
+  });
+
+  it('lets a deprecated value leave the CEM', () => {
+    expect(
+      errors(checkPropValueDrift(sizedButton({ medium: 'm' }), cemWithout))
+    ).toEqual([]);
+  });
+
+  it('accepts a deprecated value the CEM still declares', () => {
+    expect(checkPropValueDrift(sizedButton({ medium: 'm' }), cemWith)).toEqual(
+      []
+    );
   });
 });
 

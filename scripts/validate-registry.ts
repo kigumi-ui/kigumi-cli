@@ -23,6 +23,7 @@ import pc from 'picocolors';
 import {
   getAllComponents,
   type ComponentDefinition,
+  type ComponentProp,
 } from '../src/utils/registry.js';
 import { toKebabCase } from '../src/utils/naming.js';
 import { getTemplateFileNames } from '../src/utils/template.js';
@@ -125,8 +126,41 @@ export function validateProps(
         `${ref} ('${prop.name ?? '?'}') default '${prop.default}' is not in values [${prop.values.join(', ')}]`
       );
     }
+
+    errors.push(...validateDeprecatedValues(prop, `${ref} ('${prop.name}')`));
   });
 
+  return errors;
+}
+
+/**
+ * A prop's `deprecatedValues` must name values it offers, each replaced by a
+ * value that is not deprecated itself, and the default must be current:
+ * otherwise a Template would tell a consumer to switch to a value that is on
+ * its way out too, or a story would default to one it no longer offers.
+ */
+function validateDeprecatedValues(prop: ComponentProp, ref: string): string[] {
+  if (!prop.deprecatedValues) return [];
+  const errors: string[] = [];
+  const values = Array.isArray(prop.values) ? prop.values : [];
+  const current = new Set(
+    values.filter((v) => !Object.hasOwn(prop.deprecatedValues ?? {}, v))
+  );
+  for (const [value, replacement] of Object.entries(prop.deprecatedValues)) {
+    if (!values.includes(value)) {
+      errors.push(`${ref} '${value}' is deprecated but not in values`);
+    }
+    if (!current.has(replacement)) {
+      errors.push(
+        `${ref} '${value}' is replaced by '${replacement}', which is not a current value`
+      );
+    }
+  }
+  if (prop.default !== undefined && !current.has(prop.default)) {
+    if (values.includes(prop.default)) {
+      errors.push(`${ref} default '${prop.default}' is a deprecated value`);
+    }
+  }
   return errors;
 }
 
