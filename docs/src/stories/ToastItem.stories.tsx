@@ -16,7 +16,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Controls the overall dimensions of the notification',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -106,13 +106,13 @@ export const Sizes: Story = {
         maxWidth: '400px',
       }}
     >
-      <ToastItem size="small" duration={0}>
+      <ToastItem size="s" duration={0}>
         Small notification
       </ToastItem>
-      <ToastItem size="medium" duration={0}>
+      <ToastItem size="m" duration={0}>
         Medium notification
       </ToastItem>
-      <ToastItem size="large" duration={0}>
+      <ToastItem size="l" duration={0}>
         Large notification
       </ToastItem>
     </div>

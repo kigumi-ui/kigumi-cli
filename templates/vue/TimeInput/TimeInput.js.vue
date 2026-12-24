@@ -17,6 +17,7 @@ const props = defineProps({
   disabled: { type: Boolean, required: false },
   required: { type: Boolean, required: false },
   readonly: { type: Boolean, required: false },
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size: { type: String, required: false },
   appearance: { type: String, required: false },
   pill: { type: Boolean, required: false },

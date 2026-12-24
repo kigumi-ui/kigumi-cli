@@ -16,6 +16,7 @@ function ensureLoaded() {
 export interface TagProps {
   appearance?: 'accent' | 'filled' | 'outlined' | 'filled-outlined';
   pill?: boolean;
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   variant?: 'brand' | 'neutral' | 'success' | 'warning' | 'danger';
   'with-remove'?: boolean;

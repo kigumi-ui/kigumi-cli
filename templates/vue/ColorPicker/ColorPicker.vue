@@ -22,6 +22,7 @@ export interface ColorPickerProps {
   opacity?: boolean;
   disabled?: boolean;
   required?: boolean;
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   label?: string;
   hint?: string;

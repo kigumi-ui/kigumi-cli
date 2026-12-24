@@ -93,7 +93,11 @@ export interface SliderProps extends Omit<
   /** Side of the thumb the tooltip appears on */
   'tooltip-placement'?: 'top' | 'right' | 'bottom' | 'left';
 
-  /** Slider size */
+  /**
+   * Slider size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Automatically focuses the slider on page load */

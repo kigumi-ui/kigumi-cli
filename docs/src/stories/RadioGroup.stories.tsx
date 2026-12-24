@@ -18,7 +18,7 @@ const meta = {
     value: { control: 'text', description: 'Selected value' },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Radio size',
     },
     required: {
@@ -160,15 +160,15 @@ export const Disabled: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <RadioGroup label="Small" size="small">
+      <RadioGroup label="Small" size="s">
         <Radio value="a">Option A</Radio>
         <Radio value="b">Option B</Radio>
       </RadioGroup>
-      <RadioGroup label="Medium" size="medium">
+      <RadioGroup label="Medium" size="m">
         <Radio value="a">Option A</Radio>
         <Radio value="b">Option B</Radio>
       </RadioGroup>
-      <RadioGroup label="Large" size="large">
+      <RadioGroup label="Large" size="l">
         <Radio value="a">Option A</Radio>
         <Radio value="b">Option B</Radio>
       </RadioGroup>

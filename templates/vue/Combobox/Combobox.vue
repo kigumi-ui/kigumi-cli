@@ -49,6 +49,7 @@ export interface ComboboxProps {
   placeholder?: string;
   placement?: 'top' | 'bottom';
   required?: boolean;
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   spellcheck?: boolean;
   'with-clear'?: boolean;

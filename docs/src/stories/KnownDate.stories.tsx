@@ -33,7 +33,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Controls the overall dimensions of the control',
       table: { defaultValue: { summary: 'm' } },
     },

@@ -11,6 +11,7 @@ import ts from 'typescript';
 import { LOCAL_REGISTRY } from '../../src/utils/registry.js';
 import { COMPONENT_METADATA } from '../../src/utils/component-metadata.js';
 import type { ComponentProp } from '../../src/utils/registry/types.js';
+import { currentValues } from '../../src/utils/registry/deprecated-values.js';
 import type { ComponentMetadata } from '../../src/utils/component-metadata.js';
 import { STORY_OVERRIDES } from './overrides.js';
 
@@ -86,7 +87,8 @@ function propToArgType(prop: ComponentProp): StoryArgType {
     argType.control = 'number';
   } else if (prop.values && prop.values.length > 0) {
     argType.control = 'select';
-    argType.options = [...prop.values];
+    // A deprecated value would log Web Awesome's warning when picked (#153).
+    argType.options = currentValues(prop);
   } else {
     argType.control = 'text';
   }

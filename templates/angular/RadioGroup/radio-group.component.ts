@@ -71,7 +71,11 @@ export class RadioGroupComponent
   @Input() name?: string;
   /** Selected value */
   @Input() value?: string;
-  /** Radio size */
+  /**
+   * Radio size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** Makes selection required */
   @Input() required?: boolean;

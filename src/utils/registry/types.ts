@@ -29,6 +29,16 @@ export interface ComponentProp {
    * surfaces state it in text (issue #129).
    */
   deprecated?: string;
+  /**
+   * Values of an enumerated prop that are still accepted but should no
+   * longer be used, each mapped to the value that replaces it
+   * (`{ medium: 'm' }`). The values stay in `values`, so code passing them
+   * keeps compiling. Every Template, docs wrapper and skill API surface names
+   * them in the prop's comment (`deprecatedValuesNote()`); stories, skills and
+   * `llms.txt` offer only the current values. `validate:cem-sync` lets a
+   * value marked here leave the CEM without failing.
+   */
+  deprecatedValues?: Readonly<Record<string, string>>;
 }
 
 export interface ComponentDefinition {

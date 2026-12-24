@@ -24,7 +24,7 @@ function ensureLoaded() {
  * @property {number} [distance] - Distance from the panel to the trigger
  * @property {number} [skidding] - Offset along the trigger
  * @property {boolean} [hoist] - Deprecated: The panel already renders in the top layer, where no ancestor can clip it, so remove this prop. Removed in the next major.
- * @property {string} [size] - Dropdown size: small | medium | large | xs | s | m | l | xl
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Dropdown size. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  */
 
 export const Dropdown = React.forwardRef(

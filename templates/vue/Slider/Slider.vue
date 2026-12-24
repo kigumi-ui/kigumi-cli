@@ -31,6 +31,7 @@ export interface SliderProps {
   'with-tooltip'?: boolean;
   'tooltip-distance'?: number;
   'tooltip-placement'?: 'top' | 'right' | 'bottom' | 'left';
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   autofocus?: boolean;
   'custom-error'?: string;

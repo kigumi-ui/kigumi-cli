@@ -148,7 +148,7 @@ export const Placements: Story = {
         <Tooltip for="placement-top" placement="top">
           Top
         </Tooltip>
-        <Button id="placement-top" size="small">
+        <Button id="placement-top" size="s">
           Top
         </Button>
       </span>
@@ -157,7 +157,7 @@ export const Placements: Story = {
         <Tooltip for="placement-left" placement="left">
           Left
         </Tooltip>
-        <Button id="placement-left" size="small">
+        <Button id="placement-left" size="s">
           Left
         </Button>
       </span>
@@ -166,7 +166,7 @@ export const Placements: Story = {
         <Tooltip for="placement-right" placement="right">
           Right
         </Tooltip>
-        <Button id="placement-right" size="small">
+        <Button id="placement-right" size="s">
           Right
         </Button>
       </span>
@@ -175,7 +175,7 @@ export const Placements: Story = {
         <Tooltip for="placement-bottom" placement="bottom">
           Bottom
         </Tooltip>
-        <Button id="placement-bottom" size="small">
+        <Button id="placement-bottom" size="s">
           Bottom
         </Button>
       </span>

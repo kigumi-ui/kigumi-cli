@@ -74,7 +74,11 @@ export class CheckboxComponent
   @Input() name?: string;
   /** Makes field mandatory */
   @Input() required?: boolean;
-  /** Adjusts checkbox dimensions */
+  /**
+   * Adjusts checkbox dimensions
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** Form submission value */
   @Input() value?: string;

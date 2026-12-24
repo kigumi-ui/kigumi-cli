@@ -82,7 +82,11 @@ export class SelectComponent
   @Input() value?: string;
   /** Visual appearance */
   @Input() appearance?: 'filled' | 'outlined' | 'filled-outlined';
-  /** Select size */
+  /**
+   * Select size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** Placeholder text */
   @Input() placeholder?: string;

@@ -14,6 +14,7 @@ function ensureLoaded() {
  */
 export interface CalloutProps {
   appearance?: 'accent' | 'filled' | 'outlined' | 'plain' | 'filled-outlined';
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   variant?: 'brand' | 'neutral' | 'success' | 'warning' | 'danger';
 }

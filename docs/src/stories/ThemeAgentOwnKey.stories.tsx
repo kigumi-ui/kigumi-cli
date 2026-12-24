@@ -954,7 +954,7 @@ function ReloadablePanel(props: ComponentProps<typeof ThemeAgentSidebar>) {
   const [loads, setLoads] = useState(0);
   return (
     <>
-      <Button size="small" onClick={() => setLoads((n) => n + 1)}>
+      <Button size="s" onClick={() => setLoads((n) => n + 1)}>
         Reload
       </Button>
       <ThemeAgentSidebar key={loads} {...props} />

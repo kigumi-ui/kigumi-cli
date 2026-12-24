@@ -29,6 +29,13 @@ import type {
 export type { ComponentProp, ComponentDefinition, ComponentRegistry };
 
 /**
+ * The long `size` values Web Awesome 3.13 deprecated in favour of the short
+ * ones, which its runtime warns about (issue #153). Kept as accepted values
+ * until Kigumi's next major.
+ */
+const LONG_SIZES = { small: 's', medium: 'm', large: 'l' } as const;
+
+/**
  * Local registry - single source of truth for component definitions
  *
  * WHY: Static registry instead of remote fetch for reliability and offline support.
@@ -65,6 +72,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Button size',
       },
@@ -277,6 +285,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Input size',
       },
@@ -1145,6 +1154,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Adjusts checkbox dimensions',
       },
@@ -1204,6 +1214,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         description: 'Size applied to all checkboxes in the group',
       },
       {
@@ -1276,6 +1287,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Color picker size',
       },
@@ -1495,6 +1507,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Combobox size',
       },
@@ -1909,6 +1922,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Dropdown size',
       },
@@ -2835,6 +2849,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         description: 'Radio size',
       },
       {
@@ -2908,6 +2923,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         description: 'Radio size',
       },
       {
@@ -3060,6 +3076,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Rating size',
       },
@@ -3198,6 +3215,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Select size',
       },
@@ -3491,6 +3509,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Slider size',
       },
@@ -3610,6 +3629,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Switch size',
       },
@@ -3892,6 +3912,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Tag size',
       },
@@ -3991,6 +4012,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: "The tag input's size",
       },
@@ -4112,6 +4134,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Textarea size',
       },
@@ -4513,6 +4536,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: "The callout's size",
       },
@@ -4588,6 +4612,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Input size',
       },
@@ -4677,6 +4702,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Input size',
       },
@@ -4818,6 +4844,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'The size of each segment',
       },
@@ -5724,6 +5751,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Controls the overall dimensions of the notification',
       },
@@ -5865,6 +5893,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Controls the overall dimensions of the control',
       },
@@ -6019,6 +6048,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'size',
         type: 'string',
         values: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+        deprecatedValues: LONG_SIZES,
         default: 'm',
         description: 'Controls the overall dimensions of the control',
       },

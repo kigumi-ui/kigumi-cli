@@ -23,7 +23,7 @@ function ensureLoaded() {
  * @property {string} [label] - Group label
  * @property {string} [hint] - Hint text shown below the label
  * @property {'horizontal'|'vertical'} [orientation] - Layout direction of the grouped checkboxes
- * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Size applied to all checkboxes in the group
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Size applied to all checkboxes in the group. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @property {boolean} [required] - Requires at least one option to be selected
  * @property {boolean} [with-label] - Only required for SSR. Renders the label slot on the server
  * @property {boolean} [with-hint] - Only required for SSR. Renders the hint slot on the server

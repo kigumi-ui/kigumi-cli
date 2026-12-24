@@ -108,7 +108,11 @@ export class InputComponent
   @Input() value?: string;
   /** Visual appearance style */
   @Input() appearance?: 'filled' | 'filled-outlined' | 'outlined';
-  /** Input size */
+  /**
+   * Input size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** Gives the input rounded edges */
   @Input() pill?: boolean;

@@ -93,7 +93,11 @@ export interface TagInputProps extends Omit<
   /** Visual appearance */
   appearance?: 'filled' | 'outlined' | 'filled-outlined';
 
-  /** The tag input's size */
+  /**
+   * The tag input's size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Draws a pill-style tag input with rounded edges */

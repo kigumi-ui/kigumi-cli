@@ -36,7 +36,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Input size',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -286,9 +286,9 @@ export const Sizes: Story = {
         maxWidth: '400px',
       }}
     >
-      <Input size="small" label="Small" placeholder="Small input" />
-      <Input size="medium" label="Medium" placeholder="Medium input" />
-      <Input size="large" label="Large" placeholder="Large input" />
+      <Input size="s" label="Small" placeholder="Small input" />
+      <Input size="m" label="Medium" placeholder="Medium input" />
+      <Input size="l" label="Large" placeholder="Large input" />
     </div>
   ),
 };
@@ -371,9 +371,9 @@ export const ChromaticOnly: Story = {
       <Input label="Disabled" disabled value="Disabled input" />
       <Input label="Invalid" hint="This field is required" />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <Input size="small" placeholder="Small" />
-        <Input size="medium" placeholder="Medium" />
-        <Input size="large" placeholder="Large" />
+        <Input size="s" placeholder="Small" />
+        <Input size="m" placeholder="Medium" />
+        <Input size="l" placeholder="Large" />
       </div>
       <Input label="With Icons" placeholder="Search...">
         <Icon name="magnifying-glass" slot="start" />

@@ -16,6 +16,7 @@ export interface CheckboxGroupProps {
   label?: string;
   hint?: string;
   orientation?: 'horizontal' | 'vertical';
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   required?: boolean;
   'with-label'?: boolean;

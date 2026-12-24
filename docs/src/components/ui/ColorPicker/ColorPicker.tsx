@@ -61,7 +61,11 @@ export interface ColorPickerProps extends Omit<
   /** Makes field mandatory */
   required?: boolean;
 
-  /** Color picker size */
+  /**
+   * Color picker size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Label text */

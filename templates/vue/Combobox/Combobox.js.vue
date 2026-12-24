@@ -30,6 +30,7 @@ const props = defineProps({
   placeholder: { type: String, required: false },
   placement: { type: String, required: false },
   required: { type: Boolean, required: false },
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size: { type: String, required: false },
   spellcheck: { type: Boolean, required: false, default: undefined },
   'with-clear': { type: Boolean, required: false },

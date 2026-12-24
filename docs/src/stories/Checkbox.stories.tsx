@@ -33,7 +33,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Adjusts checkbox dimensions',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -131,9 +131,9 @@ export const DisabledChecked: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-      <Checkbox size="small">Small</Checkbox>
-      <Checkbox size="medium">Medium</Checkbox>
-      <Checkbox size="large">Large</Checkbox>
+      <Checkbox size="s">Small</Checkbox>
+      <Checkbox size="m">Medium</Checkbox>
+      <Checkbox size="l">Large</Checkbox>
     </div>
   ),
 };
@@ -194,9 +194,9 @@ export const ChromaticOnly: Story = {
         </Checkbox>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <Checkbox size="small">Small</Checkbox>
-        <Checkbox size="medium">Medium</Checkbox>
-        <Checkbox size="large">Large</Checkbox>
+        <Checkbox size="s">Small</Checkbox>
+        <Checkbox size="m">Medium</Checkbox>
+        <Checkbox size="l">Large</Checkbox>
       </div>
     </div>
   ),

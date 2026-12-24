@@ -57,7 +57,11 @@ export interface CheckboxProps extends Omit<
   /** Makes field mandatory */
   required?: boolean;
 
-  /** Adjusts checkbox dimensions */
+  /**
+   * Adjusts checkbox dimensions
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Form submission value */

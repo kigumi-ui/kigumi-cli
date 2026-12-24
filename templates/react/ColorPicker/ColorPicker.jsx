@@ -24,7 +24,7 @@ function ensureLoaded() {
  * @property {boolean} [opacity] - Enables opacity slider
  * @property {boolean} [disabled] - Disables the color picker
  * @property {boolean} [required] - Makes field mandatory
- * @property {string} [size] - Color picker size: small | medium | large | xs | s | m | l | xl
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Color picker size. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @property {string} [label] - Label text
  * @property {string} [hint] - Hint text
  * @property {string} [name] - Form field name

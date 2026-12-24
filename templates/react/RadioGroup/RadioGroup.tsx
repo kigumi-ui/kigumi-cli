@@ -51,7 +51,11 @@ export interface RadioGroupProps extends Omit<
   /** Selected value */
   value?: string;
 
-  /** Radio size */
+  /**
+   * Radio size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Makes selection required */

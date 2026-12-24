@@ -16,6 +16,7 @@ function ensureLoaded() {
 export interface ButtonProps {
   variant?: 'neutral' | 'brand' | 'success' | 'warning' | 'danger';
   appearance?: 'accent' | 'filled-outlined' | 'filled' | 'outlined' | 'plain';
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   pill?: boolean;
   disabled?: boolean;

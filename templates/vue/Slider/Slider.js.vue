@@ -29,6 +29,7 @@ const props = defineProps({
   'with-tooltip': { type: Boolean, required: false },
   'tooltip-distance': { type: Number, required: false },
   'tooltip-placement': { type: String, required: false },
+  /** Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l'). */
   size: { type: String, required: false },
   autofocus: { type: Boolean, required: false },
   'custom-error': { type: String, required: false },

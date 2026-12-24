@@ -52,7 +52,11 @@ export interface RatingProps extends Omit<
   /** Rating precision (e.g., 0.5) */
   precision?: number;
 
-  /** Rating size */
+  /**
+   * Rating size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Makes the rating readonly */

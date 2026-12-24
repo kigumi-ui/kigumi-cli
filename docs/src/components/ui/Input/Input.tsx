@@ -82,7 +82,11 @@ export interface InputProps extends Omit<
   /** Visual appearance style */
   appearance?: 'filled' | 'filled-outlined' | 'outlined';
 
-  /** Input size */
+  /**
+   * Input size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Gives the input rounded edges */

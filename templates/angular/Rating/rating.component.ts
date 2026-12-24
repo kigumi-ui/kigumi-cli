@@ -82,7 +82,11 @@ export class RatingComponent
   @Input() name?: string;
   /** Makes the rating required for form submission */
   @Input() required?: boolean;
-  /** Rating size */
+  /**
+   * Rating size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** Custom validation message; the control is invalid while it is set */
   @Input() customError?: string;

@@ -2,7 +2,8 @@
 
 > Auto-generated from registry + custom-elements.json + Angular templates.
 > Angular events use (outputName) syntax. Collision suffixes: blur->blurEvent, focus->focusEvent, show->showEvent, input->inputEvent.
-> Prop flags `required` and `deprecated` mark the prop itself, not a value; e.g. `min(number, deprecated)` means `min` accepts a number and is deprecated.
+> Prop flags `required` and `deprecated` mark the prop itself, not a value; e.g. `min(number, deprecated)` means `min` accepts a number and is deprecated. `deprecated values medium->m` names a value that still works but is on its way out, with the one to use instead; never write it in new code.
+> Parts Web Awesome deprecates are left out.
 
 ## Transformation Rules
 
@@ -24,11 +25,11 @@
 Actions | free | Buttons represent actions that are available to the user
 wa-button -> <Button> (selector: k-button)
 
-**Props:** variant(neutral|brand|success|warning|danger=neutral), appearance(accent|filled-outlined|filled|outlined|plain=accent), size(small|medium|large|xs|s|m|l|xl=m), pill(boolean=false), disabled(boolean=false), loading(boolean=false), with-caret(boolean=false), href(string), target(_blank|_self|_parent|_top), download(string), rel(string), type(button|submit|reset=button), name(string), value(string), formaction(string), formenctype(string), formmethod(string), formnovalidate(boolean=false), formtarget(string), title(string), custom-error(string)
+**Props:** variant(neutral|brand|success|warning|danger=neutral), appearance(accent|filled-outlined|filled|outlined|plain=accent), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), pill(boolean=false), disabled(boolean=false), loading(boolean=false), with-caret(boolean=false), href(string), target(_blank|_self|_parent|_top), download(string), rel(string), type(button|submit|reset=button), name(string), value(string), formaction(string), formenctype(string), formmethod(string), formnovalidate(boolean=false), formtarget(string), title(string), custom-error(string)
 **Outputs:** (blurEvent), (focusEvent), (invalid)
 **Slots:** default, start, end
 **Methods:** click(), focus(), blur()
-**Parts:** base, button, start, label, end, caret, spinner
+**Parts:** button, start, label, end, caret, spinner
 
 ## ButtonGroup
 Actions | free | Groups related buttons into organized sections, supporting both horizontal and vertical layouts
@@ -36,18 +37,17 @@ wa-button-group -> <ButtonGroup> (selector: k-button-group)
 
 **Props:** label(string=''), orientation(horizontal|vertical=horizontal)
 **Slots:** default
-**Parts:** base
 **Requires:** Button
 
 ## Input
 Form Controls | free | Inputs collect data from the user
 wa-input -> <Input> (selector: k-input)
 
-**Props:** type(text|email|password|number|date|tel|url|search=text), label(string), hint(string), placeholder(string), value(string), appearance(filled|filled-outlined|outlined=outlined), size(small|medium|large|xs|s|m|l|xl=m), pill(boolean=false), disabled(boolean=false), with-clear(boolean=false), password-toggle(boolean=false), password-visible(boolean=false), readonly(boolean=false), required(boolean=false), name(string), pattern(string), minlength(number), maxlength(number), min(string), max(string), step(string), without-spin-buttons(boolean=false), autocomplete(string), autocapitalize(off|none|on|sentences|words|characters), autocorrect(boolean), autofocus(boolean=false), inputmode(none|text|decimal|numeric|tel|search|email|url), enterkeyhint(enter|done|go|next|previous|search|send), title(string), spellcheck(boolean), custom-error(string)
+**Props:** type(text|email|password|number|date|tel|url|search=text), label(string), hint(string), placeholder(string), value(string), appearance(filled|filled-outlined|outlined=outlined), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), pill(boolean=false), disabled(boolean=false), with-clear(boolean=false), password-toggle(boolean=false), password-visible(boolean=false), readonly(boolean=false), required(boolean=false), name(string), pattern(string), minlength(number), maxlength(number), min(string), max(string), step(string), without-spin-buttons(boolean=false), autocomplete(string), autocapitalize(off|none|on|sentences|words|characters), autocorrect(boolean), autofocus(boolean=false), inputmode(none|text|decimal|numeric|tel|search|email|url), enterkeyhint(enter|done|go|next|previous|search|send), title(string), spellcheck(boolean), custom-error(string)
 **Outputs:** (inputEvent), (change), (blurEvent), (focusEvent), (clear), (invalid)
 **Slots:** label, start, end, clear-icon, show-password-icon, hide-password-icon, hint
 **Methods:** focus(), blur(), select(), setSelectionRange(), setRangeText(), showPicker(), stepUp(), stepDown()
-**Parts:** form-control-label, label, hint, base, input-wrapper, input, start, clear-button, password-toggle-button, end
+**Parts:** form-control-label, hint, input-wrapper, input, start, clear-button, password-toggle-button, end
 **Form:** ControlValueAccessor -- `[(ngModel)]="value"` (FormsModule) or `[formControl]="ctrl"` (ReactiveFormsModule)
 
 ## Card
@@ -107,7 +107,7 @@ wa-badge -> <Badge> (selector: k-badge)
 
 **Props:** variant(brand|neutral|success|warning|danger=brand), appearance(accent|filled|outlined|filled-outlined=accent), pill(boolean=false), attention(none|pulse|bounce=none)
 **Slots:** default, start, end
-**Parts:** base, badge, start, end
+**Parts:** badge, start, end
 **CSS:** --pulse-color
 
 ## Breadcrumb
@@ -116,7 +116,7 @@ wa-breadcrumb -> <Breadcrumb> (selector: k-breadcrumb)
 
 **Props:** label(string='')
 **Slots:** default, separator
-**Parts:** base, breadcrumb
+**Parts:** breadcrumb
 **Requires:** Icon
 
 ## BreadcrumbItem
@@ -134,7 +134,7 @@ wa-pagination -> <Pagination> (selector: k-pagination)
 **Props:** total(number=0), page-size(number=10), page(number=1), sibling-count(number=2), boundary-count(number=1), without-nav(boolean=false), with-edges(boolean=false), with-summary(boolean=false), format(standard|compact=standard), href-template(string=''), hide-single-page(boolean=false), label(string=''), appearance(outlined|filled|plain=outlined), disabled(boolean=false)
 **Outputs:** (beforePageChange), (pageChange)
 **Slots:** previous-icon, next-icon, first-icon, last-icon
-**Parts:** base, pagination, button, previous-button, next-button, first-button, last-button, pages, page, page-current, ellipsis, summary, label
+**Parts:** pagination, button, previous-button, next-button, first-button, last-button, pages, page, page-current, ellipsis, summary, label
 **Requires:** Icon
 
 ## Icon
@@ -154,7 +154,7 @@ wa-carousel -> <Carousel> (selector: k-carousel)
 **Outputs:** (slideChange)
 **Slots:** default, next-icon, previous-icon
 **Methods:** previous(), next(), addSlide(), removeSlide(), goToSlide()
-**Parts:** base, carousel, scroll-container, pagination, pagination-item, pagination-item-active, navigation, navigation-button, navigation-button-previous, navigation-button-next
+**Parts:** carousel, scroll-container, pagination, pagination-item, pagination-item-active, navigation, navigation-button, navigation-button-previous, navigation-button-next
 **CSS:** --aspect-ratio(16/9), --scroll-hint, --slide-gap(var(--wa-space-m))
 **Requires:** CarouselItem
 
@@ -170,11 +170,11 @@ wa-carousel-item -> <CarouselItem> (selector: k-carousel-item)
 Form Controls | free | Checkboxes allow the user to toggle an option on or off
 wa-checkbox -> <Checkbox> (selector: k-checkbox)
 
-**Props:** checked(boolean=false), disabled(boolean=false), hint(string=''), indeterminate(boolean=false), name(string), required(boolean=false), size(small|medium|large|xs|s|m|l|xl=m), value(string), title(string), custom-error(string)
+**Props:** checked(boolean=false), disabled(boolean=false), hint(string=''), indeterminate(boolean=false), name(string), required(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), value(string), title(string), custom-error(string)
 **Outputs:** (change), (blurEvent), (focusEvent), (inputEvent), (invalid)
 **Slots:** default, hint
 **Methods:** click(), focus(), blur()
-**Parts:** base, checkbox, control, checked-icon, indeterminate-icon, label, hint
+**Parts:** checkbox, control, checked-icon, indeterminate-icon, label, hint
 **CSS:** --checked-icon-color, --checked-icon-scale
 **Form:** ControlValueAccessor -- `[(ngModel)]="value"` (FormsModule) or `[formControl]="ctrl"` (ReactiveFormsModule)
 **Requires:** Icon
@@ -183,7 +183,7 @@ wa-checkbox -> <Checkbox> (selector: k-checkbox)
 Form Controls | free | Checkbox groups label and group a set of checkboxes so they share hint text and validation
 wa-checkbox-group -> <CheckboxGroup> (selector: k-checkbox-group)
 
-**Props:** label(string=''), hint(string=''), orientation(horizontal|vertical=vertical), size(small|medium|large|xs|s|m|l|xl), required(boolean=false), with-label(boolean=false), with-hint(boolean=false)
+**Props:** label(string=''), hint(string=''), orientation(horizontal|vertical=vertical), size(xs|s|m|l|xl, deprecated values small->s|medium->m|large->l), required(boolean=false), with-label(boolean=false), with-hint(boolean=false)
 **Slots:** default, label, hint
 **Parts:** form-control, form-control-label, form-control-input, hint
 **CSS:** --gap(0.5em)
@@ -192,11 +192,11 @@ wa-checkbox-group -> <CheckboxGroup> (selector: k-checkbox-group)
 Form Controls | free | Color pickers allow the user to select a color
 wa-color-picker -> <ColorPicker> (selector: k-color-picker)
 
-**Props:** value(string), format(hex|rgb|hsl|hsv=hex), opacity(boolean=false), disabled(boolean=false), required(boolean=false), size(small|medium|large|xs|s|m|l|xl=m), label(string=''), hint(string=''), name(string), open(boolean=false), placement(top|top-start|top-end|bottom|bottom-start|bottom-end|right|right-start|right-end|left|left-start|left-end=bottom-start), swatches(string=''), uppercase(boolean=false), without-format-toggle(boolean=false), inline(boolean=false, deprecated), custom-error(string)
+**Props:** value(string), format(hex|rgb|hsl|hsv=hex), opacity(boolean=false), disabled(boolean=false), required(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), label(string=''), hint(string=''), name(string), open(boolean=false), placement(top|top-start|top-end|bottom|bottom-start|bottom-end|right|right-start|right-end|left|left-start|left-end=bottom-start), swatches(string=''), uppercase(boolean=false), without-format-toggle(boolean=false), inline(boolean=false, deprecated), custom-error(string)
 **Outputs:** (change), (inputEvent), (showEvent), (afterShow), (hideEvent), (afterHide), (blurEvent), (focusEvent), (invalid)
 **Slots:** label, hint
 **Methods:** getHexString(), focus(), blur(), getFormattedValue(), show(), hide()
-**Parts:** base, color-picker, trigger, trigger-container, form-control, form-control-label, form-control-input, hint, swatches, swatch, grid, grid-handle, slider, slider-handle, hue-slider, hue-slider-handle, opacity-slider, opacity-slider-handle, preview, input, eyedropper-button, eyedropper-button__base, eyedropper-button__start, eyedropper-button__label, eyedropper-button__end, eyedropper-button__caret, format-button, format-button__base, format-button__start, format-button__label, format-button__end, format-button__caret
+**Parts:** color-picker, trigger, trigger-container, form-control, form-control-label, form-control-input, hint, swatches, swatch, grid, grid-handle, slider, slider-handle, hue-slider, hue-slider-handle, opacity-slider, opacity-slider-handle, preview, input, eyedropper-button, eyedropper-button__base, eyedropper-button__start, eyedropper-button__label, eyedropper-button__end, eyedropper-button__caret, format-button, format-button__base, format-button__start, format-button__label, format-button__end, format-button__caret
 **CSS:** --grid-width, --grid-height, --grid-handle-size, --slider-height, --slider-handle-size
 **Form:** ControlValueAccessor -- `[(ngModel)]="value"` (FormsModule) or `[formControl]="ctrl"` (ReactiveFormsModule)
 **Requires:** Button, Icon, Input, Popup
@@ -205,11 +205,11 @@ wa-color-picker -> <ColorPicker> (selector: k-color-picker)
 Form Controls | pro | Combines a text input with a listbox for filtering and selecting options
 wa-combobox -> <Combobox> (selector: k-combobox)
 
-**Props:** allow-custom-value(boolean=false), appearance(filled|outlined|filled-outlined=outlined), allow-create(boolean=false), autocapitalize(off|none|on|sentences|words|characters), autocorrect(boolean), disabled(boolean=false), enterkeyhint(enter|done|go|next|previous|search|send), hint(string=''), inputmode(none|text|decimal|numeric|tel|search|email|url), label(string=''), max-options-visible(number=3), multiple(boolean=false), name(string=''), open(boolean=false), pill(boolean=false), placeholder(string=''), placement(top|bottom=bottom), required(boolean=false), size(small|medium|large|xs|s|m|l|xl=m), spellcheck(boolean), with-clear(boolean=false), value(string), custom-error(string), server(boolean=false), loading(boolean=false), filter-debounce(number=250)
+**Props:** allow-custom-value(boolean=false), appearance(filled|outlined|filled-outlined=outlined), allow-create(boolean=false), autocapitalize(off|none|on|sentences|words|characters), autocorrect(boolean), disabled(boolean=false), enterkeyhint(enter|done|go|next|previous|search|send), hint(string=''), inputmode(none|text|decimal|numeric|tel|search|email|url), label(string=''), max-options-visible(number=3), multiple(boolean=false), name(string=''), open(boolean=false), pill(boolean=false), placeholder(string=''), placement(top|bottom=bottom), required(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), spellcheck(boolean), with-clear(boolean=false), value(string), custom-error(string), server(boolean=false), loading(boolean=false), filter-debounce(number=250)
 **Outputs:** (inputEvent), (change), (focusEvent), (blurEvent), (clear), (showEvent), (afterShow), (hideEvent), (afterHide), (create), (invalid), (optionsRequest), (optionsError)
 **Slots:** default, label, start, end, clear-icon, expand-icon, hint, loading, no-results, empty, error
 **Methods:** reload(), show(), hide(), focus(), blur()
-**Parts:** form-control, form-control-label, label, form-control-input, hint, combobox, start, end, combobox-input, listbox, tags, tag, tag__content, tag__remove-button, tag__remove-button__base, clear-button, expand-icon, spinner, status, loading, no-results, empty, error
+**Parts:** form-control, form-control-label, form-control-input, hint, combobox, start, end, combobox-input, listbox, tags, tag, tag__content, tag__remove-button, tag__remove-button__base, clear-button, expand-icon, spinner, status, loading, no-results, empty, error
 **CSS:** --show-duration(var(--wa-transition-fast)), --hide-duration(var(--wa-transition-fast)), --tag-max-size(10ch)
 **Form:** ControlValueAccessor -- `[(ngModel)]="value"` (FormsModule) or `[formControl]="ctrl"` (ReactiveFormsModule)
 **Requires:** Button, Icon, Option, Popup, Tag
@@ -221,7 +221,7 @@ wa-comparison -> <Comparison> (selector: k-comparison)
 **Props:** position(number=50)
 **Outputs:** (change)
 **Slots:** before, after, handle
-**Parts:** base, comparison, before, after, divider, handle
+**Parts:** comparison, before, after, divider, handle
 **CSS:** --divider-width, --handle-size
 **Requires:** Icon
 
@@ -232,7 +232,7 @@ wa-page -> <Page> (selector: k-page)
 **Props:** disable-navigation-toggle(boolean=false), mobile-breakpoint(string=768px), navigation-placement(start|end=start), nav-open(boolean=false), view(mobile|desktop=desktop), nonce(string)
 **Slots:** default, banner, header, subheader, menu, navigation-header, navigation, navigation-footer, navigation-toggle, navigation-toggle-icon, main-header, main-footer, aside, skip-to-content, footer
 **Methods:** visiblePixelsInViewport(), showNavigation(), hideNavigation(), toggleNavigation()
-**Parts:** base, page, banner, header, subheader, body, menu, navigation, navigation-desktop, navigation-header, navigation-footer, navigation-toggle, navigation-toggle-icon, drawer, main, main-header, main-content, main-footer, aside, skip-to-content, footer
+**Parts:** page, banner, header, subheader, body, menu, navigation, navigation-desktop, navigation-header, navigation-footer, navigation-toggle, navigation-toggle-icon, drawer, main, main-header, main-content, main-footer, aside, skip-to-content, footer
 **CSS:** --menu-width(auto), --main-width(1fr), --aside-width(auto), --banner-height(0px), --header-height(0px), --subheader-height(0px)
 
 ## CopyButton
@@ -253,7 +253,7 @@ wa-details -> <Details> (selector: k-details)
 **Outputs:** (showEvent), (afterShow), (hideEvent), (afterHide)
 **Slots:** default, summary, expand-icon, collapse-icon
 **Methods:** show(), hide()
-**Parts:** base, details, header, summary, icon, content
+**Parts:** details, header, summary, icon, content
 **CSS:** --spacing, --show-duration(var(--wa-transition-normal)), --hide-duration(var(--wa-transition-normal))
 **Requires:** Icon
 
@@ -282,10 +282,10 @@ wa-drawer -> <Drawer> (selector: k-drawer)
 Overlays | free | Dropdowns expose additional content that pops up when the user interacts with a trigger
 wa-dropdown -> <Dropdown> (selector: k-dropdown)
 
-**Props:** open(boolean=false), placement(top|top-start|top-end|bottom|bottom-start|bottom-end|right|right-start|right-end|left|left-start|left-end=bottom-start), disabled(boolean=false, deprecated), stay-open-on-select(boolean=false, deprecated), distance(number=0), skidding(number=0), hoist(boolean=false, deprecated), size(small|medium|large|xs|s|m|l|xl=m)
+**Props:** open(boolean=false), placement(top|top-start|top-end|bottom|bottom-start|bottom-end|right|right-start|right-end|left|left-start|left-end=bottom-start), disabled(boolean=false, deprecated), stay-open-on-select(boolean=false, deprecated), distance(number=0), skidding(number=0), hoist(boolean=false, deprecated), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l)
 **Outputs:** (show), (afterShow), (hide), (afterHide), (select)
 **Slots:** default, trigger
-**Parts:** base, menu
+**Parts:** menu
 **CSS:** --show-duration, --hide-duration
 **Requires:** Popup
 
@@ -385,7 +385,7 @@ wa-progress-bar -> <ProgressBar> (selector: k-progress-bar)
 
 **Props:** value(number=0), indeterminate(boolean=false), label(string='')
 **Slots:** default
-**Parts:** base, progress-bar, indicator, label
+**Parts:** progress-bar, indicator, label
 **CSS:** --track-height(1rem), --track-color(var(--wa-color-neutral-fill-normal)), --indicator-color(var(--wa-color-brand-fill-loud))
 
 ## ProgressRing
@@ -394,7 +394,7 @@ wa-progress-ring -> <ProgressRing> (selector: k-progress-ring)
 
 **Props:** value(number=0), label(string='')
 **Slots:** default
-**Parts:** base, progress-ring, label, track, indicator
+**Parts:** progress-ring, label, track, indicator
 **CSS:** --size, --track-width, --track-color, --indicator-width, --indicator-color, --indicator-transition-duration
 
 ## QrCode
@@ -402,13 +402,13 @@ Display | free | Generates QR codes for encoding text, URLs, or data
 wa-qr-code -> <QrCode> (selector: k-qr-code)
 
 **Props:** value(string=''), label(string=''), size(number=128), fill(string='', deprecated), background(string='', deprecated), radius(number=0), error-correction(L|M|Q|H=H), image(string), image-background(string), image-coverage(number)
-**Parts:** base, qr-code
+**Parts:** qr-code
 
 ## RadioGroup
 Form Controls | free | Radio groups are used to group multiple radios so only one can be selected
 wa-radio-group -> <RadioGroup> (selector: k-radio-group)
 
-**Props:** label(string=''), hint(string=''), name(string), value(string), size(small|medium|large|xs|s|m|l|xl), required(boolean=false), orientation(horizontal|vertical=vertical), disabled(boolean=false), invalid(boolean=false, deprecated), help-text(string='', deprecated), custom-error(string)
+**Props:** label(string=''), hint(string=''), name(string), value(string), size(xs|s|m|l|xl, deprecated values small->s|medium->m|large->l), required(boolean=false), orientation(horizontal|vertical=vertical), disabled(boolean=false), invalid(boolean=false, deprecated), help-text(string='', deprecated), custom-error(string)
 **Outputs:** (inputEvent), (change), (invalidEvent)
 **Slots:** default, label, hint
 **Methods:** focus()
@@ -420,7 +420,7 @@ wa-radio-group -> <RadioGroup> (selector: k-radio-group)
 Form Controls | free | Radios allow the user to select a single option from a group
 wa-radio -> <Radio> (selector: k-radio)
 
-**Props:** value(string), disabled(boolean=false), size(small|medium|large|xs|s|m|l|xl), appearance(default|button=default), name(string), custom-error(string)
+**Props:** value(string), disabled(boolean=false), size(xs|s|m|l|xl, deprecated values small->s|medium->m|large->l), appearance(default|button=default), name(string), custom-error(string)
 **Outputs:** (blur), (focus)
 **Slots:** default
 **Parts:** control, checked-icon, label
@@ -441,9 +441,9 @@ wa-random-content -> <RandomContent> (selector: k-random-content)
 Form Controls | free | Ratings give users a way to quickly view and provide feedback
 wa-rating -> <Rating> (selector: k-rating)
 
-**Props:** label(string=''), value(number=0), default-value(number=0), max(number=5), precision(number=1), readonly(boolean=false), disabled(boolean=false), name(string), required(boolean=false), size(small|medium|large|xs|s|m|l|xl=m), custom-error(string)
+**Props:** label(string=''), value(number=0), default-value(number=0), max(number=5), precision(number=1), readonly(boolean=false), disabled(boolean=false), name(string), required(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), custom-error(string)
 **Outputs:** (change), (hover), (invalid)
-**Parts:** base, rating
+**Parts:** rating
 **CSS:** --symbol-color, --symbol-color-active, --symbol-spacing
 **Form:** ControlValueAccessor -- `[(ngModel)]="value"` (FormsModule) or `[formControl]="ctrl"` (ReactiveFormsModule)
 **Requires:** Icon
@@ -467,11 +467,11 @@ wa-scroller -> <Scroller> (selector: k-scroller)
 Form Controls | free | Selects allow you to choose items from a menu of predefined options
 wa-select -> <Select> (selector: k-select)
 
-**Props:** name(string=''), value(string), appearance(filled|outlined|filled-outlined=outlined), size(small|medium|large|xs|s|m|l|xl=m), placeholder(string=''), multiple(boolean=false), max-options-visible(number=3), disabled(boolean=false), with-clear(boolean=false), open(boolean=false), hoist(boolean=false, deprecated), placement(top|bottom=bottom), pill(boolean=false), label(string=''), hint(string=''), required(boolean=false), invalid(boolean=false, deprecated), help-text(string='', deprecated), custom-error(string)
+**Props:** name(string=''), value(string), appearance(filled|outlined|filled-outlined=outlined), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), placeholder(string=''), multiple(boolean=false), max-options-visible(number=3), disabled(boolean=false), with-clear(boolean=false), open(boolean=false), hoist(boolean=false, deprecated), placement(top|bottom=bottom), pill(boolean=false), label(string=''), hint(string=''), required(boolean=false), invalid(boolean=false, deprecated), help-text(string='', deprecated), custom-error(string)
 **Outputs:** (inputEvent), (change), (focusEvent), (blurEvent), (clear), (showEvent), (afterShow), (hideEvent), (afterHide), (invalidEvent)
 **Slots:** default, label, start, end, clear-icon, expand-icon, hint
 **Methods:** show(), hide(), focus(), blur()
-**Parts:** form-control, form-control-label, label, form-control-input, hint, combobox, start, end, display-input, listbox, tags, tag, tag__content, tag__remove-button, tag__remove-button__base, clear-button, expand-icon
+**Parts:** form-control, form-control-label, form-control-input, hint, combobox, start, end, display-input, listbox, tags, tag, tag__content, tag__remove-button, tag__remove-button__base, clear-button, expand-icon
 **CSS:** --show-duration(var(--wa-transition-fast)), --hide-duration(var(--wa-transition-fast)), --tag-max-size(10ch)
 **Form:** ControlValueAccessor -- `[(ngModel)]="value"` (FormsModule) or `[formControl]="ctrl"` (ReactiveFormsModule)
 **Requires:** Icon, Option, Popup, Tag
@@ -498,7 +498,7 @@ wa-skeleton -> <Skeleton> (selector: k-skeleton)
 Form Controls | free | Sliders allow the user to select a value within a range
 wa-slider -> <Slider> (selector: k-slider)
 
-**Props:** name(string), value(number), label(string=''), hint(string=''), min(number=0), max(number=100), step(number=1), orientation(horizontal|vertical=horizontal), disabled(boolean=false), readonly(boolean=false), range(boolean=false), min-value(number), max-value(number), indicator-offset(number), with-markers(boolean=false), with-tooltip(boolean=false), tooltip-distance(number=8), tooltip-placement(top|right|bottom|left=top), size(small|medium|large|xs|s|m|l|xl=m), autofocus(boolean=false), custom-error(string)
+**Props:** name(string), value(number), label(string=''), hint(string=''), min(number=0), max(number=100), step(number=1), orientation(horizontal|vertical=horizontal), disabled(boolean=false), readonly(boolean=false), range(boolean=false), min-value(number), max-value(number), indicator-offset(number), with-markers(boolean=false), with-tooltip(boolean=false), tooltip-distance(number=8), tooltip-placement(top|right|bottom|left=top), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), autofocus(boolean=false), custom-error(string)
 **Outputs:** (change), (blurEvent), (focusEvent), (inputEvent), (invalid)
 **Slots:** label, hint, reference
 **Methods:** focus(), blur(), stepDown(), stepUp()
@@ -511,7 +511,7 @@ Progress | free | Spinners are used to show the progress of an indeterminate ope
 wa-spinner -> <Spinner> (selector: k-spinner)
 
 **Props:** none
-**Parts:** base, spinner
+**Parts:** spinner
 **CSS:** --track-width, --track-color, --indicator-color, --speed
 
 ## SplitPanel
@@ -529,11 +529,11 @@ wa-split-panel -> <SplitPanel> (selector: k-split-panel)
 Form Controls | free | Switches allow the user to toggle an option on or off
 wa-switch -> <Switch> (selector: k-switch)
 
-**Props:** name(string), value(string), size(small|medium|large|xs|s|m|l|xl=m), disabled(boolean=false), checked(boolean=false), required(boolean=false), hint(string=''), title(string), custom-error(string)
+**Props:** name(string), value(string), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), disabled(boolean=false), checked(boolean=false), required(boolean=false), hint(string=''), title(string), custom-error(string)
 **Outputs:** (change), (inputEvent), (blurEvent), (focusEvent), (invalid)
 **Slots:** default, hint
 **Methods:** click(), focus(), blur()
-**Parts:** base, switch, control, thumb, label, hint
+**Parts:** switch, control, thumb, label, hint
 **CSS:** --width, --height, --thumb-size
 **Form:** ControlValueAccessor -- `[(ngModel)]="value"` (FormsModule) or `[formControl]="ctrl"` (ReactiveFormsModule)
 
@@ -544,7 +544,7 @@ wa-tab-group -> <TabGroup> (selector: k-tab-group)
 **Props:** placement(top|bottom|start|end=top), activation(auto|manual=auto), without-scroll-controls(boolean=false), active(string)
 **Outputs:** (tabShow), (tabHide)
 **Slots:** default, nav
-**Parts:** base, tab-group, nav, tabs, body, scroll-button, scroll-button-start, scroll-button-end, scroll-button__base
+**Parts:** tab-group, nav, tabs, body, scroll-button, scroll-button-start, scroll-button-end, scroll-button__base
 **CSS:** --indicator-color, --track-color, --track-width
 **Requires:** Icon
 
@@ -554,7 +554,7 @@ wa-tab -> <Tab> (selector: k-tab)
 
 **Props:** panel(string), disabled(boolean=false)
 **Slots:** default
-**Parts:** base, tab
+**Parts:** tab
 **Requires:** Icon
 
 ## TabPanel
@@ -563,7 +563,6 @@ wa-tab-panel -> <TabPanel> (selector: k-tab-panel)
 
 **Props:** name(string=''), active(boolean=false)
 **Slots:** default
-**Parts:** base
 **CSS:** --padding
 
 ## Stepper
@@ -591,17 +590,17 @@ wa-step -> <Step> (selector: k-step)
 Display | free | Tags are used as labels to organize things or indicate selections
 wa-tag -> <Tag> (selector: k-tag)
 
-**Props:** appearance(accent|filled|outlined|filled-outlined=filled-outlined), pill(boolean=false), size(small|medium|large|xs|s|m|l|xl=m), variant(brand|neutral|success|warning|danger=neutral), with-remove(boolean=false)
+**Props:** appearance(accent|filled|outlined|filled-outlined=filled-outlined), pill(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), variant(brand|neutral|success|warning|danger=neutral), with-remove(boolean=false)
 **Outputs:** (remove)
 **Slots:** default
-**Parts:** base, content, remove-button, remove-button__base
+**Parts:** content, remove-button, remove-button__base
 **Requires:** Icon
 
 ## TagInput
 Form Controls | free | Tag inputs collect a list of short values, such as keywords or labels, as removable tags
 wa-tag-input -> <TagInput> (selector: k-tag-input)
 
-**Props:** label(string=''), hint(string=''), value(string), placeholder(string=''), delimiter(string=,), max-tags(number), min-tags(number), allow-duplicates(boolean=false), with-clear(boolean=false), appearance(filled|outlined|filled-outlined=outlined), size(small|medium|large|xs|s|m|l|xl=m), pill(boolean=false), required(boolean=false), readonly(boolean=false), disabled(boolean=false), name(string), autocomplete(string), autocapitalize(off|none|on|sentences|words|characters), enterkeyhint(enter|done|go|next|previous|search|send), inputmode(none|text|decimal|numeric|tel|search|email|url), autocorrect(boolean), spellcheck(boolean), custom-error(string)
+**Props:** label(string=''), hint(string=''), value(string), placeholder(string=''), delimiter(string=,), max-tags(number), min-tags(number), allow-duplicates(boolean=false), with-clear(boolean=false), appearance(filled|outlined|filled-outlined=outlined), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), pill(boolean=false), required(boolean=false), readonly(boolean=false), disabled(boolean=false), name(string), autocomplete(string), autocapitalize(off|none|on|sentences|words|characters), enterkeyhint(enter|done|go|next|previous|search|send), inputmode(none|text|decimal|numeric|tel|search|email|url), autocorrect(boolean), spellcheck(boolean), custom-error(string)
 **Outputs:** (inputEvent), (change), (blurEvent), (focusEvent), (create), (clear), (invalid)
 **Slots:** label, start, end, clear-icon, hint
 **Methods:** focus(), blur()
@@ -613,11 +612,11 @@ wa-tag-input -> <TagInput> (selector: k-tag-input)
 Form Controls | free | Textareas collect multi-line text data from the user
 wa-textarea -> <Textarea> (selector: k-textarea)
 
-**Props:** name(string), value(string), appearance(filled|outlined|filled-outlined=outlined), size(small|medium|large|xs|s|m|l|xl=m), label(string=''), hint(string=''), placeholder(string=''), rows(number=4), resize(none|vertical|horizontal|both|auto=vertical), disabled(boolean=false), readonly(boolean=false), required(boolean=false), minlength(number), maxlength(number), spellcheck(boolean), with-count(boolean=false), title(string), autocomplete(string), autocapitalize(off|none|on|sentences|words|characters), autofocus(boolean=false), enterkeyhint(enter|done|go|next|previous|search|send), inputmode(none|text|decimal|numeric|tel|search|email|url), autocorrect(boolean), custom-error(string)
+**Props:** name(string), value(string), appearance(filled|outlined|filled-outlined=outlined), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), label(string=''), hint(string=''), placeholder(string=''), rows(number=4), resize(none|vertical|horizontal|both|auto=vertical), disabled(boolean=false), readonly(boolean=false), required(boolean=false), minlength(number), maxlength(number), spellcheck(boolean), with-count(boolean=false), title(string), autocomplete(string), autocapitalize(off|none|on|sentences|words|characters), autofocus(boolean=false), enterkeyhint(enter|done|go|next|previous|search|send), inputmode(none|text|decimal|numeric|tel|search|email|url), autocorrect(boolean), custom-error(string)
 **Outputs:** (blurEvent), (change), (focusEvent), (inputEvent), (invalid)
 **Slots:** label, hint
 **Methods:** focus(), blur(), select(), scrollPosition(), setSelectionRange(), setRangeText()
-**Parts:** form-control-label, label, hint, textarea, base, textarea-wrapper, textarea-adjuster, count
+**Parts:** form-control-label, hint, textarea, textarea-wrapper, textarea-adjuster, count
 **Form:** ControlValueAccessor -- `[(ngModel)]="value"` (FormsModule) or `[formControl]="ctrl"` (ReactiveFormsModule)
 
 ## Tooltip
@@ -628,7 +627,7 @@ wa-tooltip -> <Tooltip> (selector: k-tooltip)
 **Outputs:** (showEvent), (afterShow), (hideEvent), (afterHide)
 **Slots:** default
 **Methods:** show(), hide()
-**Parts:** base, tooltip, base__popup, base__arrow, body
+**Parts:** tooltip, base__popup, base__arrow, body
 **CSS:** --max-width
 **Requires:** Popup
 
@@ -639,7 +638,7 @@ wa-tree -> <Tree> (selector: k-tree)
 **Props:** selection(single|multiple|leaf|leaf-multiple=single)
 **Outputs:** (selectionChange)
 **Slots:** default, expand-icon, collapse-icon
-**Parts:** base, tree
+**Parts:** tree
 **CSS:** --indent-size(var(--wa-space-m)), --indent-guide-color(var(--wa-color-surface-border)), --indent-guide-offset(0), --indent-guide-style(solid), --indent-guide-width(0)
 
 ## TreeItem
@@ -650,7 +649,7 @@ wa-tree-item -> <TreeItem> (selector: k-tree-item)
 **Outputs:** (expand), (afterExpand), (collapse), (afterCollapse), (lazyChange), (lazyLoad)
 **Slots:** default, expand-icon, collapse-icon
 **Methods:** getChildrenItems()
-**Parts:** base, tree-item, item, indentation, expand-button, spinner, spinner__base, label, children, checkbox, checkbox__base, checkbox__control, checkbox__checked-icon, checkbox__indeterminate-icon, checkbox__label
+**Parts:** tree-item, item, indentation, expand-button, spinner, spinner__base, label, children, checkbox, checkbox__base, checkbox__control, checkbox__checked-icon, checkbox__indeterminate-icon, checkbox__label
 **CSS:** --show-duration(var(--wa-transition-normal)), --hide-duration(var(--wa-transition-normal))
 **Requires:** Icon, Checkbox, Spinner
 
@@ -669,7 +668,7 @@ wa-zoomable-frame -> <ZoomableFrame> (selector: k-zoomable-frame)
 Display | free | Callouts are used to display important messages inline
 wa-callout -> <Callout> (selector: k-callout)
 
-**Props:** appearance(accent|filled|outlined|plain|filled-outlined), size(small|medium|large|xs|s|m|l|xl=m), variant(brand|neutral|success|warning|danger=brand)
+**Props:** appearance(accent|filled|outlined|plain|filled-outlined), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), variant(brand|neutral|success|warning|danger=brand)
 **Slots:** default, icon
 **Parts:** icon, message
 
@@ -677,29 +676,29 @@ wa-callout -> <Callout> (selector: k-callout)
 Form Controls | pro | File inputs allow users to select and upload files from their device
 wa-file-input -> <FileInput> (selector: k-file-input)
 
-**Props:** label(string), hint(string), accept(string), capture(user|environment), multiple(boolean=false), disabled(boolean=false), required(boolean=false), size(small|medium|large|xs|s|m|l|xl=m), name(string), custom-error(string)
+**Props:** label(string), hint(string), accept(string), capture(user|environment), multiple(boolean=false), disabled(boolean=false), required(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), name(string), custom-error(string)
 **Outputs:** (inputEvent), (change), (focusEvent), (blurEvent), (invalid)
 **Slots:** label, hint, dropzone
 **Methods:** focus(), blur()
-**Parts:** form-control-label, label, hint, base, file-input, dropzone, dropzone-icon, dropzone-text, file-list, file, file-thumbnail, file-image, file-icon, file-details, file-name, file-size, remove-button
+**Parts:** form-control-label, hint, file-input, dropzone, dropzone-icon, dropzone-text, file-list, file, file-thumbnail, file-image, file-icon, file-details, file-name, file-size, remove-button
 **Form:** ControlValueAccessor -- `[(ngModel)]="value"` (FormsModule) or `[formControl]="ctrl"` (ReactiveFormsModule)
 
 ## NumberInput
 Form Controls | pro | Number inputs allow users to enter numeric values with optional step controls
 wa-number-input -> <NumberInput> (selector: k-number-input)
 
-**Props:** label(string), hint(string), value(number), min(number), max(number), step(number=1), disabled(boolean=false), required(boolean=false), placeholder(string), size(small|medium|large|xs|s|m|l|xl=m), appearance(filled|outlined|filled-outlined=outlined), pill(boolean=false), without-steppers(boolean=false), title(string), name(string), readonly(boolean=false), autocomplete(string), autofocus(boolean=false), enterkeyhint(enter|done|go|next|previous|search|send), inputmode(numeric|decimal), custom-error(string)
+**Props:** label(string), hint(string), value(number), min(number), max(number), step(number=1), disabled(boolean=false), required(boolean=false), placeholder(string), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), appearance(filled|outlined|filled-outlined=outlined), pill(boolean=false), without-steppers(boolean=false), title(string), name(string), readonly(boolean=false), autocomplete(string), autofocus(boolean=false), enterkeyhint(enter|done|go|next|previous|search|send), inputmode(numeric|decimal), custom-error(string)
 **Outputs:** (inputEvent), (change), (blurEvent), (focusEvent), (beforeinput), (invalid)
 **Slots:** label, start, end, increment-icon, decrement-icon, hint
 **Methods:** focus(), blur(), select(), stepUp(), stepDown()
-**Parts:** form-control-label, label, hint, base, number-input, input, start, end, stepper, stepper-increment, stepper-decrement
+**Parts:** form-control-label, hint, number-input, input, start, end, stepper, stepper-increment, stepper-decrement
 **Form:** ControlValueAccessor -- `[(ngModel)]="value"` (FormsModule) or `[formControl]="ctrl"` (ReactiveFormsModule)
 
 ## OtpInput
 Form Controls | free | OTP inputs collect one-time passcodes, PINs, and other fixed-length codes, one character per segment
 wa-otp-input -> <OtpInput> (selector: k-otp-input)
 
-**Props:** label(string=''), hint(string=''), value(string), length(number=6), format(string=''), type(numeric|alpha|alphanumeric=numeric), case(preserve|upper|lower=preserve), appearance(outlined|filled|filled-outlined|contained=outlined), size(small|medium|large|xs|s|m|l|xl=m), mask(boolean=false), with-mask(boolean=false), autocomplete(string=one-time-code), autosubmit(boolean=false), required(boolean=false), readonly(boolean=false), disabled(boolean=false), name(string), autofocus(boolean=false), custom-error(string)
+**Props:** label(string=''), hint(string=''), value(string), length(number=6), format(string=''), type(numeric|alpha|alphanumeric=numeric), case(preserve|upper|lower=preserve), appearance(outlined|filled|filled-outlined|contained=outlined), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), mask(boolean=false), with-mask(boolean=false), autocomplete(string=one-time-code), autosubmit(boolean=false), required(boolean=false), readonly(boolean=false), disabled(boolean=false), name(string), autofocus(boolean=false), custom-error(string)
 **Outputs:** (inputEvent), (change), (focusEvent), (blurEvent), (complete), (clearEvent), (invalid)
 **Slots:** label, hint
 **Methods:** clear(), focus(), blur(), select()
@@ -712,7 +711,7 @@ Display | pro | Sparklines are small inline data visualizations for showing tren
 wa-sparkline -> <Sparkline> (selector: k-sparkline)
 
 **Props:** data(string), label(string), appearance(gradient|line|solid=solid), trend(positive|negative|neutral), curve(linear|natural|step=linear)
-**Parts:** base, sparkline, line, fill
+**Parts:** sparkline, line, fill
 **CSS:** --fill-color, --line-color, --line-width
 
 ## Chart
@@ -802,7 +801,7 @@ wa-toast -> <Toast> (selector: k-toast)
 Feedback | pro | A single notification banner that can be stacked inside a Toast container
 wa-toast-item -> <ToastItem> (selector: k-toast-item)
 
-**Props:** variant(brand|success|warning|danger|neutral=neutral), size(small|medium|large|xs|s|m|l|xl=m), duration(number=5000)
+**Props:** variant(brand|success|warning|danger|neutral=neutral), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), duration(number=5000)
 **Outputs:** (show), (afterShow), (hideEvent), (afterHide)
 **Slots:** default, icon
 **Methods:** hide()
@@ -826,29 +825,29 @@ wa-accordion-item -> <AccordionItem> (selector: k-accordion-item)
 **Props:** label(string=''), expanded(boolean=false), disabled(boolean=false)
 **Slots:** default, label, icon
 **Methods:** expand(), collapse(), toggle(), focus()
-**Parts:** base, accordion-item, heading, button, label, icon, panel, content
+**Parts:** accordion-item, heading, button, label, icon, panel, content
 **CSS:** --spacing(var(--wa-space-m)), --show-duration(var(--wa-transition-normal)), --hide-duration(var(--wa-transition-normal)), --easing(var(--wa-transition-easing))
 
 ## TimeInput
 Form Controls | free | Time inputs collect a time of day from the user
 wa-time-input -> <TimeInput> (selector: k-time-input)
 
-**Props:** name(string=''), value(string), disabled(boolean=false), required(boolean=false), readonly(boolean=false), size(small|medium|large|xs|s|m|l|xl=m), appearance(filled|outlined|filled-outlined=outlined), pill(boolean=false), label(string=''), hint(string=''), with-clear(boolean=false), with-now(boolean=false), min(string=''), max(string=''), step(number=60), hour-format(auto|12|24=auto), open(boolean=false), placement(top|top-start|top-end|bottom|bottom-start|bottom-end=bottom-start), distance(number=0), autocomplete(string), custom-error(string)
+**Props:** name(string=''), value(string), disabled(boolean=false), required(boolean=false), readonly(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), appearance(filled|outlined|filled-outlined=outlined), pill(boolean=false), label(string=''), hint(string=''), with-clear(boolean=false), with-now(boolean=false), min(string=''), max(string=''), step(number=60), hour-format(auto|12|24=auto), open(boolean=false), placement(top|top-start|top-end|bottom|bottom-start|bottom-end=bottom-start), distance(number=0), autocomplete(string), custom-error(string)
 **Outputs:** (inputEvent), (change), (focusEvent), (blurEvent), (clear), (showEvent), (afterShow), (hideEvent), (afterHide), (invalid)
 **Slots:** label, hint, start, end, clear-icon, expand-icon, footer
 **Methods:** focus(), blur(), show(), hide()
-**Parts:** form-control, form-control-label, label, form-control-input, hint, base, time-input, input-wrapper, start, end, input, segment, segment-literal, clear-button, expand-button, expand-icon, popup, columns, column, column-item, column-item-selected, now-button
+**Parts:** form-control, form-control-label, form-control-input, hint, time-input, input-wrapper, start, end, input, segment, segment-literal, clear-button, expand-button, expand-icon, popup, columns, column, column-item, column-item-selected, now-button
 **CSS:** --show-duration(var(--wa-transition-fast)), --hide-duration(var(--wa-transition-fast)), --column-item-height(2.25em), --column-width(3em)
 
 ## KnownDate
 Form Controls | free | Known dates collect a calendar date the user already knows, such as a birthday
 wa-known-date -> <KnownDate> (selector: k-known-date)
 
-**Props:** name(string=''), value(string), disabled(boolean=false), required(boolean=false), readonly(boolean=false), size(small|medium|large|xs|s|m|l|xl=m), appearance(filled|outlined|filled-outlined=outlined), pill(boolean=false), label(string=''), hint(string=''), min(string=''), max(string=''), locale(string=''), autocomplete(string), custom-error(string)
+**Props:** name(string=''), value(string), disabled(boolean=false), required(boolean=false), readonly(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), appearance(filled|outlined|filled-outlined=outlined), pill(boolean=false), label(string=''), hint(string=''), min(string=''), max(string=''), locale(string=''), autocomplete(string), custom-error(string)
 **Outputs:** (inputEvent), (change), (blurEvent), (focusEvent), (invalid)
 **Slots:** label, hint
 **Methods:** focus(), blur()
-**Parts:** form-control, form-control-label, form-control-input, hint, label, base, known-date, fieldset, legend, fields, field, field-day, field-month, field-year, field-label, field-input
+**Parts:** form-control, form-control-label, form-control-input, hint, known-date, fieldset, legend, fields, field, field-day, field-month, field-year, field-label, field-input
 
 ## Video
 Media | pro | Displays a video player with customizable controls, captions, and thumbnails
@@ -858,7 +857,7 @@ wa-video -> <Video> (selector: k-video)
 **Outputs:** (timeupdate), (playEvent), (pauseEvent), (volumechange), (error), (ended), (loadedmetadata)
 **Slots:** default, controls-start, controls-after-play, poster-icon, play-icon, pause-icon, volume-icon, mute-icon, fullscreen-icon, exit-fullscreen-icon
 **Methods:** play(), pause(), togglePlay(), toggleMute(), seek(), setVolume(), setPlaybackRate(), requestFullscreen(), exitFullscreen(), getVideoElement(), getState()
-**Parts:** base, video-wrapper, video, controls, controls-overlay, timeline, thumbnail, poster-overlay, poster-play-button, video-title-overlay, caption-overlay, caption, timeline-track, timeline-indicator, timeline-thumb
+**Parts:** video-wrapper, video, controls, controls-overlay, timeline, thumbnail, poster-overlay, poster-play-button, video-title-overlay, caption-overlay, caption, timeline-track, timeline-indicator, timeline-thumb
 **CSS:** --controls-color(white), --controls-background(var(--wa-color-surface-default)), --poster-play-button-background(var(--wa-color-surface-default))
 **Requires:** Dropdown, DropdownItem, Popover, Slider, Button, Icon
 
@@ -870,7 +869,7 @@ wa-video-playlist -> <VideoPlaylist> (selector: k-video-playlist)
 **Outputs:** (videoChange)
 **Slots:** default
 **Methods:** next(), previous(), goTo()
-**Parts:** base, video-playlist, playlist, playlist-item, playlist-thumbnail, playlist-title, playlist-duration
+**Parts:** video-playlist, playlist, playlist-item, playlist-thumbnail, playlist-title, playlist-duration
 **Requires:** Video, Icon
 
 ## DatePicker
@@ -881,7 +880,7 @@ wa-date-picker -> <DatePicker> (selector: k-date-picker)
 **Outputs:** (inputEvent), (change), (focusDay), (viewChange)
 **Slots:** previous-icon, next-icon, header, footer
 **Methods:** focus(), goToDate(), goToToday(), clear()
-**Parts:** base, date-picker, header, title, nav, previous, next, months, month, month-label, weekdays, weekday, weeknumbers, weeknumber, grid, day, day-today, day-outside, day-weekend, day-disabled, day-selected, day-range-start, day-range-end, day-range-inner, day-range-preview, day-label, day-placeholder, view-grid, view-row, view-cell, view-item, view-item-today, view-item-selected, view-item-disabled, footer
+**Parts:** date-picker, header, title, nav, previous, next, months, month, month-label, weekdays, weekday, weeknumbers, weeknumber, grid, day, day-today, day-outside, day-weekend, day-disabled, day-selected, day-range-start, day-range-end, day-range-inner, day-range-preview, day-label, day-placeholder, view-grid, view-row, view-cell, view-item, view-item-today, view-item-selected, view-item-disabled, footer
 **Requires:** Icon
 
 ## DateInput
@@ -892,7 +891,7 @@ wa-date-input -> <DateInput> (selector: k-date-input)
 **Outputs:** (inputEvent), (change), (focusEvent), (blurEvent), (clearEvent), (showEvent), (afterShow), (hideEvent), (afterHide), (invalid)
 **Slots:** label, hint, start, end, clear-icon, expand-icon, footer, previous-icon, next-icon, day-YYYY-MM-DD
 **Methods:** focus(), blur(), show(), hide(), clear()
-**Parts:** form-control, form-control-label, label, form-control-input, hint, base, date-input, input-wrapper, start, end, input, segment, segment-literal, range-separator, clear-button, expand-button, expand-icon, popup, date-picker
+**Parts:** form-control, form-control-label, form-control-input, hint, date-input, input-wrapper, start, end, input, segment, segment-literal, range-separator, clear-button, expand-button, expand-icon, popup, date-picker
 **CSS:** --show-duration(var(--wa-transition-fast)), --hide-duration(var(--wa-transition-fast))
 **Requires:** DatePicker, Icon, Popup
 

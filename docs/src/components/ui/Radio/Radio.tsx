@@ -37,7 +37,11 @@ export interface RadioProps extends Omit<
   /** Disables the radio */
   disabled?: boolean;
 
-  /** Radio size */
+  /**
+   * Radio size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** The name of the control, submitted with form data */

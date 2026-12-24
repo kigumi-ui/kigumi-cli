@@ -136,7 +136,11 @@ export class ComboboxComponent
   @Input() placement?: 'top' | 'bottom';
   /** Makes field mandatory */
   @Input() required?: boolean;
-  /** Combobox size */
+  /**
+   * Combobox size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** Turns spell checking on or off; on when unset */
   @Input() spellcheck?: boolean;

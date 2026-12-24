@@ -24,7 +24,7 @@ function ensureLoaded() {
  * @property {boolean} [indeterminate] - Mixed state
  * @property {string} [name] - Form field name
  * @property {boolean} [required] - Required field
- * @property {'small'|'medium'|'large'} [size] - Checkbox size
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Checkbox size. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @property {string} [value] - Form value
  * @property {string} [title] - Native tooltip text, shown on hover
  * @property {string} [custom-error] - Custom validation message; the control is invalid while it is set

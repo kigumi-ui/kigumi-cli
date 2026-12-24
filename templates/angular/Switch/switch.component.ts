@@ -65,7 +65,11 @@ export class SwitchComponent
   @Input() name?: string;
   /** Form value when checked */
   @Input() value?: string;
-  /** Switch size */
+  /**
+   * Switch size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** Disables the switch */
   @Input() disabled?: boolean;

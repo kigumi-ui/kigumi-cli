@@ -168,7 +168,7 @@ export const Placements: Story = {
           <span key={p}>
             <Button
               id={`pop-${p}`}
-              size="small"
+              size="s"
               onClick={() => setActive(active === p ? null : p)}
             >
               {p}
@@ -206,7 +206,7 @@ export const WithRichContent: Story = {
               Popovers display rich content anchored to a trigger element.
               Unlike tooltips, they support interactive content.
             </p>
-            <Button size="small" variant="brand" onClick={() => setOpen(false)}>
+            <Button size="s" variant="brand" onClick={() => setOpen(false)}>
               Got it
             </Button>
           </div>

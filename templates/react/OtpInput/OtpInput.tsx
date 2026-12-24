@@ -72,7 +72,11 @@ export interface OtpInputProps extends Omit<
   /** Visual appearance of the segments */
   appearance?: 'outlined' | 'filled' | 'filled-outlined' | 'contained';
 
-  /** The size of each segment */
+  /**
+   * The size of each segment
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Displays entered characters as a mask instead of their real value */

@@ -22,7 +22,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Tag size',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -100,9 +100,9 @@ export const Appearances: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-      <Tag size="small">Small</Tag>
-      <Tag size="medium">Medium</Tag>
-      <Tag size="large">Large</Tag>
+      <Tag size="s">Small</Tag>
+      <Tag size="m">Medium</Tag>
+      <Tag size="l">Large</Tag>
     </div>
   ),
 };
@@ -182,9 +182,9 @@ export const ChromaticOnly: Story = {
         </Tag>
       </div>
       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-        <Tag size="small">Small</Tag>
-        <Tag size="medium">Medium</Tag>
-        <Tag size="large">Large</Tag>
+        <Tag size="s">Small</Tag>
+        <Tag size="m">Medium</Tag>
+        <Tag size="l">Large</Tag>
       </div>
       <div style={{ display: 'flex', gap: '0.5rem' }}>
         <Tag pill variant="brand">

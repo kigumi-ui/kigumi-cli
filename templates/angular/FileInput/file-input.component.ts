@@ -76,7 +76,11 @@ export class FileInputComponent
   @Input() disabled?: boolean;
   /** Makes field mandatory */
   @Input() required?: boolean;
-  /** Input size */
+  /**
+   * Input size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** The name of the control, submitted with form data */
   @Input() name?: string;

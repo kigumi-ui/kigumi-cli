@@ -52,7 +52,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'The size of each segment',
       table: { defaultValue: { summary: 'm' } },
     },

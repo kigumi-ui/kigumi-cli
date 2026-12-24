@@ -18,6 +18,9 @@
  *    both directions: the four TypeScript Templates and the docs wrappers by
  *    JSDoc tag, the `.jsx` typedef and the story argTypes by their text
  *    prefix (see `_helpers/deprecation-readers.ts`).
+ * 3. The same for deprecated values (`deprecatedValues`, issue #153): every
+ *    Template, `.jsx`, docs wrapper and skill API surface names exactly the
+ *    registry's, and no story control offers one.
  */
 
 import { readFileSync } from 'node:fs';
@@ -35,10 +38,18 @@ import { LOCAL_REGISTRY } from '../../src/utils/registry.js';
 import type { ComponentDefinition } from '../../src/utils/registry.js';
 import { toCamelCase, toKebabCase } from '../../src/utils/naming.js';
 import {
+  readJsxPropDescriptions,
   readJsxTypedefDeprecations,
+  readPropComments,
   readPropDeprecations,
+  readSkillSurfaceProps,
   readStoryDeprecations,
+  readStoryOptions,
 } from './_helpers/deprecation-readers.js';
+import {
+  currentValues,
+  readDeprecatedValuesNote,
+} from '../../src/utils/registry/deprecated-values.js';
 import { DEPRECATED_PROPS } from './_helpers/deprecated-props-fixture.js';
 
 const ROOT = path.resolve(
@@ -334,6 +345,180 @@ describe('every surface states exactly the registry deprecations', () => {
       expect(mismatches).toEqual([]);
       // Guard against a reader that found nothing: every surface declares props.
       expect(compared).toBeGreaterThan(300);
+    });
+  }
+});
+
+interface ValueSurface {
+  label: string;
+  file: (component: ComponentDefinition) => string;
+  /** Each prop the surface documents, with the text a note would sit in. */
+  read: (source: string) => Map<string, string>;
+  propName: (name: string) => string;
+  /**
+   * The surface may leave a prop undocumented (hand-written `.jsx` files
+   * that write no typedef). Where it documents the prop, the note is due.
+   */
+  mayOmit?: true;
+}
+
+const VALUE_SURFACES: ValueSurface[] = [
+  {
+    label: 'React .tsx',
+    file: (c) => `templates/react/${c.name}/${c.name}.tsx`,
+    read: (source) => readPropComments(source, 'tsx'),
+    propName: same,
+  },
+  {
+    label: 'React .jsx',
+    file: (c) => `templates/react/${c.name}/${c.name}.jsx`,
+    read: readJsxPropDescriptions,
+    propName: same,
+    mayOmit: true,
+  },
+  {
+    label: 'Vue .vue',
+    file: (c) => `templates/vue/${c.name}/${c.name}.vue`,
+    read: (source) => readPropComments(source, 'vue'),
+    propName: same,
+  },
+  {
+    label: 'Vue .js.vue',
+    file: (c) => `templates/vue/${c.name}/${c.name}.js.vue`,
+    read: (source) => readPropComments(source, 'vue'),
+    propName: same,
+  },
+  {
+    label: 'Angular',
+    file: (c) =>
+      `templates/angular/${c.name}/${toKebabCase(c.name)}.component.ts`,
+    read: (source) => readPropComments(source, 'ts'),
+    propName: toCamelCase,
+  },
+  {
+    label: 'docs wrapper',
+    file: (c) => `docs/src/components/ui/${c.name}/${c.name}.tsx`,
+    read: (source) => readPropComments(source, 'tsx'),
+    propName: same,
+  },
+];
+
+/** A value-to-replacement map in a form that compares equal regardless of key order. */
+function canon(map: Readonly<Record<string, string>> | null): string {
+  return map === null ? 'null' : JSON.stringify(Object.entries(map).sort());
+}
+
+const valuesWithDeprecations = Object.values(LOCAL_REGISTRY).flatMap((c) =>
+  c.props.filter((p) => p.deprecatedValues).map((p) => `${c.name}.${p.name}`)
+);
+
+describe('every surface states exactly the registry deprecated values', () => {
+  it('the registry deprecates the long sizes on all 23 size props', () => {
+    expect(valuesWithDeprecations).toHaveLength(23);
+  });
+
+  for (const surface of VALUE_SURFACES) {
+    it(`${surface.label}: a prop with deprecated values names them and their replacements, and nothing else does`, () => {
+      const mismatches: string[] = [];
+      let noted = 0;
+      for (const component of Object.values(LOCAL_REGISTRY)) {
+        const file = surface.file(component);
+        const declared = surface.read(
+          readFileSync(path.join(ROOT, file), 'utf8')
+        );
+        for (const prop of component.props) {
+          const expected = prop.deprecatedValues ?? null;
+          const text = declared.get(surface.propName(prop.name));
+          if (text === undefined) {
+            if (expected !== null && !surface.mayOmit) {
+              mismatches.push(
+                `${component.name}.${prop.name}: has deprecated values but is not declared in ${file}`
+              );
+            }
+            continue;
+          }
+          const stated = readDeprecatedValuesNote(text);
+          if (stated !== null) noted++;
+          if (canon(stated) !== canon(expected)) {
+            mismatches.push(
+              `${component.name}.${prop.name}: registry ${JSON.stringify(expected)}, ${file} ${JSON.stringify(stated)}`
+            );
+          }
+        }
+        for (const [name, text] of declared) {
+          const isProp = component.props.some(
+            (p) => surface.propName(p.name) === name
+          );
+          if (!isProp && readDeprecatedValuesNote(text) !== null) {
+            mismatches.push(
+              `${component.name}: ${file} deprecates values of ${name}, which is no registry prop`
+            );
+          }
+        }
+      }
+      expect(mismatches).toEqual([]);
+      if (!surface.mayOmit) expect(noted).toBe(valuesWithDeprecations.length);
+      else expect(noted).toBeGreaterThan(0);
+    });
+  }
+
+  it('story controls offer only current values', () => {
+    const mismatches: string[] = [];
+    for (const component of Object.values(LOCAL_REGISTRY)) {
+      const file = `docs/src/stories/${component.name}.stories.tsx`;
+      const options = readStoryOptions(
+        readFileSync(path.join(ROOT, file), 'utf8')
+      );
+      for (const prop of component.props) {
+        const offered = options.get(prop.name);
+        if (!offered) continue;
+        const stale = offered.filter(
+          (v) =>
+            prop.deprecatedValues && Object.hasOwn(prop.deprecatedValues, v)
+        );
+        if (stale.length > 0) {
+          mismatches.push(
+            `${component.name}.${prop.name}: ${file} offers deprecated ${stale.join(', ')}`
+          );
+        }
+      }
+    }
+    expect(mismatches).toEqual([]);
+  });
+
+  for (const framework of ['react', 'vue', 'angular'] as const) {
+    it(`${framework} skill API surface: lists current values as the type and deprecated ones only in the flag`, () => {
+      const file = `.claude/skills/shared/${framework}-api-surface.md`;
+      const surface = readSkillSurfaceProps(
+        readFileSync(path.join(ROOT, file), 'utf8')
+      );
+      const mismatches: string[] = [];
+      let compared = 0;
+      for (const component of Object.values(LOCAL_REGISTRY)) {
+        const props = surface.get(component.name);
+        if (!props) continue;
+        for (const prop of component.props) {
+          const listed = props.get(prop.name);
+          if (!listed || !prop.values) continue;
+          compared++;
+          const expected = {
+            values: currentValues(prop),
+            deprecatedValues: prop.deprecatedValues ?? null,
+          };
+          if (
+            listed.values &&
+            (listed.values.join('|') !== expected.values.join('|') ||
+              canon(listed.deprecatedValues) !==
+                canon(expected.deprecatedValues))
+          ) {
+            mismatches.push(
+              `${component.name}.${prop.name}: registry ${JSON.stringify(expected)}, ${file} ${JSON.stringify(listed)}`
+            );
+          }
+        }
+      }
+      expect(mismatches).toEqual([]);
+      expect(compared).toBeGreaterThan(100);
     });
   }
 });

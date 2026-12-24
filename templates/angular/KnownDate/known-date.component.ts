@@ -66,7 +66,11 @@ export class KnownDateComponent implements AfterViewInit, OnDestroy {
   @Input() required?: boolean;
   /** Whether the control is read-only */
   @Input() readonly?: boolean;
-  /** Controls the overall dimensions of the control */
+  /**
+   * Controls the overall dimensions of the control
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   /** The visual style of the control */
   @Input() appearance?: 'filled' | 'outlined' | 'filled-outlined';

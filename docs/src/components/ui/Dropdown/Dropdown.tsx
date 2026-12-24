@@ -36,7 +36,11 @@ export interface DropdownProps extends Omit<
   /** Indicates whether the dropdown is open */
   open?: boolean;
 
-  /** Dropdown size */
+  /**
+   * Dropdown size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** Preferred placement of the dropdown panel */

@@ -56,7 +56,7 @@ function setEnumeratedAttribute(el, name, value, keywords) {
  * @property {string} [placeholder] - Placeholder text
  * @property {string} [value] - Input value
  * @property {string} [appearance] - Visual appearance: filled | filled-outlined | outlined
- * @property {string} [size] - Input size: small | medium | large
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Input size. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @property {boolean} [pill] - Rounded edges
  * @property {boolean} [disabled] - Disables the input
  * @property {boolean} [with-clear] - Adds clear button

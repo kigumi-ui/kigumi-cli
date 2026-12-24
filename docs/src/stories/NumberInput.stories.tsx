@@ -32,7 +32,7 @@ const meta = {
     placeholder: { control: 'text', description: 'Placeholder text' },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Input size',
       table: { defaultValue: { summary: 'm' } },
     },
@@ -217,9 +217,9 @@ export const Sizes: Story = {
         maxWidth: '400px',
       }}
     >
-      <NumberInput size="small" label="Small" value={10} />
-      <NumberInput size="medium" label="Medium" value={10} />
-      <NumberInput size="large" label="Large" value={10} />
+      <NumberInput size="s" label="Small" value={10} />
+      <NumberInput size="m" label="Medium" value={10} />
+      <NumberInput size="l" label="Large" value={10} />
     </div>
   ),
 };
@@ -271,8 +271,8 @@ export const ChromaticOnly: Story = {
         hint="Enter a value between 1000 and 20000."
       />
       <NumberInput label="Disabled" value={42} disabled />
-      <NumberInput label="Small" size="small" value={10} />
-      <NumberInput label="Large" size="large" value={10} />
+      <NumberInput label="Small" size="s" value={10} />
+      <NumberInput label="Large" size="l" value={10} />
     </div>
   ),
 };

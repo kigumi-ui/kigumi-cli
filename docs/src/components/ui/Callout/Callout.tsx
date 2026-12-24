@@ -26,7 +26,11 @@ export interface CalloutProps extends Omit<HTMLAttributes<HTMLElement>, 'dir'> {
   /** The callout's visual appearance */
   appearance?: 'accent' | 'filled' | 'outlined' | 'plain' | 'filled-outlined';
 
-  /** The callout's size */
+  /**
+   * The callout's size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** The callout's theme variant */

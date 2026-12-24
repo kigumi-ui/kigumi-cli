@@ -91,7 +91,11 @@ export class DropdownComponent implements AfterViewInit, OnDestroy {
    * @deprecated The panel already renders in the top layer, where no ancestor can clip it, so remove this prop. Removed in the next major.
    */
   @Input() hoist?: boolean;
-  /** Dropdown size */
+  /**
+   * Dropdown size
+   *
+   * Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
+   */
   @Input() size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
   @Output() show = new EventEmitter<WaShowEvent>();

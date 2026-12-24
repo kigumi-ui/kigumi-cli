@@ -27,7 +27,7 @@ function ensureLoaded() {
  *
  * @typedef {Object} ToastItemProps
  * @property {string} [variant] - Colour scheme reflecting the notification intent: brand | success | warning | danger | neutral
- * @property {string} [size] - Overall dimensions of the notification: small | medium | large
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Overall dimensions of the notification. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @property {number} [duration] - Milliseconds before auto-dismiss. Use 0 to keep visible.
  * @property {function} [onShow] - Fires when the reveal transition starts
  * @property {function} [onAfterShow] - Fires once the reveal transition has finished

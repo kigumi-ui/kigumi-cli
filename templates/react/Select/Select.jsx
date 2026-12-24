@@ -13,7 +13,7 @@ function ensureLoaded() {
  * @property {string} [name] - Form field name
  * @property {string} [value] - Selected value(s)
  * @property {string} [appearance] - Visual appearance: filled | outlined | filled-outlined
- * @property {string} [size] - Select size: small | medium | large | xs | s | m | l | xl
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Select size. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @property {string} [placeholder] - Placeholder text
  * @property {boolean} [multiple] - Allows multiple selections
  * @property {number} [max-options-visible] - Max visible tags (multiple)

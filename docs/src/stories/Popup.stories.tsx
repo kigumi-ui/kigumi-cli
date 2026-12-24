@@ -226,7 +226,7 @@ export const Placements: Story = {
                 {p}
               </div>
             </Popup>
-            <Button id={`popup-${p}`} size="small">
+            <Button id={`popup-${p}`} size="s">
               {p}
             </Button>
           </div>

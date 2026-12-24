@@ -20,7 +20,7 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['small', 'medium', 'large', 'xs', 's', 'm', 'l', 'xl'],
+      options: ['xs', 's', 'm', 'l', 'xl'],
       description: 'Size applied to all checkboxes in the group',
     },
     required: {
@@ -88,15 +88,15 @@ export const Required: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <CheckboxGroup label="Small" size="small">
+      <CheckboxGroup label="Small" size="s">
         <Checkbox value="a">Option A</Checkbox>
         <Checkbox value="b">Option B</Checkbox>
       </CheckboxGroup>
-      <CheckboxGroup label="Medium" size="medium">
+      <CheckboxGroup label="Medium" size="m">
         <Checkbox value="a">Option A</Checkbox>
         <Checkbox value="b">Option B</Checkbox>
       </CheckboxGroup>
-      <CheckboxGroup label="Large" size="large">
+      <CheckboxGroup label="Large" size="l">
         <Checkbox value="a">Option A</Checkbox>
         <Checkbox value="b">Option B</Checkbox>
       </CheckboxGroup>

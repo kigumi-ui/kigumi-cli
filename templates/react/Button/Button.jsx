@@ -32,7 +32,7 @@ function ensureLoaded() {
  * @typedef {Object} ButtonProps
  * @property {string} [variant] - Semantic variant: neutral | brand | success | warning | danger
  * @property {string} [appearance] - Visual appearance: accent | filled | outlined | filled-outlined | plain
- * @property {string} [size] - Button size: small | medium | large
+ * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - Button size. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
  * @property {boolean} [pill] - Rounded edges
  * @property {boolean} [disabled] - Disables button
  * @property {boolean} [loading] - Shows loading indicator

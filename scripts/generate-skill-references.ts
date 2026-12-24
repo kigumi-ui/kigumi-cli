@@ -20,6 +20,10 @@ import { join } from 'path';
 import { LOCAL_REGISTRY } from '../src/utils/registry.js';
 import type { ComponentProp } from '../src/utils/registry/types.js';
 import {
+  currentValues,
+  deprecatedValueEntries,
+} from '../src/utils/registry/deprecated-values.js';
+import {
   toKebabCase,
   toPascalCase,
   stripWaPrefix,
@@ -49,6 +53,7 @@ interface CESlot {
 interface CECssPart {
   name: string;
   description?: string;
+  deprecated?: boolean | string;
 }
 
 interface CECssProperty {
@@ -247,7 +252,11 @@ async function loadCustomElementsMetadata(): Promise<
       const slots = (decl.slots || []).filter(
         (s) => s.description !== undefined
       );
-      const cssParts = (decl.cssParts || []).filter((p) => p.name);
+      // A deprecated part is not taught: an agent would style through a
+      // part the next Web Awesome major removes (issue #295).
+      const cssParts = (decl.cssParts || []).filter(
+        (p) => p.name && !p.deprecated
+      );
       const cssProperties = (decl.cssProperties || []).filter((p) => p.name);
 
       // Extract public methods
@@ -277,17 +286,22 @@ async function loadCustomElementsMetadata(): Promise<
 
 /**
  * Format props as a compact inline list: open(bool=false), label(string, required),
- * min(number, deprecated)
+ * min(number, deprecated), size(xs|s|m=m, deprecated values medium->m)
  */
 function formatCompactProps(props: readonly ComponentProp[]): string {
   if (props.length === 0) return 'none';
   return props
     .map((p) => {
-      const type = p.values ? p.values.join('|') : p.type;
+      const type = p.values ? currentValues(p).join('|') : p.type;
       const def = p.default ? `=${p.default}` : '';
       const req = p.required ? ', required' : '';
       const dep = p.deprecated ? ', deprecated' : '';
-      return `${p.name}(${type}${def}${req}${dep})`;
+      const stale = deprecatedValueEntries(p);
+      const depValues =
+        stale.length > 0
+          ? `, deprecated values ${stale.map(([v, r]) => `${v}->${r}`).join('|')}`
+          : '';
+      return `${p.name}(${type}${def}${req}${dep}${depValues})`;
     })
     .join(', ');
 }
@@ -302,7 +316,7 @@ function generateCompactReactSurface(
   let md = `# Kigumi React API Surface\n\n`;
   md += `> Auto-generated from registry + custom-elements.json + templates.\n`;
   md += `> Event handler names derived from templates (wa-hide -> onHide, not onWaHide).\n`;
-  md += `> Prop flags \`required\` and \`deprecated\` mark the prop itself, not a value; e.g. \`min(number, deprecated)\` means \`min\` accepts a number and is deprecated.\n\n`;
+  md += `> Prop flags \`required\` and \`deprecated\` mark the prop itself, not a value; e.g. \`min(number, deprecated)\` means \`min\` accepts a number and is deprecated. \`deprecated values medium->m\` names a value that still works but is on its way out, with the one to use instead; never write it in new code.\n> Parts Web Awesome deprecates are left out.\n\n`;
 
   // Transformation quick-ref
   md += `## Transformation Rules\n\n`;
@@ -396,7 +410,7 @@ function generateCompactVueSurface(
   let md = `# Kigumi Vue API Surface\n\n`;
   md += `> Auto-generated from registry + custom-elements.json + templates.\n`;
   md += `> Vue uses @event-name syntax. Custom events keep the wa- prefix.\n`;
-  md += `> Prop flags \`required\` and \`deprecated\` mark the prop itself, not a value; e.g. \`min(number, deprecated)\` means \`min\` accepts a number and is deprecated.\n\n`;
+  md += `> Prop flags \`required\` and \`deprecated\` mark the prop itself, not a value; e.g. \`min(number, deprecated)\` means \`min\` accepts a number and is deprecated. \`deprecated values medium->m\` names a value that still works but is on its way out, with the one to use instead; never write it in new code.\n> Parts Web Awesome deprecates are left out.\n\n`;
 
   // Transformation quick-ref
   md += `## Transformation Rules\n\n`;
@@ -652,7 +666,7 @@ function generateCompactAngularSurface(
   let md = `# Kigumi Angular API Surface\n\n`;
   md += `> Auto-generated from registry + custom-elements.json + Angular templates.\n`;
   md += `> Angular events use (outputName) syntax. Collision suffixes: blur->blurEvent, focus->focusEvent, show->showEvent, input->inputEvent.\n`;
-  md += `> Prop flags \`required\` and \`deprecated\` mark the prop itself, not a value; e.g. \`min(number, deprecated)\` means \`min\` accepts a number and is deprecated.\n\n`;
+  md += `> Prop flags \`required\` and \`deprecated\` mark the prop itself, not a value; e.g. \`min(number, deprecated)\` means \`min\` accepts a number and is deprecated. \`deprecated values medium->m\` names a value that still works but is on its way out, with the one to use instead; never write it in new code.\n> Parts Web Awesome deprecates are left out.\n\n`;
 
   // Transformation quick-ref
   md += `## Transformation Rules\n\n`;
