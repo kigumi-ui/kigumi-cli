@@ -4772,7 +4772,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/number-input/number-input.js`,
-    tier: 'pro',
+    tier: 'free',
   },
   'otp-input': {
     name: 'OtpInput',
@@ -5725,7 +5725,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/toast/toast.js`,
-    tier: 'pro',
+    tier: 'free',
   },
   'toast-item': {
     name: 'ToastItem',
@@ -5764,7 +5764,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/toast-item/toast-item.js`,
-    tier: 'pro',
+    tier: 'free',
   },
   accordion: {
     name: 'Accordion',

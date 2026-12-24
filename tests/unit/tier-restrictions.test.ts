@@ -125,16 +125,19 @@ describe('tier restrictions', () => {
       expect(isComponentAvailable('dialog', 'free')).toBe(true);
     });
 
+    it('should allow the components Web Awesome ships in its Free package', () => {
+      expect(isComponentAvailable('toast', 'free')).toBe(true);
+      expect(isComponentAvailable('toast-item', 'free')).toBe(true);
+      expect(isComponentAvailable('number-input', 'free')).toBe(true);
+    });
+
     it('should deny pro-tier components on free tier', () => {
       // Every component below is marked `tier: 'pro'` in LOCAL_REGISTRY.
       // Use the actual registry keys, not the hardcoded names from the old
       // TIER_RESTRICTIONS.components.pro list.
       expect(isComponentAvailable('combobox', 'free')).toBe(false);
       expect(isComponentAvailable('file-input', 'free')).toBe(false);
-      expect(isComponentAvailable('number-input', 'free')).toBe(false);
       expect(isComponentAvailable('sparkline', 'free')).toBe(false);
-      expect(isComponentAvailable('toast', 'free')).toBe(false);
-      expect(isComponentAvailable('toast-item', 'free')).toBe(false);
       expect(isComponentAvailable('chart', 'free')).toBe(false);
       expect(isComponentAvailable('bar-chart', 'free')).toBe(false);
       expect(isComponentAvailable('line-chart', 'free')).toBe(false);
@@ -156,6 +159,7 @@ describe('tier restrictions', () => {
       // Pro-tier components
       expect(isComponentAvailable('combobox', 'pro')).toBe(true);
       expect(isComponentAvailable('bar-chart', 'pro')).toBe(true);
+      expect(isComponentAvailable('date-picker', 'pro')).toBe(true);
       expect(isComponentAvailable('toast-item', 'pro')).toBe(true);
     });
 

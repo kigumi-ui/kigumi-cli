@@ -77,19 +77,6 @@ declare module '@awesome.me/webawesome/dist/components/line-chart/line-chart.js'
   export default class WaLineChart extends HTMLElement {}
 }
 
-declare module '@awesome.me/webawesome/dist/components/number-input/number-input.js' {
-  export default class WaNumberInput extends HTMLElement {
-    focus?(options?: FocusOptions): void;
-    blur?(): void;
-    select?(): void;
-    stepUp?(): void;
-    stepDown?(): void;
-    setCustomValidity?(message: string): void;
-    formStateRestoreCallback?(state: string | File | FormData | null, reason: 'autocomplete' | 'restore'): void;
-    resetValidity?(): void;
-  }
-}
-
 declare module '@awesome.me/webawesome/dist/components/pie-chart/pie-chart.js' {
   export default class WaPieChart extends HTMLElement {}
 }
@@ -108,19 +95,6 @@ declare module '@awesome.me/webawesome/dist/components/scatter-chart/scatter-cha
 
 declare module '@awesome.me/webawesome/dist/components/sparkline/sparkline.js' {
   export default class WaSparkline extends HTMLElement {}
-}
-
-declare module '@awesome.me/webawesome/dist/components/toast/toast.js' {
-  export type ToastCreateOptions = unknown;
-  export default class WaToast extends HTMLElement {
-    create?(message: string, options?: ToastCreateOptions): void;
-  }
-}
-
-declare module '@awesome.me/webawesome/dist/components/toast-item/toast-item.js' {
-  export default class WaToastItem extends HTMLElement {
-    hide?(): void;
-  }
 }
 
 declare module '@awesome.me/webawesome/dist/components/video/video.js' {

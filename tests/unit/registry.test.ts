@@ -148,7 +148,7 @@ describe('component registry', () => {
       const knownProComponents = [
         'combobox',
         'file-input',
-        'number-input',
+        'date-picker',
         'sparkline',
       ];
 
@@ -302,7 +302,7 @@ describe('component registry', () => {
         (c) => c.tier === 'pro'
       ).length;
 
-      // Current pro components: combobox, file-input, number-input, sparkline, charts, etc.
+      // Current pro components: combobox, file-input, date-picker, sparkline, charts, etc.
       expect(proCount).toBeGreaterThanOrEqual(5);
     });
 

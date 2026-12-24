@@ -328,7 +328,7 @@ Reference: https://webawesome.com/docs/utilities/ and https://webawesome.com/doc
 | Free | `@awesome.me/webawesome` in package.json | `@awesome.me/webawesome` | 3 themes |
 | Pro | `@awesome.me/webawesome-pro` in package.json | `@awesome.me/webawesome-pro` | 11 themes |
 
-**Pro-only components:** chart, bar-chart, line-chart, bubble-chart, doughnut-chart, pie-chart, polar-area-chart, radar-chart, scatter-chart, combobox, file-input, number-input, sparkline, toast, toast-item, video, video-playlist, date-picker, date-input
+**Pro-only components:** chart, bar-chart, line-chart, bubble-chart, doughnut-chart, pie-chart, polar-area-chart, radar-chart, scatter-chart, combobox, file-input, sparkline, video, video-playlist, date-picker, date-input
 
 ### Tier Detection Logic
 

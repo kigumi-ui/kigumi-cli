@@ -55,7 +55,7 @@ describe('add validator', () => {
     });
 
     it('should throw TierRestrictionError for multiple pro components with free tier', async () => {
-      const components = ['combobox', 'file-input', 'number-input']; // Pro-only components
+      const components = ['combobox', 'file-input', 'date-picker']; // Pro-only components
 
       await expect(
         validateComponents(components, 'free', output)
@@ -92,7 +92,7 @@ describe('add validator', () => {
       const proComponents = [
         'combobox',
         'file-input',
-        'number-input',
+        'date-picker',
         'sparkline',
       ];
 

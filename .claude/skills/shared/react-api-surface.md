@@ -670,7 +670,7 @@ wa-file-input -> <FileInput>
 **Parts:** form-control-label, hint, file-input, dropzone, dropzone-icon, dropzone-text, file-list, file, file-thumbnail, file-image, file-icon, file-details, file-name, file-size, remove-button
 
 ## NumberInput
-Form Controls | pro | Number inputs allow users to enter numeric values with optional step controls
+Form Controls | free | Number inputs allow users to enter numeric values with optional step controls
 wa-number-input -> <NumberInput>
 
 **Props:** label(string), hint(string), value(number), min(number), max(number), step(number=1), disabled(boolean=false), required(boolean=false), placeholder(string), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), appearance(filled|outlined|filled-outlined=outlined), pill(boolean=false), without-steppers(boolean=false), title(string), name(string), readonly(boolean=false), autocomplete(string), autofocus(boolean=false), enterkeyhint(enter|done|go|next|previous|search|send), inputmode(numeric|decimal), custom-error(string)
@@ -771,7 +771,7 @@ wa-scatter-chart -> <ScatterChart>
 **CSS:** --fill-color-1(color-mix(in srgb, var(--wa-color-blue-60) 40%, transparent)), --fill-color-2(color-mix(in srgb, var(--wa-color-pink-60) 40%, transparent)), --fill-color-3(color-mix(in srgb, var(--wa-color-green-60) 40%, transparent)), --fill-color-4(color-mix(in srgb, var(--wa-color-yellow-60) 40%, transparent)), --fill-color-5(color-mix(in srgb, var(--wa-color-purple-60) 40%, transparent)), --fill-color-6(color-mix(in srgb, var(--wa-color-orange-60) 40%, transparent)), --border-color-1(var(--wa-color-blue-60)), --border-color-2(var(--wa-color-pink-60)), --border-color-3(var(--wa-color-green-60)), --border-color-4(var(--wa-color-yellow-60)), --border-color-5(var(--wa-color-purple-60)), --border-color-6(var(--wa-color-orange-60)), --grid-color(var(--wa-color-neutral-border-quiet)), --border-width(var(--wa-border-width-s)), --border-radius(var(--wa-border-radius-s)), --grid-border-width(var(--wa-border-width-s)), --line-border-width(var(--wa-border-width-m)), --point-radius(var(--wa-border-width-m))
 
 ## Toast
-Feedback | pro | Container that manages and stacks lightweight notification banners at a chosen screen edge
+Feedback | free | Container that manages and stacks lightweight notification banners at a chosen screen edge
 wa-toast -> <Toast>
 
 **Props:** placement(top-start|top-center|top-end|bottom-start|bottom-center|bottom-end=top-end)
@@ -782,7 +782,7 @@ wa-toast -> <Toast>
 **Requires:** ToastItem
 
 ## ToastItem
-Feedback | pro | A single notification banner that can be stacked inside a Toast container
+Feedback | free | A single notification banner that can be stacked inside a Toast container
 wa-toast-item -> <ToastItem>
 
 **Props:** variant(brand|success|warning|danger|neutral=neutral), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), duration(number=5000)
