@@ -31,7 +31,7 @@ tests/
 │   ├── diff-command.test.ts         # Diff command (component comparison)
 │   ├── diff-renderer.test.ts        # Diff renderer terminal output
 │   ├── diff-roundtrip.test.ts       # Diff renderer round-trip fidelity
-│   ├── deprecated-props.test.ts     # Registry `deprecated` props (issue #129): TypeScript must report the deprecation (6385) to a consumer of a generated React Template and of both Vue dialects' props types, and every .tsx/.jsx typedef/.vue/.js.vue/Angular Template, docs wrapper and story must state exactly the registry's deprecations, both directions
+│   ├── deprecated-props.test.ts     # Registry `deprecated` props (issue #129): TypeScript must report the deprecation (6385) to a consumer of a generated React Template and of both Vue dialects' props types, and every .tsx/.jsx typedef/.vue/.js.vue/Angular Template, docs wrapper and story must state exactly the registry's deprecations, both directions; the same for `deprecatedValues` on the Templates, `.jsx`, docs wrappers and skill API surfaces, and no story control offers a deprecated value (#153)
 │   ├── display-options.test.ts      # Theme/palette/brand display data
 │   ├── doctor.test.ts               # Doctor command (import fixes)
 │   ├── docs-wrapper-callback-refs.test.ts # Docs UI wrappers must use callback refs on wa-* hosts (WA 3.13 JSX)
@@ -118,13 +118,13 @@ tests/
 │   ├── update-command.test.ts       # Update command (three-way merge)
 │   ├── upgrade-command.test.ts      # Upgrade command (version management)
 │   ├── validate-changes.test.ts     # AI guard-rail checks + anti-pattern matcher
-│   ├── validate-cem-sync.test.ts    # CEM sync validation; checkAttributeDrift table tests: missing, a registry prop the CEM lacks (#145), allowlisted, with-* hints, camelCase CEM names, every stale-entry direction (#100); parseCemAttributes and checkDeprecationDrift table tests: both drift directions, Kigumi-side deprecations, every stale KIGUMI_DEPRECATIONS direction, the absent-attribute message, countDrift on literal findings (#133)
+│   ├── validate-cem-sync.test.ts    # CEM sync validation; checkPropValueDrift: an undeclared value fails unless it is in deprecatedValues; checkAttributeDrift table tests: missing, a registry prop the CEM lacks (#145), allowlisted, with-* hints, camelCase CEM names, every stale-entry direction (#100); parseCemAttributes and checkDeprecationDrift table tests: both drift directions, Kigumi-side deprecations, every stale KIGUMI_DEPRECATIONS direction, the absent-attribute message, countDrift on literal findings (#133)
 │   ├── validate-parity.test.ts      # Template parity validation
 │   ├── validate-parity-detection.test.ts  # Parity detection proven on a synthetic registry
 │   ├── validate-wa-pins.test.ts     # Web Awesome pin consistency across all six locations
 │   ├── post-changeset-version.test.ts  # Release version markers (AGENTS.md + llms.txt)
-│   ├── validate-registry.test.ts    # Registry validator (fields, props, tags)
-│   ├── parse-custom-elements-css.test.ts  # CEM → CSS_METADATA extraction + framework parity
+│   ├── validate-registry.test.ts    # Registry validator (fields, props, deprecatedValues, tags)
+│   ├── parse-custom-elements-css.test.ts  # CEM → CSS_METADATA extraction (deprecated parts flagged) + framework parity
 │   ├── parse-custom-elements-types.test.ts # Shared metadata types: generated modules import+re-export, never re-declare (issue #34)
 │   ├── parse-custom-elements-attributes.test.ts # extractAttributes: boolean-vs-string classification, untyped attributes kept (did-ssr), otp-input/pagination/tag-input coverage (issue #105)
 │   ├── parse-custom-elements-params.test.ts # paramType: a CEM parameter without a type is typed from its default, else `unknown`, never `any`; the committed COMPONENT_METADATA carries no `any` parameter (issue #136); methodParameters marks a parameter optional when flagged or defaulted and nothing required follows (issue #108)
@@ -132,7 +132,7 @@ tests/
 │   ├── validation-errors.test.ts    # Validation error classes
 │   ├── version-check.test.ts        # CLI vs project version check
 │   ├── check-commit-attribution.test.ts # Commit-message matcher: rejects AI attribution trailers, accepts prose mentioning Claude (cluster S)
-│   ├── validate-agents.test.ts      # Pure matchers for templates/AGENTS.md count claims, for history (date stamp, changelog heading) in agent context files, and the tests/ tree (parseTestTree: rows as paths; findTestTreeDrift: both directions, exact paths and glob rows); checkNoHistory() and checkTestFiles() on a temp git repo
+│   ├── validate-agents.test.ts      # Pure matchers for templates/AGENTS.md count claims, for history (date stamp, changelog heading) in agent context files, and the tests/ tree (parseTestTree: rows as paths; findTestTreeDrift: both directions, exact paths and glob rows); checkNoHistory() and checkTestFiles() on a temp git repo; findLlmsTxtDrift() (an entry per component with its tier, the Pro-only list, no deprecated value or part anywhere) and checkLlmsTxt() on the committed llms.txt
 │   ├── validate-gha-permissions.test.ts # Pure matcher for GHA job-level permissions vs actions/checkout (cluster V)
 │   ├── workflow-cancellation.test.ts # ci.yml cancels a run only for a newer commit (`synchronize`): a cancelled run stays red on the PR's head when no later check of that name lands there; an unreadable `cancel-in-progress` fails
 │   ├── validate-gha-issue-writes.test.ts # `gh issue` writes in PR-triggered workflows: trigger forms, read vs write subcommands, which `if:` shapes gate off pull_request with `&&` binding tighter than `||`, the fix hint naming every reachable event, the guard outcome (an empty inspection could not run), and the validator on temp workflow dirs (issue #147)
@@ -205,7 +205,7 @@ tests/
 │   ├── _helpers/                               # Shared test helpers (see Test Helpers below); not test files
 │   │   ├── consumer-lint.ts                    # CONSUMER_BASELINE (`@eslint/js` + typescript-eslint `recommended`, unmodified), the one `consumerESLint` instance, SETUP_DEPENDENT_RULES (`no-undef`) and lintAsConsumer(): lint generated source as a consumer would (issue #136)
 │   │   ├── angular-omitted-inputs.ts           # ANGULAR_OMITTED_INPUTS / ANGULAR_INHERITED_OMISSIONS: the CEM attributes each Angular Template has no @Input() for, pinned as committed data independent of validate:cem-sync's allowlists
-│   │   ├── deprecation-readers.ts              # How each surface states a deprecation: readPropDeprecations() via TypeScript's own JSDoc parser (interface member, class property, defineProps key; SFCs via Vue's parser), plus the `.jsx` typedef and story argType text readers
+│   │   ├── deprecation-readers.ts              # How each surface states a deprecation: readPropDeprecations() via TypeScript's own JSDoc parser (interface member, class property, defineProps key; SFCs via Vue's parser), plus the `.jsx` typedef and story argType text readers, readPropComments()/readJsxPropDescriptions() for value notes, readStoryOptions() and readSkillSurfaceProps()
 │   │   ├── deprecated-props-fixture.ts         # DEPRECATED_PROPS / DEPRECATION_MESSAGES: the plain and kebab-case deprecated props every deprecation test generates from
 │   │   ├── registry-coverage.ts                # describeRegistryCoverage(): the fail-closed metadata and eventless/methodless pin checks, registered by all three registry loops
 │   │   ├── enumerated-boolean-attributes.ts    # ENUMERATED_BOOLEAN_ATTRIBUTES: boolean CEM attributes Web Awesome reads by keyword, not presence (`spellcheck` true/false, `autocorrect` on/off); the harness expects these keywords for true and false

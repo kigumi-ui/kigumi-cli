@@ -14,7 +14,7 @@ function ensureLoaded() {
  * @example
  * ```jsx
  * <Button variant="brand">Click me</Button>
- * <Button appearance="outlined" size="large">Large Button</Button>
+ * <Button appearance="outlined" size="l">Large Button</Button>
  * <Button loading>Loading...</Button>
  * <Button type="submit" form="myForm">Submit</Button>
  *
