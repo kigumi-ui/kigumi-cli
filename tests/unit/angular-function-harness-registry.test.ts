@@ -46,6 +46,7 @@ import {
 import { METHODLESS_COMPONENTS } from './_helpers/methodless-components.js';
 import { EVENTLESS_COMPONENTS } from './_helpers/eventless-components.js';
 import { describeRegistryCoverage } from './_helpers/registry-coverage.js';
+import { javascriptOnlyPropNames } from './_helpers/javascript-only-props.js';
 
 const METHODLESS = new Set(METHODLESS_COMPONENTS);
 const EVENTLESS = new Set(EVENTLESS_COMPONENTS);
@@ -147,9 +148,11 @@ describe('every Angular Template against CEM metadata', () => {
       ).toBeDefined();
       if (!Template) return;
 
+      const properties = javascriptOnlyPropNames(definition);
       const { violations, proved, omitted } = await proveAngularTemplate({
         Template,
         metadata,
+        properties,
         omittedInputs: ANGULAR_OMITTED_INPUTS[slug] ?? [],
         inheritedOmissions: ANGULAR_INHERITED_OMISSIONS,
         formControl: ANGULAR_FORM_CONTROLS[slug],
@@ -176,6 +179,7 @@ describe('every Angular Template against CEM metadata', () => {
       if (!METHODLESS.has(slug)) {
         expect(proved.methods).toBeGreaterThan(0);
       }
+      expect(proved.properties).toBe(properties.length);
       expect(proved.formControl).toBe(
         slug in ANGULAR_FORM_CONTROLS ? FORM_CONTROL_FACETS.length : 0
       );

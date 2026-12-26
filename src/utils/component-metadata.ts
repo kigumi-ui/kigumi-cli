@@ -99,6 +99,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     ],
     slots: [],
     methods: [],
+    fields: [],
   },
   'accordion-item': {
     tagName: 'wa-accordion-item',
@@ -170,6 +171,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         ],
       },
     ],
+    fields: [],
   },
   spinner: {
     tagName: 'wa-spinner',
@@ -190,6 +192,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [],
     slots: [],
     methods: [],
+    fields: [],
   },
   step: {
     tagName: 'wa-step',
@@ -260,6 +263,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   checkbox: {
     tagName: 'wa-checkbox',
@@ -414,6 +418,25 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'checked',
+        description: 'Draws the checkbox in a checked state.',
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+    ],
   },
   'tree-item': {
     tagName: 'wa-tree-item',
@@ -529,6 +552,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         ],
       },
     ],
+    fields: [],
   },
   'carousel-item': {
     tagName: 'wa-carousel-item',
@@ -554,6 +578,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   button: {
     tagName: 'wa-button',
@@ -752,6 +777,21 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+    ],
   },
   accordion: {
     tagName: 'wa-accordion',
@@ -832,6 +872,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description: 'Collapses all accordion items.',
       },
     ],
+    fields: [],
   },
   'animated-image': {
     tagName: 'wa-animated-image',
@@ -890,6 +931,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   animation: {
     tagName: 'wa-animation',
@@ -993,6 +1035,19 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Sets the playback time to the end of the animation corresponding to the current playback direction.',
       },
     ],
+    fields: [
+      {
+        name: 'keyframes',
+        description:
+          'The keyframes to use for the animation. If this is set, `name` will be ignored.',
+        type: 'Keyframe[] | undefined',
+      },
+      {
+        name: 'currentTime',
+        description: 'Gets and sets the current animation time.',
+        type: 'CSSNumberish',
+      },
+    ],
   },
   avatar: {
     tagName: 'wa-avatar',
@@ -1048,6 +1103,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   badge: {
     tagName: 'wa-badge',
@@ -1098,6 +1154,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   chart: {
     tagName: 'wa-chart',
@@ -1182,6 +1239,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'config',
+        type: "ChartJS['config']",
+      },
+    ],
   },
   'bar-chart': {
     tagName: 'wa-bar-chart',
@@ -1270,6 +1333,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'config',
+        type: "ChartJS['config']",
+      },
+    ],
   },
   'breadcrumb-item': {
     tagName: 'wa-breadcrumb-item',
@@ -1321,6 +1390,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   breadcrumb: {
     tagName: 'wa-breadcrumb',
@@ -1355,6 +1425,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   'bubble-chart': {
     tagName: 'wa-bubble-chart',
@@ -1439,6 +1510,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'config',
+        type: "ChartJS['config']",
+      },
+    ],
   },
   'button-group': {
     tagName: 'wa-button-group',
@@ -1473,6 +1550,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   callout: {
     tagName: 'wa-callout',
@@ -1515,6 +1593,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   card: {
     tagName: 'wa-card',
@@ -1596,6 +1675,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   carousel: {
     tagName: 'wa-carousel',
@@ -1742,6 +1822,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         ],
       },
     ],
+    fields: [],
   },
   'checkbox-group': {
     tagName: 'wa-checkbox-group',
@@ -1806,6 +1887,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   input: {
     tagName: 'wa-input',
@@ -2145,6 +2227,26 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'value',
+        description:
+          'The current value of the input, submitted as a name/value pair with form data.',
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+    ],
   },
   popup: {
     tagName: 'wa-popup',
@@ -2275,6 +2377,14 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'reposition',
         description: 'Forces the popup to recalculate and reposition itself.',
+      },
+    ],
+    fields: [
+      {
+        name: 'popup',
+        description:
+          'A reference to the internal popup container. Useful for animating and styling the popup with JavaScript.',
+        type: 'HTMLElement',
       },
     ],
   },
@@ -2533,6 +2643,26 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+      {
+        name: 'value',
+        description:
+          "The current value of the color picker. The value's format will vary based the `format` attribute. To get the value\nin a specific format, use the `getFormattedValue()` method. The value is submitted as a name/value pair with form\ndata.",
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+    ],
   },
   tag: {
     tagName: 'wa-tag',
@@ -2586,6 +2716,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   select: {
     tagName: 'wa-select',
@@ -2837,6 +2968,26 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'validationTarget',
+        description: 'Where to anchor native constraint validation',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+      {
+        name: 'getTag',
+        description:
+          "A function that customizes the tags to be rendered when multiple=true. The first argument is the option, the second\nis the current tag's index.  The function should return either a Lit TemplateResult or a string containing trusted\nHTML of the symbol to render at the specified value.",
+        type: '(option: WaOption, index: number) => TemplateResult | string | HTMLElement',
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+    ],
   },
   option: {
     tagName: 'wa-option',
@@ -2887,6 +3038,15 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'defaultLabel',
+        description:
+          'The default label, generated from the element contents. Will be equal to `label` in most cases.',
+        type: 'string',
+        readonly: true,
+      },
+    ],
   },
   combobox: {
     tagName: 'wa-combobox',
@@ -3175,6 +3335,37 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         name: 'resetValidity',
       },
     ],
+    fields: [
+      {
+        name: 'validationTarget',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+      {
+        name: 'currentOption',
+        type: 'WaOption | undefined',
+      },
+      {
+        name: 'inputValue',
+        type: 'string',
+      },
+      {
+        name: 'filter',
+        type: '((option: WaOption, query: string) => boolean) | null',
+      },
+      {
+        name: 'dataSource',
+        type: '| ((request: ComboboxRequest) => Promise<ComboboxOptions> | ComboboxOptions)\n    | null',
+      },
+      {
+        name: 'getTag',
+        type: '(option: WaOption, index: number) => TemplateResult | string | HTMLElement',
+      },
+      {
+        name: 'form',
+        type: 'HTMLFormElement | null',
+      },
+    ],
   },
   comparison: {
     tagName: 'wa-comparison',
@@ -3219,6 +3410,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   tooltip: {
     tagName: 'wa-tooltip',
@@ -3325,6 +3517,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description: 'Hides the tooltip',
       },
     ],
+    fields: [],
   },
   'copy-button': {
     tagName: 'wa-copy-button',
@@ -3417,6 +3610,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   'date-picker': {
     tagName: 'wa-date-picker',
@@ -3589,6 +3783,26 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'clear',
+      },
+    ],
+    fields: [
+      {
+        name: 'isDateDisabled',
+        type: '(date: Date) => boolean | undefined',
+      },
+      {
+        name: 'dayContent',
+        type: 'WaDatePickerDayContent | undefined',
+      },
+      {
+        name: 'valueAsDate',
+        type: 'Date | null',
+        readonly: true,
+      },
+      {
+        name: 'valueAsRange',
+        type: 'WaDatePickerRange',
+        readonly: true,
       },
     ],
   },
@@ -3879,6 +4093,43 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         name: 'resetValidity',
       },
     ],
+    fields: [
+      {
+        name: 'assumeInteractionOn',
+        type: 'string[]',
+      },
+      {
+        name: 'validationTarget',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+      {
+        name: 'value',
+        type: 'string',
+      },
+      {
+        name: 'isDateDisabled',
+        type: '(date: Date) => boolean | undefined',
+      },
+      {
+        name: 'dayContent',
+        type: 'WaDateInputDayContent | undefined',
+      },
+      {
+        name: 'valueAsDate',
+        type: 'Date | null',
+        readonly: true,
+      },
+      {
+        name: 'valueAsRange',
+        type: '{ from: Date | null; to: Date | null }',
+        readonly: true,
+      },
+      {
+        name: 'form',
+        type: 'HTMLFormElement | null',
+      },
+    ],
   },
   'data-grid': {
     tagName: 'wa-data-grid',
@@ -3999,109 +4250,84 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [
       {
         name: 'wa-sort-change',
-        description: 'Emitted when the sort order changes.',
         reactName: 'onSortChange',
         eventType: 'WaSortChangeEvent',
         eventTypeModule: 'sort-change',
       },
       {
         name: 'wa-row-select',
-        description: 'Emitted when the row selection changes.',
         reactName: 'onRowSelect',
         eventType: 'WaRowSelectEvent',
         eventTypeModule: 'row-select',
       },
       {
         name: 'wa-page-change',
-        description: 'Emitted when the current page or page size changes.',
         reactName: 'onPageChange',
         eventType: 'WaPageChangeEvent',
         eventTypeModule: 'page-change',
       },
       {
         name: 'wa-filter-change',
-        description:
-          'Emitted when the global search or a column filter changes.',
         reactName: 'onFilterChange',
         eventType: 'WaFilterChangeEvent',
         eventTypeModule: 'filter-change',
       },
       {
         name: 'wa-row-expand',
-        description:
-          "Emitted when a row expands (a detail panel or a tree row's children).",
         reactName: 'onRowExpand',
         eventType: 'WaRowExpandEvent',
         eventTypeModule: 'row-expand',
       },
       {
         name: 'wa-row-collapse',
-        description:
-          "Emitted when a row collapses (a detail panel or a tree row's children).",
         reactName: 'onRowCollapse',
         eventType: 'WaRowCollapseEvent',
         eventTypeModule: 'row-collapse',
       },
       {
         name: 'wa-data-request',
-        description:
-          'Emitted in server mode when the grid needs data for the current sort, filters, and page.',
         reactName: 'onDataRequest',
         eventType: 'WaDataRequestEvent',
         eventTypeModule: 'data-request',
       },
       {
         name: 'wa-data-error',
-        description:
-          'Emitted in server mode when a `dataSource` request rejects.',
         reactName: 'onDataError',
         eventType: 'WaDataErrorEvent',
         eventTypeModule: 'data-error',
       },
       {
         name: 'wa-column-move',
-        description:
-          'Emitted when a column is reordered (live during drag; check `detail.finished`).',
         reactName: 'onColumnMove',
         eventType: 'WaColumnMoveEvent',
         eventTypeModule: 'column-move',
       },
       {
         name: 'wa-column-resize',
-        description:
-          'Emitted when a column is resized (live during drag; check `detail.finished`).',
         reactName: 'onColumnResize',
         eventType: 'WaColumnResizeEvent',
         eventTypeModule: 'column-resize',
       },
       {
         name: 'wa-column-visibility-change',
-        description:
-          "Emitted when the user shows or hides a column through the built-in menus. Programmatic `toggleColumn()` calls don't emit.",
         reactName: 'onColumnVisibilityChange',
         eventType: 'WaColumnVisibilityChangeEvent',
         eventTypeModule: 'column-visibility-change',
       },
       {
         name: 'wa-column-pin',
-        description:
-          "Emitted when the user pins or unpins a column through the built-in controls. Programmatic `pinColumn()` calls don't emit.",
         reactName: 'onColumnPin',
         eventType: 'WaColumnPinEvent',
         eventTypeModule: 'column-pin',
       },
       {
         name: 'wa-cell-click',
-        description:
-          'Emitted when a data cell is clicked, or [[Enter]] is pressed on the active data cell.',
         reactName: 'onCellClick',
         eventType: 'WaCellClickEvent',
         eventTypeModule: 'cell-click',
       },
       {
         name: 'wa-cell-contextmenu',
-        description:
-          'Emitted when a data cell is right-clicked (or Shift+F10 / the menu key is pressed on the active cell). Cancel it to suppress the native context menu.',
         reactName: 'onCellContextmenu',
         eventType: 'WaCellContextmenuEvent',
         eventTypeModule: 'cell-context-menu',
@@ -4110,23 +4336,17 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     slots: [
       {
         name: 'empty',
-        description: 'Content shown when there are no rows to display.',
       },
       {
         name: 'no-results',
-        description:
-          'Content shown when an active search or filter matches no rows (falls back to a localized message).',
       },
       {
         name: 'loading',
-        description: 'Content shown in the loading overlay (server mode).',
       },
     ],
     methods: [
       {
         name: 'pinColumn',
-        description:
-          "Pins a column to the `'left'` or `'right'` edge, or unpins it with `false`.",
         parameters: [
           {
             name: 'columnId',
@@ -4140,8 +4360,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'getColumnPin',
-        description:
-          "Returns which edge a column is pinned to, or `false` if it isn't pinned.",
         parameters: [
           {
             name: 'columnId',
@@ -4151,8 +4369,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'focus',
-        description:
-          'Focuses the grid by focusing the active (roving-tabindex) cell.',
         parameters: [
           {
             name: 'options',
@@ -4163,22 +4379,15 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'handlePageChange',
-        description:
-          'Reacts to `page` changes from ANY source — pager clicks and programmatic sets alike — so `grid.page = 3` clamps,\nkeeps the roving tab stop in range, and refetches in server mode. UI paths that already requested data are\ndeduped by the fetch scheduler.',
       },
       {
         name: 'handleSearchTermChange',
-        description:
-          'Reacts to `searchTerm` changes from any source: returns to the first page, keeps the tab stop in range, and\nrefetches (debounced) in server mode. The UI input handler only sets the property and emits — the behavior\nlives here so programmatic sets act exactly like typing.',
       },
       {
         name: 'handleColumnsChange',
-        description:
-          'When the columns change, prune any persisted order/sizing/visibility for column ids that no longer exist, and\nappend newly-added column ids to the end of the order so they remain visible.',
       },
       {
         name: 'expandRow',
-        description: 'Expands the row with the given key (its `rowKey` value).',
         parameters: [
           {
             name: 'key',
@@ -4188,8 +4397,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'collapseRow',
-        description:
-          'Collapses the row with the given key (its `rowKey` value).',
         parameters: [
           {
             name: 'key',
@@ -4199,27 +4406,18 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'expandAllRows',
-        description:
-          'Expands every row (all detail panels, or every branch of a tree).',
       },
       {
         name: 'collapseAllRows',
-        description: 'Collapses every row.',
       },
       {
         name: 'getVisibleRows',
-        description:
-          'The data rows currently displayed, in display order — after sorting, filtering, expansion, and pagination.\nGroup header rows are excluded.',
       },
       {
         name: 'getProcessedRows',
-        description:
-          'Every data row in the current result set, in display order — after sorting, filtering, and search, across all\npages and tree depths (parents before their children). Group header rows are excluded. In server mode this is\nthe currently loaded page.',
       },
       {
         name: 'getColumnFacets',
-        description:
-          "Faceted data for a column — distinct cell values (with counts) and the numeric min/max, computed before this\ncolumn's own filter applies. Use it to build filter UIs. Client mode only; returns empty facets in server mode.",
         parameters: [
           {
             name: 'columnId',
@@ -4229,13 +4427,9 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'reload',
-        description:
-          "Re-runs the current server request (server mode only), even if its parameters haven't changed.",
       },
       {
         name: 'toggleColumn',
-        description:
-          "Shows or hides a column by its id (the column's `id`, or `field` when no id is set).",
         parameters: [
           {
             name: 'columnId',
@@ -4250,8 +4444,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'autoSizeColumn',
-        description:
-          'Resizes one column to fit its widest rendered cell content (the double-click-handle behavior).',
         parameters: [
           {
             name: 'columnId',
@@ -4261,17 +4453,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'autoSizeColumns',
-        description: 'Resizes every resizable column to fit its content.',
       },
       {
         name: 'sizeColumnsToFit',
-        description:
-          "Distributes column widths to fill the available horizontal space, honoring each column's min/max.",
       },
       {
         name: 'scrollToIndex',
-        description:
-          'Scrolls the row at the given display index into view (pairs with virtualization).',
         parameters: [
           {
             name: 'index',
@@ -4286,8 +4473,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'getDataAsCsv',
-        description:
-          "Returns the current rows as a CSV string, honoring the active sort, filters, search, and column visibility/order.\nEach column's `formatter` runs for string output only (`TemplateResult`/`Node` cells fall back to the raw value).\nEvery page and tree depth is included; server mode exports only the loaded page. Set `escapeFormulas: true` when\nthe file may open in a spreadsheet and the data isn't trusted — cells starting with `=`, `+`, `-`, or `@` are\nprefixed with an apostrophe so they can't execute as formulas (plain numbers are left alone).",
         parameters: [
           {
             name: 'options',
@@ -4298,8 +4483,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'exportDataAsCsv',
-        description:
-          "Exports the current rows as a CSV file (browser download). Respects the active sort, filters, search, and column\nvisibility/order, and runs each column's `formatter`. In server mode, only the currently loaded page is exported.",
         parameters: [
           {
             name: 'options',
@@ -4310,8 +4493,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'copySelectedRows',
-        description:
-          "Copies the selected rows (or every processed row when nothing is selected) to the clipboard, honoring the active\nsort, filters, and column visibility/order. The default tab-separated format pastes into spreadsheet cells;\n`format: 'csv'` copies comma-separated text instead. Also wired to [[Ctrl]]+[[C]] when the grid has focus.\nReturns the number of rows copied.",
         parameters: [
           {
             name: 'options',
@@ -4322,13 +4503,9 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'getState',
-        description:
-          'Returns a serializable snapshot of column order, widths, visibility, sort, filters, search, selection, paging.',
       },
       {
         name: 'setState',
-        description:
-          'Restores a previously captured state. Unknown column ids are ignored; omitted keys are left unchanged.',
         parameters: [
           {
             name: 'state',
@@ -4338,13 +4515,81 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'resetState',
-        description:
-          "Resets all user-adjusted view state (order, widths, visibility, pinning, sort, filters, search, expansion) to the\ncolumn defaults. Selection and paging are left alone — clearing a user's selection is destructive.",
       },
       {
         name: 'resetColumns',
-        description:
-          'Resets column order, widths, visibility, and pinning to the column definitions\' defaults, leaving sort,\nfilters, search, selection, and paging untouched (the columns menu\'s "Reset columns" action).',
+      },
+    ],
+    fields: [
+      {
+        name: 'data',
+        type: 'Row[]',
+      },
+      {
+        name: 'columns',
+        type: 'DataGridColumn[]',
+      },
+      {
+        name: 'selectableRows',
+        type: '((row: Row) => boolean) | null',
+      },
+      {
+        name: 'pageSizeOptions',
+        type: 'number[]',
+      },
+      {
+        name: 'searchTerm',
+        type: 'string',
+      },
+      {
+        name: 'rowDetail',
+        type: '((row: Row) => string | TemplateResult | Node) | null',
+      },
+      {
+        name: 'rowClass',
+        type: '((row: Row) => string | null | undefined) | null',
+      },
+      {
+        name: 'dataSource',
+        type: '((request: DataGridRequest) => Promise<DataGridResponse>) | null',
+      },
+      {
+        name: 'searchFn',
+        type: '((value: unknown, searchTerm: string, row: Row) => boolean) | null',
+      },
+      {
+        name: 'sort',
+        type: 'SortingState',
+      },
+      {
+        name: 'columnOrder',
+        type: 'string[]',
+      },
+      {
+        name: 'selectedKeys',
+        type: '(string | number)[]',
+      },
+      {
+        name: 'selectedRows',
+        type: 'Row[]',
+      },
+      {
+        name: 'expandedKeys',
+        type: '(string | number)[]',
+      },
+      {
+        name: 'pageCount',
+        type: 'number',
+        readonly: true,
+      },
+      {
+        name: 'filteredCount',
+        type: 'number',
+        readonly: true,
+      },
+      {
+        name: 'filters',
+        type: '{ id: string; value: unknown }[]',
       },
     ],
   },
@@ -4451,6 +4696,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description: 'Hides the details',
       },
     ],
+    fields: [],
   },
   dialog: {
     tagName: 'wa-dialog',
@@ -4547,6 +4793,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   divider: {
     tagName: 'wa-divider',
@@ -4584,6 +4831,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   'doughnut-chart': {
     tagName: 'wa-doughnut-chart',
@@ -4668,6 +4916,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'config',
+        type: "ChartJS['config']",
+      },
+    ],
   },
   drawer: {
     tagName: 'wa-drawer',
@@ -4768,6 +5022,13 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'modal',
+        description:
+          "Exposes the internal modal utility that controls focus trapping. To temporarily disable focus trapping and allow third-party modals spawned from an active Shoelace modal, call `modal.activateExternal()` when the third-party modal opens. Upon closing, call `modal.deactivateExternal()` to restore Shoelace's focus trapping.",
+      },
+    ],
   },
   'dropdown-item': {
     tagName: 'wa-dropdown-item',
@@ -4869,6 +5130,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description: 'Closes the submenu.',
       },
     ],
+    fields: [],
   },
   dropdown: {
     tagName: 'wa-dropdown',
@@ -4956,6 +5218,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   'format-bytes': {
     tagName: 'wa-format-bytes',
@@ -4988,6 +5251,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [],
     slots: [],
     methods: [],
+    fields: [],
   },
   'file-input': {
     tagName: 'wa-file-input',
@@ -5132,6 +5396,30 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         name: 'resetValidity',
       },
     ],
+    fields: [
+      {
+        name: 'files',
+        type: 'File[]',
+      },
+      {
+        name: 'dragging',
+        type: 'boolean',
+      },
+      {
+        name: 'fileCount',
+        type: 'number',
+        readonly: true,
+      },
+      {
+        name: 'form',
+        type: 'HTMLFormElement | null',
+      },
+      {
+        name: 'validationTarget',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+    ],
   },
   'format-date': {
     tagName: 'wa-format-date',
@@ -5200,6 +5488,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [],
     slots: [],
     methods: [],
+    fields: [],
   },
   'format-number': {
     tagName: 'wa-format-number',
@@ -5260,6 +5549,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [],
     slots: [],
     methods: [],
+    fields: [],
   },
   include: {
     tagName: 'wa-include',
@@ -5308,6 +5598,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     ],
     slots: [],
     methods: [],
+    fields: [],
   },
   'intersection-observer': {
     tagName: 'wa-intersection-observer',
@@ -5367,6 +5658,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   'known-date': {
     tagName: 'wa-known-date',
@@ -5544,6 +5836,46 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'valueInput',
+        description:
+          'Hidden mirror used for native constraint validation (min/max/required + valid-date roundtrip).',
+        type: 'HTMLInputElement',
+      },
+      {
+        name: 'parts',
+        description:
+          'The three field strings. Stored verbatim so user-typed digits round-trip faithfully.',
+        type: 'DateParts',
+      },
+      {
+        name: 'value',
+        description:
+          'The committed value as an ISO `YYYY-MM-DD` string. The setter also accepts a `Date` or `null`. Reading\nreturns an empty string when the value is blank or any field is only partially filled.',
+        type: 'string',
+      },
+      {
+        name: 'valueAsDate',
+        description:
+          'The committed value as a `Date`, or `null` when the value is empty/invalid.',
+        type: 'Date | null',
+        readonly: true,
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Anchor native validation popups on a real visible input. The hidden mirror handles form data, but\nanchoring a popup on `display: none` content would render it at offset (0, 0).',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+    ],
   },
   'line-chart': {
     tagName: 'wa-line-chart',
@@ -5628,6 +5960,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'config',
+        type: "ChartJS['config']",
+      },
+    ],
   },
   markdown: {
     tagName: 'wa-markdown',
@@ -5656,6 +5994,15 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         name: 'renderMarkdown',
         description:
           'Reads the script content, normalizes whitespace, parses markdown, and injects the result.',
+      },
+    ],
+    fields: [
+      {
+        name: 'marked',
+        description:
+          'A reference to the shared Marked instance for convenience. Equivalent to `WaMarkdown.getMarked()`.',
+        type: 'Marked',
+        readonly: true,
       },
     ],
   },
@@ -5715,6 +6062,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   'number-input': {
     tagName: 'wa-number-input',
@@ -5956,6 +6304,26 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'value',
+        description:
+          'The current value of the input, submitted as a name/value pair with form data.',
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+    ],
   },
   'otp-input': {
     tagName: 'wa-otp-input',
@@ -6167,6 +6535,40 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'input',
+        description:
+          'The real `<input>` used for form association and validation (visually hidden).',
+        type: '(HTMLElement & { value: unknown }) | HTMLInputElement | HTMLTextAreaElement | undefined',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+      {
+        name: 'value',
+        description:
+          'The current value of the OTP field, submitted as a name/value pair with form data.',
+        type: 'string',
+      },
+      {
+        name: 'effectiveLength',
+        description:
+          'Number of segments derived from `format` (count of `#`) or `length`.',
+        type: 'number',
+        readonly: true,
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+    ],
   },
   page: {
     tagName: 'wa-page',
@@ -6308,6 +6710,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description: 'Toggles the mobile navigation drawer',
       },
     ],
+    fields: [],
   },
   pagination: {
     tagName: 'wa-pagination',
@@ -6417,6 +6820,14 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'totalPages',
+        description:
+          'The total number of pages, derived from `total` and `pageSize`.',
+        readonly: true,
+      },
+    ],
   },
   'pie-chart': {
     tagName: 'wa-pie-chart',
@@ -6501,6 +6912,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'config',
+        type: "ChartJS['config']",
+      },
+    ],
   },
   'polar-area-chart': {
     tagName: 'wa-polar-area-chart',
@@ -6585,6 +7002,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'config',
+        type: "ChartJS['config']",
+      },
+    ],
   },
   popover: {
     tagName: 'wa-popover',
@@ -6677,6 +7100,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description: 'Hides the popover.',
       },
     ],
+    fields: [],
   },
   'progress-bar': {
     tagName: 'wa-progress-bar',
@@ -6714,6 +7138,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   'progress-ring': {
     tagName: 'wa-progress-ring',
@@ -6747,6 +7172,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   'qr-code': {
     tagName: 'wa-qr-code',
@@ -6811,6 +7237,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [],
     slots: [],
     methods: [],
+    fields: [],
   },
   'radar-chart': {
     tagName: 'wa-radar-chart',
@@ -6895,6 +7322,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'config',
+        type: "ChartJS['config']",
+      },
+    ],
   },
   radio: {
     tagName: 'wa-radio',
@@ -6987,6 +7420,21 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         name: 'resetValidity',
         description:
           'Reset validity is a way of removing manual custom errors and native validation.',
+      },
+    ],
+    fields: [
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
       },
     ],
   },
@@ -7132,6 +7580,26 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'value',
+        description:
+          'The current value of the radio group, submitted as a name/value pair with form data.',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'We use the first available radio as the validationTarget similar to native HTML that shows the validation popup on\nthe first radio element.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+    ],
   },
   'random-content': {
     tagName: 'wa-random-content',
@@ -7193,6 +7661,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Selects a new set of children using the current mode. Returns the elements now shown.',
       },
     ],
+    fields: [],
   },
   rating: {
     tagName: 'wa-rating',
@@ -7320,6 +7789,21 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+    ],
   },
   'relative-time': {
     tagName: 'wa-relative-time',
@@ -7356,6 +7840,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [],
     slots: [],
     methods: [],
+    fields: [],
   },
   'resize-observer': {
     tagName: 'wa-resize-observer',
@@ -7393,6 +7878,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   'scatter-chart': {
     tagName: 'wa-scatter-chart',
@@ -7477,6 +7963,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'config',
+        type: "ChartJS['config']",
+      },
+    ],
   },
   scroller: {
     tagName: 'wa-scroller',
@@ -7514,6 +8006,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   skeleton: {
     tagName: 'wa-skeleton',
@@ -7538,6 +8031,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [],
     slots: [],
     methods: [],
+    fields: [],
   },
   slider: {
     tagName: 'wa-slider',
@@ -7750,6 +8244,39 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'validationTarget',
+        description:
+          'Override validation target to point to the focusable element',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+      {
+        name: 'value',
+        description:
+          'The current value of the slider, submitted as a name/value pair with form data.',
+        type: 'number',
+      },
+      {
+        name: 'isRange',
+        description: 'Get if this is a range slider',
+        type: 'boolean',
+        readonly: true,
+      },
+      {
+        name: 'valueFormatter',
+        description:
+          'A custom formatting function to apply to the value. This will be shown in the tooltip and announced by screen\nreaders. Must be set with JavaScript. Property only.',
+        type: '(value: number) => string',
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+    ],
   },
   sparkline: {
     tagName: 'wa-sparkline',
@@ -7790,6 +8317,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     events: [],
     slots: [],
     methods: [],
+    fields: [],
   },
   'split-panel': {
     tagName: 'wa-split-panel',
@@ -7860,6 +8388,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   stepper: {
     tagName: 'wa-stepper',
@@ -7941,6 +8470,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description: 'Goes back to the step before the active one, if any.',
       },
     ],
+    fields: [],
   },
   switch: {
     tagName: 'wa-switch',
@@ -8095,6 +8625,25 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'checked',
+        description: 'Draws the checkbox in a checked state.',
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+    ],
   },
   'tab-panel': {
     tagName: 'wa-tab-panel',
@@ -8132,6 +8681,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   tab: {
     tagName: 'wa-tab',
@@ -8169,6 +8719,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   'tab-group': {
     tagName: 'wa-tab-group',
@@ -8231,6 +8782,14 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [
+      {
+        name: 'defaultSlot',
+        description:
+          'Default slot for `<wa-tab-panel>` children (inside the `body` part container).',
+        type: 'HTMLSlotElement',
+      },
+    ],
   },
   'tag-input': {
     tagName: 'wa-tag-input',
@@ -8471,6 +9030,33 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         name: 'resetValidity',
         description:
           'Reset validity is a way of removing manual custom errors and native validation.',
+      },
+    ],
+    fields: [
+      {
+        name: 'value',
+        description:
+          'The tags as an array of strings, submitted as one entry per tag under `name`. Set the `value` attribute to a\ndelimiter-separated string for an initial value.',
+        type: 'string[]',
+      },
+      {
+        name: 'inputValue',
+        description:
+          "The text currently typed in the text box that hasn't become a tag yet.",
+        type: 'string',
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
       },
     ],
   },
@@ -8749,6 +9335,26 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'value',
+        description:
+          'The current value of the input, submitted as a name/value pair with form data.',
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+    ],
   },
   'time-input': {
     tagName: 'wa-time-input',
@@ -9014,6 +9620,46 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
+    fields: [
+      {
+        name: 'assumeInteractionOn',
+        description:
+          'Every segment edit dispatches `input`, so a single observed `input` event marks the field as interacted with.',
+        type: 'string[]',
+      },
+      {
+        name: 'validationTarget',
+        description:
+          'Override this to change where constraint validation popups are anchored.',
+        type: 'undefined | HTMLElement',
+        readonly: true,
+      },
+      {
+        name: 'value',
+        description:
+          'The time picker\'s value as a wire-format string matching HTML `<input type="time">`: `HH:mm`, `HH:mm:ss`, or\n`HH:mm:ss.sss` (always 24-hour). The setter also accepts a `Date` (extracts local h/m/s) or `null`.',
+        type: 'string',
+      },
+      {
+        name: 'valueAsDate',
+        description:
+          'The time as a `Date` (today + wire value), or `null` when empty.',
+        type: 'Date | null',
+        readonly: true,
+      },
+      {
+        name: 'valueAsNumber',
+        description: 'Milliseconds since midnight, or `NaN` when empty.',
+        type: 'number',
+        readonly: true,
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+    ],
   },
   'toast-item': {
     tagName: 'wa-toast-item',
@@ -9094,6 +9740,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'Hides the toast item with animation and removes it from the DOM.',
       },
     ],
+    fields: [],
   },
   toast: {
     tagName: 'wa-toast',
@@ -9141,6 +9788,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         ],
       },
     ],
+    fields: [],
   },
   tree: {
     tagName: 'wa-tree',
@@ -9196,6 +9844,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
+    fields: [],
   },
   video: {
     tagName: 'wa-video',
@@ -9399,6 +10048,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         name: 'getState',
       },
     ],
+    fields: [],
   },
   'video-playlist': {
     tagName: 'wa-video-playlist',
@@ -9454,6 +10104,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         ],
       },
     ],
+    fields: [],
   },
   'zoomable-frame': {
     tagName: 'wa-zoomable-frame',
@@ -9560,6 +10211,22 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'zoomOut',
         description: 'Zooms out to the previous available zoom level.',
+      },
+    ],
+    fields: [
+      {
+        name: 'contentWindow',
+        description:
+          "Returns the internal iframe's `window` object. (Readonly property)",
+        type: 'Window | null',
+        readonly: true,
+      },
+      {
+        name: 'contentDocument',
+        description:
+          "Returns the internal iframe's `document` object. (Readonly property)",
+        type: 'Document | null',
+        readonly: true,
       },
     ],
   },

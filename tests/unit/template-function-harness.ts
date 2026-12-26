@@ -16,9 +16,12 @@
  */
 
 import type { ComponentMetadata } from '../../src/utils/metadata-types.js';
+import { toKebabCase } from '../../src/utils/naming.js';
 import { ENUMERATED_BOOLEAN_ATTRIBUTES } from './_helpers/enumerated-boolean-attributes.js';
 
-export interface MountedTemplate {
+export interface MountedTemplate<
+  ClassName extends string | null = string | null,
+> {
   container: HTMLElement;
   unmount: () => void;
   /**
@@ -27,6 +30,21 @@ export interface MountedTemplate {
    * probe isn't proving public CEM methods.
    */
   refHandle?: { readonly current: Record<string, unknown> | null };
+  /**
+   * Give the mounted Template new input, as a consumer's changed
+   * props would. Needed only when the probe proves JavaScript-only
+   * properties; may resolve once the framework has flushed.
+   */
+  update?: (input: MountInput<ClassName>) => void | Promise<void>;
+}
+
+/** What a probe hands the Template: the consumer's props, as one record each. */
+export interface MountInput<ClassName extends string | null = string | null> {
+  attributes: Record<string, string | boolean>;
+  className: ClassName;
+  handlers: Record<string, (event: Event) => void>;
+  /** JavaScript-only props, by their registry (property) name. */
+  properties: Record<string, unknown>;
 }
 
 /** The per-framework half of the contract. */
@@ -54,8 +72,15 @@ export interface TemplateProbe<
   ClassName extends string | null = string | null,
 > {
   adapter: TemplateAdapter;
-  metadata: Pick<ComponentMetadata, 'tagName' | 'events' | 'methods'>;
+  metadata: Pick<ComponentMetadata, 'tagName' | 'events' | 'methods'> &
+    Partial<Pick<ComponentMetadata, 'fields'>>;
   attributes: readonly { name: string; value: string | boolean }[];
+  /**
+   * The registry's JavaScript-only props for this Template (Slider's
+   * `valueFormatter`), each of which must name a field in `metadata`.
+   * Absent or empty when the Template has none.
+   */
+  properties?: readonly string[];
   /**
    * The consumer's class, which must land on the host class. React
    * (`className`) and Vue (`class`) forward it. `null` means the adapter has
@@ -63,11 +88,7 @@ export interface TemplateProbe<
    * consumer's `class` stays on the Template's own `k-*` element (#125).
    */
   className: ClassName;
-  mount: (input: {
-    attributes: Record<string, string | boolean>;
-    className: ClassName;
-    handlers: Record<string, (event: Event) => void>;
-  }) => MountedTemplate;
+  mount: (input: MountInput<ClassName>) => MountedTemplate<ClassName>;
 }
 
 /**
@@ -98,6 +119,8 @@ export interface ProofCoverage {
   attributes: number;
   events: number;
   methods: number;
+  /** JavaScript-only props that passed every step of `proveProperties`. */
+  properties: number;
 }
 
 export interface TemplateProof {
@@ -136,7 +159,12 @@ async function proveWithListeners<ClassName extends string | null>(
     probe.attributes,
     handlers
   );
-  const proved: ProofCoverage = { attributes: 0, events: 0, methods: 0 };
+  const proved: ProofCoverage = {
+    attributes: 0,
+    events: 0,
+    methods: 0,
+    properties: 0,
+  };
 
   if (!host) {
     unmount();
@@ -227,9 +255,14 @@ async function proveWithListeners<ClassName extends string | null>(
   violations.push(...booleansThatStickWhenFalse(probe));
 
   await yieldOneMacrotask();
-  if (customElements.get(probe.metadata.tagName)) {
+  const registered = customElements.get(probe.metadata.tagName);
+  if (registered && registered !== PROBE_ELEMENTS.get(probe.metadata.tagName)) {
     violations.push(`Web Awesome registered ${probe.metadata.tagName}`);
   }
+
+  // Last: it registers a probe element for the tag, which the check above
+  // must not mistake for Web Awesome.
+  violations.push(...(await proveProperties(probe, proved)));
 
   return { violations, proved };
 }
@@ -319,6 +352,7 @@ function mountHost<ClassName extends string | null>(
     attributes: attributeRecord(attributes),
     className: probe.className,
     handlers,
+    properties: {},
   });
   return {
     host: mounted.container.querySelector(probe.metadata.tagName),
@@ -486,4 +520,187 @@ async function yieldOneMacrotask(): Promise<void> {
   await new Promise((resolve) => {
     setTimeout(resolve, 0);
   });
+}
+
+/**
+ * The element classes `proveProperties` registers, by tag, so the "Web
+ * Awesome registered the tag" check can tell them apart from the real one.
+ * A jsdom registry keeps a definition for the rest of the test file.
+ */
+const PROBE_ELEMENTS = new Map<string, CustomElementConstructor>();
+
+/** What the probe element returns for a property nobody has set. */
+const ELEMENT_DEFAULT = (): string => 'element default';
+
+/**
+ * Register a stand-in for the Web Awesome element: each property is a
+ * prototype accessor with a default, and an own property set before
+ * registration is taken over on upgrade, as Lit does.
+ */
+function probeElement(
+  tagName: string,
+  properties: readonly string[]
+): CustomElementConstructor {
+  const existing = customElements.get(tagName);
+  if (existing) return existing;
+  const values = new WeakMap<object, Map<string, unknown>>();
+  class ProbeElement extends HTMLElement {
+    constructor() {
+      super();
+      for (const name of properties) {
+        if (!Object.prototype.hasOwnProperty.call(this, name)) continue;
+        const value = (this as unknown as Record<string, unknown>)[name];
+        Reflect.deleteProperty(this, name);
+        (this as unknown as Record<string, unknown>)[name] = value;
+      }
+    }
+  }
+  for (const name of properties) {
+    Object.defineProperty(ProbeElement.prototype, name, {
+      configurable: true,
+      get(this: object) {
+        const own = values.get(this);
+        return own?.has(name) ? own.get(name) : ELEMENT_DEFAULT;
+      },
+      set(this: object, value: unknown) {
+        const own = values.get(this) ?? new Map<string, unknown>();
+        own.set(name, value);
+        values.set(this, own);
+      },
+    });
+  }
+  customElements.define(tagName, ProbeElement);
+  PROBE_ELEMENTS.set(tagName, ProbeElement);
+  return ProbeElement;
+}
+
+/**
+ * Each JavaScript-only prop must arrive on the host as a property, follow a
+ * change, and give the element its own default back when it goes, both
+ * before and after the element registers, and an unset prop must leave the
+ * host alone. Web Awesome is never loaded here, so the host starts
+ * unregistered, as it does in an app until the dynamic import resolves.
+ *
+ * A prop counts as proved only when every step held.
+ */
+async function proveProperties<ClassName extends string | null>(
+  probe: TemplateProbe<ClassName>,
+  proved: ProofCoverage
+): Promise<string[]> {
+  const names = probe.properties ?? [];
+  if (names.length === 0) return [];
+  const violations: string[] = [];
+  const fields = new Set((probe.metadata.fields ?? []).map((f) => f.name));
+  const tagName = probe.metadata.tagName;
+
+  for (const name of names) {
+    const failed: string[] = [];
+    if (!fields.has(name)) {
+      failed.push(
+        `property ${name} is not a field Web Awesome declares on ${tagName}`
+      );
+    }
+    const first = (): string => 'first';
+    const second = (): string => 'second';
+    const input = (
+      properties: Record<string, unknown>
+    ): MountInput<ClassName> => ({
+      attributes: {},
+      className: probe.className,
+      handlers: {},
+      properties,
+    });
+    const read = (host: Element): unknown =>
+      (host as unknown as Record<string, unknown>)[name];
+    const owns = (host: Element): boolean =>
+      Object.prototype.hasOwnProperty.call(host, name);
+
+    const unset = (): void => {
+      const mounted = probe.mount(input({}));
+      const host = mounted.container.querySelector(tagName);
+      const untouched = customElements.get(tagName)
+        ? host !== null && read(host) === ELEMENT_DEFAULT
+        : host !== null && !owns(host);
+      if (!untouched) failed.push(`an unset ${name} was written to the host`);
+      mounted.unmount();
+    };
+
+    const steps = async (registerAfterMount: boolean): Promise<void> => {
+      const when = registerAfterMount
+        ? 'before the element registered'
+        : 'on a registered element';
+      const mounted = probe.mount(input({ [name]: first }));
+      try {
+        const host = mounted.container.querySelector(tagName);
+        if (!host) {
+          failed.push(missingHost(probe));
+          return;
+        }
+        if (read(host) !== first) {
+          failed.push(`${name} was not set on the host ${when}`);
+        }
+        for (const attribute of new Set([name, toKebabCase(name)])) {
+          if (host.hasAttribute(attribute)) {
+            failed.push(`${name} was written as the attribute ${attribute}`);
+          }
+        }
+        if (!mounted.update) {
+          failed.push(
+            `the probe cannot update its input, so a change to ${name} is unproven`
+          );
+          return;
+        }
+        if (registerAfterMount) {
+          // Change and take away while unregistered, then set it again and
+          // let the element register under it.
+          await mounted.update(input({ [name]: second }));
+          if (read(host) !== second) {
+            failed.push(`a changed ${name} did not reach the host ${when}`);
+          }
+          await mounted.update(input({}));
+          if (owns(host)) {
+            failed.push(
+              `taking ${name} away did not give the element its own default back ${when}`
+            );
+          }
+          await mounted.update(input({ [name]: first }));
+          probeElement(tagName, names);
+          // A detached container is not upgraded by `define` itself.
+          customElements.upgrade(host);
+          if (read(host) !== first) {
+            failed.push(`${name} was lost when the element registered`);
+          }
+        }
+        const after = registerAfterMount
+          ? 'after the element registered'
+          : when;
+        await mounted.update(input({ [name]: second }));
+        if (read(host) !== second) {
+          failed.push(`a changed ${name} did not reach the host ${after}`);
+        }
+        await mounted.update(input({}));
+        if (read(host) !== ELEMENT_DEFAULT) {
+          failed.push(
+            `taking ${name} away did not give the element its own default back ${after}`
+          );
+        }
+      } finally {
+        mounted.unmount();
+      }
+    };
+
+    // Unregistered first, as in an app before the dynamic import resolves;
+    // a second proof of the same tag in one file finds it registered.
+    if (!customElements.get(tagName)) {
+      unset();
+      await steps(true);
+    }
+    unset();
+    await steps(false);
+
+    if (failed.length === 0) proved.properties += 1;
+    violations.push(...failed);
+  }
+
+  return violations;
 }

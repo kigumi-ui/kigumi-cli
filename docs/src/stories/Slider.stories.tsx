@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn, userEvent } from 'storybook/test';
+import { expect, fn, userEvent } from 'storybook/test';
 import { Slider } from '@/components/ui';
 import { installEventProbe, waitForCalled } from '@/test-utils/play-helpers';
 
@@ -99,6 +99,12 @@ const meta = {
       description:
         'Custom validation message; the control is invalid while it is set',
     },
+    valueFormatter: {
+      control: false,
+      description:
+        'Turns a value into the text the tooltip shows and screen readers announce, such as "20 °C" for 20; without it, the value appears as a locale-formatted number',
+      table: { type: { summary: '(value: number) => string' } },
+    },
     onChange: {
       action: 'change',
       description:
@@ -191,6 +197,30 @@ export const CustomRange: Story = {
     step: 0.5,
     'with-tooltip': true,
     hint: 'Adjust room temperature',
+  },
+};
+
+/**
+ * `valueFormatter` turns the value into the text the tooltip shows and screen
+ * readers announce. It is a function, so it is passed from JavaScript.
+ */
+export const ValueFormatter: Story = {
+  tags: ['interaction'],
+  args: {
+    label: 'Temperature',
+    value: 20,
+    min: 16,
+    max: 30,
+    'with-tooltip': true,
+    valueFormatter: (value: number) => `${value} °C`,
+  },
+  play: async ({ canvasElement }) => {
+    const host = canvasElement.querySelector<HTMLElement>('wa-slider');
+    if (!host) throw new Error('wa-slider not found');
+    await (host as HTMLElement & { updateComplete?: Promise<unknown> })
+      .updateComplete;
+    const thumb = host.shadowRoot?.querySelector('[aria-valuetext]');
+    await expect(thumb?.getAttribute('aria-valuetext')).toBe('20 °C');
   },
 };
 

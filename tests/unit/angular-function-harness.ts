@@ -60,6 +60,7 @@ import {
   probeAttributes,
   proveTemplate,
   type MountedTemplate,
+  type MountInput,
   type FormValueProperty,
   type ProofCoverage,
   type TemplateAdapter,
@@ -73,7 +74,13 @@ export interface AngularTemplateProbe {
   metadata: Pick<
     ComponentMetadata,
     'tagName' | 'attributes' | 'events' | 'methods'
-  >;
+  > &
+    Partial<Pick<ComponentMetadata, 'fields'>>;
+  /**
+   * The registry's JavaScript-only props, each of which must be a declared
+   * `@Input()` of the same name.
+   */
+  properties?: readonly string[];
   /**
    * The kebab-cased CEM attributes this Template has no `@Input()` for,
    * exactly: an unlisted attribute without an input is a violation, and so
@@ -138,6 +145,7 @@ export async function proveAngularTemplate(
     attributes: 0,
     events: 0,
     methods: 0,
+    properties: 0,
     formControl: 0,
   };
 
@@ -236,25 +244,47 @@ async function proveCompiled(
     }
   }
 
+  const properties = probe.properties ?? [];
+  for (const name of properties) {
+    if (!inputs.has(name)) {
+      violations.push(
+        `@Input() ${name} for JavaScript-only prop ${name} is not declared`
+      );
+    }
+  }
+
   const shared = await proveTemplate({
     adapter,
     metadata: probe.metadata,
     attributes: probeAttributes(probed),
+    properties,
     // No class seam to prove yet (#125): a class set on the `k-*` element
     // would stay there, and nothing would read it.
     className: null,
-    mount: ({ attributes, handlers }) =>
-      mountAngular(app, probe.Template, {
+    mount: (input) => {
+      // Angular fixes a component's bindings when it is created, so every
+      // JavaScript-only prop is bound up front and reads the latest input:
+      // an absent one is `undefined`, which a consumer's unbound input is
+      // too.
+      let current = input;
+      return mountAngular(app, probe.Template, {
         bindings: [
-          ...Object.entries(attributes).flatMap(([name, value]) => {
-            const input = inputFor.get(name);
-            return input ? [inputBinding(input, () => value)] : [];
+          ...Object.entries(input.attributes).flatMap(([name, value]) => {
+            const bound = inputFor.get(name);
+            return bound ? [inputBinding(bound, () => value)] : [];
           }),
-          ...Object.entries(handlers).flatMap(([name, handler]) =>
+          ...properties
+            .filter((name) => inputs.has(name))
+            .map((name) => inputBinding(name, () => current.properties[name])),
+          ...Object.entries(input.handlers).flatMap(([name, handler]) =>
             outputs.has(name) ? [outputBinding(name, handler)] : []
           ),
         ],
-      }),
+        onUpdate: (next) => {
+          current = next;
+        },
+      });
+    },
   });
   violations.push(...shared.violations);
   violations.push(
@@ -291,8 +321,13 @@ async function proveCompiled(
 function mountAngular(
   app: ApplicationRef,
   Component: Type<unknown>,
-  options: { bindings?: Binding[]; element?: Record<string, string> } = {}
-): MountedTemplate {
+  options: {
+    bindings?: Binding[];
+    element?: Record<string, string>;
+    /** Takes the next input before `update` runs change detection. */
+    onUpdate?: (input: MountInput<null>) => void;
+  } = {}
+): MountedTemplate<null> {
   const container = document.createElement('div');
   document.body.append(container);
   const ref = createComponent(Component, {
@@ -321,6 +356,10 @@ function mountAngular(
       get current() {
         return ref.instance as Record<string, unknown>;
       },
+    },
+    update: (input) => {
+      options.onUpdate?.(input);
+      ref.changeDetectorRef.detectChanges();
     },
   };
 }
@@ -416,7 +455,7 @@ function proveFormControl(
     }
   );
 
-  let mounted: MountedTemplate;
+  let mounted: MountedTemplate<null>;
   try {
     mounted = mountAngular(app, FormHost);
   } catch (error) {

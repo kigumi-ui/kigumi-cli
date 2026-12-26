@@ -29,10 +29,13 @@ import {
   formatEventTypeImports,
   formatParameters,
   handlerArgument,
+  javascriptOnlyProps,
+  javascriptOnlyPropType,
   OWN_TARGET_GUARD,
   enumeratedProps,
   generateCssTemplate,
   keywordPairLiteral,
+  restorePropertyHelper,
   writeFormatted,
   propJsdocLines,
 } from './generator-utils.js';
@@ -97,6 +100,8 @@ function convertToVuePropType(tsType: string): string {
       return 'Array';
     case 'object':
       return 'Object';
+    case 'function':
+      return 'Function';
     default:
       return 'String';
   }
@@ -344,7 +349,9 @@ function assembleVueSFC(
         .map((line) => `${line}\n`)
         .join('');
       if (typed) {
-        let type = prop.type;
+        let type = prop.javascriptOnly
+          ? javascriptOnlyPropType(`Wa${component.name}`, prop.name)
+          : prop.type;
         if (prop.values && prop.values.length > 0) {
           type = prop.values.map((v) => `'${v}'`).join(' | ');
         }
@@ -408,10 +415,47 @@ function assembleVueSFC(
       ? `${exposedMethods},\n  element: elementRef`
       : '  element: elementRef';
 
+  // JavaScript-only props (Slider's `valueFormatter`) skip `hostAttributes()`:
+  // Vue would write a function as an attribute until the element registers.
+  // They are set on the element on mount and whenever they change, and a
+  // prop taken away gives the element its own default back.
+  const javascriptOnly = javascriptOnlyProps(filteredProps);
+  const javascriptOnlyHelper =
+    javascriptOnly.length > 0 ? restorePropertyHelper(typed) : '';
+  const javascriptOnlyBlock =
+    javascriptOnly.length > 0
+      ? `
+onMounted(() => {
+  const el = elementRef.value;
+  if (!el) return;
+${javascriptOnly
+  .map(
+    (p) =>
+      `  if (props.${p.name} !== undefined) el.${p.name} = props.${p.name};`
+  )
+  .join('\n')}
+});
+${javascriptOnly
+  .map(
+    (p) => `
+watch(
+  () => props.${p.name},
+  (value) => {
+    const el = elementRef.value;
+    if (!el) return;
+    if (value === undefined) restoreProperty(el, '${p.name}');
+    else el.${p.name} = value;
+  }
+);`
+  )
+  .join('\n')}
+`
+      : '';
+
   // Build imports
   const vueImports: string[] = ['ref', 'onMounted', 'useAttrs'];
   if (listeners.length > 0) vueImports.push('onBeforeUnmount');
-  if (hasAnyModel) vueImports.push('watch');
+  if (hasAnyModel || javascriptOnly.length > 0) vueImports.push('watch');
 
   // Build defineModel declarations
   const modelDeclarations: string[] = [];
@@ -596,9 +640,21 @@ ${enumerated.map((p) => `  ${p.name}: ${keywordPairLiteral(p.keywords)},`).join(
       : '';
 
   // Props go back to kebab-case attributes; nothing to do without props.
+  const javascriptOnlySkip =
+    javascriptOnly.length > 0
+      ? `
+    if (JAVASCRIPT_ONLY.has(key)) continue;`
+      : '';
+  const javascriptOnlyTable =
+    javascriptOnly.length > 0
+      ? `// Set on the element as properties below, never written as attributes.
+const JAVASCRIPT_ONLY = new Set([${javascriptOnly.map((p) => `'${p.name}'`).join(', ')}]);
+
+`
+      : '';
   const propsLoop = hasProps
     ? `
-  for (const [key, value] of Object.entries(${typed ? 'props as Record<string, unknown>' : 'props'})) {${enumeratedBranch}
+  for (const [key, value] of Object.entries(${typed ? 'props as Record<string, unknown>' : 'props'})) {${javascriptOnlySkip}${enumeratedBranch}
     if (value === undefined || value === false) continue;
     result[key.replace(/[A-Z]/g, (c) => \`-\${c.toLowerCase()}\`)] = value;
   }`
@@ -651,11 +707,11 @@ let loadPromise${typed ? ': Promise<unknown> | null' : ''} = null;
 function ensureLoaded() {
   return (loadPromise ??= import('${component.importPath}'));
 }
-
+${javascriptOnlyHelper}
 ${buildJsdocBlock(componentKey, component.description)}
 ${propsBlock}defineOptions({ inheritAttrs: false });
 
-${enumeratedTable}// Forward props and fallthrough attributes to the web component yourself,
+${enumeratedTable}${javascriptOnlyTable}// Forward props and fallthrough attributes to the web component yourself,
 // rather than through Vue's default fallthrough:
 // - Web Awesome reads attribute presence as truthy, so \`false\` must never
 //   reach <wa-*>. Vue materializes every absent optional Boolean prop as
@@ -669,7 +725,7 @@ ${enumeratedTable}// Forward props and fallthrough attributes to the web compone
 ${hostAttributesBlock}
 
 ${emitBlock}${modelDeclarations.length > 0 ? modelDeclarations.join('\n') + '\n\n' : ''}const elementRef = ref${typed ? `<Wa${component.name} | null>` : ''}(null);
-${modelWatchers.length > 0 ? '\n' + modelWatchers.join('\n\n') + '\n' : ''}${loadBlock}${lifecycleBlock}
+${modelWatchers.length > 0 ? '\n' + modelWatchers.join('\n\n') + '\n' : ''}${loadBlock}${javascriptOnlyBlock}${lifecycleBlock}
 defineExpose({
 ${exposeContent},
 });

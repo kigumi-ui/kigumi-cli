@@ -286,6 +286,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Slots:** label, hint, reference
 **React Events:** onChange, onBlur, onFocus, onInput, onInvalid
 **CSS Parts:** label, hint, slider, track, indicator, markers, marker, references, thumb, thumb-min, thumb-max, tooltip
+**JavaScript-only prop:** valueFormatter (function `(value: number) => string`): the text the tooltip shows and screen readers announce. It has no attribute, so pass it from code, e.g. `<Slider with-tooltip valueFormatter={(v) => v + ' °C'} />` (Vue `:value-formatter="fn"`, Angular `[valueFormatter]="fn"`).
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
 
 ### Switch

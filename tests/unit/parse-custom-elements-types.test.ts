@@ -143,6 +143,7 @@ describe('generateTypeScriptSource / generateCssMetadataSource (issue #34)', () 
       className: 'WaButton',
       attributes: [],
       events: [],
+      fields: [],
       slots: [],
       methods: [],
     };

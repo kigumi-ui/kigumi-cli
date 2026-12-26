@@ -380,3 +380,59 @@ export function propJsdocLines(
     `${indent} */`,
   ];
 }
+
+/**
+ * The registry props Web Awesome reads only as JavaScript properties (Slider's
+ * `valueFormatter`). Templates keep them out of the attribute path and set
+ * them on the element instead, see `restorePropertyHelper`.
+ */
+export function javascriptOnlyProps(
+  props: readonly ComponentProp[]
+): ComponentProp[] {
+  return props.filter((prop) => prop.javascriptOnly);
+}
+
+/**
+ * The type a Template declares for a JavaScript-only prop: the field's own
+ * type on the Web Awesome element, so it follows the package rather than a
+ * copy (`WaSlider['valueFormatter']`).
+ */
+export function javascriptOnlyPropType(
+  elementType: string,
+  propName: string
+): string {
+  return `${elementType}['${propName}']`;
+}
+
+/**
+ * The module-level helper every Template with a JavaScript-only prop carries,
+ * in TypeScript or JavaScript. A wrapper calls it only after it set the
+ * property itself, so an unset prop never touches the element.
+ *
+ * Before the element registers, the wrapper's value sits on it as an own
+ * property, which Lit takes over on upgrade; removing it leaves the
+ * element's default to the class. Once registered, the property lives on
+ * the prototype, and a new instance holds the element's own default.
+ */
+export function restorePropertyHelper(typed: boolean): string {
+  const signature = typed
+    ? 'function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void'
+    : 'function restoreProperty(el, name)';
+  const fresh = typed
+    ? '(document.createElement(el.localName) as E)[name]'
+    : 'document.createElement(el.localName)[name]';
+  return `
+/**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+${signature} {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = ${fresh};
+  }
+}
+`;
+}

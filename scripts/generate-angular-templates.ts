@@ -41,8 +41,11 @@ import {
   formatParameters,
   generateCssTemplate,
   handlerArgument,
+  javascriptOnlyProps,
+  javascriptOnlyPropType,
   keywordExpression,
   OWN_TARGET_GUARD,
+  restorePropertyHelper,
   writeFormatted,
   propJsdocLines,
 } from './generator-utils.js';
@@ -173,6 +176,14 @@ export function generateComponentTS(
     }
   }
 
+  // JavaScript-only props (Slider's `valueFormatter`) have no attribute to
+  // bind. ngOnChanges sets them on the element once an input arrives, and
+  // gives the element its own default back when one is taken away; an input
+  // never bound leaves the element alone.
+  const javascriptOnly = javascriptOnlyProps(component.props);
+  const needsOnChanges =
+    classWrittenProps.length > 0 || javascriptOnly.length > 0;
+
   // Build imports
   const coreImports = [
     'Component',
@@ -187,7 +198,8 @@ export function generateComponentTS(
   if (events.length > 0 || needsCVA) {
     coreImports.push('OnDestroy');
   }
-  if (classWrittenProps.length > 0) coreImports.push('OnChanges');
+  if (needsOnChanges) coreImports.push('OnChanges');
+  if (javascriptOnly.length > 0) coreImports.push('type SimpleChanges');
   if (needsCVA) coreImports.push('forwardRef');
 
   const lines: string[] = [];
@@ -213,6 +225,9 @@ export function generateComponentTS(
   lines.push(`function ensureLoaded() {`);
   lines.push(`  return (loadPromise ??= import('${component.importPath}'));`);
   lines.push(`}`);
+  if (javascriptOnly.length > 0) {
+    lines.push(...restorePropertyHelper(true).trimEnd().split('\n'));
+  }
   lines.push('');
 
   // Build template string
@@ -220,7 +235,7 @@ export function generateComponentTS(
 
   // Pass props as attributes
   for (const prop of component.props) {
-    if (classWrittenProps.includes(prop)) continue;
+    if (classWrittenProps.includes(prop) || prop.javascriptOnly) continue;
     const attrName = prop.name;
     const propName = toCamelCase(prop.name);
     if (prop.keywords) {
@@ -279,7 +294,7 @@ export function generateComponentTS(
   if (events.length > 0 || needsCVA) {
     interfaces.push('OnDestroy');
   }
-  if (classWrittenProps.length > 0) interfaces.push('OnChanges');
+  if (needsOnChanges) interfaces.push('OnChanges');
   if (needsCVA) interfaces.push('ControlValueAccessor');
 
   const implementsStr = ` implements ${interfaces.join(', ')}`;
@@ -301,7 +316,11 @@ export function generateComponentTS(
 
     lines.push(...propJsdocLines(prop, '  '));
 
-    if (prop.values && prop.values.length > 0) {
+    if (prop.javascriptOnly) {
+      lines.push(
+        `  @Input() ${propName}?: ${javascriptOnlyPropType('WaElement', prop.name)};`
+      );
+    } else if (prop.values && prop.values.length > 0) {
       const unionType = prop.values.map((v) => `'${v}'`).join(' | ');
       lines.push(`  @Input() ${propName}?: ${unionType};`);
     } else if (prop.type === 'boolean') {
@@ -339,17 +358,40 @@ export function generateComponentTS(
 
   // ngOnChanges -- writes the on* attributes a template binding cannot. The
   // static #element query has resolved by the first ngOnChanges.
-  if (classWrittenProps.length > 0) {
+  if (needsOnChanges) {
     lines.push('');
-    lines.push('  ngOnChanges(): void {');
     lines.push(
-      '    // Angular refuses `on*` template bindings as event handlers, so these'
+      javascriptOnly.length > 0
+        ? '  ngOnChanges(changes: SimpleChanges): void {'
+        : '  ngOnChanges(): void {'
     );
-    lines.push('    // attributes are written here instead.');
+    if (classWrittenProps.length > 0) {
+      lines.push(
+        '    // Angular refuses `on*` template bindings as event handlers, so these'
+      );
+      lines.push('    // attributes are written here instead.');
+    }
     lines.push('    const el = this.elementRef.nativeElement;');
     for (const prop of classWrittenProps) {
       const propName = toCamelCase(prop.name);
       lines.push(`    el.toggleAttribute('${prop.name}', !!this.${propName});`);
+    }
+    if (javascriptOnly.length > 0) {
+      lines.push(
+        '    // Only JavaScript can set these: no attribute carries them.'
+      );
+    }
+    for (const prop of javascriptOnly) {
+      const propName = toCamelCase(prop.name);
+      lines.push(`    const ${propName}Change = changes['${propName}'];`);
+      lines.push(`    if (${propName}Change) {`);
+      lines.push(
+        `      if (this.${propName} !== undefined) el.${propName} = this.${propName};`
+      );
+      lines.push(
+        `      else if (!${propName}Change.firstChange) restoreProperty(el, '${propName}');`
+      );
+      lines.push('    }');
     }
     lines.push('  }');
   }

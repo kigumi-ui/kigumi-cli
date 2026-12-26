@@ -106,6 +106,31 @@ describe('validateProps', () => {
     expect(errors[0]).toContain('invalid type');
   });
 
+  it('accepts a function only on a javascriptOnly prop, and no default there', () => {
+    const errors = validateProps(
+      makeComponent({
+        props: [
+          { name: 'formatter', type: 'function', javascriptOnly: true },
+          { name: 'callback', type: 'function' },
+          { name: 'data', type: 'string', javascriptOnly: true },
+          {
+            name: 'filter',
+            type: 'function',
+            javascriptOnly: true,
+            default: 'null',
+          },
+        ],
+      }),
+      'button'
+    );
+    expect(errors).toHaveLength(3);
+    expect(errors[0]).toContain("('callback') has invalid type 'function'");
+    expect(errors[1]).toContain(
+      "('data') is javascriptOnly with type 'string'"
+    );
+    expect(errors[2]).toContain("('filter') is javascriptOnly and takes no");
+  });
+
   it('flags a values field that is not an array', () => {
     const errors = validateProps(
       makeComponent({

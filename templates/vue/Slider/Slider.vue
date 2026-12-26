@@ -11,6 +11,19 @@ function ensureLoaded() {
 }
 
 /**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = (document.createElement(el.localName) as E)[name];
+  }
+}
+
+/**
  * Sliders allow the user to select a value within a range
  */
 export interface SliderProps {
@@ -35,11 +48,15 @@ export interface SliderProps {
   size?: 'small' | 'medium' | 'large' | 'xs' | 's' | 'm' | 'l' | 'xl';
   autofocus?: boolean;
   'custom-error'?: string;
+  valueFormatter?: WaSlider['valueFormatter'];
 }
 
 const props = defineProps<SliderProps>();
 
 defineOptions({ inheritAttrs: false });
+
+// Set on the element as properties below, never written as attributes.
+const JAVASCRIPT_ONLY = new Set(['valueFormatter']);
 
 // Forward props and fallthrough attributes to the web component yourself,
 // rather than through Vue's default fallthrough:
@@ -62,6 +79,7 @@ function hostAttributes(): Record<string, unknown> {
     result[key] = value;
   }
   for (const [key, value] of Object.entries(props as Record<string, unknown>)) {
+    if (JAVASCRIPT_ONLY.has(key)) continue;
     if (value === undefined || value === false) continue;
     result[key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)] = value;
   }
@@ -88,6 +106,23 @@ watch(model, (val) => {
 onMounted(() => {
   ensureLoaded();
 });
+
+onMounted(() => {
+  const el = elementRef.value;
+  if (!el) return;
+  if (props.valueFormatter !== undefined)
+    el.valueFormatter = props.valueFormatter;
+});
+
+watch(
+  () => props.valueFormatter,
+  (value) => {
+    const el = elementRef.value;
+    if (!el) return;
+    if (value === undefined) restoreProperty(el, 'valueFormatter');
+    else el.valueFormatter = value;
+  }
+);
 
 const handleChange = (e: Event) => {
   if (e.target !== e.currentTarget) return;
