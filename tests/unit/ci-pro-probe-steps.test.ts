@@ -45,6 +45,7 @@ function readWorkflow(file: string): Workflow {
 
 const ci = readWorkflow('ci.yml');
 const warm = readWorkflow('cache-warm.yml');
+const chromatic = readWorkflow('chromatic.yml');
 
 const JOBS: ReadonlyArray<{ label: string; steps: Step[] }> = [
   { label: 'ci.yml freshness', steps: ci.jobs.freshness!.steps },
@@ -53,7 +54,10 @@ const JOBS: ReadonlyArray<{ label: string; steps: Step[] }> = [
     label: 'ci.yml story-interactions',
     steps: ci.jobs['story-interactions']!.steps,
   },
-  { label: 'ci.yml chromatic', steps: ci.jobs.chromatic!.steps },
+  {
+    label: 'chromatic.yml chromatic',
+    steps: chromatic.jobs.chromatic!.steps,
+  },
   { label: 'cache-warm.yml playwright', steps: warm.jobs.playwright!.steps },
 ];
 
@@ -184,7 +188,7 @@ describe.each(JOBS)('$label: Pro probe', ({ label, steps }) => {
 });
 
 describe('chromatic: the Chromatic token', () => {
-  const check = find(ci.jobs.chromatic!.steps, 'pro', 'chromatic');
+  const check = find(chromatic.jobs.chromatic!.steps, 'pro', 'chromatic');
 
   it('skips, never fails, when only the Chromatic token is missing', () => {
     expect(

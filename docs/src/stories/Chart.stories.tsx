@@ -161,3 +161,168 @@ export const HorizontalBar: Story = {
     </Chart>
   ),
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(2, 560px)',
+        gap: '2rem',
+        padding: '1.5rem',
+      }}
+    >
+      <Chart
+        type="bar"
+        label="bar chart"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: 'Online', data: [48, 62, 55, 71] },
+                { label: 'In-Store', data: [35, 41, 38, 52] },
+              ],
+            },
+          })}
+        </script>
+      </Chart>
+      <Chart
+        type="line"
+        label="line chart"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: 'Online', data: [48, 62, 55, 71] },
+                { label: 'In-Store', data: [35, 41, 38, 52] },
+              ],
+            },
+          })}
+        </script>
+      </Chart>
+      <Chart
+        type="pie"
+        label="pie chart"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Spring', 'Summer', 'Autumn', 'Winter'],
+              datasets: [{ data: [85, 42, 110, 68] }],
+            },
+          })}
+        </script>
+      </Chart>
+      <Chart
+        type="doughnut"
+        label="doughnut chart"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Spring', 'Summer', 'Autumn', 'Winter'],
+              datasets: [{ data: [85, 42, 110, 68] }],
+            },
+          })}
+        </script>
+      </Chart>
+      <Chart
+        type="polarArea"
+        label="polarArea chart"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Spring', 'Summer', 'Autumn', 'Winter'],
+              datasets: [{ data: [85, 42, 110, 68] }],
+            },
+          })}
+        </script>
+      </Chart>
+      <Chart
+        type="radar"
+        label="radar chart"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: 'Online', data: [48, 62, 55, 71] },
+                { label: 'In-Store', data: [35, 41, 38, 52] },
+              ],
+            },
+          })}
+        </script>
+      </Chart>
+      <Chart
+        type="scatter"
+        label="scatter chart"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              datasets: [
+                {
+                  label: 'Points',
+                  data: [
+                    { x: 2, y: 55 },
+                    { x: 4, y: 68 },
+                    { x: 6, y: 78 },
+                    { x: 8, y: 88 },
+                  ],
+                },
+              ],
+            },
+          })}
+        </script>
+      </Chart>
+      <Chart
+        type="bubble"
+        label="bubble chart"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              datasets: [
+                {
+                  label: 'Points',
+                  data: [
+                    { x: 2, y: 55, r: 12 },
+                    { x: 4, y: 68, r: 20 },
+                    { x: 6, y: 78, r: 8 },
+                    { x: 8, y: 60, r: 16 },
+                  ],
+                },
+              ],
+            },
+          })}
+        </script>
+      </Chart>
+    </div>
+  ),
+};

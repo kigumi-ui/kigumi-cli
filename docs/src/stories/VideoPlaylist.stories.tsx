@@ -55,3 +55,22 @@ export const Default: Story = {
     </VideoPlaylist>
   ),
 };
+
+/** A flat local image, so the snapshot needs no network. */
+const LOCAL_POSTER =
+  'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="640" height="360"%3E%3Crect width="640" height="360" fill="%23345"/%3E%3C/svg%3E';
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div style={{ width: '900px', padding: '1.5rem' }}>
+      <VideoPlaylist>
+        <Video title="Chapter 1" poster={LOCAL_POSTER} />
+        <Video title="Chapter 2" poster={LOCAL_POSTER} />
+      </VideoPlaylist>
+    </div>
+  ),
+};

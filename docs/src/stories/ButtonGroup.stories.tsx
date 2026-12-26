@@ -145,15 +145,15 @@ export const ChromaticOnly: Story = {
       </ButtonGroup>
       <ButtonGroup>
         <Button variant="brand">
-          <Icon name="align-left" slot="prefix" />
+          <Icon name="align-left" slot="start" />
           Left
         </Button>
         <Button variant="brand">
-          <Icon name="align-center" slot="prefix" />
+          <Icon name="align-center" slot="start" />
           Center
         </Button>
         <Button variant="brand">
-          <Icon name="align-right" slot="prefix" />
+          <Icon name="align-right" slot="start" />
           Right
         </Button>
       </ButtonGroup>

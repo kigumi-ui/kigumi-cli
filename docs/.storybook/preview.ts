@@ -1,6 +1,8 @@
 import type { Preview } from '@storybook/react-vite';
 import '@/styles/layers.css';
+import isChromatic from 'chromatic/isChromatic';
 import { DocsContainer } from './DocsContainer';
+import { keepAnimationsSettled } from './settle-animations';
 
 // Prevent duplicate custom-element registrations when Web Awesome components
 // share internal dependencies (e.g. toast-item internally uses progress-ring)
@@ -14,6 +16,10 @@ if (typeof customElements !== 'undefined') {
     if (!customElements.get(name)) _ceDefine(name, ctor, options);
   };
 }
+
+// Snapshots show one fixed frame: no animation is mid-way when Chromatic
+// captures (settle-animations.ts says why its own pausing is not enough).
+if (typeof window !== 'undefined' && isChromatic()) keepAnimationsSettled();
 
 // Start with Tailspin branding; the global decorator toggles per-story
 if (typeof document !== 'undefined') {

@@ -174,11 +174,11 @@ export const ChromaticOnly: Story = {
           <Icon name="folder-open" slot="collapse-icon" />
           Documents
           <TreeItem>
-            <Icon name="file-earmark" slot="expand-icon" />
+            <Icon name="file" slot="expand-icon" />
             Resume.pdf
           </TreeItem>
           <TreeItem>
-            <Icon name="file-earmark" slot="expand-icon" />
+            <Icon name="file" slot="expand-icon" />
             Cover Letter.docx
           </TreeItem>
         </TreeItem>

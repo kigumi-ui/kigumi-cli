@@ -84,16 +84,8 @@ export const ChromaticOnly: Story = {
       }}
     >
       <Comparison style={{ maxWidth: '600px' }}>
-        <img
-          slot="before"
-          src="https://images.unsplash.com/photo-1547082299-de196ea013d6?w=600&h=400&fit=crop"
-          alt="Before"
-        />
-        <img
-          slot="after"
-          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&h=400&fit=crop"
-          alt="After"
-        />
+        <img slot="before" src="/fixtures/before.svg" alt="Before" />
+        <img slot="after" src="/fixtures/after.svg" alt="After" />
       </Comparison>
     </div>
   ),

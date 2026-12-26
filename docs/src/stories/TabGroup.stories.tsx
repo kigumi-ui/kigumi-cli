@@ -212,11 +212,11 @@ export const ChromaticOnly: Story = {
       </TabGroup>
       <TabGroup placement="bottom">
         <Tab slot="nav" panel="a">
-          <Icon name="house" slot="prefix" />
+          <Icon name="house" />
           Home
         </Tab>
         <Tab slot="nav" panel="b">
-          <Icon name="gear" slot="prefix" />
+          <Icon name="gear" />
           Settings
         </Tab>
         <TabPanel name="a">Home content</TabPanel>

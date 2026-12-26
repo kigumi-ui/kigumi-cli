@@ -217,15 +217,11 @@ export const ChromaticOnly: Story = {
         pagination
         style={{ '--aspect-ratio': '16/9', maxWidth: '600px' }}
       >
-        {[
-          'photo-1559209172-0ff8f6d49ff7',
-          'photo-1506905925346-21bda4d32df4',
-          'photo-1476514525535-07fb3b4ae5f1',
-        ].map((id, i) => (
-          <CarouselItem key={id}>
+        {[1, 2, 3].map((n) => (
+          <CarouselItem key={n}>
             <img
-              src={`https://images.unsplash.com/${id}?w=600&h=338&fit=crop`}
-              alt={`Slide ${i + 1}`}
+              src={`/fixtures/slide-${n}.svg`}
+              alt={`Slide ${n}`}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           </CarouselItem>

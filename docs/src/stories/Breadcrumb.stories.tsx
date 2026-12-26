@@ -35,15 +35,15 @@ export const WithIcons: Story = {
   render: (args) => (
     <Breadcrumb {...args}>
       <BreadcrumbItem href="#">
-        <Icon slot="prefix" name="house" />
+        <Icon slot="start" name="house" />
         Home
       </BreadcrumbItem>
       <BreadcrumbItem href="#">
-        <Icon slot="prefix" name="folder" />
+        <Icon slot="start" name="folder" />
         Projects
       </BreadcrumbItem>
       <BreadcrumbItem>
-        <Icon slot="prefix" name="file" />
+        <Icon slot="start" name="file" />
         Report.pdf
       </BreadcrumbItem>
     </Breadcrumb>
@@ -97,15 +97,15 @@ export const ChromaticOnly: Story = {
       </Breadcrumb>
       <Breadcrumb>
         <BreadcrumbItem href="#">
-          <Icon name="house" slot="prefix" />
+          <Icon name="house" slot="start" />
           Home
         </BreadcrumbItem>
         <BreadcrumbItem href="#">
-          <Icon name="folder" slot="prefix" />
+          <Icon name="folder" slot="start" />
           Projects
         </BreadcrumbItem>
         <BreadcrumbItem>
-          <Icon name="file-earmark-code" slot="prefix" />
+          <Icon name="file-code" slot="start" />
           index.tsx
         </BreadcrumbItem>
       </Breadcrumb>

@@ -78,3 +78,28 @@ export const MultiSegment: Story = {
     </DoughnutChart>
   ),
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div style={{ width: '600px', padding: '1.5rem' }}>
+      <DoughnutChart
+        label="Seasons"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Spring', 'Summer', 'Autumn', 'Winter'],
+              datasets: [{ data: [85, 42, 110, 68] }],
+            },
+          })}
+        </script>
+      </DoughnutChart>
+    </div>
+  ),
+};

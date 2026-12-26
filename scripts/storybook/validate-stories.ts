@@ -28,9 +28,27 @@ interface ValidationError {
     | 'missing-argtypes'
     | 'wa-event-ref'
     | 'wrong-default'
-    | 'unreadable-argtypes';
+    | 'unreadable-argtypes'
+    | 'missing-snapshot'
+    | 'stale-no-snapshot';
   message: string;
 }
+
+/**
+ * Components whose story file has no `ChromaticOnly` story, each with the
+ * reason. Every other component's story file must export one: it is the only
+ * story Chromatic snapshots (`preview.ts` disables the rest), so a component
+ * without it has no visual regression check at all.
+ */
+const NO_SNAPSHOT: Readonly<Record<string, string>> = {
+  animation: 'Only moves its child; a still picture cannot show the movement.',
+  'carousel-item': 'Has no states of its own; the Carousel snapshot shows it.',
+  include:
+    'Shows HTML fetched from a URL; the picture is that file, not Kigumi.',
+  'intersection-observer': 'Renders nothing of its own; it only reports.',
+  'mutation-observer': 'Renders nothing of its own; it only reports.',
+  'resize-observer': 'Renders nothing of its own; it only reports.',
+};
 
 function validateStories(): ValidationError[] {
   const errors: ValidationError[] = [];
@@ -54,6 +72,25 @@ function validateStories(): ValidationError[] {
     }
 
     const content = fs.readFileSync(storyFile, 'utf-8');
+
+    // 1b. Check the component has a snapshot, or a reason it has none
+    const hasSnapshot = /export const ChromaticOnly\b/.test(content);
+    if (!hasSnapshot && !(key in NO_SNAPSHOT)) {
+      errors.push({
+        component: key,
+        file: storyFile,
+        type: 'missing-snapshot',
+        message: `No ChromaticOnly story, so Chromatic never snapshots it. Add one with every visual state, or a reason in NO_SNAPSHOT`,
+      });
+    }
+    if (hasSnapshot && key in NO_SNAPSHOT) {
+      errors.push({
+        component: key,
+        file: storyFile,
+        type: 'stale-no-snapshot',
+        message: `Has a ChromaticOnly story but is listed in NO_SNAPSHOT; remove the entry`,
+      });
+    }
 
     // 2. Check for wa-* event references in JSDoc comments
     // Extract JSDoc block above const meta

@@ -1,0 +1,118 @@
+name: Chromatic
+
+# Visual regression. Pull requests compare against the last accepted build;
+# a push to main is accepted as the new baseline. A visual change reaches main
+# only through a pull request, where it is reviewed and accepted in Chromatic,
+# so that review is the record of every permanent change. Without the main
+# builds no pull request had a baseline, and every story showed as new.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+  # The organization copy of Web Awesome Pro on GitHub Packages.
+  packages: read
+
+# A newer commit on a pull request cancels its running build. Builds on main
+# queue instead: each one is a baseline.
+concurrency:
+  group: chromatic-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event.action == 'synchronize' }}
+
+jobs:
+  chromatic:
+    name: Visual Regression (Chromatic)
+    runs-on: ubuntu-latest
+    if: github.actor != 'dependabot[bot]' && github.event.pull_request.draft != true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Detect visual changes
+        id: visual-filter
+        uses: dorny/paths-filter@v4
+        with:
+          filters: |
+            visual:
+              - 'docs/src/stories/**'
+              - 'docs/src/components/**'
+              - 'docs/.storybook/**'
+
+      # Building the Storybook needs the paid Web Awesome Pro package, read
+      # from the organization copy on GitHub Packages, and Chromatic needs its
+      # own token. Fork pull requests have neither, so the visual job would
+      # fail on an ordinary contribution. Skip it instead. The runner's own
+      # Node runs the probe.
+      - name: Probe the Web Awesome Pro package
+        id: probe
+        continue-on-error: true
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/setup-npmrc.mjs --probe
+
+      # Unreadable is a skip only on a fork or Dependabot pull request; a
+      # missing Chromatic token is always a skip.
+      - name: Check visual-regression credentials
+        id: pro
+        env:
+          PROBED: ${{ steps.probe.outcome }}
+          EVENT: ${{ github.event_name }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+          ACTOR: ${{ github.actor }}
+          CHROMATIC_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+        run: |
+          if [ "$PROBED" = "success" ] && [ -n "$CHROMATIC_TOKEN" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif [ "$PROBED" = "success" ] || { [ "$EVENT" = "pull_request" ] && { [ "$HEAD_REPO" != "$REPO" ] || [ "$ACTOR" = "dependabot[bot]" ]; }; }; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Visual regression NOT verified: no Chromatic token, or a fork or Dependabot pull request cannot read the Web Awesome Pro package."
+          else
+            echo "::error::The Web Awesome Pro package is not readable on a run that should read it. Check the package settings: Manage Actions access must list this repository with Read."
+            exit 1
+          fi
+
+      - name: Setup pnpm
+        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        uses: pnpm/action-setup@v5
+
+      - name: Setup Node.js
+        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install root dependencies
+        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        run: pnpm install --frozen-lockfile
+
+      - name: Install docs dependencies
+        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        working-directory: docs
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Storybook
+        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        working-directory: docs
+        run: pnpm build-storybook --stats-json
+
+      - name: Run Chromatic
+        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        uses: chromaui/action@latest
+        with:
+          workingDir: docs
+          storybookBuildDir: storybook-static
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          autoAcceptChanges: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          exitZeroOnChanges: true
+          exitOnceUploaded: true
+          onlyChanged: true

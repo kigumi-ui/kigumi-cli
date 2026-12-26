@@ -80,11 +80,8 @@ export const Controlled: Story = {
 export const ChromaticOnly: Story = {
   tags: ['!dev', '!autodocs'],
   parameters: {
-    chromatic: {
-      disableSnapshot: false,
-      delay: 300,
-      pauseAnimationAtEnd: true,
-    },
+    // Paused only: a playing GIF shows whichever frame is up at capture time.
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
   },
   render: () => (
     <div
@@ -96,13 +93,7 @@ export const ChromaticOnly: Story = {
       }}
     >
       <AnimatedImage
-        src="https://shoelace.style/assets/images/walk.gif"
-        alt="Walking animation"
-        style={{ width: 100 }}
-        play
-      />
-      <AnimatedImage
-        src="https://shoelace.style/assets/images/walk.gif"
+        src="/fixtures/walk.gif"
         alt="Paused"
         style={{ width: 100 }}
       />

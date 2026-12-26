@@ -284,7 +284,7 @@ export const WithIcons: Story = {
     <Select {...args} style={{ maxWidth: '400px' }}>
       <Option value="active">
         <Icon
-          slot="prefix"
+          slot="start"
           name="circle-check"
           style={{ color: 'var(--wa-color-success-fill-loud)' }}
         />
@@ -292,7 +292,7 @@ export const WithIcons: Story = {
       </Option>
       <Option value="pending">
         <Icon
-          slot="prefix"
+          slot="start"
           name="clock"
           style={{ color: 'var(--wa-color-warning-fill-loud)' }}
         />
@@ -300,7 +300,7 @@ export const WithIcons: Story = {
       </Option>
       <Option value="inactive">
         <Icon
-          slot="prefix"
+          slot="start"
           name="circle-xmark"
           style={{ color: 'var(--wa-color-danger-fill-loud)' }}
         />

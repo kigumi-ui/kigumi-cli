@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '@/components/ui';
+import { settleAnimations } from '../../.storybook/settle-animations';
 
 /** Buttons represent actions that are available to the user */
 const meta = {
@@ -299,4 +300,33 @@ export const ChromaticOnly: Story = {
       </div>
     </div>
   ),
+};
+
+/**
+ * Test only. The loading spinner loops inside two shadow roots, where
+ * Chromatic's own pausing does not reach; the snapshot run stops it at its
+ * first frame so two builds capture the same picture.
+ */
+export const SettledLoadingSpinner: Story = {
+  tags: ['!dev', '!autodocs', 'interaction'],
+  render: () => <Button loading>Saving</Button>,
+  play: async ({ canvasElement }) => {
+    const spinnerAnimations = () =>
+      canvasElement
+        .querySelector('wa-button')
+        ?.shadowRoot?.querySelector('wa-spinner')
+        ?.shadowRoot?.getAnimations() ?? [];
+    await waitFor(() =>
+      expect(spinnerAnimations().some((a) => a.playState === 'running')).toBe(
+        true
+      )
+    );
+
+    settleAnimations();
+
+    for (const animation of spinnerAnimations()) {
+      expect(animation.playState).toBe('paused');
+      expect(animation.currentTime).toBe(0);
+    }
+  },
 };
