@@ -68,7 +68,7 @@ Pro-only components: Chart, BarChart, LineChart, BubbleChart, DoughnutChart, Pie
 2. Use `className` on standard HTML elements (`<div>`, `<form>`, `<section>`).
 3. Form controls emit native DOM events (input, change, blur, focus). Read values via `e.target.value`. NOT CustomEvent.
 4. Overlay components (Dialog, Drawer, Dropdown) emit custom `wa-*` events (wa-show, wa-hide). Handlers receive the Web Awesome event class (`WaShowEvent`, `WaHideEvent`), which extends `Event`, not `CustomEvent`. Leave inline handler parameters unannotated; never annotate `CustomEvent`, which does not type-check.
-5. Use `requestClose()` not `hide()` on Dialog/Drawer refs. requestClose() triggers the wa-hide event lifecycle.
+5. Open and close Dialog and Drawer through `open`, never a method: their `show()` and `requestClose()` are private. Setting `open` to `false` still fires the cancelable `wa-hide`.
 6. Never use `!important` in CSS. Use CSS cascade layers (base < theme) for specificity.
 7. Always provide the `label` prop on Dialog, Drawer, Input, Select, Textarea for accessibility.
 
@@ -539,7 +539,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **React Events:** onShow, onAfterShow, onHide, onAfterHide
 **Vue Events:** @wa-show, @wa-after-show, @wa-hide, @wa-after-hide
 **CSS Parts:** dialog, header, header-actions, title, close-button, close-button__base, body, footer
-**Methods:** show(), requestClose() -- use requestClose() not hide()
+**Methods:** (none): open and close through `open`, or a button with `data-dialog="close"`
 
 ### Drawer
 
@@ -553,7 +553,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **React Events:** onShow, onAfterShow, onHide, onAfterHide
 **Vue Events:** @wa-show, @wa-after-show, @wa-hide, @wa-after-hide
 **CSS Parts:** dialog, header, header-actions, title, close-button, close-button__base, body, footer
-**Methods:** show(), requestClose() -- use requestClose() not hide()
+**Methods:** (none): open and close through `open`, or a button with `data-drawer="close"`
 
 ### Dropdown
 
@@ -1388,33 +1388,24 @@ async function handleSubmit(e: Event) {
 
 ```tsx
 import { Button, Dialog, Input } from '@/components/ui';
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 
 function EditProfileDialog() {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const dialogRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = dialogRef.current;
-    if (!el) return;
-    const handleHide = () => setOpen(false);
-    el.addEventListener('wa-after-hide', handleHide);
-    return () => el.removeEventListener('wa-after-hide', handleHide);
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     await fetch('/api/profile', { method: 'PUT' });
     setLoading(false);
-    dialogRef.current?.requestClose();
+    setOpen(false);
   };
 
   return (
     <>
       <Button onClick={() => setOpen(true)}>Edit Profile</Button>
-      <Dialog ref={dialogRef} label="Edit Profile" open={open}>
+      <Dialog label="Edit Profile" open={open} onHide={() => setOpen(false)}>
         <form onSubmit={handleSubmit}>
           <div className="wa-stack wa-gap-m">
             <Input label="Display name" name="displayName" required />
@@ -1423,7 +1414,7 @@ function EditProfileDialog() {
         </form>
         <div slot="footer">
           <div className="wa-cluster wa-gap-s wa-justify-content-end">
-            <Button appearance="outlined" onClick={() => dialogRef.current?.requestClose()}>
+            <Button appearance="outlined" onClick={() => setOpen(false)}>
               Cancel
             </Button>
             <Button type="submit" variant="brand" loading={loading} onClick={handleSubmit}>
@@ -1446,36 +1437,29 @@ import { Button, Dialog, Input } from '@/components/ui';
 
 const open = ref(false);
 const loading = ref(false);
-const dialogEl = ref<HTMLElement | null>(null);
 
 async function handleSubmit(e: Event) {
   e.preventDefault();
   loading.value = true;
   await fetch('/api/profile', { method: 'PUT' });
   loading.value = false;
-  dialogEl.value?.requestClose();
-}
-
-function handleAfterHide() {
   open.value = false;
 }
 </script>
 
 <template>
   <Button @click="open = true">Edit Profile</Button>
-  <Dialog ref="dialogEl" label="Edit Profile" :open="open" @wa-after-hide="handleAfterHide">
+  <Dialog v-model:open="open" label="Edit Profile">
     <form @submit="handleSubmit">
       <div class="wa-stack wa-gap-m">
         <Input label="Display name" name="displayName" required />
         <Input label="Bio" name="bio" />
       </div>
     </form>
-    <template #footer>
-      <div class="wa-cluster wa-gap-s wa-justify-content-end">
-        <Button appearance="outlined" @click="dialogEl?.requestClose()">Cancel</Button>
-        <Button type="submit" variant="brand" :loading="loading" @click="handleSubmit">Save</Button>
-      </div>
-    </template>
+    <div slot="footer" class="wa-cluster wa-gap-s wa-justify-content-end">
+      <Button appearance="outlined" @click="open = false">Cancel</Button>
+      <Button type="submit" variant="brand" :loading="loading" @click="handleSubmit">Save</Button>
+    </div>
   </Dialog>
 </template>
 ```
@@ -1965,43 +1949,35 @@ Web Awesome components use two distinct event systems. Getting this wrong is the
 
 ```tsx
 const [open, setOpen] = useState(false);
-const dialogRef = useRef<HTMLElement>(null);
 
 // Open
 <Button onClick={() => setOpen(true)}>Open</Button>
 
-// Sync close state via event
-useEffect(() => {
-  const el = dialogRef.current;
-  if (!el) return;
-  const handleHide = () => setOpen(false);
-  el.addEventListener('wa-after-hide', handleHide);
-  return () => el.removeEventListener('wa-after-hide', handleHide);
-}, []);
+// Keep state in step with ESC, backdrop and close-button closes
+<Dialog open={open} label="Title" onHide={() => setOpen(false)}>
 
-// Close programmatically
-dialogRef.current?.requestClose();
+// Close programmatically: still fires the cancelable wa-hide
+setOpen(false);
 ```
 
 **Vue:**
 
 ```vue
 const open = ref(false);
-const dialogEl = ref(null);
 
 // Open
 <Button @click="open = true">Open</Button>
 
-// Sync close
-<Dialog :open="open" @wa-after-hide="open = false">
+// Two-way binding keeps state in step
+<Dialog v-model:open="open" label="Title">
 
 // Close programmatically
-dialogEl.value?.requestClose();
+open.value = false;
 ```
 
-### requestClose() vs hide()
+### Closing Dialog and Drawer
 
-Always use `requestClose()` on Dialog and Drawer. It triggers the `wa-hide` event lifecycle, which can be prevented with `event.preventDefault()`. Using `hide()` directly bypasses this lifecycle and breaks controlled state.
+Dialog and Drawer have no open or close method: `show()` and `requestClose()` are private in Web Awesome, and the wrappers expose only `element`. Set `open` to `false`, or give a button `data-dialog="close"` (Drawer: `data-drawer="close"`). Either way Web Awesome fires the cancelable `wa-hide` first. A handler that cancels it with `event.preventDefault()` must not also set the state to `false`, or the state says closed while the dialog stays open.
 
 ### Event Cleanup in useEffect
 

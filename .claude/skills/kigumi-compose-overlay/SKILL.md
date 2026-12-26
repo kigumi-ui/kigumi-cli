@@ -57,6 +57,8 @@ const [open, setOpen] = useState(false);
 
 Never call `dialogRef.current?.requestClose()` or `.hide()`: the wrapper's ref exposes only `element`, and the element's methods are private.
 
+An `onHide` that cancels the close with `event.preventDefault()` must not also set the state to `false`: decide first, then either cancel or close. In Vue, do not cancel `wa-hide` at all: the wrapper sets `v-model:open` to `false` before it emits the event.
+
 ## Overlay Selection
 
 | Use Case                     | Component                       | Install                                 |

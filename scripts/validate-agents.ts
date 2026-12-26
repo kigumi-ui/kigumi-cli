@@ -586,14 +586,6 @@ function llmsSections(
 const escapeRegExp = (text: string): string =>
   text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/**
- * What `llms.txt` gets wrong against the registry and the deprecated parts
- * (tag to part names): a component without an entry, an entry with the wrong
- * tier, a Key Props value or CSS Part that is deprecated, and anywhere in the
- * file a deprecated value passed as an attribute or a deprecated part styled.
- * `llms.txt` is hand-maintained and agents copy from it, so it may only teach
- * what is current.
- */
 /** What the llms.txt check holds the file to, by tag. */
 export interface LlmsTxtFacts {
   /** The parts the CEM deprecates. */
@@ -601,6 +593,15 @@ export interface LlmsTxtFacts {
   /** The event props the generated React wrapper has. */
   reactEvents: ReadonlyMap<string, ReadonlySet<string>>;
 }
+
+/**
+ * What `llms.txt` gets wrong against the registry and the facts: a component
+ * without an entry, an entry with the wrong tier, a Key Props value or CSS
+ * Part that is deprecated, a React Events name the wrapper lacks, and anywhere
+ * in the file a deprecated value passed as an attribute, a deprecated part
+ * styled, or an `onWa…` prop (wrappers drop the `wa-` prefix). `llms.txt` is
+ * hand-maintained and agents copy from it, so it may only teach what works.
+ */
 
 export function findLlmsTxtDrift(
   content: string,
@@ -712,6 +713,11 @@ export function findLlmsTxtDrift(
     }
   }
   lines.forEach((line, index) => {
+    for (const name of line.match(/\bonWa[A-Z]\w*/g) ?? []) {
+      errors.push(
+        `llms.txt line ${index + 1} uses ${name}; React wrappers drop the wa- prefix`
+      );
+    }
     for (const [label, pattern] of attributes) {
       if (new RegExp(`\\b${pattern}`).test(line)) {
         errors.push(
@@ -760,6 +766,11 @@ export async function checkLlmsTxt(): Promise<string[]> {
   if (byTag.size === 0) {
     return [
       'scripts/css-metadata.ts marks no part deprecated, so no part was checked',
+    ];
+  }
+  if (!/^\*\*React Events:\*\*/m.test(content)) {
+    return [
+      'llms.txt has no **React Events:** line, so no event name was checked',
     ];
   }
   return findLlmsTxtDrift(content, Object.values(getAllComponents()), {

@@ -569,6 +569,16 @@ describe('findLlmsTxtDrift', () => {
     ]);
     expect(findLlmsTxtDrift(llms, [button], facts)).toEqual([
       'llms.txt Button: React Events lists onWaInvalid, which the React wrapper does not have',
+      'llms.txt line 4 uses onWaInvalid; React wrappers drop the wa- prefix',
+    ]);
+  });
+
+  it('names an onWa prop in an example', () => {
+    const llms = [current, '<Button onWaInvalid={check}>Save</Button>'].join(
+      '\n'
+    );
+    expect(findLlmsTxtDrift(llms, [button], facts)).toEqual([
+      'llms.txt line 7 uses onWaInvalid; React wrappers drop the wa- prefix',
     ]);
   });
 

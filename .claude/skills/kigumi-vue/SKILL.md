@@ -258,18 +258,20 @@ Listen in the template first: a Kigumi wrapper emits its Web Awesome events, so 
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { Dialog } from '@/components/ui';
 
+const open = ref(false);
 const dialogRef = ref<{ element: HTMLElement | null } | null>(null);
 
-function handleScroll() {
-  // React to scrolling inside the dialog
+function handleKeydown(e: KeyboardEvent) {
+  // Keyboard shortcuts while the dialog has focus
+  if (e.key === 's' && (e.metaKey || e.ctrlKey)) e.preventDefault();
 }
 
 onMounted(() => {
-  dialogRef.value?.element?.addEventListener('scroll', handleScroll);
+  dialogRef.value?.element?.addEventListener('keydown', handleKeydown);
 });
 
 onBeforeUnmount(() => {
-  dialogRef.value?.element?.removeEventListener('scroll', handleScroll);
+  dialogRef.value?.element?.removeEventListener('keydown', handleKeydown);
 });
 </script>
 

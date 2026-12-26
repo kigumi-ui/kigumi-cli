@@ -86,7 +86,7 @@ async function handleSubmit(e: Event) {
 
 ## Closing a Dialog or Drawer
 
-Close through the `open` state. Web Awesome still fires the cancelable `wa-hide` first, so a handler can keep the dialog open with `event.preventDefault()`. The wrapper exposes no close method: `show()` and `requestClose()` are private in Web Awesome, and the component ref gives only `element`.
+Close through the `open` state; Web Awesome fires `wa-hide` on the way. Do not cancel it with `event.preventDefault()` in Vue: the wrapper sets the bound value to `false` before it emits `wa-hide`, so the state would say closed while the dialog stays open. The wrapper exposes no close method: `show()` and `requestClose()` are private in Web Awesome, and the component ref gives only `element`.
 
 ```vue
 <script setup lang="ts">
