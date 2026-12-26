@@ -27,6 +27,7 @@ import {
 import { METHODLESS_COMPONENTS } from './_helpers/methodless-components.js';
 import { EVENTLESS_COMPONENTS } from './_helpers/eventless-components.js';
 import { describeRegistryCoverage } from './_helpers/registry-coverage.js';
+import { javascriptOnlyPropNames } from './_helpers/javascript-only-props.js';
 
 afterEach(() => {
   cleanup();
@@ -60,27 +61,38 @@ describe('every React Template against CEM metadata', () => {
       ).toBeDefined();
 
       const attributes = probeAttributes(metadata.attributes);
+      const properties = javascriptOnlyPropNames(definition);
 
       const { violations, proved } = await proveReactTemplate({
         metadata,
         attributes,
+        properties,
         className: 'probe-class',
-        mount: ({ attributes: props, className, handlers }) => {
+        mount: (input) => {
           const refHandle: { current: Record<string, unknown> | null } = {
             current: null,
           };
-          const view = render(
+          const element = ({
+            attributes: props,
+            className,
+            handlers,
+            properties: values,
+          }: typeof input) =>
             React.createElement(Component, {
               ...props,
+              ...values,
               className,
               ...handlers,
               ref: refHandle,
-            } as React.ComponentProps<typeof Component>)
-          );
+            } as React.ComponentProps<typeof Component>);
+          const view = render(element(input));
           return {
             container: view.container,
             unmount: view.unmount,
             refHandle,
+            update: (next) => {
+              view.rerender(element(next));
+            },
           };
         },
       });
@@ -101,6 +113,7 @@ describe('every React Template against CEM metadata', () => {
       if (!METHODLESS.has(slug)) {
         expect(proved.methods).toBeGreaterThan(0);
       }
+      expect(proved.properties).toBe(properties.length);
     });
   }
 });

@@ -65,7 +65,7 @@ Quick reference: which Kigumi component for which input type.
 
 ### Slider
 
-`label` `hint` `min` `max` `step` `value` `name` `disabled` `range` `min-value` `max-value` (the two thumbs, with `range`) `indicator-offset` `orientation` `with-markers` `with-tooltip` `tooltip-placement` (top|right|bottom|left) `tooltip-distance` `size`
+`label` `hint` `min` `max` `step` `value` `name` `disabled` `range` `min-value` `max-value` (the two thumbs, with `range`) `indicator-offset` `orientation` `with-markers` `with-tooltip` `tooltip-placement` (top|right|bottom|left) `tooltip-distance` `size` `valueFormatter` (a function from value to the text the tooltip shows and screen readers announce; bind it from code, it has no attribute)
 
 ### ColorPicker
 

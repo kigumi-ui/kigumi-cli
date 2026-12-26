@@ -83,6 +83,13 @@ const ALLOWED_PROP_TYPES = ['string', 'boolean', 'number'] as const;
 type AllowedPropType = (typeof ALLOWED_PROP_TYPES)[number];
 
 /**
+ * The kinds a `javascriptOnly` prop may name. An attribute carries a string,
+ * boolean or number; a property only JavaScript can set carries the rest.
+ */
+const JAVASCRIPT_ONLY_PROP_TYPES = ['function', 'object', 'array'] as const;
+type JavascriptOnlyPropType = (typeof JAVASCRIPT_ONLY_PROP_TYPES)[number];
+
+/**
  * Validate individual prop definitions
  *
  * Checks that each prop has a non-empty name, a type from the allowed set,
@@ -103,7 +110,24 @@ export function validateProps(
       errors.push(`${ref} is missing 'name'`);
     }
 
-    if (
+    if (prop.javascriptOnly) {
+      if (
+        !JAVASCRIPT_ONLY_PROP_TYPES.includes(
+          prop.type as JavascriptOnlyPropType
+        )
+      ) {
+        errors.push(
+          `${ref} ('${prop.name ?? '?'}') is javascriptOnly with type '${prop.type}'; ` +
+            `expected one of ${JAVASCRIPT_ONLY_PROP_TYPES.join(' | ')}`
+        );
+      }
+      if (prop.default !== undefined || prop.values !== undefined) {
+        errors.push(
+          `${ref} ('${prop.name ?? '?'}') is javascriptOnly and takes no 'default' or 'values': ` +
+            `the element keeps its own default while the prop is unset`
+        );
+      }
+    } else if (
       typeof prop.type !== 'string' ||
       !ALLOWED_PROP_TYPES.includes(prop.type as AllowedPropType)
     ) {

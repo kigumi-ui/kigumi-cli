@@ -17,6 +17,7 @@ import {
   checkAttributeDrift,
   checkDeprecationDrift,
   checkDefaultDrift,
+  checkPropertyDrift,
   countDrift,
   parseCemAttributes,
   GLOBAL_ATTRIBUTE_ALLOWLIST,
@@ -518,6 +519,86 @@ describe('checkAttributeDrift', () => {
   });
 });
 
+describe('JavaScript-only props (issue #296)', () => {
+  const formatter = {
+    name: 'valueFormatter',
+    type: 'function',
+    javascriptOnly: true,
+  } as const;
+  const def = (props: ComponentDefinition['props']): ComponentDefinition => ({
+    name: 'Widget',
+    tagName: 'wa-widget',
+    category: 'Test',
+    description: 'Fixture component',
+    dependencies: [],
+    files: {},
+    props,
+    importPath: '@awesome.me/webawesome/dist/components/widget/widget.js',
+    tier: 'free',
+  });
+  const cem = (
+    attributes: Record<string, string>,
+    fields: string[],
+    readonly: string[] = []
+  ): Parameters<typeof checkPropertyDrift>[1] => ({
+    types: new Map([['wa-widget', attributes]]),
+    fields: new Map([
+      [
+        'wa-widget',
+        new Map([
+          ...fields.map((f) => [f, false] as const),
+          ...readonly.map((f) => [f, true] as const),
+        ]),
+      ],
+    ]),
+  });
+
+  it('are skipped by the attribute check on both sides', () => {
+    const findings = checkAttributeDrift(
+      new Map([['widget', def([formatter])]]),
+      new Map([['wa-widget', { 'value-formatter': 'string' }]]),
+      { global: GLOBAL_ATTRIBUTE_ALLOWLIST, perComponent: {} }
+    );
+
+    // The prop does not answer for the attribute of the same kebab name.
+    expect(findings.map((f) => f.category)).toEqual([
+      'attribute-missing-from-registry',
+    ]);
+  });
+
+  it('pass when the CEM declares the field', () => {
+    expect(
+      checkPropertyDrift(
+        new Map([['widget', def([formatter])]]),
+        cem({}, ['valueFormatter'])
+      )
+    ).toEqual([]);
+  });
+
+  it.each([
+    ['a name the CEM does not know', cem({}, ['formatter']), 'no such'],
+    [
+      'an attribute, even one the CEM also lists as a field',
+      cem({ 'value-formatter': 'string' }, ['valueFormatter']),
+      'declares it as an attribute',
+    ],
+    ['a read-only field', cem({}, [], ['valueFormatter']), 'read-only'],
+  ])('fail for %s', (_label, manifest, says) => {
+    const findings = checkPropertyDrift(
+      new Map([['widget', def([formatter])]]),
+      manifest
+    );
+
+    expect(findings).toEqual([
+      {
+        component: 'widget',
+        category: 'property-missing-from-cem',
+        severity: 'error',
+        message: expect.stringContaining(says),
+      },
+    ]);
+  });
+});
 /**
  * The x/y axis attributes every typed chart inherits from WaChart do nothing
  * on a chart without x/y axes (issues #116, #129). Pinned as committed data,
@@ -849,7 +930,12 @@ describe('checkDeprecationDrift', () => {
     // outlive its prop without a manifest on disk to notice.
     const findings = checkDeprecationDrift(
       new Map(Object.entries(LOCAL_REGISTRY)),
-      { types: new Map(), deprecations: new Map(), defaults: new Map() },
+      {
+        types: new Map(),
+        deprecations: new Map(),
+        defaults: new Map(),
+        fields: new Map(),
+      },
       KIGUMI_DEPRECATIONS
     ).filter((f) => f.category === 'stale-kigumi-deprecation');
 
@@ -882,6 +968,7 @@ describe('countDrift', () => {
         finding('deprecation-missing-from-registry'),
         finding('deprecation-missing-from-cem'),
         finding('default-drift'),
+        finding('property-missing-from-cem'),
         finding('stale-allowlist-entry'),
         finding('stale-kigumi-deprecation'),
         finding('stale-default-allowlist-entry'),
@@ -891,6 +978,7 @@ describe('countDrift', () => {
       onlyInRegistry: 1,
       propValueDrift: 2,
       attributeDrift: 1,
+      propertyDrift: 1,
       deprecationDrift: 2,
       defaultDrift: 1,
     });

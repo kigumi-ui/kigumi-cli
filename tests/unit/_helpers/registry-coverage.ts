@@ -57,6 +57,15 @@ export function describeRegistryCoverage(): void {
       expect(gutted).toEqual([]);
     });
 
+    // Without one, the JavaScript-only property proof would run for nobody
+    // and still read as a pass (issue #296).
+    it('surfaces at least one JavaScript-only prop', () => {
+      const surfaced = Object.values(LOCAL_REGISTRY).filter((definition) =>
+        definition.props.some((prop) => prop.javascriptOnly)
+      );
+      expect(surfaced.length).toBeGreaterThan(0);
+    });
+
     it('pins only components that really have no CEM events', () => {
       const stale = EVENTLESS_COMPONENTS.filter(
         (slug) => (COMPONENT_METADATA[slug]?.events.length ?? 0) > 0

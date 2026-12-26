@@ -39,6 +39,18 @@ export interface ComponentProp {
    * value marked here leave the CEM without failing.
    */
   deprecatedValues?: Readonly<Record<string, string>>;
+  /**
+   * Marks a prop Web Awesome reads only as a JavaScript property, with no
+   * attribute, such as Slider's `valueFormatter`. `type` then names its
+   * kind (`function`, `object`, `array`), while every Template takes the
+   * exact type from the Web Awesome package (`WaSlider['valueFormatter']`).
+   * Templates set it on the element as a property, also when it changes
+   * later or the element registers after the first render, and give the
+   * element its own default back when the prop is taken away. Such a prop
+   * names a field in the component metadata, never an attribute, and takes
+   * no `default` or `values`.
+   */
+  javascriptOnly?: true;
 }
 
 export interface ComponentDefinition {

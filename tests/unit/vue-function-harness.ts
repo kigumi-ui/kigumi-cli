@@ -14,7 +14,14 @@
  * would catch the leak, but under a message that points at the wrong cause.
  */
 
-import { createApp, defineComponent, h, shallowRef, type Component } from 'vue';
+import {
+  createApp,
+  defineComponent,
+  h,
+  nextTick,
+  shallowRef,
+  type Component,
+} from 'vue';
 import { toPascalCase } from '../../src/utils/naming.js';
 import {
   proveTemplate,
@@ -47,8 +54,10 @@ export const VUE_ADAPTER: TemplateAdapter = {
 
 /**
  * Mount a Vue Template the way a consumer's template renders it: the probe
- * attributes as props (after `toProps`), the probe class, and the `on*`
- * listeners, with `ref` capturing the `defineExpose` proxy as `refHandle`.
+ * attributes as props (after `toProps`), the JavaScript-only props, the probe
+ * class, and the `on*` listeners, with `ref` capturing the `defineExpose`
+ * proxy as `refHandle`. `update` swaps the input and waits for Vue's
+ * update, as a parent's changed props would.
  */
 export function mountVueTemplate(
   Template: Component,
@@ -56,16 +65,18 @@ export function mountVueTemplate(
     attributes: Record<string, string | boolean>
   ) => Record<string, unknown> = (attributes) => attributes
 ): VueTemplateProbe['mount'] {
-  return ({ attributes, className, handlers }) => {
+  return (input) => {
     const exposed = shallowRef<Record<string, unknown> | null>(null);
+    const current = shallowRef(input);
     const container = document.createElement('div');
     const app = createApp(
       defineComponent({
         render: () =>
           h(Template, {
-            ...toProps(attributes),
-            class: className,
-            ...handlers,
+            ...toProps(current.value.attributes),
+            ...current.value.properties,
+            class: current.value.className,
+            ...current.value.handlers,
             ref: exposed,
           }),
       })
@@ -80,6 +91,10 @@ export function mountVueTemplate(
         get current() {
           return exposed.value;
         },
+      },
+      update: async (next) => {
+        current.value = next;
+        await nextTick();
       },
     };
   };

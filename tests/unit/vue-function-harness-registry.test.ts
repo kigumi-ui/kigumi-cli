@@ -40,6 +40,7 @@ import { METHODLESS_COMPONENTS } from './_helpers/methodless-components.js';
 import { EVENTLESS_COMPONENTS } from './_helpers/eventless-components.js';
 import { describeRegistryCoverage } from './_helpers/registry-coverage.js';
 import { VUE_MODEL_ATTRIBUTE } from './_helpers/vue-model-attributes.js';
+import { javascriptOnlyPropNames } from './_helpers/javascript-only-props.js';
 
 const METHODLESS = new Set(METHODLESS_COMPONENTS);
 const EVENTLESS = new Set(EVENTLESS_COMPONENTS);
@@ -109,9 +110,11 @@ describe('every Vue Template against CEM metadata', () => {
       ).toBeDefined();
       if (!Template) return;
 
+      const properties = javascriptOnlyPropNames(definition);
       const { violations, proved } = await proveVueTemplate({
         metadata,
         attributes: probeAttributes(metadata.attributes),
+        properties,
         className: 'probe-class',
         emits: Template.emits,
         mount: mountVueTemplate(Template, (attributes) =>
@@ -131,6 +134,7 @@ describe('every Vue Template against CEM metadata', () => {
       if (!METHODLESS.has(slug)) {
         expect(proved.methods).toBeGreaterThan(0);
       }
+      expect(proved.properties).toBe(properties.length);
     });
   }
 });
@@ -172,7 +176,12 @@ describe('v-model:open ignores a descendant show/hide', () => {
         const { container, unmount } = mountVueTemplate(Template, () => ({
           open,
           'onUpdate:open': (value: unknown) => updates.push(value),
-        }))({ attributes: {}, className: 'probe-class', handlers: {} });
+        }))({
+          attributes: {},
+          className: 'probe-class',
+          handlers: {},
+          properties: {},
+        });
         try {
           const host = container.querySelector(tagName);
           expect(host, `host tag ${tagName} is missing`).not.toBeNull();
@@ -219,6 +228,7 @@ describe('every Vue Template forwards consumer attributes', () => {
         attributes: CONSUMER_ATTRIBUTES,
         className: 'probe-class',
         handlers: {},
+        properties: {},
       });
       try {
         const host = container.querySelector(tagName);

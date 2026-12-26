@@ -3525,6 +3525,13 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         description:
           'Custom validation message; the control is invalid while it is set',
       },
+      {
+        name: 'valueFormatter',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Turns a value into the text the tooltip shows and screen readers announce, such as "20 °C" for 20; without it, the value appears as a locale-formatted number',
+      },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/slider/slider.js`,
     tier: 'free',
