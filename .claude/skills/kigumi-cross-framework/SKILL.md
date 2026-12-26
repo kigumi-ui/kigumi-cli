@@ -110,10 +110,12 @@ These elements are identical across React, Vue, and Angular. Copy verbatim from 
 
 ### Refs to wa-elements
 
-| Source                                                                                             | Target                                                                                                                            |
-| -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `const ref = useRef<HTMLElement>(null); <Dialog ref={ref} />; ref.current?.requestClose()` (React) | `const ref = ref<HTMLElement \| null>(null); <Dialog ref="ref" />; ref.value?.requestClose()` (Vue)                               |
-| `const ref = useRef<HTMLElement>(null); ...` (React)                                               | `@ViewChild('dialogRef') ref!: ElementRef<HTMLElement>; <k-dialog #dialogRef />; this.ref.nativeElement.requestClose()` (Angular) |
+| Source                                                                                    | Target                                                                       |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `const ref = useRef<DialogRef>(null); <Dialog ref={ref} />; ref.current?.element` (React) | `const dialog = ref(); <Dialog ref="dialog" />; dialog.value?.element` (Vue) |
+| `onClick={() => setOpen(false)}` closes a Dialog or Drawer (React)                        | `@click="open = false"` (Vue), `(click)="open = false"` (Angular)            |
+
+Dialog and Drawer have no close method on any framework: `show()` and `requestClose()` are private in Web Awesome. A source that calls `ref.current?.requestClose()` is already broken; convert it to setting the `open` state to `false`, which fires the cancelable `wa-hide`.
 
 ### Form-control event handlers (NATIVE events)
 
@@ -129,11 +131,11 @@ Form controls (Input, Switch, Checkbox, Textarea, Select) emit native DOM events
 
 Overlays (Dialog, Drawer, Dropdown) emit `wa-show`, `wa-hide`, etc. The wrapper exposes them differently per framework. The handler type is the same in all three, the Web Awesome class (`WaHideEvent`), so carry an explicit annotation across unchanged, and never convert one to `CustomEvent`.
 
-| Source                                             | Target                                                                                                                                      |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<Dialog onHide={() => setOpen(false)} />` (React) | `<Dialog @wa-hide="open = false" />` (Vue) or `<Dialog v-model:open="open" />` (preferred)                                                  |
-| `<Dialog onHide={...} />` (React)                  | `<k-dialog (hide)="open = false" />` (Angular) — note `(hide)` not `(onHide)`; for `wa-show` use `(showEvent)` due to method-name collision |
-| `<Dialog @wa-hide="..." />` (Vue)                  | `<Dialog onHide={...} />` (React)                                                                                                           |
+| Source                                             | Target                                                                                                                                                                                                                        |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<Dialog onHide={() => setOpen(false)} />` (React) | `<Dialog @wa-hide="open = false" />` (Vue) or `<Dialog v-model:open="open" />` (preferred)                                                                                                                                    |
+| `<Dialog onHide={...} />` (React)                  | `<k-dialog (hide)="open = false" />` (Angular) — note `(hide)` not `(onHide)`; Dialog's `wa-show` is `(show)`. A component with a public `show()`/`hide()` method (Popover, Tooltip, Select) gets `(showEvent)`/`(hideEvent)` |
+| `<Dialog @wa-hide="..." />` (Vue)                  | `<Dialog onHide={...} />` (React)                                                                                                                                                                                             |
 
 ### Conditional rendering
 

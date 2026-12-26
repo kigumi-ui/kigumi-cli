@@ -35,7 +35,7 @@
       "files": [],
       "expectations": [
         "Uses (hide) for dialog close event, not (waHide) or (onHide)",
-        "Uses (showEvent) if show event is handled (collision with show() method)",
+        "Uses (show) if the show event is handled (Dialog has no public show() method, so no Event suffix)",
         "Preserves slot=\"footer\" on both buttons",
         "Omits variant prop on Cancel button (variant=\"default\" means omit)",
         "Uses variant=\"danger\" on Delete button (no remap needed)"
@@ -69,10 +69,10 @@
     {
       "id": 6,
       "prompt": "Convert this HTML:\n<wa-button>Click</wa-button>\nMy project has framework: \"angular\" in kigumi.config.json.",
-      "expected_output": "Reads kigumi.config.json, detects framework is angular, outputs Angular component",
+      "expected_output": "Takes the framework from the kigumi.config.json setting the prompt states and outputs an Angular component",
       "files": [],
       "expectations": [
-        "Reads kigumi.config.json to determine the framework",
+        "Uses the framework the prompt reports from kigumi.config.json (angular), without asking which framework and without falling back to React",
         "Outputs Angular component syntax (not Vue SFC or React JSX)",
         "Uses @Component decorator, not <script setup> or function component"
       ]

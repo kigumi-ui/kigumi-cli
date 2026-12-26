@@ -102,29 +102,6 @@ interface ComponentCEMetadata {
   }>;
 }
 
-/**
- * Method overrides for components where custom-elements.json marks public
- * methods as private (e.g. Dialog.show, Drawer.show).
- */
-const METHOD_OVERRIDES: Record<string, ComponentCEMetadata['methods']> = {
-  'wa-dialog': [
-    { name: 'show', description: 'Shows the dialog.', parameters: '-' },
-    {
-      name: 'requestClose',
-      description: 'Closes the dialog.',
-      parameters: '-',
-    },
-  ],
-  'wa-drawer': [
-    { name: 'show', description: 'Shows the drawer.', parameters: '-' },
-    {
-      name: 'requestClose',
-      description: 'Closes the drawer.',
-      parameters: '-',
-    },
-  ],
-};
-
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -260,16 +237,11 @@ async function loadCustomElementsMetadata(): Promise<
       const cssProperties = (decl.cssProperties || []).filter((p) => p.name);
 
       // Extract public methods
-      let methods = (decl.members || []).filter(isPublicMethod).map((m) => ({
+      const methods = (decl.members || []).filter(isPublicMethod).map((m) => ({
         name: m.name,
         description: m.description!,
         parameters: formatMethodParams(m.parameters),
       }));
-
-      // Apply overrides for components with incorrectly-scoped methods
-      if (methods.length === 0 && METHOD_OVERRIDES[decl.tagName]) {
-        methods = METHOD_OVERRIDES[decl.tagName];
-      }
 
       metadata.set(decl.tagName, {
         events,

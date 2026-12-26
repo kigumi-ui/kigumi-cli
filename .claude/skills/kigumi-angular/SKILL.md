@@ -78,7 +78,7 @@ Extract from the input:
 - `<wa-*>` tag names -> component names (`wa-button` -> `Button`)
 - Attributes -> Input bindings
 - Event handlers -> Output bindings
-- `slot="..."` attributes -> preserved as-is
+- `slot="..."` attributes -> kept, except old slot names. Web Awesome 3 renamed `prefix` and `suffix` to `start` and `end` (Input, Button, Select, Option, Breadcrumb Item and others), and Dropdown Item uses `icon` and `details`. Snippets from older docs still carry the old names, which render nothing: check the component's slots in the API surface and rename.
 - `class="wa-*"` utility classes -> preserved as-is
 - `style="--wa-*"` custom properties -> preserved as-is
 
@@ -136,22 +136,24 @@ Older WA examples also use long `size` values. Kigumi still accepts them but the
 
 ## Event Mapping
 
-Angular Kigumi wrappers use `@Output()` EventEmitters. The wrapper strips the `wa-` prefix and camelCases the event name. When the resulting name collides with a DOM property or component method, an `Event` suffix is added.
+Angular Kigumi wrappers use `@Output()` EventEmitters. The wrapper strips the `wa-` prefix and camelCases the event name. When the resulting name is already taken on the component, by a public method or an `@Input()`, an `Event` suffix is added. So the same event can have a different output name on two components.
 
 ### Event Collision Rules
 
-| WA Event        | Angular Output | Reason                        |
-| --------------- | -------------- | ----------------------------- |
-| `wa-show`       | `(showEvent)`  | Collides with `show()` method |
-| `wa-hide`       | `(hide)`       | No collision                  |
-| `wa-after-show` | `(afterShow)`  | No collision                  |
-| `wa-after-hide` | `(afterHide)`  | No collision                  |
-| `blur`          | `(blurEvent)`  | Collides with DOM `blur`      |
-| `focus`         | `(focusEvent)` | Collides with DOM `focus`     |
-| `input`         | `(inputEvent)` | Collides with DOM `input`     |
-| `change`        | `(change)`     | No collision                  |
-| `invalid`       | `(invalid)`    | No collision                  |
-| `wa-select`     | `(select)`     | No collision on Dropdown      |
+| WA Event        | Angular Output                                      | Reason                                                                                                                |
+| --------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `wa-show`       | `(show)`                                            | Dialog, Drawer, Dropdown, Toast Item: no public `show()`                                                              |
+| `wa-show`       | `(showEvent)`                                       | Color Picker, Combobox, Date Input, Details, Popover, Select, Time Input, Tooltip: public `show()` method             |
+| `wa-hide`       | `(hide)`                                            | Dialog, Drawer, Dropdown: no public `hide()`                                                                          |
+| `wa-hide`       | `(hideEvent)`                                       | Color Picker, Combobox, Date Input, Details, Popover, Select, Time Input, Tooltip, Toast Item: public `hide()` method |
+| `wa-after-show` | `(afterShow)`                                       | No collision                                                                                                          |
+| `wa-after-hide` | `(afterHide)`                                       | No collision                                                                                                          |
+| `blur`          | `(blurEvent)`                                       | Form controls have a public `blur()` method                                                                           |
+| `focus`         | `(focusEvent)`                                      | Form controls have a public `focus()` method                                                                          |
+| `input`         | `(inputEvent)`                                      | Always: `input` reads as the `@Input()` decorator                                                                     |
+| `change`        | `(change)`                                          | No collision                                                                                                          |
+| `wa-invalid`    | `(invalid)`, `(invalidEvent)` on Select, RadioGroup | Select and RadioGroup have an `invalid` input                                                                         |
+| `wa-select`     | `(select)`                                          | No collision on Dropdown                                                                                              |
 
 **Rule:** When unsure about collision suffixes, check [Angular API Surface](../shared/angular-api-surface.md) for the exact `(outputName)` per component.
 
@@ -159,15 +161,16 @@ Angular Kigumi wrappers use `@Output()` EventEmitters. The wrapper strips the `w
 
 ```html
 <!-- Simple handler -->
-<k-dialog (hide)="onClose()">
-  <!-- With $event -->
-  <k-input (change)="onNameChange($event)">
-    <!-- Multiple events -->
-    <k-dialog
-      (showEvent)="onShow()"
-      (afterHide)="onAfterHide()"
-    ></k-dialog></k-input
-></k-dialog>
+<k-dialog (hide)="onClose()"></k-dialog>
+
+<!-- With $event -->
+<k-input (change)="onNameChange($event)"></k-input>
+
+<!-- Multiple events: Dialog has no show() method, so its output is (show) -->
+<k-dialog (show)="onShow()" (afterHide)="onAfterHide()"></k-dialog>
+
+<!-- Popover has show() and hide() methods, so its outputs carry the suffix -->
+<k-popover (showEvent)="onShow()" (hideEvent)="onClose()"></k-popover>
 ```
 
 `$event` is typed by the output's `EventEmitter<T>`. A native event is its DOM interface (`(change)` gives `Event`). A `wa-` event is the Web Awesome class dispatched (`(select)` gives `WaSelectEvent`, payload on `e.detail`). Those classes extend `Event`, not `CustomEvent`, so type the handler parameter with the class: `import type { WaSelectEvent } from '@awesome.me/webawesome/dist/events/select.js'` (Pro: `@awesome.me/webawesome-pro/...`). A `CustomEvent` parameter fails strict template type-checking.
@@ -320,7 +323,7 @@ Before outputting the converted component, verify:
 - [ ] Long sizes (`small`, `medium`, `large`) written as `s`, `m`, `l`
 - [ ] Event names use correct collision suffixes (check API surface)
 - [ ] Form controls use `[(ngModel)]` with FormsModule, not manual event wiring
-- [ ] `slot="..."` attributes preserved as-is
+- [ ] `slot="..."` attributes kept; old `prefix`/`suffix` renamed to the component's current slot
 - [ ] `class="wa-*"` utility classes preserved, no `className`
 - [ ] `@if`/`@for` used, never `*ngIf`/`*ngFor`
 - [ ] `standalone: true` and `schemas: [CUSTOM_ELEMENTS_SCHEMA]` present

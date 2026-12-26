@@ -316,6 +316,7 @@ Converts between PascalCase, kebab-case and camelCase. Used for Angular's lowerc
 | `toPascalCase()` | kebab-case -> PascalCase (`after-hide` -> `AfterHide`) |
 | `toCamelCase()` | kebab-case -> camelCase (`after-hide` -> `afterHide`) |
 | `stripWaPrefix()` | drops a leading `wa-` from an event name |
+| `toReactEventName()` | event -> React prop (`wa-after-hide` -> `onAfterHide`); the React generator and the `llms.txt` check in `validate:agents` both call it |
 | `toAngularOutputName()` | event -> Angular `@Output()` name (`blur` with a `blur()` method -> `blurEvent`) |
 
 The two directions are not mirror images. `toKebabCase` has to decide where a run of capitals ends, so it carries a second replace: without it `QRCode` becomes `qrcode` rather than `qr-code` and silently misses every registry and metadata lookup keyed by the kebab name (issue #31). `toPascalCase` only joins parts already separated by hyphens, so it needs no such rule.

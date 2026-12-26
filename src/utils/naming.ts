@@ -81,6 +81,20 @@ export function stripWaPrefix(eventName: string): string {
 }
 
 /**
+ * The React prop a Kigumi wrapper exposes for a Web Awesome event.
+ *
+ * Shared by the React generator and the llms.txt check, so the name an agent
+ * is taught and the name the wrapper has cannot drift apart.
+ *
+ * Examples:
+ * - wa-after-hide -> onAfterHide
+ * - blur -> onBlur
+ */
+export function toReactEventName(eventName: string): string {
+  return 'on' + toPascalCase(stripWaPrefix(eventName));
+}
+
+/**
  * The Angular @Output() name for a Web Awesome event.
  *
  * Strips 'wa-' and camelCases, then suffixes 'Event' where the plain name

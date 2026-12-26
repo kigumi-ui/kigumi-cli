@@ -63,7 +63,6 @@ wa-dialog -> <Dialog>
 **Props:** open(boolean=false), label(string='', required), without-header(boolean=false), light-dismiss(boolean=false)
 **Events:** onShow, onAfterShow, onHide, onAfterHide
 **Slots:** default, label, header-actions, footer
-**Methods:** show(), requestClose()
 **Parts:** dialog, header, header-actions, title, close-button, close-button__base, body, footer
 **CSS:** --spacing, --width, --backdrop-filter(none), --show-duration(var(--wa-transition-normal)), --hide-duration(var(--wa-transition-normal))
 
@@ -267,7 +266,6 @@ wa-drawer -> <Drawer>
 **Props:** open(boolean=false), label(string=''), placement(top|end|bottom|start=end), light-dismiss(boolean=false), without-header(boolean=false)
 **Events:** onShow, onAfterShow, onHide, onAfterHide
 **Slots:** default, label, header-actions, footer
-**Methods:** show(), requestClose()
 **Parts:** dialog, header, header-actions, title, close-button, close-button__base, body, footer
 **CSS:** --spacing, --size, --backdrop-filter(none), --show-duration(var(--wa-transition-normal)), --hide-duration(var(--wa-transition-normal))
 **Requires:** Icon

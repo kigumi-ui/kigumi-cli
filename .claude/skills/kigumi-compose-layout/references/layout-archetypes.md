@@ -95,7 +95,7 @@ export function AppShell({ children, currentPage, onNavigate }: AppShellProps) {
           Replace the <main> children with <Outlet /> */}
       <main
         className="wa-stack wa-gap-l"
-        style={{ padding: 'var(--wa-space-l)', flex: 1 }}
+        style={{ padding: 'var(--wa-space-l)' }}
       >
         {/* <Outlet /> -- uncomment when using react-router */}
         {children}
@@ -171,13 +171,39 @@ const navItems = [
     <!-- Content area - use vue-router's RouterView for routing:
          import { RouterView } from 'vue-router';
          Replace <slot /> with <RouterView /> -->
-    <main class="wa-stack wa-gap-l" style="padding: var(--wa-space-l); flex: 1">
+    <main class="wa-stack wa-gap-l" style="padding: var(--wa-space-l)">
       <!-- <RouterView /> -- uncomment when using vue-router -->
       <slot />
     </main>
   </div>
 </template>
 ```
+
+### Pinning content to the bottom of the sidebar
+
+For a user avatar or sign-out button at the bottom, turn the `<nav>` into a `.wa-split:column` with exactly two children. The split spreads them with `space-between`, so the first group stays at the top and the second sits at the bottom; the nav is full height because the flank has `wa-align-items-stretch`.
+
+```tsx
+<nav
+  className="wa-split:column wa-align-items-stretch"
+  style={{
+    padding: 'var(--wa-space-m)',
+    backgroundColor: 'var(--wa-color-surface-lowered)',
+  }}
+  aria-label="Main navigation"
+>
+  <div className="wa-stack wa-gap-xs">
+    <strong className="wa-heading-s">My App</strong>
+    {/* navigation buttons */}
+  </div>
+  <div className="wa-cluster wa-gap-s wa-align-items-center">
+    <Avatar initials="JD" label="Jane Doe" />
+    <span style={{ flex: 1, minWidth: 0 }}>Jane Doe</span>
+  </div>
+</nav>
+```
+
+Vue and Angular use the same markup with `class`. Add the user group to the install command: `npx kigumi add avatar`. `wa-align-items-stretch` on the nav keeps the two groups full width; without it the split centers them horizontally.
 
 ---
 

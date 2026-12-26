@@ -86,7 +86,7 @@ node dist/index.js add button --force
 | `scripts/setup-npmrc.mjs` | Write `docs/.npmrc` for the organization copy of Web Awesome Pro that `docs/package.json` aliases (`@kigumi-ui/webawesome-pro` on GitHub Packages): token from `GITHUB_PACKAGES_TOKEN` (Vercel, CI), else `gh auth token`. `--probe` exits 1 unless the pinned version is readable; CI's docs jobs skip on that |
 | `scripts/local-pro-registry.mjs` | E2E job: `fetch` packs the organization copy, `serve` runs Verdaccio on loopback and republishes it as `@awesome.me/webawesome-pro`, so the Pro consumer suites run `init` against `KIGUMI_PRO_REGISTRY` exactly as a Pro user's install runs |
 | `scripts/update-starter-snapshots.ts` | Bulk-regenerate `tests/fixtures/starter-snapshots/` from local starter clones (env-var driven; see script header) |
-| `scripts/validate-agents.ts` | Validate AGENTS.md facts against codebase reality (8 checks: version, component counts, pro list, template dirs, test files (the `tests/AGENTS.md` tree has a row for every test file under `tests/` outside `fixtures/`, matched by exact path or a glob row in the same directory, and every row names a file that exists), prose count claims in `templates/AGENTS.md`, and no "Last Updated" stamp or changelog in any tracked AGENTS.md/CLAUDE.md), and `llms.txt` (an entry for every registry component with the registry's tier, the Pro-only list, no deprecated value or CSS part anywhere, read from `css-metadata.ts`) |
+| `scripts/validate-agents.ts` | Validate AGENTS.md facts against codebase reality (8 checks: version, component counts, pro list, template dirs, test files (the `tests/AGENTS.md` tree has a row for every test file under `tests/` outside `fixtures/`, matched by exact path or a glob row in the same directory, and every row names a file that exists), prose count claims in `templates/AGENTS.md`, and no "Last Updated" stamp or changelog in any tracked AGENTS.md/CLAUDE.md), and `llms.txt` (an entry for every registry component with the registry's tier, the Pro-only list, no deprecated value or CSS part anywhere, read from `css-metadata.ts`, a React Events line naming only the props the generated wrapper has, through `toReactEventName()`, and no `onWa…` prop anywhere) |
 | `scripts/validate-cem-sync.ts` | `validate:cem-sync`. Two halves, reported separately: component presence (committed `COMPONENT_METADATA` vs. registry, always runs) and the manifest half (needs a complete CEM): prop-value drift (registry enums vs CEM attribute types), attribute-name drift in both directions (`checkAttributeDrift()`, #100, #145), deprecation drift (`checkDeprecationDrift()`, `KIGUMI_DEPRECATIONS`, #133) and default drift (`checkDefaultDrift()`, #152). A registry value missing from the CEM is an error unless the prop's `deprecatedValues` names it (#153). Only a run where both halves were verified prints a pass (#43, `docs/adr/0003`). The manifest half runs in CI's `freshness` job. |
 | `scripts/validate-changes.ts` | No manual-edit markers in generated files, no known anti-patterns. Template file completeness is `validate:templates`' job |
 | `scripts/validate-cache-keys.ts` | `validate:cache-keys`, CI: the Playwright browser cache key, path and job `runs-on` in `cache-warm.yml` (writer, on main) and `ci.yml` (reader, on PRs) must match. Drift is silent: CI passes but re-downloads the browsers every run |
@@ -233,12 +233,9 @@ Generated wrappers register their WA component via a mount-triggered dynamic `im
 import '@awesome.me/webawesome/dist/components/button/button.js';
 ```
 
-### 7. Dialog API: `requestClose()` not `hide()`
+### 7. Dialog and Drawer close through `open`
 
-```typescript
-hide: () => dialogRef.current?.requestClose(),
-requestClose: () => dialogRef.current?.requestClose(),
-```
+Their `show()` and `requestClose()` are private since Web Awesome 3.5, so the wrappers expose no open or close method: the React ref gives `element` only. Setting `open` to `false` fires the cancelable `wa-hide`, as ESC and a `data-dialog="close"` (`data-drawer="close"`) button do.
 
 ### 8. Angular: `CUSTOM_ELEMENTS_SCHEMA`
 

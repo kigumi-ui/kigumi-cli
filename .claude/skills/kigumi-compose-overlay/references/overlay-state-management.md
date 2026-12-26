@@ -24,20 +24,22 @@ const open = ref(false);
 </Dialog>
 ```
 
-## requestClose() vs hide()
+## Closing Dialog and Drawer
 
-| Method           | Triggers wa-hide? | Cancelable?                    | Use                        |
-| ---------------- | ----------------- | ------------------------------ | -------------------------- |
-| `requestClose()` | Yes               | Yes (`event.preventDefault()`) | Always use this            |
-| `hide()`         | No                | No                             | Never use on Dialog/Drawer |
+| Way to close                                      | Fires wa-hide? | Cancelable?                    |
+| ------------------------------------------------- | -------------- | ------------------------------ |
+| Set the bound `open` state to `false`             | Yes            | Yes (`event.preventDefault()`) |
+| Button with `data-dialog="close"` (`data-drawer`) | Yes            | Yes                            |
+| ESC, backdrop click, header close button          | Yes            | Yes                            |
+
+`show()` and `requestClose()` are private on both elements, so Kigumi wrappers expose no close method: the ref gives `element` only.
 
 ```tsx
-// CORRECT: triggers event lifecycle, state stays in sync
-const dialogRef = useRef<DialogRef>(null);
-dialogRef.current?.requestClose();
+// CORRECT: state drives the element, wa-hide still fires and can be cancelled
+<Button onClick={() => setOpen(false)}>Cancel</Button>;
 
-// WRONG: bypasses event lifecycle, controlled state breaks
-dialogRef.current?.element?.hide?.();
+// WRONG: not part of the wrapper's ref
+dialogRef.current?.requestClose();
 ```
 
 ## Event Lifecycle

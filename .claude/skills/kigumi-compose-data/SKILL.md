@@ -68,17 +68,17 @@ User needs data display
 
 ## Pattern Index
 
-| ID  | Pattern         | Features                                | React | Vue |
-| --- | --------------- | --------------------------------------- | ----- | --- |
-| A   | Stats Dashboard | Metric cards, KPIs, trend badges        | yes   | yes |
-| B   | Data Table      | Static rows, status badges, actions     | yes   | yes |
-| B2  | Sortable Table  | Column sort, aria-sort, sort icons      | yes   | yes |
-| B3  | Paginated Table | Page nav, page size, "Showing X-Y of Z" | yes   | yes |
-| B4  | Filtered Table  | Debounced search, result count          | yes   | yes |
-| C   | List View       | Avatar + content + actions cards        | yes   | yes |
-| D   | Detail View     | Key-value pairs in a card               | yes   | yes |
-| E   | Empty State     | No-data placeholder with CTA            | yes   | yes |
-| F   | Loading State   | Skeleton screens (table + card grid)    | yes   | yes |
+| ID  | Pattern         | Features                                          | React | Vue |
+| --- | --------------- | ------------------------------------------------- | ----- | --- |
+| A   | Stats Dashboard | Metric cards, KPIs, trend badges                  | yes   | yes |
+| B   | Data Table      | Static rows, status badges, actions               | yes   | yes |
+| B2  | Sortable Table  | Column sort, aria-sort, sort icons                | yes   | yes |
+| B3  | Paginated Table | Page nav, page size, range summary ("1–10 of 47") | yes   | yes |
+| B4  | Filtered Table  | Debounced search, result count                    | yes   | yes |
+| C   | List View       | Avatar + content + actions cards                  | yes   | yes |
+| D   | Detail View     | Key-value pairs in a card                         | yes   | yes |
+| E   | Empty State     | No-data placeholder with CTA                      | yes   | yes |
+| F   | Loading State   | Skeleton screens (table + card grid)              | yes   | yes |
 
 ## References
 

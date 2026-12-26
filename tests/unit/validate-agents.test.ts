@@ -523,7 +523,10 @@ describe('findLlmsTxtDrift', () => {
     tagName: 'wa-badge',
     props: [],
   };
-  const deprecatedParts = new Map([['wa-button', new Set(['base'])]]);
+  const facts = {
+    deprecatedParts: new Map([['wa-button', new Set(['base'])]]),
+    reactEvents: new Map([['wa-button', new Set(['onBlur', 'onInvalid'])]]),
+  };
   const entry = (name: string, tag: string, lines: string[]): string =>
     [
       `### ${name}`,
@@ -539,15 +542,13 @@ describe('findLlmsTxtDrift', () => {
 
   it('passes an entry per component that names only current values and parts', () => {
     const llms = [current, entry('Badge', 'wa-badge', [])].join('\n');
-    expect(findLlmsTxtDrift(llms, [button, badge], deprecatedParts)).toEqual(
-      []
-    );
+    expect(findLlmsTxtDrift(llms, [button, badge], facts)).toEqual([]);
   });
 
   it('names a component without an entry', () => {
-    expect(findLlmsTxtDrift(current, [button, badge], deprecatedParts)).toEqual(
-      ['llms.txt has no entry for Badge (wa-badge)']
-    );
+    expect(findLlmsTxtDrift(current, [button, badge], facts)).toEqual([
+      'llms.txt has no entry for Badge (wa-badge)',
+    ]);
   });
 
   it('names an entry that lists a deprecated part or size, or the wrong tier', () => {
@@ -555,10 +556,29 @@ describe('findLlmsTxtDrift', () => {
       '**Key Props:** size (medium/s/m)',
       '**CSS Parts:** base, button',
     ]).replace('**Tier:** free', '**Tier:** pro');
-    expect(findLlmsTxtDrift(stale, [button], deprecatedParts)).toEqual([
+    expect(findLlmsTxtDrift(stale, [button], facts)).toEqual([
       'llms.txt Button: tier is pro, the registry says free',
       "llms.txt Button: size lists the deprecated value 'medium' (use 'm')",
       'llms.txt Button: CSS Parts lists the deprecated part base',
+    ]);
+  });
+
+  it('names a React event the generated wrapper does not have', () => {
+    const llms = entry('Button', 'wa-button', [
+      '**React Events:** onBlur, onWaInvalid',
+    ]);
+    expect(findLlmsTxtDrift(llms, [button], facts)).toEqual([
+      'llms.txt Button: React Events lists onWaInvalid, which the React wrapper does not have',
+      'llms.txt line 4 uses onWaInvalid; React wrappers drop the wa- prefix',
+    ]);
+  });
+
+  it('names an onWa prop in an example', () => {
+    const llms = [current, '<Button onWaInvalid={check}>Save</Button>'].join(
+      '\n'
+    );
+    expect(findLlmsTxtDrift(llms, [button], facts)).toEqual([
+      'llms.txt line 7 uses onWaInvalid; React wrappers drop the wa- prefix',
     ]);
   });
 
@@ -577,8 +597,8 @@ describe('findLlmsTxtDrift', () => {
       tier: 'pro' as const,
     };
     expect(
-      findLlmsTxtDrift(llms, [button, video, chart], deprecatedParts).filter(
-        (e) => e.startsWith('llms.txt Pro-only')
+      findLlmsTxtDrift(llms, [button, video, chart], facts).filter((e) =>
+        e.startsWith('llms.txt Pro-only')
       )
     ).toEqual([
       'llms.txt Pro-only components: not Pro [Button], missing [Chart]',
@@ -595,7 +615,7 @@ describe('findLlmsTxtDrift', () => {
       'wa-button::part(base) { color: red; }',
       '```',
     ].join('\n');
-    expect(findLlmsTxtDrift(llms, [button], deprecatedParts)).toEqual([
+    expect(findLlmsTxtDrift(llms, [button], facts)).toEqual([
       'llms.txt line 8 passes size="medium", a deprecated value',
       'llms.txt line 11 styles wa-button::part(base), a deprecated part',
     ]);

@@ -96,13 +96,16 @@ Kigumi Vue wrappers support `v-model` for form controls and overlays via `define
 
 ## Attribute Rules
 
-| WA HTML                   | Vue                                                          |
-| ------------------------- | ------------------------------------------------------------ |
-| `class="..."`             | `class="..."` (same!)                                        |
-| `style="max-width: 60ch"` | `style="max-width: 60ch"` or `:style="{ maxWidth: '60ch' }"` |
-| `disabled`                | `disabled` or `:disabled="true"`                             |
-| `slot="header"`           | `slot="header"` (NOT `<template #header>`)                   |
-| `aria-*` / `data-*`       | preserved as-is                                              |
+| WA HTML                      | Vue                                                          |
+| ---------------------------- | ------------------------------------------------------------ |
+| `class="..."`                | `class="..."` (same!)                                        |
+| `style="max-width: 60ch"`    | `style="max-width: 60ch"` or `:style="{ maxWidth: '60ch' }"` |
+| `disabled`                   | `disabled` or `:disabled="true"`                             |
+| `slot="header"`              | `slot="header"` (NOT `<template #header>`)                   |
+| `slot="prefix"` / `"suffix"` | `slot="start"` / `"end"` (Dropdown Item: `icon` / `details`) |
+| `aria-*` / `data-*`          | preserved as-is                                              |
+
+Web Awesome 3 renamed `prefix` and `suffix` to `start` and `end` (Input, Button, Select, Option, Breadcrumb Item and others), and Dropdown Item uses `icon` and `details`. Snippets from older docs still carry the old names, which render nothing: check the component's slots in the API surface and rename.
 
 ## Variant Mapping
 
@@ -154,14 +157,14 @@ Handlers receive the class Web Awesome dispatches (`WaHideEvent`, `WaSelectEvent
 <!-- Default slot -->
 <Card>Content here</Card>
 
-<!-- Named slot via attribute (works on any element) -->
-<div slot="header">Header</div>
-
-<!-- Named slot via template (Vue-idiomatic, preferred) -->
-<template #header>
-  <span>Header Content</span>
-</template>
+<!-- Named slot: the slot attribute on the child element -->
+<Card>
+  <div slot="header">Header</div>
+  Content here
+</Card>
 ```
+
+Never `<template #header>`: the wrapper has one default `<slot />`, so a Vue named slot renders nothing (see Slots above).
 
 ## Complex Components
 
@@ -241,41 +244,43 @@ async function handleSubmit(e: Event) {
 - [ ] All `<wa-*>` tags mapped to Kigumi components
 - [ ] `class` used everywhere (no className)
 - [ ] Events: `@wa-show` for overlays, `@input` for forms
-- [ ] Slots: `<template #name>` or `slot="name"`
+- [ ] Slots: `slot="name"` on the child element, never `<template #name>`
 - [ ] PascalCase component names
 - [ ] Imports use configured alias
 - [ ] Missing components have install commands
 
 ## Event Listener Cleanup
 
-When using template refs to call imperative methods or add native event listeners, always clean up:
+Listen in the template first: a Kigumi wrapper emits its Web Awesome events, so `@wa-after-hide="reset"` on `<Dialog>` needs no cleanup at all. Add a listener by hand only for an event the wrapper does not emit. The component ref holds the wrapper, which exposes the web component as `element`, and the listener must be removed again:
 
 ```vue
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { Dialog } from '@/components/ui';
 
-const dialogRef = ref<HTMLElement | null>(null);
+const open = ref(false);
+const dialogRef = ref<{ element: HTMLElement | null } | null>(null);
 
-function handleAfterHide() {
-  // Reset form state after dialog closes
+function handleKeydown(e: KeyboardEvent) {
+  // Keyboard shortcuts while the dialog has focus
+  if (e.key === 's' && (e.metaKey || e.ctrlKey)) e.preventDefault();
 }
 
 onMounted(() => {
-  dialogRef.value?.addEventListener('wa-after-hide', handleAfterHide);
+  dialogRef.value?.element?.addEventListener('keydown', handleKeydown);
 });
 
 onBeforeUnmount(() => {
-  dialogRef.value?.removeEventListener('wa-after-hide', handleAfterHide);
+  dialogRef.value?.element?.removeEventListener('keydown', handleKeydown);
 });
 </script>
 
 <template>
-  <Dialog ref="dialogRef" :open="open" @wa-hide="open = false"> ... </Dialog>
+  <Dialog ref="dialogRef" v-model:open="open" label="Title"> ... </Dialog>
 </template>
 ```
 
-> Note: For most events, use `@wa-event` in the template. Use `addEventListener` in `onMounted` only when you need to call imperative methods like `.show()` or `.requestClose()` on the underlying web component.
+`dialogRef.value?.addEventListener` fails: the ref is the wrapper component, not the element. Dialog and Drawer open and close through `v-model:open`, never through methods: their `show()` and `requestClose()` are private.
 
 ## Troubleshooting
 
@@ -296,7 +301,7 @@ onBeforeUnmount(() => {
 
 **v-model not working:**
 
-- WA components do NOT support `v-model`. Use `:value` + `@input` instead.
+- Kigumi wrappers support `v-model` on form controls and `v-model:open` on overlays (see v-model Support). A raw `<wa-*>` tag does not: check that the Kigumi component is imported and used, not the web component.
 
 ## References
 

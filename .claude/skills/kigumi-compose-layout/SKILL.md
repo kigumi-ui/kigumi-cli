@@ -52,7 +52,7 @@ Build page-level layouts using Kigumi components and Web Awesome CSS layout util
 
 3. **Use semantic HTML.** `<nav>`, `<main>`, `<aside>`, `<header>`, `<footer>` with `aria-label` on regions.
 
-4. **`.wa-flank` sidebar layouts need `wa-align-items-stretch`** for full-height sidebars. Without it, the sidebar is vertically centered.
+4. **`.wa-flank` sidebar layouts need `wa-align-items-stretch`** for full-height sidebars. Without it, the sidebar is vertically centered. Never set `flex` on a flank child: the flank sizes both, and `flex: 1` on the main area turns a 240px sidebar into half the width.
 
 ```html
 <!-- CORRECT -- sidebar stretches full height -->
@@ -62,7 +62,9 @@ Build page-level layouts using Kigumi components and Web Awesome CSS layout util
 </div>
 ```
 
-5. **Icon + text in `.wa-cluster`:** Text elements default to 100% width and wrap to the next line. Add `flex: 1; min-width: 0` to the text element.
+5. **Pin content to the bottom of a sidebar with `.wa-split:column`.** Make the sidebar a `.wa-split:column` with two children: the top group (logo, links) in a `.wa-stack`, and the bottom group (user avatar, sign-out). The split's `space-between` pushes the second child down; the sidebar fills the height because the flank stretches it (rule 4). Not `position: absolute`, not a fixed `height`. See App Shell (A) in the archetypes.
+
+6. **Icon + text in `.wa-cluster`:** Text elements default to 100% width and wrap to the next line. Add `flex: 1; min-width: 0` to the text element.
 
 ```html
 <div class="wa-cluster wa-gap-s wa-align-items-center">
@@ -71,7 +73,7 @@ Build page-level layouts using Kigumi components and Web Awesome CSS layout util
 </div>
 ```
 
-6. **Vue slots:** Use `slot="header"` attribute on child elements, NOT `<template #header>`. Kigumi Vue wrappers pass content through to the web component's shadow DOM slots.
+7. **Vue slots:** Use `slot="header"` attribute on child elements, NOT `<template #header>`. Kigumi Vue wrappers pass content through to the web component's shadow DOM slots.
 
 ```vue
 <!-- CORRECT -->

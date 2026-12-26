@@ -104,15 +104,16 @@ See [shared/react-api-surface.md](../shared/react-api-surface.md) for complete c
 
 ### Attribute Transformation
 
-| Web Awesome      | React             | Example                                                                        |
-| ---------------- | ----------------- | ------------------------------------------------------------------------------ |
-| `class="..."`    | `className="..."` | ALL elements -- both HTML (`<div>`) and Kigumi wrappers (`<Button>`, `<Card>`) |
-| `style="..."`    | `style={{ }}`     | Object syntax                                                                  |
-| Kebab-case props | Keep as-is        | `with-caret`, `light-dismiss`                                                  |
-| `slot="..."`     | `slot="..."`      | Preserved                                                                      |
-| `aria-*`         | `aria-*`          | Preserved                                                                      |
-| `data-*`         | `data-*`          | Preserved                                                                      |
-| Boolean attrs    | Prop only         | `disabled`, `loading`                                                          |
+| Web Awesome                  | React                    | Example                                                                        |
+| ---------------------------- | ------------------------ | ------------------------------------------------------------------------------ |
+| `class="..."`                | `className="..."`        | ALL elements -- both HTML (`<div>`) and Kigumi wrappers (`<Button>`, `<Card>`) |
+| `style="..."`                | `style={{ }}`            | Object syntax                                                                  |
+| Kebab-case props             | Keep as-is               | `with-caret`, `light-dismiss`                                                  |
+| `slot="..."`                 | `slot="..."`             | Preserved                                                                      |
+| `slot="prefix"` / `"suffix"` | `slot="start"` / `"end"` | Web Awesome 3 names; Dropdown Item uses `icon` / `details`                     |
+| `aria-*`                     | `aria-*`                 | Preserved                                                                      |
+| `data-*`                     | `data-*`                 | Preserved                                                                      |
+| Boolean attrs                | Prop only                | `disabled`, `loading`                                                          |
 
 ### Variant Mapping
 
@@ -154,6 +155,8 @@ See [shared/react-api-surface.md](../shared/react-api-surface.md) for complete e
 | `wa-invalid`      | `onInvalid`   | `WaInvalidEvent` (form validation)  |
 
 `wa-` events are Web Awesome event classes, which extend `Event`, not `CustomEvent`. Any payload is typed on `e.detail` (Dropdown `wa-select`: `e.detail.item`). Leave inline handler parameters unannotated so the wrapper's prop type infers them. Annotating `(e: CustomEvent)` does not compile. For a standalone handler, import the class from the package the project installs: `import type { WaHideEvent } from '@awesome.me/webawesome/dist/events/hide.js'` (Pro projects: `@awesome.me/webawesome-pro/dist/events/hide.js`).
+
+Web Awesome 3 renamed `prefix` and `suffix` to `start` and `end` (Input, Button, Select, Option, Breadcrumb Item and others), and Dropdown Item uses `icon` and `details`. Snippets from older docs still carry the old names, which render nothing: check the component's slots in the API surface and rename.
 
 ## Output Format
 
