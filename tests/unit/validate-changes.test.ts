@@ -67,7 +67,7 @@ describe('validate:changes', () => {
       const found = scanAntiPatterns('  dialog.hide();', 'src/example.ts');
 
       expect(found).toHaveLength(1);
-      expect(found[0].message).toContain('requestClose()');
+      expect(found[0].message).toContain('open state');
       expect(found[0].severity).toBe('error');
     });
 
