@@ -87,6 +87,24 @@ export function assessCemCompleteness(
   };
 }
 
+/** The component keys a manifest describes, `wa-button` as `button`. */
+export function manifestKeys(cem: unknown): Set<string> {
+  const keys = new Set<string>();
+  const modules = (cem as { modules?: unknown[] })?.modules;
+  if (!Array.isArray(modules)) return keys;
+  for (const mod of modules) {
+    const declarations = (mod as { declarations?: unknown[] })?.declarations;
+    if (!Array.isArray(declarations)) continue;
+    for (const decl of declarations) {
+      const tagName = (decl as { tagName?: unknown })?.tagName;
+      if (typeof tagName === 'string' && tagName.startsWith('wa-')) {
+        keys.add(tagName.slice(3));
+      }
+    }
+  }
+  return keys;
+}
+
 /** Count the tagged custom elements a CEM describes. */
 function countComponents(cem: unknown): number {
   const modules = (cem as { modules?: unknown[] })?.modules;
