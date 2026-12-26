@@ -91,11 +91,13 @@ export interface FileInputRef {
 
   setCustomValidity: (message: string) => void;
 
+  /** @deprecated The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major. */
   formStateRestoreCallback: (
     state: string | File | FormData | null,
     reason: 'autocomplete' | 'restore'
   ) => void;
 
+  /** @deprecated Call setCustomValidity('') instead, which does the same. Removed in the next major. */
   resetValidity: () => void;
   /** Reference to the underlying HTML element */
   element: WaFileInput | null;

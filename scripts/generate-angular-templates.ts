@@ -30,6 +30,10 @@ import {
 } from '../src/utils/component-metadata.js';
 import type { MethodParameter } from '../src/utils/metadata-types.js';
 import {
+  componentMethods,
+  type WrapperMethod,
+} from '../src/utils/registry/deprecated-methods.js';
+import {
   toKebabCase,
   toPascalCase,
   toCamelCase,
@@ -47,6 +51,7 @@ import {
   OWN_TARGET_GUARD,
   restorePropertyHelper,
   writeFormatted,
+  methodJsdocLines,
   propJsdocLines,
 } from './generator-utils.js';
 import { isEntryPoint } from './is-entry-point.js';
@@ -102,8 +107,7 @@ const REMOVED_IMPERATIVE_METHODS: Record<string, string> = {
 /** A metadata event plus the @Output() name it gets in this class. */
 type EventInfo = ComponentMetadata['events'][number] & { outputName: string };
 
-interface MethodInfo {
-  name: string;
+interface MethodInfo extends WrapperMethod {
   parameters: MethodParameter[];
 }
 
@@ -125,19 +129,21 @@ function getEvents(
 }
 
 /**
- * Get methods for a component from metadata
+ * Get methods for a component from metadata and the registry's deprecated ones
  */
-function getMethods(componentKey: string): MethodInfo[] {
-  const metadata = COMPONENT_METADATA[componentKey];
-  if (!metadata?.methods) return [];
-
-  return metadata.methods.map((m) => ({
-    name: m.name,
-    parameters: (m.parameters ?? []).map((p) => ({
-      ...p,
-      type: p.type || 'unknown',
-    })),
-  }));
+function getMethods(
+  component: ComponentDefinition,
+  componentKey: string
+): MethodInfo[] {
+  return componentMethods(COMPONENT_METADATA[componentKey], component).map(
+    (m) => ({
+      ...m,
+      parameters: (m.parameters ?? []).map((p) => ({
+        ...p,
+        type: p.type || 'unknown',
+      })),
+    })
+  );
 }
 
 /**
@@ -148,7 +154,7 @@ export function generateComponentTS(
   componentKey: string
 ): string {
   const kebabName = toKebabCase(component.name);
-  const methods = getMethods(componentKey);
+  const methods = getMethods(component, componentKey);
 
   // @Output names may not collide with method or @Input names
   const taken = new Set([
@@ -525,6 +531,7 @@ export function generateComponentTS(
       const signature = formatParameters(method.parameters);
       const argNames = method.parameters.map((p) => p.name).join(', ');
       const argTypes = signature;
+      lines.push(...methodJsdocLines(method, '  ', { describe: false }));
       lines.push(`  ${method.name}(${signature}): void {`);
       lines.push(
         `    (this.elementRef.nativeElement as unknown as { ${method.name}: (${argTypes}) => void }).${method.name}(${argNames});`

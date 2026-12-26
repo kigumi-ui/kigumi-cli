@@ -24,6 +24,7 @@ import {
 } from '../src/utils/registry.js';
 import { toPascalCase } from '../src/utils/naming.js';
 import { COMPONENT_METADATA } from '../src/utils/component-metadata.js';
+import { componentMethods } from '../src/utils/registry/deprecated-methods.js';
 import {
   formatCustomTypeImports,
   formatEventTypeImports,
@@ -37,6 +38,7 @@ import {
   keywordPairLiteral,
   restorePropertyHelper,
   writeFormatted,
+  methodJsdocLines,
   propJsdocLines,
 } from './generator-utils.js';
 
@@ -323,6 +325,7 @@ function assembleVueSFC(
     slots: [],
     methods: [],
   };
+  const methods = componentMethods(metadata, component);
 
   const hasValueModel = VALUE_MODEL_COMPONENTS.has(componentKey);
   const hasCheckedModel = CHECKED_MODEL_COMPONENTS.has(componentKey);
@@ -394,24 +397,27 @@ function assembleVueSFC(
   // 4. Exposed Methods: typed params, or bare params. The element ref is
   // typed as the Web Awesome element, so each call type-checks against it.
   const exposedMethods =
-    metadata.methods.length > 0
-      ? metadata.methods
+    methods.length > 0
+      ? methods
           .map((method) => {
             const ref = 'elementRef.value';
+            const tag = methodJsdocLines(method, '  ', { describe: false })
+              .map((line) => `${line}\n`)
+              .join('');
             if (method.parameters && method.parameters.length > 0) {
               const params = typed
                 ? formatParameters(method.parameters)
                 : method.parameters.map((p) => p.name).join(', ');
               const args = method.parameters.map((p) => p.name).join(', ');
-              return `  ${method.name}: (${params}) => ${ref}?.${method.name}?.(${args})`;
+              return `${tag}  ${method.name}: (${params}) => ${ref}?.${method.name}?.(${args})`;
             }
-            return `  ${method.name}: () => ${ref}?.${method.name}?.()`;
+            return `${tag}  ${method.name}: () => ${ref}?.${method.name}?.()`;
           })
           .join(',\n')
       : '';
 
   const exposeContent =
-    metadata.methods.length > 0
+    methods.length > 0
       ? `${exposedMethods},\n  element: elementRef`
       : '  element: elementRef';
 
@@ -573,7 +579,7 @@ onMounted(() => {
   // are Web Awesome event classes import from dist/events.
   const typeImport = typed
     ? `import type Wa${component.name} from '${component.importPath}';
-${formatCustomTypeImports(metadata.methods, component.importPath)}${formatEventTypeImports(metadata.events)}`
+${formatCustomTypeImports(methods, component.importPath)}${formatEventTypeImports(metadata.events)}`
     : '';
 
   // Enumerated booleans (`spellcheck`, `autocorrect`): `false` is written as

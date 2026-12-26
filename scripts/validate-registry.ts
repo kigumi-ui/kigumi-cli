@@ -25,6 +25,7 @@ import {
   type ComponentDefinition,
   type ComponentProp,
 } from '../src/utils/registry.js';
+import { COMPONENT_METADATA } from '../src/utils/component-metadata.js';
 import { toKebabCase } from '../src/utils/naming.js';
 import { getTemplateFileNames } from '../src/utils/template.js';
 
@@ -187,6 +188,27 @@ function validateDeprecatedValues(prop: ComponentProp, ref: string): string[] {
     errors.push(`${ref} default '${prop.default}' is a deprecated value`);
   }
   return errors;
+}
+
+/**
+ * A `deprecatedMethods` entry stands in for a method Web Awesome no longer
+ * documents. One the manifest lists as well would be emitted twice by every
+ * generator, so the entry goes once Web Awesome documents the method again.
+ */
+export function validateDeprecatedMethods(
+  component: ComponentDefinition,
+  key: string,
+  documented: ReadonlyArray<{ name: string }> = COMPONENT_METADATA[
+    component.tagName.replace(/^wa-/, '')
+  ]?.methods ?? []
+): string[] {
+  const names = new Set(documented.map((method) => method.name));
+  return (component.deprecatedMethods ?? [])
+    .filter((method) => names.has(method.name))
+    .map(
+      (method) =>
+        `Component '${key}' deprecates method '${method.name}', which ${component.tagName} documents in the component metadata; remove it from deprecatedMethods`
+    );
 }
 
 /**
@@ -364,6 +386,7 @@ export async function validateRegistry(): Promise<ValidationResult> {
     // Per-prop validation
     const propErrors = validateProps(component, key);
     result.errors.push(...propErrors);
+    result.errors.push(...validateDeprecatedMethods(component, key));
 
     // Tier validation
     const tierErrors = validateTier(component, key);

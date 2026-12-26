@@ -23,6 +23,7 @@ import {
 import { manifestKeys, resolveCem, type CemTier } from './find-cem.js';
 import { isEntryPoint } from './is-entry-point.js';
 import { toPascalCase, stripWaPrefix } from '../src/utils/naming.js';
+import { LOCAL_REGISTRY } from '../src/utils/registry.js';
 import type {
   ComponentMetadata,
   CSSPart,
@@ -537,9 +538,14 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = ${JSON.stri
  * how consumers look it up).
  */
 function generateCssMetadataSource(
-  cssMetadata: Record<string, ComponentCSSMetadata>
+  cssMetadata: Record<string, ComponentCSSMetadata>,
+  proOnly: ReadonlySet<string>
 ): string {
-  const sortedKeys = Object.keys(cssMetadata).sort();
+  // Only a wrapped component's Template reads this, so a Pro component Kigumi
+  // does not wrap leaves its documentation prose out of the repo.
+  const sortedKeys = Object.keys(cssMetadata)
+    .filter((key) => !proOnly.has(key) || key in LOCAL_REGISTRY)
+    .sort();
   const sorted: Record<string, ComponentCSSMetadata> = {};
   for (const key of sortedKeys) sorted[key] = cssMetadata[key];
 
@@ -642,7 +648,7 @@ async function main() {
       `   ${metadataSource.split('\n').length} lines, ${(metadataSource.length / 1024).toFixed(1)} KB`
     );
 
-    const cssMetadataSource = generateCssMetadataSource(cssMetadata);
+    const cssMetadataSource = generateCssMetadataSource(cssMetadata, proOnly);
     await fs.writeFile(cssMetadataPath, cssMetadataSource, 'utf-8');
     console.log(
       `✅ Generated: ${path.relative(PROJECT_ROOT, cssMetadataPath)}`

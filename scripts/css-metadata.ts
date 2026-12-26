@@ -77,6 +77,101 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     ],
     docsUrl: 'https://webawesome.com/docs/components/accordion-item',
   },
+  ambiance: {
+    parts: [],
+    customProperties: [
+      {
+        name: '--ambiance-1',
+        description: 'The most common color in the image.',
+        default: 'var(--wa-color-neutral-fill-quiet)',
+      },
+      {
+        name: '--ambiance-2',
+        description: 'The second most common color in the image.',
+        default: 'var(--wa-color-neutral-fill-quiet)',
+      },
+      {
+        name: '--ambiance-3',
+        description: 'The third most common color in the image.',
+        default: 'var(--wa-color-neutral-fill-quiet)',
+      },
+      {
+        name: '--ambiance-4',
+        description: 'The fourth most common color in the image.',
+        default: 'var(--wa-color-neutral-fill-quiet)',
+      },
+      {
+        name: '--ambiance-5',
+        description: 'The fifth most common color in the image.',
+        default: 'var(--wa-color-neutral-fill-quiet)',
+      },
+      {
+        name: '--ambiance-on-1',
+        description:
+          'Black or white, whichever has more contrast with `--ambiance-1`.',
+        default: 'var(--wa-color-neutral-on-quiet)',
+      },
+      {
+        name: '--ambiance-on-2',
+        description:
+          'Black or white, whichever has more contrast with `--ambiance-2`.',
+        default: 'var(--wa-color-neutral-on-quiet)',
+      },
+      {
+        name: '--ambiance-on-3',
+        description:
+          'Black or white, whichever has more contrast with `--ambiance-3`.',
+        default: 'var(--wa-color-neutral-on-quiet)',
+      },
+      {
+        name: '--ambiance-on-4',
+        description:
+          'Black or white, whichever has more contrast with `--ambiance-4`.',
+        default: 'var(--wa-color-neutral-on-quiet)',
+      },
+      {
+        name: '--ambiance-on-5',
+        description:
+          'Black or white, whichever has more contrast with `--ambiance-5`.',
+        default: 'var(--wa-color-neutral-on-quiet)',
+      },
+      {
+        name: '--ambiance-accent',
+        description:
+          'The most vivid color that covers at least 2% of the image.',
+        default: 'var(--wa-color-brand-fill-loud)',
+      },
+      {
+        name: '--ambiance-on-accent',
+        description:
+          'Black or white, whichever has more contrast with `--ambiance-accent`.',
+        default: 'var(--wa-color-brand-on-loud)',
+      },
+      {
+        name: '--ambiance-lightest',
+        description: 'The lightest color that covers at least 1% of the image.',
+        default: 'var(--wa-color-neutral-95)',
+      },
+      {
+        name: '--ambiance-on-lightest',
+        description:
+          'Black or white, whichever has more contrast with `--ambiance-lightest`.',
+        default: 'var(--wa-color-neutral-05)',
+      },
+      {
+        name: '--ambiance-darkest',
+        description: 'The darkest color that covers at least 1% of the image.',
+        default: 'var(--wa-color-neutral-05)',
+      },
+      {
+        name: '--ambiance-on-darkest',
+        description:
+          'Black or white, whichever has more contrast with `--ambiance-darkest`.',
+        default: 'var(--wa-color-neutral-95)',
+      },
+    ],
+    docsUrl: 'https://webawesome.com/docs/components/ambiance',
+  },
   'animated-image': {
     parts: [
       {
@@ -427,8 +522,12 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     parts: [
       {
         name: 'base',
-        description: 'Deprecated. Style the host element instead.',
+        description: 'Deprecated. Use the `button-group` part instead.',
         deprecated: true,
+      },
+      {
+        name: 'button-group',
+        description: "The component's outer wrapper.",
       },
     ],
     customProperties: [],
@@ -725,10 +824,123 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: '--gap',
         description: 'The gap between grouped checkboxes.',
-        default: '0.5em',
+        default: '0.75em',
       },
     ],
     docsUrl: 'https://webawesome.com/docs/components/checkbox-group',
+  },
+  'code-highlighter': {
+    parts: [
+      {
+        name: 'pre',
+        description: 'The `<pre>` element that acts as the scroll container.',
+      },
+      {
+        name: 'code',
+        description: 'The `<code>` element that contains the code.',
+      },
+      {
+        name: 'copy-button',
+        description: 'The `<wa-copy-button>` element.',
+      },
+      {
+        name: 'copy-button__button',
+        description: "The copy button's `button` part.",
+      },
+      {
+        name: 'copy-button__copy-icon',
+        description: "The copy button's `copy-icon` part.",
+      },
+      {
+        name: 'copy-button__success-icon',
+        description: "The copy button's `success-icon` part.",
+      },
+      {
+        name: 'copy-button__error-icon',
+        description: "The copy button's `error-icon` part.",
+      },
+      {
+        name: 'copy-button__feedback',
+        description: "The copy button's `feedback` part.",
+      },
+    ],
+    customProperties: [
+      {
+        name: '--comment-color',
+        description: 'The color of comments and quotes.',
+        default: 'light-dark(var(--wa-color-gray-40), var(--wa-color-gray-60))',
+      },
+      {
+        name: '--keyword-color',
+        description:
+          'The color of keywords, storage modifiers, at-rules, doctypes, `!important`, and sections.',
+        default:
+          'light-dark(var(--wa-color-purple-40), var(--wa-color-purple-60))',
+      },
+      {
+        name: '--operator-color',
+        description: 'The color of operators and punctuation.',
+        default: 'light-dark(var(--wa-color-gray-30), var(--wa-color-gray-80))',
+      },
+      {
+        name: '--string-color',
+        description:
+          'The color of strings, regular expressions, attribute values, links, and raw text.',
+        default:
+          'light-dark(var(--wa-color-green-40), var(--wa-color-green-60))',
+      },
+      {
+        name: '--constant-color',
+        description:
+          'The color of numbers, booleans, constants, symbols, entities, and anchors.',
+        default:
+          'light-dark(var(--wa-color-orange-40), var(--wa-color-orange-60))',
+      },
+      {
+        name: '--function-color',
+        description: 'The color of functions, decorators, and animation names.',
+        default: 'light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))',
+      },
+      {
+        name: '--type-color',
+        description: 'The color of types and built-ins.',
+        default: 'light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))',
+      },
+      {
+        name: '--variable-color',
+        description: 'The color of variables and interpolations.',
+        default: 'light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))',
+      },
+      {
+        name: '--property-color',
+        description: 'The color of properties, keys, and attribute names.',
+        default: 'light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))',
+      },
+      {
+        name: '--tag-color',
+        description: 'The color of tags.',
+        default:
+          'light-dark(var(--wa-color-purple-40), var(--wa-color-purple-60))',
+      },
+      {
+        name: '--selector-color',
+        description: 'The color of CSS selectors.',
+        default:
+          'light-dark(var(--wa-color-purple-40), var(--wa-color-purple-60))',
+      },
+      {
+        name: '--inserted-color',
+        description: 'The color of inserted lines in diffs.',
+        default:
+          'light-dark(var(--wa-color-green-40), var(--wa-color-green-60))',
+      },
+      {
+        name: '--deleted-color',
+        description: 'The color of deleted lines in diffs.',
+        default: 'light-dark(var(--wa-color-red-40), var(--wa-color-red-60))',
+      },
+    ],
+    docsUrl: 'https://webawesome.com/docs/components/code-highlighter',
   },
   'color-picker': {
     parts: [
@@ -820,6 +1032,12 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'eyedropper-button__base',
+        description:
+          'Deprecated. Use the `eyedropper-button__button` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'eyedropper-button__button',
         description: "The eye dropper button's exported `button` part.",
       },
       {
@@ -844,6 +1062,12 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'format-button__base',
+        description:
+          'Deprecated. Use the `format-button__button` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'format-button__button',
         description: "The format button's exported `button` part.",
       },
       {
@@ -951,7 +1175,13 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'tag__remove-button__base',
-        description: "The tag's remove button base part.",
+        description:
+          'Deprecated. Use the `tag__remove-button__button` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'tag__remove-button__button',
+        description: "The tag's remove button's exported `button` part.",
       },
       {
         name: 'clear-button',
@@ -1074,288 +1304,35 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
         name: 'feedback',
         description: 'The internal `<wa-tooltip>` element.',
       },
+      {
+        name: 'copy-button',
+        description: "The component's outer wrapper.",
+      },
     ],
     customProperties: [],
     docsUrl: 'https://webawesome.com/docs/components/copy-button',
   },
-  'data-grid': {
+  counter: {
     parts: [
       {
-        name: 'data-grid',
-        description: "The component's outer wrapper.",
+        name: 'unit',
+        description: "The container that wraps each unit's value and label.",
       },
       {
-        name: 'toolbar',
-        description:
-          'The toolbar that contains the search box and columns menu.',
+        name: 'value',
+        description: "Each unit's value.",
       },
       {
-        name: 'search',
-        description: 'The global search input.',
+        name: 'label',
+        description: "Each unit's label.",
       },
       {
-        name: 'select-all-checkbox',
-        description: 'The header checkbox that selects the current page.',
-      },
-      {
-        name: 'columns-menu',
-        description: 'The column visibility menu.',
-      },
-      {
-        name: 'table',
-        description: 'The grid table element.',
-      },
-      {
-        name: 'header',
-        description: 'The header row container.',
-      },
-      {
-        name: 'header-cell',
-        description: 'A column header cell.',
-      },
-      {
-        name: 'sort-indicator',
-        description: 'The sort direction arrow icon in a header cell.',
-      },
-      {
-        name: 'sort-number',
-        description:
-          'The numbered priority badge shown next to each column in a multi-column sort.',
-      },
-      {
-        name: 'resize-handle',
-        description: 'The drag handle for resizing a column.',
-      },
-      {
-        name: 'column-menu',
-        description: 'The per-column header options dropdown.',
-      },
-      {
-        name: 'column-menu-button',
-        description: "The kebab button that opens a column's options menu.",
-      },
-      {
-        name: 'filter-button',
-        description:
-          "The funnel button in a filterable column's header that opens its filter panel.",
-      },
-      {
-        name: 'filter-panel',
-        description:
-          "The popover panel that contains a column's filter controls.",
-      },
-      {
-        name: 'pin-indicator',
-        description:
-          "The pin button shown in a pinned column's header (click to unpin).",
-      },
-      {
-        name: 'drag-ghost',
-        description:
-          'The floating label that follows the pointer while reordering a column (rendered in the top layer).',
-      },
-      {
-        name: 'body',
-        description: 'The scrollable body container.',
-      },
-      {
-        name: 'empty',
-        description:
-          'The empty-state container shown when there are no rows (wraps the `empty` slot).',
-      },
-      {
-        name: 'no-results',
-        description:
-          'The container shown when a search or filter matches no rows (wraps the `no-results` slot).',
-      },
-      {
-        name: 'row',
-        description: 'A data row.',
-      },
-      {
-        name: 'cell',
-        description: 'A data cell.',
-      },
-      {
-        name: 'expand-button',
-        description: 'The expand/collapse toggle button on a row.',
-      },
-      {
-        name: 'row-detail',
-        description: 'The expandable detail panel for a row.',
-      },
-      {
-        name: 'loading-overlay',
-        description: 'The overlay shown while a server request is in flight.',
-      },
-      {
-        name: 'live-region',
-        description:
-          'The visually-hidden polite live region for screen-reader announcements.',
-      },
-      {
-        name: 'group-row',
-        description:
-          'A group row (also carries `row`), when `group-by` is set.',
-      },
-      {
-        name: 'group-value',
-        description: "The group's value in a group row's grouping cell.",
-      },
-      {
-        name: 'group-count',
-        description: "The member count shown next to a group's value.",
-      },
-      {
-        name: 'footer-row',
-        description:
-          'The column footer row pinned to the bottom of the scroll area.',
-      },
-      {
-        name: 'footer-cell',
-        description: 'A column footer cell.',
-      },
-      {
-        name: 'footer',
-        description: 'The footer that contains the pager.',
-      },
-      {
-        name: 'pager',
-        description: 'The pagination control (a `<wa-pagination>` element).',
-      },
-      {
-        name: 'pager-button',
-        description:
-          "Every button in the pager, including page numbers (exported from `wa-pagination`'s `button` part).",
-      },
-      {
-        name: 'page',
-        description: 'A page-number button in the pager.',
-      },
-      {
-        name: 'page-current',
-        description: 'The current page-number button in the pager.',
-      },
-      {
-        name: 'ellipsis',
-        description: 'The collapsed-pages ellipsis in the pager.',
-      },
-      {
-        name: 'first-button',
-        description: 'The "first page" pager button.',
-      },
-      {
-        name: 'previous-button',
-        description: 'The "previous page" pager button.',
-      },
-      {
-        name: 'next-button',
-        description: 'The "next page" pager button.',
-      },
-      {
-        name: 'last-button',
-        description: 'The "last page" pager button.',
-      },
-      {
-        name: 'page-size',
-        description: 'The page-size `<wa-select>` in the footer.',
+        name: 'delimiter',
+        description: 'The text shown between units.',
       },
     ],
-    customProperties: [
-      {
-        name: '--accent-color',
-        description: 'The checkbox accent and pinned-column highlight.',
-        default: 'var(--wa-color-brand-fill-loud)',
-      },
-      {
-        name: '--background-color',
-        description: 'The grid body background.',
-        default: 'var(--wa-color-surface-default)',
-      },
-      {
-        name: '--text-color',
-        description: 'The cell text color.',
-        default: 'var(--wa-color-text-normal)',
-      },
-      {
-        name: '--border-color',
-        description: 'The gridline and outer border color.',
-        default: 'var(--wa-color-surface-border)',
-      },
-      {
-        name: '--border-width',
-        description: 'The gridline thickness.',
-        default: 'var(--wa-border-width-s)',
-      },
-      {
-        name: '--border-radius',
-        description: 'The outer corner radius (outlined appearance).',
-        default: 'var(--wa-border-radius-m)',
-      },
-      {
-        name: '--max-height',
-        description:
-          'The maximum height of the scrollable body. Set `none` for natural height.',
-        default: '30rem',
-      },
-      {
-        name: '--row-height',
-        description: 'The height of each row (also set by `size`).',
-        default: '3.5rem',
-      },
-      {
-        name: '--header-row-height',
-        description: 'The height of the header row.',
-        default: 'var(--row-height)',
-      },
-      {
-        name: '--cell-padding',
-        description: 'The cell inline padding (also set by `size`).',
-        default: 'var(--wa-space-m)',
-      },
-      {
-        name: '--header-background',
-        description: 'The header row background.',
-        default: 'var(--wa-color-surface-lowered)',
-      },
-      {
-        name: '--header-text-color',
-        description: 'The header text color.',
-        default: 'var(--wa-color-text-normal)',
-      },
-      {
-        name: '--row-hover-background',
-        description: 'The hovered row background.',
-        default: 'var(--wa-color-neutral-fill-normal)',
-      },
-      {
-        name: '--stripe-background',
-        description: 'The zebra (odd row) background.',
-        default: 'var(--wa-color-neutral-fill-quiet)',
-      },
-      {
-        name: '--selected-background',
-        description: 'The selected row background.',
-        default: 'var(--wa-color-brand-fill-quiet)',
-      },
-      {
-        name: '--focus-ring',
-        description: 'The active-cell focus ring.',
-        default: 'var(--wa-focus-ring)',
-      },
-      {
-        name: '--transition-duration',
-        description: 'The reorder/resize transition duration.',
-        default: 'var(--wa-transition-normal)',
-      },
-      {
-        name: '--indent-size',
-        description:
-          'The indentation applied per depth level to child rows in tree data.',
-        default: '1.25em',
-      },
-    ],
-    docsUrl: 'https://webawesome.com/docs/components/data-grid',
+    customProperties: [],
+    docsUrl: 'https://webawesome.com/docs/components/counter',
   },
   'date-input': {
     parts: [
@@ -1438,6 +1415,144 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'date-picker',
         description: "The popup's `<wa-date-picker>` element.",
+      },
+      {
+        name: 'date-picker__base',
+        description:
+          'Deprecated. Use the `date-picker__date-picker` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'date-picker__date-picker',
+        description: "The date picker's exported `date-picker` part.",
+      },
+      {
+        name: 'date-picker__header',
+        description: "The date picker's exported `header` part.",
+      },
+      {
+        name: 'date-picker__title',
+        description: "The date picker's exported `title` part.",
+      },
+      {
+        name: 'date-picker__previous',
+        description: "The date picker's exported `previous` part.",
+      },
+      {
+        name: 'date-picker__next',
+        description: "The date picker's exported `next` part.",
+      },
+      {
+        name: 'date-picker__months',
+        description: "The date picker's exported `months` part.",
+      },
+      {
+        name: 'date-picker__month',
+        description: "The date picker's exported `month` part.",
+      },
+      {
+        name: 'date-picker__month-label',
+        description: "The date picker's exported `month-label` part.",
+      },
+      {
+        name: 'date-picker__weekdays',
+        description: "The date picker's exported `weekdays` part.",
+      },
+      {
+        name: 'date-picker__weekday',
+        description: "The date picker's exported `weekday` part.",
+      },
+      {
+        name: 'date-picker__weeknumbers',
+        description: "The date picker's exported `weeknumbers` part.",
+      },
+      {
+        name: 'date-picker__weeknumber',
+        description: "The date picker's exported `weeknumber` part.",
+      },
+      {
+        name: 'date-picker__grid',
+        description: "The date picker's exported `grid` part.",
+      },
+      {
+        name: 'date-picker__day',
+        description: "The date picker's exported `day` part.",
+      },
+      {
+        name: 'date-picker__day-today',
+        description: "The date picker's exported `day-today` part.",
+      },
+      {
+        name: 'date-picker__day-outside',
+        description: "The date picker's exported `day-outside` part.",
+      },
+      {
+        name: 'date-picker__day-weekend',
+        description: "The date picker's exported `day-weekend` part.",
+      },
+      {
+        name: 'date-picker__day-disabled',
+        description: "The date picker's exported `day-disabled` part.",
+      },
+      {
+        name: 'date-picker__day-selected',
+        description: "The date picker's exported `day-selected` part.",
+      },
+      {
+        name: 'date-picker__day-range-start',
+        description: "The date picker's exported `day-range-start` part.",
+      },
+      {
+        name: 'date-picker__day-range-end',
+        description: "The date picker's exported `day-range-end` part.",
+      },
+      {
+        name: 'date-picker__day-range-inner',
+        description: "The date picker's exported `day-range-inner` part.",
+      },
+      {
+        name: 'date-picker__day-range-preview',
+        description: "The date picker's exported `day-range-preview` part.",
+      },
+      {
+        name: 'date-picker__day-label',
+        description: "The date picker's exported `day-label` part.",
+      },
+      {
+        name: 'date-picker__day-placeholder',
+        description: "The date picker's exported `day-placeholder` part.",
+      },
+      {
+        name: 'date-picker__view-grid',
+        description: "The date picker's exported `view-grid` part.",
+      },
+      {
+        name: 'date-picker__view-row',
+        description: "The date picker's exported `view-row` part.",
+      },
+      {
+        name: 'date-picker__view-cell',
+        description: "The date picker's exported `view-cell` part.",
+      },
+      {
+        name: 'date-picker__view-item',
+        description: "The date picker's exported `view-item` part.",
+      },
+      {
+        name: 'date-picker__view-item-today',
+        description: "The date picker's exported `view-item-today` part.",
+      },
+      {
+        name: 'date-picker__view-item-selected',
+        description: "The date picker's exported `view-item-selected` part.",
+      },
+      {
+        name: 'date-picker__view-item-disabled',
+        description: "The date picker's exported `view-item-disabled` part.",
+      },
+      {
+        name: 'date-picker__footer',
+        description: "The date picker's exported `footer` part.",
       },
     ],
     customProperties: [
@@ -1693,7 +1808,12 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'close-button__base',
-        description: "The close button's exported `base` part.",
+        description: 'Deprecated. Use the `close-button__button` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'close-button__button',
+        description: "The close button's exported `button` part.",
       },
       {
         name: 'body',
@@ -1714,6 +1834,11 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
         name: '--width',
         description:
           'The preferred width of the dialog. Note that the dialog will shrink to accommodate smaller screens.',
+      },
+      {
+        name: '--backdrop-color',
+        description: 'The color of the backdrop behind the dialog.',
+        default: 'var(--wa-color-overlay-modal)',
       },
       {
         name: '--backdrop-filter',
@@ -1892,7 +2017,12 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'close-button__base',
-        description: "The close button's exported `base` part.",
+        description: 'Deprecated. Use the `close-button__button` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'close-button__button',
+        description: "The close button's exported `button` part.",
       },
       {
         name: 'body',
@@ -1913,6 +2043,11 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
         name: '--size',
         description:
           "The preferred size of the drawer. This will be applied to the drawer's width or height depending on its `placement`. Note that the drawer will shrink to accommodate smaller screens.",
+      },
+      {
+        name: '--backdrop-color',
+        description: 'The color of the backdrop behind the drawer.',
+        default: 'var(--wa-color-overlay-modal)',
       },
       {
         name: '--backdrop-filter',
@@ -1936,7 +2071,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     parts: [
       {
         name: 'base',
-        description: 'Deprecated. Style the host element instead.',
+        description: 'Deprecated. Use the `menu` part instead.',
         deprecated: true,
       },
       {
@@ -2058,6 +2193,16 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'remove-button',
         description: 'The remove button for each file.',
+      },
+      {
+        name: 'remove-button__base',
+        description:
+          'Deprecated. Use the `remove-button__button` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'remove-button__button',
+        description: "The remove button's exported `button` part.",
       },
     ],
     customProperties: [],
@@ -2399,6 +2544,149 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     ],
     customProperties: [],
     docsUrl: 'https://webawesome.com/docs/components/known-date',
+  },
+  lightbox: {
+    parts: [
+      {
+        name: 'dialog',
+        description: "The lightbox's internal `<dialog>` element.",
+      },
+      {
+        name: 'backdrop',
+        description: 'The backdrop behind the media.',
+      },
+      {
+        name: 'scroll-container',
+        description: 'The scroll container that holds the slides.',
+      },
+      {
+        name: 'slide',
+        description: 'A slide.',
+      },
+      {
+        name: 'image',
+        description: 'The full-size image in a slide.',
+      },
+      {
+        name: 'video',
+        description: 'The video in a slide.',
+      },
+      {
+        name: 'toolbar',
+        description: 'The toolbar at the top of the lightbox.',
+      },
+      {
+        name: 'counter',
+        description: 'The "3 of 12" counter.',
+      },
+      {
+        name: 'zoom-button',
+        description: 'The button that zooms the current image in and out.',
+      },
+      {
+        name: 'close-button',
+        description: 'The close button.',
+      },
+      {
+        name: 'navigation-button',
+        description: 'The previous and next buttons.',
+      },
+      {
+        name: 'navigation-button-previous',
+        description: 'Applied to the previous button.',
+      },
+      {
+        name: 'navigation-button-next',
+        description: 'Applied to the next button.',
+      },
+      {
+        name: 'caption',
+        description: "The current item's caption.",
+      },
+      {
+        name: 'thumbnails',
+        description: 'The thumbnail strip.',
+      },
+      {
+        name: 'thumbnail',
+        description: 'A thumbnail in the strip.',
+      },
+      {
+        name: 'thumbnail-active',
+        description: "Applied to the current item's thumbnail.",
+      },
+    ],
+    customProperties: [
+      {
+        name: '--backdrop-color',
+        description: 'The color of the backdrop.',
+        default: 'var(--wa-color-overlay-media)',
+      },
+      {
+        name: '--backdrop-filter',
+        description: 'A filter to apply to the backdrop behind the lightbox.',
+        default: 'blur(1rem)',
+      },
+      {
+        name: '--media-border-radius',
+        description: 'The border radius of the media in each slide.',
+        default: '0px',
+      },
+      {
+        name: '--controls-color',
+        description:
+          'The text and icon color used for the controls, counter, and caption.',
+        default: 'var(--wa-color-neutral-95)',
+      },
+      {
+        name: '--controls-background',
+        description:
+          'The background of the controls when the media is behind them.',
+        default: 'rgb(0 0 0 / 0.5)',
+      },
+      {
+        name: '--show-duration',
+        description: 'The animation duration when showing the lightbox.',
+        default: 'var(--wa-transition-slow)',
+      },
+      {
+        name: '--hide-duration',
+        description: 'The animation duration when hiding the lightbox.',
+        default: 'var(--wa-transition-slow)',
+      },
+      {
+        name: '--spacing',
+        description:
+          "The space around the media, the caption, and the lightbox's controls. Grows with the viewport by default.",
+        default: 'clamp(var(--wa-space-m), 3vw, var(--wa-space-2xl))',
+      },
+      {
+        name: '--slide-gap',
+        description: 'The space between slides.',
+        default: 'var(--wa-space-xl)',
+      },
+      {
+        name: '--thumbnail-size',
+        description: 'The size of each thumbnail in the strip.',
+        default: '3.5rem',
+      },
+    ],
+    docsUrl: 'https://webawesome.com/docs/components/lightbox',
+  },
+  'lightbox-item': {
+    parts: [
+      {
+        name: 'trigger',
+        description:
+          'The link that wraps the thumbnail and opens the lightbox.',
+      },
+      {
+        name: 'play-button',
+        description: "The play button shown over a video's thumbnail.",
+      },
+    ],
+    customProperties: [],
+    docsUrl: 'https://webawesome.com/docs/components/lightbox-item',
   },
   'line-chart': {
     parts: [],
@@ -3644,7 +3932,13 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'tag__remove-button__base',
-        description: "The tag's remove button base part.",
+        description:
+          'Deprecated. Use the `tag__remove-button__button` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'tag__remove-button__button',
+        description: "The tag's remove button's exported `button` part.",
       },
       {
         name: 'clear-button',
@@ -3751,6 +4045,11 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
         description: 'The tooltip, a `<wa-tooltip>` element.',
       },
       {
+        name: 'tooltip__base',
+        description: 'Deprecated. Use the `tooltip__tooltip` part instead.',
+        deprecated: true,
+      },
+      {
         name: 'tooltip__tooltip',
         description: "The tooltip's `tooltip` part.",
       },
@@ -3760,7 +4059,7 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'tooltip__arrow',
-        description: "The tooltip's `arrow` part.",
+        description: "The tooltip's popup's `arrow` part.",
       },
     ],
     customProperties: [
@@ -4112,7 +4411,13 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'scroll-button__base',
-        description: "The scroll button's exported `base` part.",
+        description:
+          'Deprecated. Use the `scroll-button__button` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'scroll-button__button',
+        description: "The scroll button's exported `button` part.",
       },
     ],
     customProperties: [
@@ -4137,8 +4442,12 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     parts: [
       {
         name: 'base',
-        description: 'Deprecated. Style the host element instead.',
+        description: 'Deprecated. Use the `tab-panel` part instead.',
         deprecated: true,
+      },
+      {
+        name: 'tab-panel',
+        description: "The component's outer wrapper.",
       },
     ],
     customProperties: [
@@ -4166,7 +4475,13 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'remove-button__base',
-        description: "The remove button's exported `base` part.",
+        description:
+          'Deprecated. Use the `remove-button__button` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'remove-button__button',
+        description: "The remove button's exported `button` part.",
       },
     ],
     customProperties: [],
@@ -4205,7 +4520,13 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'tag__remove-button__base',
-        description: "The tag's remove button base part.",
+        description:
+          'Deprecated. Use the `tag__remove-button__button` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'tag__remove-button__button',
+        description: "The tag's remove button's exported `button` part.",
       },
       {
         name: 'input',
@@ -4389,6 +4710,96 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     ],
     docsUrl: 'https://webawesome.com/docs/components/time-input',
   },
+  timeline: {
+    parts: [
+      {
+        name: 'timeline',
+        description: 'The ordered list that lays out the items.',
+      },
+    ],
+    customProperties: [
+      {
+        name: '--gap',
+        description:
+          'The space between items. Connectors are sized from this value, so set it here instead of setting `gap` on the `timeline` part. Use a length such as `0px`, not a bare `0`, to remove it.',
+        default: 'var(--wa-space-l)',
+      },
+      {
+        name: '--marker-size',
+        description:
+          'The size of a marker with no icon. Usually set here so every item matches.',
+        default: '1em',
+      },
+      {
+        name: '--icon-marker-size',
+        description:
+          'The size of a marker whose item has content in its icon slot, such as an icon or avatar. Usually set here so every item matches.',
+        default: '2em',
+      },
+      {
+        name: '--connector-color',
+        description: 'The color of the connector line.',
+        default: 'var(--wa-color-neutral-fill-normal)',
+      },
+      {
+        name: '--connector-width',
+        description:
+          'The thickness of the connector line, in either orientation.',
+        default: 'var(--wa-border-width-m)',
+      },
+      {
+        name: '--connector-gap',
+        description:
+          "The gap between a marker's edge and the connector line. Use a length such as `0px`, not a bare `0`, to remove it.",
+        default: '0.35em',
+      },
+    ],
+    docsUrl: 'https://webawesome.com/docs/components/timeline',
+  },
+  'timeline-item': {
+    parts: [
+      {
+        name: 'timeline-item',
+        description: "The component's outer wrapper.",
+      },
+      {
+        name: 'marker',
+        description:
+          "The circular marker that marks the item's position on the timeline.",
+      },
+      {
+        name: 'connector',
+        description:
+          'The line connecting this item to its neighbors. Each item draws the half leading in and the half leading out, and both carry this part name.',
+      },
+      {
+        name: 'content',
+        description: 'The wrapper around the default slot.',
+      },
+      {
+        name: 'opposite',
+        description: 'The wrapper around the `opposite` slot.',
+      },
+    ],
+    customProperties: [
+      {
+        name: '--marker-size',
+        description:
+          "The size of the item's marker when its icon slot is empty. Inherited from `<wa-timeline>`, where it defaults to `1em`; set it here to change it for one item.",
+      },
+      {
+        name: '--icon-marker-size',
+        description:
+          "The size of the item's marker when its icon slot has content, such as an icon or avatar. Inherited from `<wa-timeline>`, where it defaults to `2em`; set it here to change it for one item.",
+      },
+      {
+        name: '--connector-gap',
+        description:
+          "The gap between this item's marker and its connector. Inherited from `<wa-timeline>`; set it here to change it for one item. Use a length such as `0px`, not a bare `0`, to remove it.",
+      },
+    ],
+    docsUrl: 'https://webawesome.com/docs/components/timeline-item',
+  },
   toast: {
     parts: [
       {
@@ -4438,7 +4849,13 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'progress-ring__base',
-        description: "The progress ring's exported base part.",
+        description:
+          'Deprecated. Use the `progress-ring__progress-ring` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'progress-ring__progress-ring',
+        description: "The progress ring's exported `progress-ring` part.",
       },
       {
         name: 'progress-ring__label',
@@ -4497,11 +4914,21 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'base__popup',
+        description: 'Deprecated. Use the `tooltip__popup` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'base__arrow',
+        description: 'Deprecated. Use the `tooltip__arrow` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'tooltip__popup',
         description:
           "The popup's exported `popup` part. Use this to target the tooltip's popup container.",
       },
       {
-        name: 'base__arrow',
+        name: 'tooltip__arrow',
         description:
           "The popup's exported `arrow` part. Use this to target the tooltip's arrow.",
       },
@@ -4594,7 +5021,12 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'spinner__base',
-        description: "The spinner's base part.",
+        description: 'Deprecated. Use the `spinner__spinner` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'spinner__spinner',
+        description: "The spinner's exported `spinner` part.",
       },
       {
         name: 'label',
@@ -4611,7 +5043,12 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       },
       {
         name: 'checkbox__base',
-        description: "The checkbox's exported `base` part.",
+        description: 'Deprecated. Use the `checkbox__checkbox` part instead.',
+        deprecated: true,
+      },
+      {
+        name: 'checkbox__checkbox',
+        description: "The checkbox's exported `checkbox` part.",
       },
       {
         name: 'checkbox__control',
@@ -4654,6 +5091,16 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
       {
         name: 'video-wrapper',
         description: "The component's outer wrapper.",
+      },
+      {
+        name: 'body',
+        description:
+          'The wrapper around the player and, on mobile, the controls bar below it.',
+      },
+      {
+        name: 'player',
+        description:
+          'The video frame that holds the video element, overlays, and desktop controls.',
       },
       {
         name: 'video',

@@ -7,7 +7,7 @@
  * - --hide-duration: The duration of the hide animation.
  *
  * CSS Parts:
- * - base: Deprecated. Style the host element instead.
+ * - base: Deprecated. Use the `menu` part instead.
  * - menu: The dropdown menu container.
  */
 :host {

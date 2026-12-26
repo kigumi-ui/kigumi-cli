@@ -31,6 +31,7 @@ import type { Component } from 'vue';
 import { describe, expect, it } from 'vitest';
 import { LOCAL_REGISTRY } from '../../src/utils/registry.js';
 import { COMPONENT_METADATA } from '../../src/utils/component-metadata.js';
+import { componentMethods } from '../../src/utils/registry/deprecated-methods.js';
 import {
   mountVueTemplate,
   probeAttributes,
@@ -97,11 +98,14 @@ describe('v-model pin (fail closed)', () => {
 describe('every Vue Template against CEM metadata', () => {
   for (const [slug, definition] of Object.entries(LOCAL_REGISTRY)) {
     it(`${definition.name} (${slug}) matches its CEM contract`, async () => {
-      const metadata = COMPONENT_METADATA[slug];
       expect(
-        metadata,
+        COMPONENT_METADATA[slug],
         `no COMPONENT_METADATA entry for registry component "${slug}"`
       ).toBeDefined();
+      const metadata = {
+        ...COMPONENT_METADATA[slug],
+        methods: componentMethods(COMPONENT_METADATA[slug], definition),
+      };
 
       const Template = await importTemplate(definition.name);
       expect(

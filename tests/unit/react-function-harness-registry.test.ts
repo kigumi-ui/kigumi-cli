@@ -20,6 +20,7 @@ import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { LOCAL_REGISTRY } from '../../src/utils/registry.js';
 import { COMPONENT_METADATA } from '../../src/utils/component-metadata.js';
+import { componentMethods } from '../../src/utils/registry/deprecated-methods.js';
 import {
   probeAttributes,
   proveReactTemplate,
@@ -41,11 +42,14 @@ describeRegistryCoverage();
 describe('every React Template against CEM metadata', () => {
   for (const [slug, definition] of Object.entries(LOCAL_REGISTRY)) {
     it(`${definition.name} (${slug}) matches its CEM contract`, async () => {
-      const metadata = COMPONENT_METADATA[slug];
       expect(
-        metadata,
+        COMPONENT_METADATA[slug],
         `no COMPONENT_METADATA entry for registry component "${slug}"`
       ).toBeDefined();
+      const metadata = {
+        ...COMPONENT_METADATA[slug],
+        methods: componentMethods(COMPONENT_METADATA[slug], definition),
+      };
 
       const modulePath = `../../templates/react/${definition.name}/${definition.name}.js`;
       const mod = (await import(/* @vite-ignore */ modulePath)) as Record<

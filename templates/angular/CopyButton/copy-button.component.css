@@ -11,6 +11,7 @@
  * - success-icon: The container that holds the success icon.
  * - error-icon: The container that holds the error icon.
  * - feedback: The internal `<wa-tooltip>` element.
+ * - copy-button: The component's outer wrapper.
  */
 :host {
   display: contents;

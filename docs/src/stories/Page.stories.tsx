@@ -37,6 +37,11 @@ const meta = {
       description: 'Current viewport classification relative to breakpoint',
       table: { defaultValue: { summary: 'desktop' } },
     },
+    'disable-sticky': {
+      control: 'text',
+      description:
+        'Regions that scroll with the page instead of sticking, separated by spaces: banner, header, subheader, menu, aside',
+    },
     nonce: {
       control: 'text',
       description:

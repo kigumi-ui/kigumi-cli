@@ -8,6 +8,7 @@
 
 import { describe, it, expect } from 'vitest';
 import {
+  validateDeprecatedMethods,
   validateProps,
   validateTagName,
 } from '../../scripts/validate-registry.js';
@@ -220,5 +221,21 @@ describe('validateProps', () => {
       'button'
     );
     expect(errors).toEqual([]);
+  });
+});
+
+describe('validateDeprecatedMethods', () => {
+  it('flags a deprecated method Web Awesome documents again', () => {
+    const component = makeComponent({
+      deprecatedMethods: [
+        { name: 'resetValidity', deprecated: 'Use another.' },
+        { name: 'focus', deprecated: 'Use another.' },
+      ],
+    });
+    expect(
+      validateDeprecatedMethods(component, 'button', [{ name: 'focus' }])
+    ).toEqual([
+      expect.stringContaining("Component 'button' deprecates method 'focus'"),
+    ]);
   });
 });

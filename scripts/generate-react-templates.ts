@@ -16,6 +16,7 @@ import {
 } from '../src/utils/registry.js';
 import { toPascalCase, toReactEventName } from '../src/utils/naming.js';
 import { COMPONENT_METADATA } from '../src/utils/component-metadata.js';
+import { componentMethods } from '../src/utils/registry/deprecated-methods.js';
 import {
   callableWithoutArguments,
   formatCustomTypeImports,
@@ -30,6 +31,7 @@ import {
   keywordPairLiteral,
   restorePropertyHelper,
   writeFormatted,
+  methodJsdocLines,
   propJsdocLines,
 } from './generator-utils.js';
 import { isEntryPoint } from './is-entry-point.js';
@@ -84,6 +86,7 @@ export function generateReactTypescriptTemplate(
     slots: [],
     methods: [],
   };
+  const methods = componentMethods(metadata, component);
 
   // 1. Props Interface
   const propsFromRegistry = component.props
@@ -130,30 +133,27 @@ ${ownProps}
     : `export type ${component.name}Props = ${propsInterfaceExtends};`;
 
   // 3. Ref Interface
-  const refMethods = metadata.methods
+  const refMethods = methods
     .map((method) => {
+      const comment = methodJsdocLines(method, '  ')
+        .map((line) => `\n${line}`)
+        .join('');
       if (method.parameters && method.parameters.length > 0) {
         const params = formatParameters(method.parameters);
-        const comment = method.description
-          ? `\n  /** ${method.description} */`
-          : '';
         return `${comment}\n  ${method.name}: (${params}) => void;`;
       } else {
-        const comment = method.description
-          ? `\n  /** ${method.description} */`
-          : '';
         return `${comment}\n  ${method.name}: () => void;`;
       }
     })
     .join('\n');
 
   const refInterface =
-    metadata.methods.length > 0
+    methods.length > 0
       ? `${refMethods}\n  /** Reference to the underlying HTML element */\n  element: Wa${component.name} | null;`
       : `  /** Reference to the underlying HTML element */\n  element: Wa${component.name} | null;`;
 
   // 5. useImperativeHandle implementation
-  const imperativeHandleMethods = metadata.methods
+  const imperativeHandleMethods = methods
     .map((method) => {
       const methodName = method.name;
       if (method.parameters && method.parameters.length > 0) {
@@ -175,7 +175,7 @@ ${ownProps}
     .join('\n');
 
   const imperativeHandleContent =
-    metadata.methods.length > 0
+    methods.length > 0
       ? `${imperativeHandleMethods}\n        get element() {
           return ${component.name.toLowerCase()}Ref.current;
         },`
@@ -297,12 +297,15 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
   // own module; other names named-import from this component's importPath.
   // Handler types that are Web Awesome event classes import from dist/events.
   const typeImport =
-    formatCustomTypeImports(metadata.methods, component.importPath) +
+    formatCustomTypeImports(methods, component.importPath) +
     formatEventTypeImports(metadata.events);
 
   // The JSDoc ref example calls a method with no arguments, so it has to be
-  // one that allows that; with none, the example is left out.
-  const exampleMethod = metadata.methods.find(callableWithoutArguments);
+  // one that allows that; with none, the example is left out. It never
+  // teaches a deprecated method.
+  const exampleMethod = methods.find(
+    (method) => !method.deprecated && callableWithoutArguments(method)
+  );
 
   // Convert "AnimatedImage" → "animated-image" for the WA Free path.
   const kebabName = component.tagName.replace(/^wa-/, '');

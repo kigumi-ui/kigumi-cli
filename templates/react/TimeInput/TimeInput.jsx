@@ -59,7 +59,7 @@ function ensureLoaded() {
  * @param {function} [props.onInvalid] - Emitted when the form control has been checked for validity and its constraints aren't satisfied.
  * @param {string} [props.className] - Additional CSS classes
  * @param {React.ReactNode} [props.children] - Slotted content
- * @param {React.Ref} ref - Ref with methods: focus(options), blur(), show(), hide(), formStateRestoreCallback(state), setCustomValidity(message), resetValidity()
+ * @param {React.Ref} ref - Ref with methods: focus(options), blur(), show(), hide(), setCustomValidity(message); deprecated: formStateRestoreCallback(state), resetValidity()
  */
 export const TimeInput = React.forwardRef(
   (
@@ -120,6 +120,7 @@ export const TimeInput = React.forwardRef(
             timeinputRef.current.hide();
           }
         },
+        /** @deprecated The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major. */
         formStateRestoreCallback: (state) => {
           if (
             timeinputRef.current &&
@@ -136,6 +137,7 @@ export const TimeInput = React.forwardRef(
             timeinputRef.current.setCustomValidity(message);
           }
         },
+        /** @deprecated Call setCustomValidity('') instead, which does the same. Removed in the next major. */
         resetValidity: () => {
           if (
             timeinputRef.current &&

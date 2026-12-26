@@ -294,6 +294,36 @@ describe('upgrade command', () => {
     });
   });
 
+  it('lists new props and deprecations of the 3.14.0 to 3.16.0 upgrade as notes, not breaking changes', async () => {
+    await createConfig({ kigumiVersion: '0.10.0' });
+    const versionMap = await import('../../src/utils/version-map.js');
+    const notes = versionMap.getNotesBetween('1.3.0', '1.4.0');
+    vi.spyOn(versionMap, 'getNotesBetween').mockReturnValue(notes);
+
+    const { upgradeCommand } = await import('../../src/commands/upgrade.js');
+    await upgradeCommand({ cwd: testDir, dryRun: true });
+
+    const shown = output.calls
+      .filter((call) => call.method === 'info')
+      .map((call) => String(call.args[0]))
+      .join('\n');
+    for (const name of [
+      'disable-sticky',
+      'without-fragment',
+      'resetValidity()',
+      'formStateRestoreCallback()',
+      'visiblePixelsInViewport()',
+      '`medium` (use `m`)',
+    ]) {
+      expect(shown).toContain(name);
+    }
+    expect(output.calls).toContainEqual({
+      method: 'success',
+      args: ['No breaking changes between these versions.'],
+    });
+    expect(output.calls.some((call) => call.method === 'warning')).toBe(false);
+  });
+
   it('should install dependencies when WA version changed', async () => {
     await createConfig({ kigumiVersion: '0.10.0' });
 

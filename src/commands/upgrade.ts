@@ -3,7 +3,7 @@
  *
  * PURPOSE: Upgrades a kigumi project to the running CLI version.
  * Updates config, installs the matching Web Awesome version, and shows
- * breaking changes with migration guides.
+ * breaking changes with migration guides, then new props and deprecations.
  *
  * @public
  */
@@ -18,6 +18,7 @@ import { handleError, ConfigInvalidError } from '../errors/index.js';
 import {
   getVersionEntry,
   getBreakingChangesBetween,
+  getNotesBetween,
   getVersionsBetween,
 } from '../utils/version-map.js';
 import { getProjectInfo } from '../utils/detect-framework.js';
@@ -145,6 +146,19 @@ export async function upgradeCommand(options: UpgradeOptions = {}) {
     } else {
       output.info('');
       output.success('No breaking changes between these versions.');
+    }
+
+    // 7a. Show what is new or deprecated: worth knowing, nothing breaks
+    const notes = getNotesBetween(projectVersion, CLI_VERSION);
+    if (notes.length > 0) {
+      output.info('');
+      output.info(pc.bold(`Good to know (${notes.length}):`));
+      for (const note of notes) {
+        output.info(`  • ${note.description}`);
+        if (note.affectedComponents.length > 0) {
+          output.info(`    Affects: ${note.affectedComponents.join(', ')}`);
+        }
+      }
     }
 
     // 8. Dry run: show what would happen and exit

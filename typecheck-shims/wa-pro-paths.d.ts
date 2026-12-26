@@ -43,8 +43,8 @@ declare module '@awesome.me/webawesome/dist/components/date-input/date-input.js'
     show?(): void;
     hide?(): void;
     clear?(): void;
-    formStateRestoreCallback?(state: string | File | FormData | null): void;
     setCustomValidity?(message: string): void;
+    formStateRestoreCallback?(state: string | File | FormData | null): void;
     resetValidity?(): void;
   }
 }

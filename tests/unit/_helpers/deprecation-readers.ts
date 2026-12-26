@@ -43,6 +43,9 @@ function propertyName(name: ts.PropertyName): string | null {
 /**
  * Every prop-shaped declaration in the Template, by name, with the text of
  * its `@deprecated` tag (`''` for a bare tag) or `null` when it has none.
+ * Covers the methods a wrapper exposes as well: a member of the React ref
+ * interface, a `useImperativeHandle` or `defineExpose({...})` key, and an
+ * Angular class method.
  */
 export function readPropDeprecations(
   source: string,
@@ -61,7 +64,8 @@ export function readPropDeprecations(
     if (
       ts.isPropertySignature(node) ||
       ts.isPropertyDeclaration(node) ||
-      ts.isPropertyAssignment(node)
+      ts.isPropertyAssignment(node) ||
+      ts.isMethodDeclaration(node)
     ) {
       const name = propertyName(node.name);
       if (name !== null && !found.has(name)) {
@@ -261,6 +265,27 @@ export function readStoryOptions(source: string): Map<string, string[]> {
     ts.forEachChild(node, visit);
   };
   visit(file);
+  return found;
+}
+
+/**
+ * The deprecated methods a skill API surface lists, by component heading,
+ * each with its message.
+ */
+export function readSkillSurfaceDeprecatedMethods(
+  markdown: string
+): Map<string, Map<string, string>> {
+  const found = new Map<string, Map<string, string>>();
+  const prefix = '**Deprecated methods, never write in new code:** ';
+  let component = '';
+  for (const line of markdown.split('\n')) {
+    component = /^## (\S+)$/.exec(line)?.[1] ?? component;
+    if (!line.startsWith(prefix)) continue;
+    const methods = [
+      ...line.slice(prefix.length).matchAll(/(\w+)\(\) \((.*?\.)\)(?:; |$)/g),
+    ].map(([, name, message]) => [name, message] as const);
+    found.set(component, new Map(methods));
+  }
   return found;
 }
 

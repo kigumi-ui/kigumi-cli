@@ -18,7 +18,10 @@ import { mkdir, writeFile, readFile } from 'fs/promises';
 import { existsSync } from 'fs';
 import { join } from 'path';
 import { LOCAL_REGISTRY } from '../src/utils/registry.js';
-import type { ComponentProp } from '../src/utils/registry/types.js';
+import type {
+  ComponentDefinition,
+  ComponentProp,
+} from '../src/utils/registry/types.js';
 import {
   currentValues,
   deprecatedValueEntries,
@@ -284,6 +287,14 @@ function formatCompactProps(props: readonly ComponentProp[]): string {
     .join(', ');
 }
 
+/** The methods that still work but go in the next major, each with its way out. */
+function formatDeprecatedMethods(component: ComponentDefinition): string {
+  const methods = component.deprecatedMethods ?? [];
+  if (methods.length === 0) return '';
+  const list = methods.map((m) => `${m.name}() (${m.deprecated})`).join('; ');
+  return `**Deprecated methods, never write in new code:** ${list}\n`;
+}
+
 /**
  * Generate a compact React API surface for all components.
  */
@@ -346,6 +357,7 @@ function generateCompactReactSurface(
       const methodNames = ce.methods.map((m) => `${m.name}()`).join(', ');
       md += `**Methods:** ${methodNames}\n`;
     }
+    md += formatDeprecatedMethods(component);
 
     // CSS Parts
     if (ce && ce.cssParts.length > 0) {
@@ -439,6 +451,7 @@ function generateCompactVueSurface(
       const methodNames = ce.methods.map((m) => `${m.name}()`).join(', ');
       md += `**Methods:** ${methodNames}\n`;
     }
+    md += formatDeprecatedMethods(component);
 
     // CSS Parts
     if (ce && ce.cssParts.length > 0) {
@@ -695,6 +708,7 @@ function generateCompactAngularSurface(
       const methodNames = ce.methods.map((m) => `${m.name}()`).join(', ');
       md += `**Methods:** ${methodNames}\n`;
     }
+    md += formatDeprecatedMethods(component);
 
     // CSS Parts
     if (ce && ce.cssParts.length > 0) {

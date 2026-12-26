@@ -18,6 +18,7 @@ export interface PageProps {
   'navigation-placement'?: 'start' | 'end';
   'nav-open'?: boolean;
   view?: 'mobile' | 'desktop';
+  'disable-sticky'?: string;
   nonce?: string;
 }
 
@@ -59,11 +60,12 @@ onMounted(() => {
 });
 
 defineExpose({
-  visiblePixelsInViewport: (element: HTMLElement | null) =>
-    elementRef.value?.visiblePixelsInViewport?.(element),
   showNavigation: () => elementRef.value?.showNavigation?.(),
   hideNavigation: () => elementRef.value?.hideNavigation?.(),
   toggleNavigation: () => elementRef.value?.toggleNavigation?.(),
+  /** @deprecated Measure the element yourself with getBoundingClientRect() instead. Removed in the next major. */
+  visiblePixelsInViewport: (element: HTMLElement | null) =>
+    elementRef.value?.visiblePixelsInViewport?.(element),
   element: elementRef,
 });
 </script>

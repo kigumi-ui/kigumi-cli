@@ -35,6 +35,7 @@ function ensureLoaded() {
       [attr.src]="src"
       [attr.mode]="mode"
       [attr.allow-scripts]="allowScripts || null"
+      [attr.without-fragment]="withoutFragment || null"
     >
       <ng-content />
     </wa-include>
@@ -51,6 +52,8 @@ export class IncludeComponent implements AfterViewInit, OnDestroy {
   @Input() mode?: 'cors' | 'no-cors' | 'same-origin';
   /** Allows included scripts to be executed */
   @Input() allowScripts?: boolean;
+  /** Loads the complete file even when src ends in a #hash; a src that is only a #hash is unaffected */
+  @Input() withoutFragment?: boolean;
 
   @Output() load = new EventEmitter<WaLoadEvent>();
   @Output() includeError = new EventEmitter<WaIncludeErrorEvent>();

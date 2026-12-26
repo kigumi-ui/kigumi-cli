@@ -23,6 +23,12 @@ const meta = {
       description: 'Allows included scripts to be executed',
       table: { defaultValue: { summary: 'false' } },
     },
+    'without-fragment': {
+      control: 'boolean',
+      description:
+        'Loads the complete file even when src ends in a #hash; a src that is only a #hash is unaffected',
+      table: { defaultValue: { summary: 'false' } },
+    },
     onLoad: {
       action: 'load',
       description: 'Emitted when the included file is loaded.',

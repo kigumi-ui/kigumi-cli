@@ -32,6 +32,7 @@ function ensureLoaded() {
       [attr.navigation-placement]="navigationPlacement"
       [attr.nav-open]="navOpen || null"
       [attr.view]="view"
+      [attr.disable-sticky]="disableSticky"
       [attr.nonce]="nonce"
     >
       <ng-content />
@@ -53,6 +54,8 @@ export class PageComponent implements AfterViewInit {
   @Input() navOpen?: boolean;
   /** Current viewport classification relative to breakpoint */
   @Input() view?: 'mobile' | 'desktop';
+  /** Regions that scroll with the page instead of sticking, separated by spaces: banner, header, subheader, menu, aside */
+  @Input() disableSticky?: string;
   /** CSP nonce for the injected media-query style tag; falls back to window.litNonce */
   @Input() nonce?: string;
 
@@ -73,13 +76,6 @@ export class PageComponent implements AfterViewInit {
     }
   }
 
-  visiblePixelsInViewport(element: HTMLElement | null): void {
-    (
-      this.elementRef.nativeElement as unknown as {
-        visiblePixelsInViewport: (element: HTMLElement | null) => void;
-      }
-    ).visiblePixelsInViewport(element);
-  }
   showNavigation(): void {
     (
       this.elementRef.nativeElement as unknown as { showNavigation: () => void }
@@ -96,5 +92,13 @@ export class PageComponent implements AfterViewInit {
         toggleNavigation: () => void;
       }
     ).toggleNavigation();
+  }
+  /** @deprecated Measure the element yourself with getBoundingClientRect() instead. Removed in the next major. */
+  visiblePixelsInViewport(element: HTMLElement | null): void {
+    (
+      this.elementRef.nativeElement as unknown as {
+        visiblePixelsInViewport: (element: HTMLElement | null) => void;
+      }
+    ).visiblePixelsInViewport(element);
   }
 }

@@ -13,11 +13,13 @@
  * - indentation: The tree item's indentation container.
  * - expand-button: The container that wraps the tree item's expand button and spinner.
  * - spinner: The spinner that shows when a lazy tree item is in the loading state.
- * - spinner__base: The spinner's base part.
+ * - spinner__base: Deprecated. Use the `spinner__spinner` part instead.
+ * - spinner__spinner: The spinner's exported `spinner` part.
  * - label: The tree item's label.
  * - children: The container that wraps the tree item's nested children.
  * - checkbox: The checkbox that shows when using multiselect.
- * - checkbox__base: The checkbox's exported `base` part.
+ * - checkbox__base: Deprecated. Use the `checkbox__checkbox` part instead.
+ * - checkbox__checkbox: The checkbox's exported `checkbox` part.
  * - checkbox__control: The checkbox's exported `control` part.
  * - checkbox__checked-icon: The checkbox's exported `checked-icon` part.
  * - checkbox__indeterminate-icon: The checkbox's exported `indeterminate-icon` part.

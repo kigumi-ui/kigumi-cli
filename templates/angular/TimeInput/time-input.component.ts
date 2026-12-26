@@ -236,6 +236,14 @@ export class TimeInputComponent implements AfterViewInit, OnDestroy {
   hide(): void {
     (this.elementRef.nativeElement as unknown as { hide: () => void }).hide();
   }
+  setCustomValidity(message: string): void {
+    (
+      this.elementRef.nativeElement as unknown as {
+        setCustomValidity: (message: string) => void;
+      }
+    ).setCustomValidity(message);
+  }
+  /** @deprecated The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major. */
   formStateRestoreCallback(state: string | File | FormData | null): void {
     (
       this.elementRef.nativeElement as unknown as {
@@ -245,13 +253,7 @@ export class TimeInputComponent implements AfterViewInit, OnDestroy {
       }
     ).formStateRestoreCallback(state);
   }
-  setCustomValidity(message: string): void {
-    (
-      this.elementRef.nativeElement as unknown as {
-        setCustomValidity: (message: string) => void;
-      }
-    ).setCustomValidity(message);
-  }
+  /** @deprecated Call setCustomValidity('') instead, which does the same. Removed in the next major. */
   resetValidity(): void {
     (
       this.elementRef.nativeElement as unknown as { resetValidity: () => void }

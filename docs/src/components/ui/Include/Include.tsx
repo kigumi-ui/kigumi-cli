@@ -39,6 +39,9 @@ export interface IncludeProps extends Omit<
   /** Allows included scripts to be executed */
   'allow-scripts'?: boolean;
 
+  /** Loads the complete file even when src ends in a #hash; a src that is only a #hash is unaffected */
+  'without-fragment'?: boolean;
+
   /** Emitted when the included file is loaded. */
   onLoad?: (event: WaLoadEvent) => void;
 

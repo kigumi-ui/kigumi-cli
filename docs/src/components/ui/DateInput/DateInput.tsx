@@ -187,7 +187,7 @@ export interface DateInputRef {
   /** Sets a custom validation message. */
   setCustomValidity: (message: string) => void;
 
-  /** Removes manual custom errors and native validation. */
+  /** @deprecated Call setCustomValidity('') instead, which does the same. Removed in the next major. */
   resetValidity: () => void;
   /** Reference to the underlying HTML element */
   element: HTMLElement | null;

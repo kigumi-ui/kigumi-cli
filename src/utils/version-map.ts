@@ -17,6 +17,14 @@ export interface BreakingChange {
   migrationGuide: string;
 }
 
+/** Something worth knowing about an upgrade that breaks nothing. */
+export interface VersionNote {
+  /** What changed, and for a deprecation what to use instead */
+  description: string;
+  /** Which components are affected (empty array = all components) */
+  affectedComponents: string[];
+}
+
 export interface VersionEntry {
   /** Kigumi CLI version */
   kigumiVersion: string;
@@ -26,6 +34,8 @@ export interface VersionEntry {
   releasedAt: string;
   /** Breaking changes from the previous version */
   breakingChanges: BreakingChange[];
+  /** New props and deprecations, listed apart from the breaking changes */
+  notes?: VersionNote[];
 }
 
 /**
@@ -63,6 +73,59 @@ function compareSemver(a: string, b: string): number {
  * because that check reads VERSION_MAP[0].
  */
 export const VERSION_MAP: VersionEntry[] = [
+  {
+    kigumiVersion: '1.4.0',
+    webAwesomeVersion: '3.16.0',
+    releasedAt: '2026-12-27',
+    breakingChanges: [],
+    notes: [
+      {
+        description:
+          'New prop `disable-sticky`: names the regions that scroll with the page instead of sticking',
+        affectedComponents: ['page'],
+      },
+      {
+        description:
+          'New prop `without-fragment`: loads the complete file even when `src` ends in a #hash',
+        affectedComponents: ['include'],
+      },
+      {
+        description:
+          "Deprecated methods, removed in the next major: `resetValidity()` (call `setCustomValidity('')`) and `formStateRestoreCallback()` (the browser calls it; set props instead)",
+        affectedComponents: [
+          'button',
+          'checkbox',
+          'color-picker',
+          'combobox',
+          'date-input',
+          'file-input',
+          'input',
+          'known-date',
+          'number-input',
+          'otp-input',
+          'radio',
+          'radio-group',
+          'rating',
+          'select',
+          'slider',
+          'switch',
+          'tag-input',
+          'textarea',
+          'time-input',
+        ],
+      },
+      {
+        description:
+          'Deprecated method, removed in the next major: `visiblePixelsInViewport()` (measure with `getBoundingClientRect()`)',
+        affectedComponents: ['page'],
+      },
+      {
+        description:
+          'Deprecated `size` values, removed in the next major: `small` (use `s`), `medium` (use `m`), `large` (use `l`)',
+        affectedComponents: [],
+      },
+    ],
+  },
   {
     kigumiVersion: '1.3.0',
     webAwesomeVersion: '3.14.0',
@@ -248,6 +311,18 @@ export function getBreakingChangesBetween(
   }
 
   return changes;
+}
+
+/**
+ * Get the notes of every version > fromVersion and <= toVersion.
+ */
+export function getNotesBetween(
+  fromVersion: string,
+  toVersion: string
+): VersionNote[] {
+  return getVersionsBetween(fromVersion, toVersion).flatMap(
+    (entry) => entry.notes ?? []
+  );
 }
 
 /**

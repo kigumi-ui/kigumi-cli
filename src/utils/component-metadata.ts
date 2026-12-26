@@ -101,6 +101,414 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     methods: [],
     fields: [],
   },
+  popup: {
+    tagName: 'wa-popup',
+    className: 'WaPopup',
+    attributes: [
+      {
+        name: 'anchor',
+        type: 'string',
+      },
+      {
+        name: 'active',
+        type: 'boolean',
+      },
+      {
+        name: 'placement',
+        type: 'string',
+      },
+      {
+        name: 'boundary',
+        type: 'string',
+      },
+      {
+        name: 'distance',
+        type: 'string',
+      },
+      {
+        name: 'skidding',
+        type: 'string',
+      },
+      {
+        name: 'arrow',
+        type: 'boolean',
+      },
+      {
+        name: 'arrow-placement',
+        type: 'string',
+      },
+      {
+        name: 'arrow-padding',
+        type: 'string',
+      },
+      {
+        name: 'flip',
+        type: 'boolean',
+      },
+      {
+        name: 'flip-fallback-placements',
+        type: 'string',
+      },
+      {
+        name: 'flip-fallback-strategy',
+        type: 'string',
+      },
+      {
+        name: 'flipBoundary',
+        type: 'string',
+      },
+      {
+        name: 'flip-padding',
+        type: 'string',
+      },
+      {
+        name: 'shift',
+        type: 'boolean',
+      },
+      {
+        name: 'shiftBoundary',
+        type: 'string',
+      },
+      {
+        name: 'shift-padding',
+        type: 'string',
+      },
+      {
+        name: 'auto-size',
+        type: 'string',
+      },
+      {
+        name: 'sync',
+        type: 'string',
+      },
+      {
+        name: 'autoSizeBoundary',
+        type: 'string',
+      },
+      {
+        name: 'auto-size-padding',
+        type: 'string',
+      },
+      {
+        name: 'hover-bridge',
+        type: 'boolean',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [
+      {
+        name: 'wa-reposition',
+        description:
+          'Emitted when the popup is repositioned. This event can fire a lot, so avoid putting expensive operations in your listener or consider debouncing it.',
+        reactName: 'onReposition',
+        eventType: 'WaRepositionEvent',
+        eventTypeModule: 'reposition',
+      },
+    ],
+    slots: [
+      {
+        name: '',
+        description: "The popup's content.",
+      },
+      {
+        name: 'anchor',
+        description:
+          'The element the popup will be anchored to. If the anchor lives outside of the popup, you can use the `anchor` attribute or property instead.',
+      },
+    ],
+    methods: [
+      {
+        name: 'reposition',
+        description: 'Forces the popup to recalculate and reposition itself.',
+      },
+    ],
+    fields: [
+      {
+        name: 'popup',
+        description:
+          'A reference to the internal popup container. Useful for animating and styling the popup with JavaScript.',
+        type: 'HTMLElement',
+      },
+    ],
+  },
+  tooltip: {
+    tagName: 'wa-tooltip',
+    className: 'WaTooltip',
+    attributes: [
+      {
+        name: 'placement',
+        type: 'string',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'distance',
+        type: 'string',
+      },
+      {
+        name: 'open',
+        type: 'boolean',
+      },
+      {
+        name: 'skidding',
+        type: 'string',
+      },
+      {
+        name: 'show-delay',
+        type: 'string',
+      },
+      {
+        name: 'hide-delay',
+        type: 'string',
+      },
+      {
+        name: 'trigger',
+        type: 'string',
+      },
+      {
+        name: 'without-arrow',
+        type: 'boolean',
+      },
+      {
+        name: 'for',
+        type: 'string',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [
+      {
+        name: 'wa-show',
+        description: 'Emitted when the tooltip begins to show.',
+        reactName: 'onShow',
+        eventType: 'WaShowEvent',
+        eventTypeModule: 'show',
+      },
+      {
+        name: 'wa-after-show',
+        description:
+          'Emitted after the tooltip has shown and all animations are complete.',
+        reactName: 'onAfterShow',
+        eventType: 'WaAfterShowEvent',
+        eventTypeModule: 'after-show',
+      },
+      {
+        name: 'wa-hide',
+        description: 'Emitted when the tooltip begins to hide.',
+        reactName: 'onHide',
+        eventType: 'WaHideEvent',
+        eventTypeModule: 'hide',
+      },
+      {
+        name: 'wa-after-hide',
+        description:
+          'Emitted after the tooltip has hidden and all animations are complete.',
+        reactName: 'onAfterHide',
+        eventType: 'WaAfterHideEvent',
+        eventTypeModule: 'after-hide',
+      },
+    ],
+    slots: [
+      {
+        name: '',
+        description:
+          "The tooltip's default slot where any content should live. Interactive content should be avoided.",
+      },
+    ],
+    methods: [
+      {
+        name: 'show',
+        description: 'Shows the tooltip.',
+      },
+      {
+        name: 'hide',
+        description: 'Hides the tooltip',
+      },
+    ],
+    fields: [],
+  },
+  'copy-button': {
+    tagName: 'wa-copy-button',
+    className: 'WaCopyButton',
+    attributes: [
+      {
+        name: 'value',
+        type: 'string',
+      },
+      {
+        name: 'from',
+        type: 'string',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'copy-label',
+        type: 'string',
+      },
+      {
+        name: 'success-label',
+        type: 'string',
+      },
+      {
+        name: 'error-label',
+        type: 'string',
+      },
+      {
+        name: 'feedback-duration',
+        type: 'string',
+      },
+      {
+        name: 'tooltip-placement',
+        type: 'string',
+      },
+      {
+        name: 'tooltip',
+        type: 'string',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [
+      {
+        name: 'wa-copy',
+        description: 'Emitted when the data has been copied.',
+        reactName: 'onCopy',
+        eventType: 'WaCopyEvent',
+        eventTypeModule: 'copy',
+      },
+      {
+        name: 'wa-error',
+        description: 'Emitted when the data could not be copied.',
+        reactName: 'onError',
+        eventType: 'WaErrorEvent',
+        eventTypeModule: 'error',
+      },
+    ],
+    slots: [
+      {
+        name: '',
+        description:
+          'The trigger element. By default, a copy icon button is rendered so this is optional. If desired, you can slot in a custom element such as `<wa-button>` or `<button>`.',
+      },
+      {
+        name: 'copy-icon',
+        description:
+          'The icon to show in the default copy state. Works best with `<wa-icon>`.',
+      },
+      {
+        name: 'success-icon',
+        description:
+          'The icon to show when the content is copied. Works best with `<wa-icon>`.',
+      },
+      {
+        name: 'error-icon',
+        description:
+          'The icon to show when a copy error occurs. Works best with `<wa-icon>`.',
+      },
+    ],
+    methods: [],
+    fields: [],
+  },
+  'code-highlighter': {
+    tagName: 'wa-code-highlighter',
+    className: 'WaCodeHighlighter',
+    attributes: [
+      {
+        name: 'code',
+        type: 'string',
+      },
+      {
+        name: 'language',
+        type: 'string',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'without-copy',
+        type: 'boolean',
+      },
+      {
+        name: 'without-dedent',
+        type: 'boolean',
+      },
+      {
+        name: 'wrap',
+        type: 'boolean',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [
+      {
+        name: 'wa-load',
+        description:
+          'Emitted when the grammar for the current language has loaded and the code has been highlighted.',
+        reactName: 'onLoad',
+        eventType: 'WaLoadEvent',
+        eventTypeModule: 'load',
+      },
+      {
+        name: 'wa-error',
+        description:
+          'Emitted when no grammar exists for the current language. The code renders as plain text.',
+        reactName: 'onError',
+        eventType: 'WaErrorEvent',
+        eventTypeModule: 'error',
+      },
+    ],
+    slots: [
+      {
+        name: '',
+        description:
+          'The code to display. It\'s parsed as HTML, so escape `<` as `&lt;` and `&` as `&amp;` where the parser would read them as markup, or wrap the code in a `<script type="text/plain">` element to skip escaping. Slotted code is dedented automatically unless `without-dedent` is set.',
+      },
+    ],
+    methods: [],
+    fields: [],
+  },
   'accordion-item': {
     tagName: 'wa-accordion-item',
     className: 'WaAccordionItem',
@@ -265,6 +673,86 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     methods: [],
     fields: [],
   },
+  'lightbox-item': {
+    tagName: 'wa-lightbox-item',
+    className: 'WaLightboxItem',
+    attributes: [
+      {
+        name: 'type',
+        type: 'string',
+      },
+      {
+        name: 'src',
+        type: 'string',
+      },
+      {
+        name: 'srcset',
+        type: 'string',
+      },
+      {
+        name: 'sizes',
+        type: 'string',
+      },
+      {
+        name: 'alt',
+        type: 'string',
+      },
+      {
+        name: 'caption',
+        type: 'string',
+      },
+      {
+        name: 'thumbnail',
+        type: 'string',
+      },
+      {
+        name: 'width',
+        type: 'string',
+      },
+      {
+        name: 'height',
+        type: 'string',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [],
+    slots: [
+      {
+        name: '',
+        description:
+          "The item's thumbnail, usually an `<img>`. Clicking it opens the lightbox at this item. Leave it empty to add an item that only appears in the lightbox. To show your own content in the lightbox, such as a video player or an embed, add it in a `<template>`.",
+      },
+      {
+        name: 'play-icon',
+        description:
+          'Optional play icon to use instead of the default. Works best with `<wa-icon>`.',
+      },
+    ],
+    methods: [
+      {
+        name: 'focus',
+        description: "Sets focus on the item's trigger.",
+        parameters: [
+          {
+            name: 'options',
+            type: 'FocusOptions',
+            optional: true,
+          },
+        ],
+      },
+    ],
+    fields: [],
+  },
   checkbox: {
     tagName: 'wa-checkbox',
     className: 'WaCheckbox',
@@ -389,33 +877,13 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
             type: 'string',
           },
         ],
-      },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
     fields: [
@@ -428,13 +896,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description:
           'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
         type: 'HTMLFormElement | null',
-      },
-      {
-        name: 'validationTarget',
-        description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
       },
     ],
   },
@@ -580,219 +1041,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     methods: [],
     fields: [],
   },
-  button: {
-    tagName: 'wa-button',
-    className: 'WaButton',
-    attributes: [
-      {
-        name: 'title',
-        type: 'string',
-      },
-      {
-        name: 'variant',
-        type: 'string',
-      },
-      {
-        name: 'appearance',
-        type: 'string',
-      },
-      {
-        name: 'size',
-        type: 'string',
-      },
-      {
-        name: 'with-caret',
-        type: 'boolean',
-      },
-      {
-        name: 'with-start',
-        type: 'boolean',
-      },
-      {
-        name: 'with-end',
-        type: 'boolean',
-      },
-      {
-        name: 'disabled',
-        type: 'boolean',
-      },
-      {
-        name: 'loading',
-        type: 'boolean',
-      },
-      {
-        name: 'pill',
-        type: 'boolean',
-      },
-      {
-        name: 'type',
-        type: 'string',
-      },
-      {
-        name: 'name',
-        type: 'string',
-      },
-      {
-        name: 'value',
-        type: 'string',
-      },
-      {
-        name: 'href',
-        type: 'string',
-      },
-      {
-        name: 'target',
-        type: 'string',
-      },
-      {
-        name: 'rel',
-        type: 'string',
-      },
-      {
-        name: 'download',
-        type: 'string',
-      },
-      {
-        name: 'formaction',
-        type: 'string',
-      },
-      {
-        name: 'formenctype',
-        type: 'string',
-      },
-      {
-        name: 'formmethod',
-        type: 'string',
-      },
-      {
-        name: 'formnovalidate',
-        type: 'boolean',
-      },
-      {
-        name: 'formtarget',
-        type: 'string',
-      },
-      {
-        name: 'custom-error',
-        type: 'string',
-      },
-      {
-        name: 'dir',
-        type: 'string',
-      },
-      {
-        name: 'lang',
-        type: 'string',
-      },
-      {
-        name: 'did-ssr',
-      },
-    ],
-    events: [
-      {
-        name: 'blur',
-        description: 'Emitted when the button loses focus.',
-        reactName: 'onBlur',
-        eventType: 'FocusEvent',
-      },
-      {
-        name: 'focus',
-        description: 'Emitted when the button gains focus.',
-        reactName: 'onFocus',
-        eventType: 'FocusEvent',
-      },
-      {
-        name: 'wa-invalid',
-        description:
-          "Emitted when the form control has been checked for validity and its constraints aren't satisfied.",
-        reactName: 'onInvalid',
-        eventType: 'WaInvalidEvent',
-        eventTypeModule: 'invalid',
-      },
-    ],
-    slots: [
-      {
-        name: '',
-        description: "The button's label.",
-      },
-      {
-        name: 'start',
-        description:
-          'An element, such as `<wa-icon>`, placed before the label.',
-      },
-      {
-        name: 'end',
-        description: 'An element, such as `<wa-icon>`, placed after the label.',
-      },
-    ],
-    methods: [
-      {
-        name: 'click',
-        description: 'Simulates a click on the button.',
-      },
-      {
-        name: 'focus',
-        description: 'Sets focus on the button.',
-        parameters: [
-          {
-            name: 'options',
-            type: 'FocusOptions',
-            optional: true,
-          },
-        ],
-      },
-      {
-        name: 'blur',
-        description: 'Removes focus from the button.',
-      },
-      {
-        name: 'setCustomValidity',
-        description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
-        parameters: [
-          {
-            name: 'message',
-            type: 'string',
-          },
-        ],
-      },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
-      },
-    ],
-    fields: [
-      {
-        name: 'form',
-        description:
-          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
-        type: 'HTMLFormElement | null',
-      },
-      {
-        name: 'validationTarget',
-        description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
-      },
-    ],
-  },
   accordion: {
     tagName: 'wa-accordion',
     className: 'WaAccordion',
@@ -873,6 +1121,82 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     fields: [],
+  },
+  ambiance: {
+    tagName: 'wa-ambiance',
+    className: 'WaAmbiance',
+    attributes: [
+      {
+        name: 'recolor',
+        type: 'string',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [
+      {
+        name: 'wa-load',
+        description: 'Emitted each time colors are extracted from the image.',
+        reactName: 'onLoad',
+        eventType: 'WaLoadEvent',
+        eventTypeModule: 'load',
+      },
+      {
+        name: 'wa-error',
+        description:
+          "Emitted when the image fails to load or its pixels can't be read.",
+        reactName: 'onError',
+        eventType: 'WaErrorEvent',
+        eventTypeModule: 'error',
+      },
+    ],
+    slots: [
+      {
+        name: '',
+        description:
+          'The content to color. The first `<img>` inside, at any depth, with the `data-ambiance-source` attribute is the color source. Without one, the first `<img>` is.',
+      },
+    ],
+    methods: [],
+    fields: [
+      {
+        name: 'palette',
+        description:
+          'Up to five extracted colors, most common first. Each has `color` and `on` hex strings, where `on` is black or\nwhite, and a `proportion` from 0 to 1 for how much of the image it covers. Empty until colors are available.',
+        type: '{ color: string; on: string; proportion: number }[]',
+        readonly: true,
+      },
+      {
+        name: 'accent',
+        description:
+          'The accent color, shaped like a palette entry. Null until colors are available.',
+        type: '{ color: string; on: string; proportion: number } | null',
+        readonly: true,
+      },
+      {
+        name: 'lightest',
+        description:
+          'The lightest color, shaped like a palette entry. Null until colors are available.',
+        type: '{ color: string; on: string; proportion: number } | null',
+        readonly: true,
+      },
+      {
+        name: 'darkest',
+        description:
+          'The darkest color, shaped like a palette entry. Null until colors are available.',
+        type: '{ color: string; on: string; proportion: number } | null',
+        readonly: true,
+      },
+    ],
   },
   'animated-image': {
     tagName: 'wa-animated-image',
@@ -1517,6 +1841,192 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
   },
+  button: {
+    tagName: 'wa-button',
+    className: 'WaButton',
+    attributes: [
+      {
+        name: 'title',
+        type: 'string',
+      },
+      {
+        name: 'variant',
+        type: 'string',
+      },
+      {
+        name: 'appearance',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: 'string',
+      },
+      {
+        name: 'with-caret',
+        type: 'boolean',
+      },
+      {
+        name: 'with-start',
+        type: 'boolean',
+      },
+      {
+        name: 'with-end',
+        type: 'boolean',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+      },
+      {
+        name: 'pill',
+        type: 'boolean',
+      },
+      {
+        name: 'type',
+        type: 'string',
+      },
+      {
+        name: 'name',
+        type: 'string',
+      },
+      {
+        name: 'value',
+        type: 'string',
+      },
+      {
+        name: 'href',
+        type: 'string',
+      },
+      {
+        name: 'target',
+        type: 'string',
+      },
+      {
+        name: 'rel',
+        type: 'string',
+      },
+      {
+        name: 'download',
+        type: 'string',
+      },
+      {
+        name: 'formaction',
+        type: 'string',
+      },
+      {
+        name: 'formenctype',
+        type: 'string',
+      },
+      {
+        name: 'formmethod',
+        type: 'string',
+      },
+      {
+        name: 'formnovalidate',
+        type: 'boolean',
+      },
+      {
+        name: 'formtarget',
+        type: 'string',
+      },
+      {
+        name: 'custom-error',
+        type: 'string',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [
+      {
+        name: 'blur',
+        description: 'Emitted when the button loses focus.',
+        reactName: 'onBlur',
+        eventType: 'FocusEvent',
+      },
+      {
+        name: 'focus',
+        description: 'Emitted when the button gains focus.',
+        reactName: 'onFocus',
+        eventType: 'FocusEvent',
+      },
+      {
+        name: 'wa-invalid',
+        description:
+          "Emitted when the form control has been checked for validity and its constraints aren't satisfied.",
+        reactName: 'onInvalid',
+        eventType: 'WaInvalidEvent',
+        eventTypeModule: 'invalid',
+      },
+    ],
+    slots: [
+      {
+        name: '',
+        description: "The button's label.",
+      },
+      {
+        name: 'start',
+        description:
+          'An element, such as `<wa-icon>`, placed before the label.',
+      },
+      {
+        name: 'end',
+        description: 'An element, such as `<wa-icon>`, placed after the label.',
+      },
+    ],
+    methods: [
+      {
+        name: 'click',
+        description: 'Simulates a click on the button.',
+      },
+      {
+        name: 'focus',
+        description: 'Sets focus on the button.',
+        parameters: [
+          {
+            name: 'options',
+            type: 'FocusOptions',
+            optional: true,
+          },
+        ],
+      },
+      {
+        name: 'blur',
+        description: 'Removes focus from the button.',
+      },
+      {
+        name: 'setCustomValidity',
+        description:
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
+        parameters: [
+          {
+            name: 'message',
+            type: 'string',
+          },
+        ],
+      },
+    ],
+    fields: [
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+    ],
+  },
   'button-group': {
     tagName: 'wa-button-group',
     className: 'WaButtonGroup',
@@ -1684,14 +2194,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'loop',
         type: 'boolean',
-      },
-      {
-        name: 'slides',
-        type: 'string',
-      },
-      {
-        name: 'currentSlide',
-        type: 'string',
       },
       {
         name: 'navigation',
@@ -2198,33 +2700,13 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
             type: 'string',
           },
         ],
-      },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
     fields: [
@@ -2238,153 +2720,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description:
           'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
         type: 'HTMLFormElement | null',
-      },
-      {
-        name: 'validationTarget',
-        description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
-      },
-    ],
-  },
-  popup: {
-    tagName: 'wa-popup',
-    className: 'WaPopup',
-    attributes: [
-      {
-        name: 'anchor',
-        type: 'string',
-      },
-      {
-        name: 'active',
-        type: 'boolean',
-      },
-      {
-        name: 'placement',
-        type: 'string',
-      },
-      {
-        name: 'boundary',
-        type: 'string',
-      },
-      {
-        name: 'distance',
-        type: 'string',
-      },
-      {
-        name: 'skidding',
-        type: 'string',
-      },
-      {
-        name: 'arrow',
-        type: 'boolean',
-      },
-      {
-        name: 'arrow-placement',
-        type: 'string',
-      },
-      {
-        name: 'arrow-padding',
-        type: 'string',
-      },
-      {
-        name: 'flip',
-        type: 'boolean',
-      },
-      {
-        name: 'flip-fallback-placements',
-        type: 'string',
-      },
-      {
-        name: 'flip-fallback-strategy',
-        type: 'string',
-      },
-      {
-        name: 'flipBoundary',
-        type: 'string',
-      },
-      {
-        name: 'flip-padding',
-        type: 'string',
-      },
-      {
-        name: 'shift',
-        type: 'boolean',
-      },
-      {
-        name: 'shiftBoundary',
-        type: 'string',
-      },
-      {
-        name: 'shift-padding',
-        type: 'string',
-      },
-      {
-        name: 'auto-size',
-        type: 'string',
-      },
-      {
-        name: 'sync',
-        type: 'string',
-      },
-      {
-        name: 'autoSizeBoundary',
-        type: 'string',
-      },
-      {
-        name: 'auto-size-padding',
-        type: 'string',
-      },
-      {
-        name: 'hover-bridge',
-        type: 'boolean',
-      },
-      {
-        name: 'dir',
-        type: 'string',
-      },
-      {
-        name: 'lang',
-        type: 'string',
-      },
-      {
-        name: 'did-ssr',
-      },
-    ],
-    events: [
-      {
-        name: 'wa-reposition',
-        description:
-          'Emitted when the popup is repositioned. This event can fire a lot, so avoid putting expensive operations in your listener or consider debouncing it.',
-        reactName: 'onReposition',
-        eventType: 'WaRepositionEvent',
-        eventTypeModule: 'reposition',
-      },
-    ],
-    slots: [
-      {
-        name: '',
-        description: "The popup's content.",
-      },
-      {
-        name: 'anchor',
-        description:
-          'The element the popup will be anchored to. If the anchor lives outside of the popup, you can use the `anchor` attribute or property instead.',
-      },
-    ],
-    methods: [
-      {
-        name: 'reposition',
-        description: 'Forces the popup to recalculate and reposition itself.',
-      },
-    ],
-    fields: [
-      {
-        name: 'popup',
-        description:
-          'A reference to the internal popup container. Useful for animating and styling the popup with JavaScript.',
-        type: 'HTMLElement',
       },
     ],
   },
@@ -2614,7 +2949,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
@@ -2622,35 +2957,8 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           },
         ],
       },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
-      },
     ],
     fields: [
-      {
-        name: 'validationTarget',
-        description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
-      },
       {
         name: 'value',
         description:
@@ -2661,390 +2969,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description:
           'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
         type: 'HTMLFormElement | null',
-      },
-    ],
-  },
-  tag: {
-    tagName: 'wa-tag',
-    className: 'WaTag',
-    attributes: [
-      {
-        name: 'variant',
-        type: 'string',
-      },
-      {
-        name: 'appearance',
-        type: 'string',
-      },
-      {
-        name: 'size',
-        type: 'string',
-      },
-      {
-        name: 'pill',
-        type: 'boolean',
-      },
-      {
-        name: 'with-remove',
-        type: 'boolean',
-      },
-      {
-        name: 'dir',
-        type: 'string',
-      },
-      {
-        name: 'lang',
-        type: 'string',
-      },
-      {
-        name: 'did-ssr',
-      },
-    ],
-    events: [
-      {
-        name: 'wa-remove',
-        description: 'Emitted when the remove button is activated.',
-        reactName: 'onRemove',
-        eventType: 'WaRemoveEvent',
-        eventTypeModule: 'remove',
-      },
-    ],
-    slots: [
-      {
-        name: '',
-        description: "The tag's content.",
-      },
-    ],
-    methods: [],
-    fields: [],
-  },
-  select: {
-    tagName: 'wa-select',
-    className: 'WaSelect',
-    attributes: [
-      {
-        name: 'name',
-        type: 'string',
-      },
-      {
-        name: 'value',
-      },
-      {
-        name: 'size',
-        type: 'string',
-      },
-      {
-        name: 'placeholder',
-        type: 'string',
-      },
-      {
-        name: 'multiple',
-        type: 'boolean',
-      },
-      {
-        name: 'max-options-visible',
-        type: 'string',
-      },
-      {
-        name: 'disabled',
-        type: 'boolean',
-      },
-      {
-        name: 'with-clear',
-        type: 'boolean',
-      },
-      {
-        name: 'open',
-        type: 'boolean',
-      },
-      {
-        name: 'appearance',
-        type: 'string',
-      },
-      {
-        name: 'pill',
-        type: 'boolean',
-      },
-      {
-        name: 'label',
-        type: 'string',
-      },
-      {
-        name: 'placement',
-        type: 'string',
-      },
-      {
-        name: 'hint',
-        type: 'string',
-      },
-      {
-        name: 'with-label',
-        type: 'boolean',
-      },
-      {
-        name: 'with-hint',
-        type: 'boolean',
-      },
-      {
-        name: 'required',
-        type: 'boolean',
-      },
-      {
-        name: 'custom-error',
-        type: 'string',
-      },
-      {
-        name: 'dir',
-        type: 'string',
-      },
-      {
-        name: 'lang',
-        type: 'string',
-      },
-      {
-        name: 'did-ssr',
-      },
-    ],
-    events: [
-      {
-        name: 'input',
-        description: 'Emitted when the control receives input.',
-        reactName: 'onInput',
-        eventType: 'InputEvent',
-      },
-      {
-        name: 'change',
-        description: "Emitted when the control's value changes.",
-        reactName: 'onChange',
-        eventType: 'Event',
-      },
-      {
-        name: 'focus',
-        description: 'Emitted when the control gains focus.',
-        reactName: 'onFocus',
-        eventType: 'FocusEvent',
-      },
-      {
-        name: 'blur',
-        description: 'Emitted when the control loses focus.',
-        reactName: 'onBlur',
-        eventType: 'FocusEvent',
-      },
-      {
-        name: 'wa-clear',
-        description: "Emitted when the control's value is cleared.",
-        reactName: 'onClear',
-        eventType: 'WaClearEvent',
-        eventTypeModule: 'clear',
-      },
-      {
-        name: 'wa-show',
-        description: "Emitted when the select's menu opens.",
-        reactName: 'onShow',
-        eventType: 'WaShowEvent',
-        eventTypeModule: 'show',
-      },
-      {
-        name: 'wa-after-show',
-        description:
-          "Emitted after the select's menu opens and all animations are complete.",
-        reactName: 'onAfterShow',
-        eventType: 'WaAfterShowEvent',
-        eventTypeModule: 'after-show',
-      },
-      {
-        name: 'wa-hide',
-        description: "Emitted when the select's menu closes.",
-        reactName: 'onHide',
-        eventType: 'WaHideEvent',
-        eventTypeModule: 'hide',
-      },
-      {
-        name: 'wa-after-hide',
-        description:
-          "Emitted after the select's menu closes and all animations are complete.",
-        reactName: 'onAfterHide',
-        eventType: 'WaAfterHideEvent',
-        eventTypeModule: 'after-hide',
-      },
-      {
-        name: 'wa-invalid',
-        description:
-          "Emitted when the form control has been checked for validity and its constraints aren't satisfied.",
-        reactName: 'onInvalid',
-        eventType: 'WaInvalidEvent',
-        eventTypeModule: 'invalid',
-      },
-    ],
-    slots: [
-      {
-        name: '',
-        description:
-          'The listbox options. Must be `<wa-option>` elements. You can use `<wa-divider>` to group items visually.',
-      },
-      {
-        name: 'label',
-        description:
-          "The input's label. Alternatively, you can use the `label` attribute.",
-      },
-      {
-        name: 'start',
-        description:
-          'An element, such as `<wa-icon>`, placed at the start of the combobox.',
-      },
-      {
-        name: 'end',
-        description:
-          'An element, such as `<wa-icon>`, placed at the end of the combobox.',
-      },
-      {
-        name: 'clear-icon',
-        description: 'An icon to use in lieu of the default clear icon.',
-      },
-      {
-        name: 'expand-icon',
-        description:
-          'The icon to show when the control is expanded and collapsed. Rotates on open and close.',
-      },
-      {
-        name: 'hint',
-        description:
-          'Text that describes how to use the input. Alternatively, you can use the `hint` attribute.',
-      },
-    ],
-    methods: [
-      {
-        name: 'show',
-        description: 'Shows the listbox.',
-      },
-      {
-        name: 'hide',
-        description: 'Hides the listbox.',
-      },
-      {
-        name: 'focus',
-        description: 'Sets focus on the control.',
-        parameters: [
-          {
-            name: 'options',
-            type: 'FocusOptions',
-            optional: true,
-          },
-        ],
-      },
-      {
-        name: 'blur',
-        description: 'Removes focus from the control.',
-      },
-      {
-        name: 'setCustomValidity',
-        description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
-        parameters: [
-          {
-            name: 'message',
-            type: 'string',
-          },
-        ],
-      },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
-      },
-    ],
-    fields: [
-      {
-        name: 'validationTarget',
-        description: 'Where to anchor native constraint validation',
-        type: 'undefined | HTMLElement',
-        readonly: true,
-      },
-      {
-        name: 'getTag',
-        description:
-          "A function that customizes the tags to be rendered when multiple=true. The first argument is the option, the second\nis the current tag's index.  The function should return either a Lit TemplateResult or a string containing trusted\nHTML of the symbol to render at the specified value.",
-        type: '(option: WaOption, index: number) => TemplateResult | string | HTMLElement',
-      },
-      {
-        name: 'form',
-        description:
-          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
-        type: 'HTMLFormElement | null',
-      },
-    ],
-  },
-  option: {
-    tagName: 'wa-option',
-    className: 'WaOption',
-    attributes: [
-      {
-        name: 'value',
-        type: 'string',
-      },
-      {
-        name: 'disabled',
-        type: 'boolean',
-      },
-      {
-        name: 'selected',
-        type: 'boolean',
-      },
-      {
-        name: 'label',
-        type: 'string',
-      },
-      {
-        name: 'dir',
-        type: 'string',
-      },
-      {
-        name: 'lang',
-        type: 'string',
-      },
-      {
-        name: 'did-ssr',
-      },
-    ],
-    events: [],
-    slots: [
-      {
-        name: '',
-        description: "The option's label.",
-      },
-      {
-        name: 'start',
-        description:
-          'An element, such as `<wa-icon>`, placed before the label.',
-      },
-      {
-        name: 'end',
-        description: 'An element, such as `<wa-icon>`, placed after the label.',
-      },
-    ],
-    methods: [],
-    fields: [
-      {
-        name: 'defaultLabel',
-        description:
-          'The default label, generated from the element contents. Will be equal to `label` in most cases.',
-        type: 'string',
-        readonly: true,
       },
     ],
   },
@@ -3318,27 +3242,10 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           },
         ],
       },
-      {
-        name: 'formStateRestoreCallback',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-      },
     ],
     fields: [
       {
         name: 'validationTarget',
-        type: 'undefined | HTMLElement',
         readonly: true,
       },
       {
@@ -3412,49 +3319,49 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     methods: [],
     fields: [],
   },
-  tooltip: {
-    tagName: 'wa-tooltip',
-    className: 'WaTooltip',
+  counter: {
+    tagName: 'wa-counter',
+    className: 'WaCounter',
     attributes: [
       {
-        name: 'placement',
+        name: 'date',
         type: 'string',
       },
       {
-        name: 'disabled',
+        name: 'duration',
+        type: 'string',
+      },
+      {
+        name: 'direction',
+        type: 'string',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'largest-unit',
+        type: 'string',
+      },
+      {
+        name: 'smallest-unit',
+        type: 'string',
+      },
+      {
+        name: 'format',
+        type: 'string',
+      },
+      {
+        name: 'without-labels',
         type: 'boolean',
       },
       {
-        name: 'distance',
+        name: 'delimiter',
         type: 'string',
       },
       {
-        name: 'open',
+        name: 'paused',
         type: 'boolean',
-      },
-      {
-        name: 'skidding',
-        type: 'string',
-      },
-      {
-        name: 'show-delay',
-        type: 'string',
-      },
-      {
-        name: 'hide-delay',
-        type: 'string',
-      },
-      {
-        name: 'trigger',
-        type: 'string',
-      },
-      {
-        name: 'without-arrow',
-        type: 'boolean',
-      },
-      {
-        name: 'for',
-        type: 'string',
       },
       {
         name: 'dir',
@@ -3470,147 +3377,54 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     ],
     events: [
       {
-        name: 'wa-show',
-        description: 'Emitted when the tooltip begins to show.',
-        reactName: 'onShow',
-        eventType: 'WaShowEvent',
-        eventTypeModule: 'show',
-      },
-      {
-        name: 'wa-after-show',
+        name: 'wa-finish',
         description:
-          'Emitted after the tooltip has shown and all animations are complete.',
-        reactName: 'onAfterShow',
-        eventType: 'WaAfterShowEvent',
-        eventTypeModule: 'after-show',
-      },
-      {
-        name: 'wa-hide',
-        description: 'Emitted when the tooltip begins to hide.',
-        reactName: 'onHide',
-        eventType: 'WaHideEvent',
-        eventTypeModule: 'hide',
-      },
-      {
-        name: 'wa-after-hide',
-        description:
-          'Emitted after the tooltip has hidden and all animations are complete.',
-        reactName: 'onAfterHide',
-        eventType: 'WaAfterHideEvent',
-        eventTypeModule: 'after-hide',
+          'Emitted when a running countdown reaches zero. Not emitted when the date had already passed.',
+        reactName: 'onFinish',
+        eventType: 'WaFinishEvent',
+        eventTypeModule: 'finish',
       },
     ],
     slots: [
       {
-        name: '',
+        name: 'years',
+        description: 'A custom label for years.',
+      },
+      {
+        name: 'months',
+        description: 'A custom label for months.',
+      },
+      {
+        name: 'days',
+        description: 'A custom label for days.',
+      },
+      {
+        name: 'hours',
+        description: 'A custom label for hours.',
+      },
+      {
+        name: 'minutes',
+        description: 'A custom label for minutes.',
+      },
+      {
+        name: 'seconds',
+        description: 'A custom label for seconds.',
+      },
+      {
+        name: 'finished',
         description:
-          "The tooltip's default slot where any content should live. Interactive content should be avoided.",
-      },
-    ],
-    methods: [
-      {
-        name: 'show',
-        description: 'Shows the tooltip.',
-      },
-      {
-        name: 'hide',
-        description: 'Hides the tooltip',
-      },
-    ],
-    fields: [],
-  },
-  'copy-button': {
-    tagName: 'wa-copy-button',
-    className: 'WaCopyButton',
-    attributes: [
-      {
-        name: 'value',
-        type: 'string',
-      },
-      {
-        name: 'from',
-        type: 'string',
-      },
-      {
-        name: 'disabled',
-        type: 'boolean',
-      },
-      {
-        name: 'copy-label',
-        type: 'string',
-      },
-      {
-        name: 'success-label',
-        type: 'string',
-      },
-      {
-        name: 'error-label',
-        type: 'string',
-      },
-      {
-        name: 'feedback-duration',
-        type: 'string',
-      },
-      {
-        name: 'tooltip-placement',
-        type: 'string',
-      },
-      {
-        name: 'tooltip',
-        type: 'string',
-      },
-      {
-        name: 'dir',
-        type: 'string',
-      },
-      {
-        name: 'lang',
-        type: 'string',
-      },
-      {
-        name: 'did-ssr',
-      },
-    ],
-    events: [
-      {
-        name: 'wa-copy',
-        description: 'Emitted when the data has been copied.',
-        reactName: 'onCopy',
-        eventType: 'WaCopyEvent',
-        eventTypeModule: 'copy',
-      },
-      {
-        name: 'wa-error',
-        description: 'Emitted when the data could not be copied.',
-        reactName: 'onError',
-        eventType: 'WaErrorEvent',
-        eventTypeModule: 'error',
-      },
-    ],
-    slots: [
-      {
-        name: '',
-        description:
-          'The trigger element. By default, a copy icon button is rendered so this is optional. If desired, you can slot in a custom element such as `<wa-button>` or `<button>`.',
-      },
-      {
-        name: 'copy-icon',
-        description:
-          'The icon to show in the default copy state. Works best with `<wa-icon>`.',
-      },
-      {
-        name: 'success-icon',
-        description:
-          'The icon to show when the content is copied. Works best with `<wa-icon>`.',
-      },
-      {
-        name: 'error-icon',
-        description:
-          'The icon to show when a copy error occurs. Works best with `<wa-icon>`.',
+          'Content to show in place of the units when a countdown is at zero, including one whose date had already passed.',
       },
     ],
     methods: [],
-    fields: [],
+    fields: [
+      {
+        name: 'valueFormatter',
+        description:
+          "A custom formatting function to apply to each unit's value. It receives the value and its unit. Screen readers still\nread the unformatted value. Must be set with JavaScript. Property only.",
+        type: '(value: number, unit: CounterUnit) => string',
+      },
+    ],
   },
   'date-picker': {
     tagName: 'wa-date-picker',
@@ -3756,6 +3570,9 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'footer',
+      },
+      {
+        name: 'day-YYYY-MM-DD',
       },
     ],
     methods: [
@@ -4072,15 +3889,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         name: 'clear',
       },
       {
-        name: 'formStateRestoreCallback',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-        ],
-      },
-      {
         name: 'setCustomValidity',
         parameters: [
           {
@@ -4089,19 +3897,11 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           },
         ],
       },
-      {
-        name: 'resetValidity',
-      },
     ],
     fields: [
       {
         name: 'assumeInteractionOn',
         type: 'string[]',
-      },
-      {
-        name: 'validationTarget',
-        type: 'undefined | HTMLElement',
-        readonly: true,
       },
       {
         name: 'value',
@@ -5022,13 +4822,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
-    fields: [
-      {
-        name: 'modal',
-        description:
-          "Exposes the internal modal utility that controls focus trapping. To temporarily disable focus trapping and allow third-party modals spawned from an active Shoelace modal, call `modal.activateExternal()` when the third-party modal opens. Upon closing, call `modal.deactivateExternal()` to restore Shoelace's focus trapping.",
-      },
-    ],
+    fields: [],
   },
   'dropdown-item': {
     tagName: 'wa-dropdown-item',
@@ -5379,22 +5173,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           },
         ],
       },
-      {
-        name: 'formStateRestoreCallback',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-      },
     ],
     fields: [
       {
@@ -5413,11 +5191,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'form',
         type: 'HTMLFormElement | null',
-      },
-      {
-        name: 'validationTarget',
-        type: 'undefined | HTMLElement',
-        readonly: true,
       },
     ],
   },
@@ -5565,6 +5338,10 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'allow-scripts',
+        type: 'boolean',
+      },
+      {
+        name: 'without-fragment',
         type: 'boolean',
       },
       {
@@ -5809,20 +5586,9 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description: 'Removes focus from the known date.',
       },
       {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-        ],
-      },
-      {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
@@ -5830,25 +5596,8 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           },
         ],
       },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
-      },
     ],
     fields: [
-      {
-        name: 'valueInput',
-        description:
-          'Hidden mirror used for native constraint validation (min/max/required + valid-date roundtrip).',
-        type: 'HTMLInputElement',
-      },
-      {
-        name: 'parts',
-        description:
-          'The three field strings. Stored verbatim so user-typed digits round-trip faithfully.',
-        type: 'DateParts',
-      },
       {
         name: 'value',
         description:
@@ -5863,17 +5612,170 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         readonly: true,
       },
       {
-        name: 'validationTarget',
-        description:
-          'Anchor native validation popups on a real visible input. The hidden mirror handles form data, but\nanchoring a popup on `display: none` content would render it at offset (0, 0).',
-        type: 'undefined | HTMLElement',
-        readonly: true,
-      },
-      {
         name: 'form',
         description:
           'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
         type: 'HTMLFormElement | null',
+      },
+    ],
+  },
+  lightbox: {
+    tagName: 'wa-lightbox',
+    className: 'WaLightbox',
+    attributes: [
+      {
+        name: 'open',
+        type: 'boolean',
+      },
+      {
+        name: 'index',
+        type: 'string',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'loop',
+        type: 'boolean',
+      },
+      {
+        name: 'with-thumbnails',
+        type: 'boolean',
+      },
+      {
+        name: 'without-navigation',
+        type: 'boolean',
+      },
+      {
+        name: 'without-counter',
+        type: 'boolean',
+      },
+      {
+        name: 'without-zoom',
+        type: 'boolean',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [
+      {
+        name: 'wa-show',
+        description:
+          'Emitted when the lightbox opens. Calling `event.preventDefault()` will prevent it from opening.',
+        reactName: 'onShow',
+        eventType: 'WaShowEvent',
+        eventTypeModule: 'show',
+      },
+      {
+        name: 'wa-after-show',
+        description:
+          'Emitted after the lightbox opens and all animations are complete.',
+        reactName: 'onAfterShow',
+        eventType: 'WaAfterShowEvent',
+        eventTypeModule: 'after-show',
+      },
+      {
+        name: 'wa-hide',
+        description:
+          "Emitted when the lightbox is requested to close. Calling `event.preventDefault()` will prevent the lightbox from closing. You can inspect `event.detail.source` to see which element caused the lightbox to close. If the source is the lightbox's internal dialog, the user has pressed [[Escape]], clicked the backdrop, pulled the media up or down, or the lightbox has been closed programmatically.",
+        reactName: 'onHide',
+        eventType: 'WaHideEvent',
+        eventTypeModule: 'hide',
+      },
+      {
+        name: 'wa-after-hide',
+        description:
+          'Emitted after the lightbox closes and all animations are complete.',
+        reactName: 'onAfterHide',
+        eventType: 'WaAfterHideEvent',
+        eventTypeModule: 'after-hide',
+      },
+      {
+        name: 'wa-item-change',
+        description: 'Emitted when the current item changes.',
+        reactName: 'onItemChange',
+        eventType: 'WaItemChangeEvent',
+        eventTypeModule: 'item-change',
+      },
+    ],
+    slots: [
+      {
+        name: '',
+        description:
+          'One or more `<wa-lightbox-item>` elements, along with any markup you need to lay them out.',
+      },
+      {
+        name: 'actions',
+        description:
+          "Extra buttons to show in the lightbox's toolbar, such as download or share. Works best with `<wa-button>`, which is styled to match the built-in controls.",
+      },
+      {
+        name: 'close-icon',
+        description:
+          'Optional close icon to use instead of the default. Works best with `<wa-icon>`.',
+      },
+      {
+        name: 'previous-icon',
+        description:
+          'Optional previous icon to use instead of the default. Works best with `<wa-icon>`.',
+      },
+      {
+        name: 'next-icon',
+        description:
+          'Optional next icon to use instead of the default. Works best with `<wa-icon>`.',
+      },
+      {
+        name: 'zoom-in-icon',
+        description:
+          'Optional icon to show on the zoom button when the image can be zoomed in. Works best with `<wa-icon>`.',
+      },
+      {
+        name: 'zoom-out-icon',
+        description:
+          'Optional icon to show on the zoom button when the image is zoomed in. Works best with `<wa-icon>`.',
+      },
+    ],
+    methods: [
+      {
+        name: 'next',
+        description: 'Shows the next item.',
+      },
+      {
+        name: 'previous',
+        description: 'Shows the previous item.',
+      },
+      {
+        name: 'zoomIn',
+        description: 'Zooms in on the current image.',
+      },
+      {
+        name: 'zoomOut',
+        description: 'Zooms out of the current image.',
+      },
+    ],
+    fields: [
+      {
+        name: 'items',
+        description: "The lightbox's items, in document order.",
+        type: 'WaLightboxItem[]',
+        readonly: true,
+      },
+      {
+        name: 'currentItem',
+        description:
+          'The current item. Useful for download and share buttons in the `actions` slot.',
+        type: 'WaLightboxItem | undefined',
+        readonly: true,
       },
     ],
   },
@@ -6275,33 +6177,13 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
             type: 'string',
           },
         ],
-      },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
     fields: [
@@ -6316,11 +6198,463 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
         type: 'HTMLFormElement | null',
       },
+    ],
+  },
+  'number-ticker': {
+    tagName: 'wa-number-ticker',
+    className: 'WaNumberTicker',
+    attributes: [
       {
-        name: 'validationTarget',
+        name: 'value',
+        type: 'string',
+      },
+      {
+        name: 'start-value',
+        type: 'string',
+      },
+      {
+        name: 'duration',
+        type: 'string',
+      },
+      {
+        name: 'delay',
+        type: 'string',
+      },
+      {
+        name: 'easing',
+      },
+      {
+        name: 'eager',
+        type: 'boolean',
+      },
+      {
+        name: 'type',
+        type: 'string',
+      },
+      {
+        name: 'without-grouping',
+        type: 'boolean',
+      },
+      {
+        name: 'currency',
+        type: 'string',
+      },
+      {
+        name: 'currency-display',
+        type: 'string',
+      },
+      {
+        name: 'minimum-integer-digits',
+        type: 'string',
+      },
+      {
+        name: 'minimum-fraction-digits',
+        type: 'string',
+      },
+      {
+        name: 'maximum-fraction-digits',
+        type: 'string',
+      },
+      {
+        name: 'minimum-significant-digits',
+        type: 'string',
+      },
+      {
+        name: 'maximum-significant-digits',
+        type: 'string',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [
+      {
+        name: 'wa-finish',
+        description: 'Emitted when the ticker finishes counting.',
+        reactName: 'onFinish',
+        eventType: 'WaFinishEvent',
+        eventTypeModule: 'finish',
+      },
+    ],
+    slots: [],
+    methods: [
+      {
+        name: 'restart',
+        description: 'Plays the ticker again from `startValue` to `value`.',
+      },
+    ],
+    fields: [
+      {
+        name: 'valueFormatter',
         description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
+          'A custom formatting function to apply to the number. When set, the formatting properties are ignored. Must be set\nwith JavaScript. Property only.',
+        type: '(value: number) => string',
+      },
+    ],
+  },
+  tag: {
+    tagName: 'wa-tag',
+    className: 'WaTag',
+    attributes: [
+      {
+        name: 'variant',
+        type: 'string',
+      },
+      {
+        name: 'appearance',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: 'string',
+      },
+      {
+        name: 'pill',
+        type: 'boolean',
+      },
+      {
+        name: 'with-remove',
+        type: 'boolean',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [
+      {
+        name: 'wa-remove',
+        description: 'Emitted when the remove button is activated.',
+        reactName: 'onRemove',
+        eventType: 'WaRemoveEvent',
+        eventTypeModule: 'remove',
+      },
+    ],
+    slots: [
+      {
+        name: '',
+        description: "The tag's content.",
+      },
+    ],
+    methods: [],
+    fields: [],
+  },
+  select: {
+    tagName: 'wa-select',
+    className: 'WaSelect',
+    attributes: [
+      {
+        name: 'name',
+        type: 'string',
+      },
+      {
+        name: 'value',
+      },
+      {
+        name: 'size',
+        type: 'string',
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+      },
+      {
+        name: 'multiple',
+        type: 'boolean',
+      },
+      {
+        name: 'max-options-visible',
+        type: 'string',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'with-clear',
+        type: 'boolean',
+      },
+      {
+        name: 'open',
+        type: 'boolean',
+      },
+      {
+        name: 'appearance',
+        type: 'string',
+      },
+      {
+        name: 'pill',
+        type: 'boolean',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'placement',
+        type: 'string',
+      },
+      {
+        name: 'hint',
+        type: 'string',
+      },
+      {
+        name: 'with-label',
+        type: 'boolean',
+      },
+      {
+        name: 'with-hint',
+        type: 'boolean',
+      },
+      {
+        name: 'required',
+        type: 'boolean',
+      },
+      {
+        name: 'custom-error',
+        type: 'string',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [
+      {
+        name: 'input',
+        description: 'Emitted when the control receives input.',
+        reactName: 'onInput',
+        eventType: 'InputEvent',
+      },
+      {
+        name: 'change',
+        description: "Emitted when the control's value changes.",
+        reactName: 'onChange',
+        eventType: 'Event',
+      },
+      {
+        name: 'focus',
+        description: 'Emitted when the control gains focus.',
+        reactName: 'onFocus',
+        eventType: 'FocusEvent',
+      },
+      {
+        name: 'blur',
+        description: 'Emitted when the control loses focus.',
+        reactName: 'onBlur',
+        eventType: 'FocusEvent',
+      },
+      {
+        name: 'wa-clear',
+        description: "Emitted when the control's value is cleared.",
+        reactName: 'onClear',
+        eventType: 'WaClearEvent',
+        eventTypeModule: 'clear',
+      },
+      {
+        name: 'wa-show',
+        description: "Emitted when the select's menu opens.",
+        reactName: 'onShow',
+        eventType: 'WaShowEvent',
+        eventTypeModule: 'show',
+      },
+      {
+        name: 'wa-after-show',
+        description:
+          "Emitted after the select's menu opens and all animations are complete.",
+        reactName: 'onAfterShow',
+        eventType: 'WaAfterShowEvent',
+        eventTypeModule: 'after-show',
+      },
+      {
+        name: 'wa-hide',
+        description:
+          "Emitted when the select's menu closes. Can't be canceled when the select is disabled.",
+        reactName: 'onHide',
+        eventType: 'WaHideEvent',
+        eventTypeModule: 'hide',
+      },
+      {
+        name: 'wa-after-hide',
+        description:
+          "Emitted after the select's menu closes and all animations are complete.",
+        reactName: 'onAfterHide',
+        eventType: 'WaAfterHideEvent',
+        eventTypeModule: 'after-hide',
+      },
+      {
+        name: 'wa-invalid',
+        description:
+          "Emitted when the form control has been checked for validity and its constraints aren't satisfied.",
+        reactName: 'onInvalid',
+        eventType: 'WaInvalidEvent',
+        eventTypeModule: 'invalid',
+      },
+    ],
+    slots: [
+      {
+        name: '',
+        description:
+          'The listbox options. Must be `<wa-option>` elements. You can use `<wa-divider>` to group items visually.',
+      },
+      {
+        name: 'label',
+        description:
+          "The input's label. Alternatively, you can use the `label` attribute.",
+      },
+      {
+        name: 'start',
+        description:
+          'An element, such as `<wa-icon>`, placed at the start of the combobox.',
+      },
+      {
+        name: 'end',
+        description:
+          'An element, such as `<wa-icon>`, placed at the end of the combobox.',
+      },
+      {
+        name: 'clear-icon',
+        description: 'An icon to use in lieu of the default clear icon.',
+      },
+      {
+        name: 'expand-icon',
+        description:
+          'The icon to show when the control is expanded and collapsed. Rotates on open and close.',
+      },
+      {
+        name: 'hint',
+        description:
+          'Text that describes how to use the input. Alternatively, you can use the `hint` attribute.',
+      },
+    ],
+    methods: [
+      {
+        name: 'show',
+        description: 'Shows the listbox.',
+      },
+      {
+        name: 'hide',
+        description: 'Hides the listbox.',
+      },
+      {
+        name: 'focus',
+        description: 'Sets focus on the control.',
+        parameters: [
+          {
+            name: 'options',
+            type: 'FocusOptions',
+            optional: true,
+          },
+        ],
+      },
+      {
+        name: 'blur',
+        description: 'Removes focus from the control.',
+      },
+      {
+        name: 'setCustomValidity',
+        description:
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
+        parameters: [
+          {
+            name: 'message',
+            type: 'string',
+          },
+        ],
+      },
+    ],
+    fields: [
+      {
+        name: 'getTag',
+        description:
+          "A function that customizes the tags to be rendered when multiple=true. The first argument is the option, the second\nis the current tag's index.  The function should return either a Lit TemplateResult or a string containing trusted\nHTML of the symbol to render at the specified value.",
+        type: '(option: WaOption, index: number) => TemplateResult | string | HTMLElement',
+      },
+      {
+        name: 'form',
+        description:
+          'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
+        type: 'HTMLFormElement | null',
+      },
+    ],
+  },
+  option: {
+    tagName: 'wa-option',
+    className: 'WaOption',
+    attributes: [
+      {
+        name: 'value',
+        type: 'string',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'selected',
+        type: 'boolean',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [],
+    slots: [
+      {
+        name: '',
+        description: "The option's label.",
+      },
+      {
+        name: 'start',
+        description:
+          'An element, such as `<wa-icon>`, placed before the label.',
+      },
+      {
+        name: 'end',
+        description: 'An element, such as `<wa-icon>`, placed after the label.',
+      },
+    ],
+    methods: [],
+    fields: [
+      {
+        name: 'defaultLabel',
+        description:
+          'The default label, generated from the element contents. Will be equal to `label` in most cases.',
+        type: 'string',
         readonly: true,
       },
     ],
@@ -6506,7 +6840,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
@@ -6514,41 +6848,8 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           },
         ],
       },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
-      },
     ],
     fields: [
-      {
-        name: 'input',
-        description:
-          'The real `<input>` used for form association and validation (visually hidden).',
-        type: '(HTMLElement & { value: unknown }) | HTMLInputElement | HTMLTextAreaElement | undefined',
-      },
-      {
-        name: 'validationTarget',
-        description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
-      },
       {
         name: 'value',
         description:
@@ -6588,6 +6889,10 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'mobile-breakpoint',
+        type: 'string',
+      },
+      {
+        name: 'disable-sticky',
         type: 'string',
       },
       {
@@ -6686,17 +6991,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [
-      {
-        name: 'visiblePixelsInViewport',
-        description:
-          'https://stackoverflow.com/a/26831113\nThis prevents awkward gaps when scrolling the page and the aside / menu don\'t "fill" the gaps.',
-        parameters: [
-          {
-            name: 'element',
-            type: 'HTMLElement | null',
-          },
-        ],
-      },
       {
         name: 'showNavigation',
         description: 'Shows the mobile navigation drawer',
@@ -7100,7 +7394,14 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description: 'Hides the popover.',
       },
     ],
-    fields: [],
+    fields: [
+      {
+        name: 'anchor',
+        description:
+          'A virtual anchor only positions the popover. It gets no trigger ARIA and no focus return.',
+        type: 'null | Element | VirtualElement',
+      },
+    ],
   },
   'progress-bar': {
     tagName: 'wa-progress-bar',
@@ -7216,10 +7517,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'image-coverage',
-        type: 'string',
-      },
-      {
-        name: 'image-padding',
         type: 'string',
       },
       {
@@ -7393,33 +7690,13 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
             type: 'string',
           },
         ],
-      },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
     fields: [
@@ -7428,13 +7705,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description:
           'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
         type: 'HTMLFormElement | null',
-      },
-      {
-        name: 'validationTarget',
-        description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
       },
     ],
   },
@@ -7551,7 +7821,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
@@ -7559,39 +7829,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           },
         ],
       },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
-      },
     ],
     fields: [
       {
         name: 'value',
         description:
           'The current value of the radio group, submitted as a name/value pair with form data.',
-      },
-      {
-        name: 'validationTarget',
-        description:
-          'We use the first available radio as the validationTarget similar to native HTML that shows the validation popup on\nthe first radio element.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
       },
       {
         name: 'form',
@@ -7760,33 +8003,13 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
             type: 'string',
           },
         ],
-      },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
     fields: [
@@ -7795,13 +8018,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description:
           'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
         type: 'HTMLFormElement | null',
-      },
-      {
-        name: 'validationTarget',
-        description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
       },
     ],
   },
@@ -7879,6 +8095,362 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     ],
     methods: [],
     fields: [],
+  },
+  'rich-text-editor': {
+    tagName: 'wa-rich-text-editor',
+    className: 'WaRichTextEditor',
+    attributes: [
+      {
+        name: 'name',
+        type: 'string',
+      },
+      {
+        name: 'value',
+        type: 'string',
+      },
+      {
+        name: 'format',
+        type: 'string',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'hint',
+        type: 'string',
+      },
+      {
+        name: 'with-label',
+        type: 'boolean',
+      },
+      {
+        name: 'with-hint',
+        type: 'boolean',
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+      },
+      {
+        name: 'size',
+        type: 'string',
+      },
+      {
+        name: 'appearance',
+        type: 'string',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+      },
+      {
+        name: 'readonly',
+        type: 'boolean',
+      },
+      {
+        name: 'required',
+        type: 'boolean',
+      },
+      {
+        name: 'minlength',
+        type: 'string',
+      },
+      {
+        name: 'maxlength',
+        type: 'string',
+      },
+      {
+        name: 'with-count',
+        type: 'boolean',
+      },
+      {
+        name: 'toolbar',
+        type: 'string',
+      },
+      {
+        name: 'toolbar-placement',
+        type: 'string',
+      },
+      {
+        name: 'icon-library',
+        type: 'string',
+      },
+      {
+        name: 'disabled-features',
+        type: 'string',
+      },
+      {
+        name: 'heading-levels',
+        type: 'string',
+      },
+      {
+        name: 'text-colors',
+        type: 'string',
+      },
+      {
+        name: 'highlight-colors',
+        type: 'string',
+      },
+      {
+        name: 'link-target',
+        type: 'string',
+      },
+      {
+        name: 'link-rel',
+        type: 'string',
+      },
+      {
+        name: 'without-smart-punctuation',
+        type: 'boolean',
+      },
+      {
+        name: 'without-markdown-shortcuts',
+        type: 'boolean',
+      },
+      {
+        name: 'without-autolink',
+        type: 'boolean',
+      },
+      {
+        name: 'autocapitalize',
+        type: 'string',
+      },
+      {
+        name: 'autocorrect',
+        type: 'boolean',
+      },
+      {
+        name: 'enterkeyhint',
+        type: 'string',
+      },
+      {
+        name: 'spellcheck',
+        type: 'boolean',
+      },
+      {
+        name: 'inputmode',
+        type: 'string',
+      },
+      {
+        name: 'custom-error',
+        type: 'string',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [
+      {
+        name: 'input',
+        reactName: 'onInput',
+        eventType: 'InputEvent',
+      },
+      {
+        name: 'selectionchange',
+        reactName: 'onSelectionchange',
+        eventType: 'Event',
+      },
+      {
+        name: 'type',
+        reactName: 'onType',
+        eventType: 'FocusEvent',
+      },
+      {
+        name: 'change',
+        reactName: 'onChange',
+        eventType: 'Event',
+      },
+      {
+        name: 'focus',
+        reactName: 'onFocus',
+        eventType: 'FocusEvent',
+      },
+      {
+        name: 'blur',
+        reactName: 'onBlur',
+        eventType: 'FocusEvent',
+      },
+      {
+        name: 'wa-invalid',
+        reactName: 'onInvalid',
+        eventType: 'WaInvalidEvent',
+        eventTypeModule: 'invalid',
+      },
+      {
+        name: 'wa-select',
+        reactName: 'onSelect',
+        eventType: 'WaSelectEvent',
+        eventTypeModule: 'select',
+      },
+      {
+        name: 'wa-suggestions-error',
+        reactName: 'onSuggestionsError',
+        eventType: 'WaSuggestionsErrorEvent',
+        eventTypeModule: 'suggestions-error',
+      },
+    ],
+    slots: [
+      {
+        name: '',
+      },
+      {
+        name: 'label',
+      },
+      {
+        name: 'hint',
+      },
+      {
+        name: 'actions',
+      },
+      {
+        name: 'table-actions',
+      },
+    ],
+    methods: [
+      {
+        name: 'runCommand',
+        parameters: [
+          {
+            name: 'name',
+            type: 'string',
+          },
+          {
+            name: 'options',
+            type: 'RichTextEditorCommandOptions',
+            optional: true,
+          },
+        ],
+      },
+      {
+        name: 'isActive',
+        parameters: [
+          {
+            name: 'name',
+            type: 'string',
+          },
+        ],
+      },
+      {
+        name: 'insertHtml',
+        parameters: [
+          {
+            name: 'html',
+            type: 'string',
+          },
+        ],
+      },
+      {
+        name: 'insertText',
+        parameters: [
+          {
+            name: 'text',
+            type: 'string',
+          },
+        ],
+      },
+      {
+        name: 'deleteSelection',
+      },
+      {
+        name: 'selectAll',
+      },
+      {
+        name: 'undo',
+      },
+      {
+        name: 'redo',
+      },
+      {
+        name: 'getSelection',
+      },
+      {
+        name: 'focus',
+        parameters: [
+          {
+            name: 'options',
+            type: 'FocusOptions',
+            optional: true,
+          },
+        ],
+      },
+      {
+        name: 'blur',
+      },
+      {
+        name: 'setCustomValidity',
+        parameters: [
+          {
+            name: 'message',
+            type: 'string',
+          },
+        ],
+      },
+    ],
+    fields: [
+      {
+        name: 'value',
+        type: 'string',
+      },
+      {
+        name: 'imageProvider',
+        type: '| ((file?: File) => Promise<RichTextEditorImage | null | undefined>)\n    | undefined',
+      },
+      {
+        name: 'embedProvider',
+        type: '| ((input: string) => Promise<RichTextEditorEmbed | null | undefined>)\n    | undefined',
+      },
+      {
+        name: 'suggestions',
+        type: 'RichTextEditorSuggestionSource[]',
+      },
+      {
+        name: 'view',
+        type: 'EditorView | undefined',
+        readonly: true,
+      },
+      {
+        name: 'textValue',
+        type: 'string',
+        readonly: true,
+      },
+      {
+        name: 'selectedText',
+        type: 'string',
+        readonly: true,
+      },
+      {
+        name: 'canUndo',
+        type: 'boolean',
+        readonly: true,
+      },
+      {
+        name: 'canRedo',
+        type: 'boolean',
+        readonly: true,
+      },
+      {
+        name: 'dirty',
+        type: 'boolean',
+        readonly: true,
+      },
+      {
+        name: 'validationTarget',
+        readonly: true,
+      },
+      {
+        name: 'form',
+        type: 'HTMLFormElement | null',
+      },
+    ],
   },
   'scatter-chart': {
     tagName: 'wa-scatter-chart',
@@ -8215,7 +8787,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
@@ -8223,35 +8795,8 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           },
         ],
       },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
-      },
     ],
     fields: [
-      {
-        name: 'validationTarget',
-        description:
-          'Override validation target to point to the focusable element',
-        type: 'undefined | HTMLElement',
-        readonly: true,
-      },
       {
         name: 'value',
         description:
@@ -8596,33 +9141,13 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
             type: 'string',
           },
         ],
-      },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
     fields: [
@@ -8635,13 +9160,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description:
           'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
         type: 'HTMLFormElement | null',
-      },
-      {
-        name: 'validationTarget',
-        description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
       },
     ],
   },
@@ -8782,14 +9300,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
     ],
     methods: [],
-    fields: [
-      {
-        name: 'defaultSlot',
-        description:
-          'Default slot for `<wa-tab-panel>` children (inside the `body` part container).',
-        type: 'HTMLSlotElement',
-      },
-    ],
+    fields: [],
   },
   'tag-input': {
     tagName: 'wa-tag-input',
@@ -9003,33 +9514,13 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
             type: 'string',
           },
         ],
-      },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
     fields: [
@@ -9050,13 +9541,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description:
           'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
         type: 'HTMLFormElement | null',
-      },
-      {
-        name: 'validationTarget',
-        description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
       },
     ],
   },
@@ -9306,33 +9790,13 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
             type: 'string',
           },
         ],
-      },
-      {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-          {
-            name: 'reason',
-            type: "'autocomplete' | 'restore'",
-          },
-        ],
-      },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
       },
     ],
     fields: [
@@ -9346,13 +9810,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description:
           'By default, form controls are associated with the nearest containing `<form>` element. This attribute allows you\nto place the form control outside of a form and associate it with the form that has this `id`. The form must be in\nthe same document or shadow root for this to work.',
         type: 'HTMLFormElement | null',
-      },
-      {
-        name: 'validationTarget',
-        description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
       },
     ],
   },
@@ -9513,7 +9970,8 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'wa-hide',
-        description: 'Emitted when the popup is about to close. Cancelable.',
+        description:
+          'Emitted when the popup is about to close. Cancelable, except when the time input is disabled.',
         reactName: 'onHide',
         eventType: 'WaHideEvent',
         eventTypeModule: 'hide',
@@ -9593,20 +10051,9 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         description: 'Closes the popup.',
       },
       {
-        name: 'formStateRestoreCallback',
-        description:
-          'Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when\nthe browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of\n"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue.',
-        parameters: [
-          {
-            name: 'state',
-            type: 'string | File | FormData | null',
-          },
-        ],
-      },
-      {
         name: 'setCustomValidity',
         description:
-          'Do not use this when creating a "Validator". This is intended for end users of components.\nWe track manually defined custom errors so we don\'t clear them on accident in our validators.',
+          'Sets a custom validation message. While the message is set, the form control is invalid and the message is shown\nwhen validity is reported. Pass an empty string to clear it.',
         parameters: [
           {
             name: 'message',
@@ -9614,26 +10061,8 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
           },
         ],
       },
-      {
-        name: 'resetValidity',
-        description:
-          'Reset validity is a way of removing manual custom errors and native validation.',
-      },
     ],
     fields: [
-      {
-        name: 'assumeInteractionOn',
-        description:
-          'Every segment edit dispatches `input`, so a single observed `input` event marks the field as interacted with.',
-        type: 'string[]',
-      },
-      {
-        name: 'validationTarget',
-        description:
-          'Override this to change where constraint validation popups are anchored.',
-        type: 'undefined | HTMLElement',
-        readonly: true,
-      },
       {
         name: 'value',
         description:
@@ -9660,6 +10089,101 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         type: 'HTMLFormElement | null',
       },
     ],
+  },
+  'timeline-item': {
+    tagName: 'wa-timeline-item',
+    className: 'WaTimelineItem',
+    attributes: [
+      {
+        name: 'variant',
+        type: 'string',
+      },
+      {
+        name: 'with-opposite',
+        type: 'boolean',
+      },
+      {
+        name: 'with-icon',
+        type: 'boolean',
+      },
+      {
+        name: 'role',
+        type: 'string',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [],
+    slots: [
+      {
+        name: '',
+        description:
+          "The item's main content, such as a title and description.",
+      },
+      {
+        name: 'opposite',
+        description:
+          'Optional content shown on the opposite side of the rail from the main content, commonly a date or timestamp, such as a `<wa-format-date>` or `<wa-relative-time>`.',
+      },
+      {
+        name: 'icon',
+        description:
+          "An element, such as `<wa-icon>` or `<wa-avatar>`, shown inside the marker. Icons are drawn at 40% of the marker's size, and an avatar fills the marker.",
+      },
+    ],
+    methods: [],
+    fields: [],
+  },
+  timeline: {
+    tagName: 'wa-timeline',
+    className: 'WaTimeline',
+    attributes: [
+      {
+        name: 'orientation',
+        type: 'string',
+      },
+      {
+        name: 'marker-placement',
+        type: 'string',
+      },
+      {
+        name: 'marker-alignment',
+        type: 'string',
+      },
+      {
+        name: 'label',
+        type: 'string',
+      },
+      {
+        name: 'dir',
+        type: 'string',
+      },
+      {
+        name: 'lang',
+        type: 'string',
+      },
+      {
+        name: 'did-ssr',
+      },
+    ],
+    events: [],
+    slots: [
+      {
+        name: '',
+        description: 'One or more `<wa-timeline-item>` elements.',
+      },
+    ],
+    methods: [],
+    fields: [],
   },
   'toast-item': {
     tagName: 'wa-toast-item',

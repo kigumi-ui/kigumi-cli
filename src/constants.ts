@@ -175,7 +175,7 @@ export const INSTALL_TIMEOUT_MS = 300_000;
  * Templates target: `init` pins it, `doctor` compares against it, and
  * `validate:wa-pins` holds the newest version-map entry to it.
  */
-export const DEFAULT_WEBAWESOME_VERSION = '3.14.0';
+export const DEFAULT_WEBAWESOME_VERSION = '3.16.0';
 
 // =============================================================================
 // Test Fixtures

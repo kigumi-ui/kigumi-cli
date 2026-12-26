@@ -24,6 +24,8 @@ import { fileURLToPath } from 'url';
 import { COMPONENT_METADATA } from '../src/utils/component-metadata.js';
 import { getAllComponents } from '../src/utils/registry.js';
 import { toPascalCase } from '../src/utils/naming.js';
+import { LOCAL_REGISTRY } from '../src/utils/registry.js';
+import { componentMethods } from '../src/utils/registry/deprecated-methods.js';
 import { formatParameters } from './generator-utils.js';
 import { resolveCem } from './find-cem.js';
 import { isEntryPoint } from './is-entry-point.js';
@@ -94,7 +96,8 @@ function stripProProse(text: string): string {
 /**
  * Verify the expected class exists in the Pro component .d.ts, then build
  * an enriched stub that includes method signatures sourced from
- * COMPONENT_METADATA — the same source of truth the React generator uses.
+ * COMPONENT_METADATA and the registry's deprecated methods — the same source
+ * of truth the React generator uses (`componentMethods()`).
  *
  * Methods are emitted as optional (methodName?(...): void) to match the
  * `typeof xRef.current.method === 'function'` guard pattern in the generator.
@@ -133,7 +136,10 @@ function buildClassDeclaration(comp: string): {
         `src/utils/component-metadata.ts to expose its methods.`
     );
   }
-  const methods = metadata?.methods ?? [];
+  const component = Object.values(LOCAL_REGISTRY).find(
+    (c) => c.tagName === `wa-${comp}`
+  );
+  const methods = componentMethods(metadata, component);
 
   const extraTypeIdents: string[] = [];
   const methodLines = methods.map((m) => {
