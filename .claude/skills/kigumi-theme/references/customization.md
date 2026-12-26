@@ -183,7 +183,7 @@ Web Awesome components expose their internal structure through CSS Parts. This i
 
 Style through the part named after what it draws (`button` on Button, `input-wrapper` on Input). The `base` part, and the `label` part of form controls, are deprecated by Web Awesome and go away in its next major.
 
-A component built from others passes their parts on as `<inner>__<part>`. Web Awesome 3.15 renamed the ones below. The old names still match until its next major:
+A component built from others passes their parts on as `<inner>__<part>`. The old names below are deprecated and still match until Web Awesome's next major:
 
 | Component                  | Old part                                         | Use instead                                          |
 | -------------------------- | ------------------------------------------------ | ---------------------------------------------------- |
@@ -191,6 +191,9 @@ A component built from others passes their parts on as `<inner>__<part>`. Web Aw
 | Tag                        | `remove-button__base`                            | `remove-button__button`                              |
 | Select, Combobox, TagInput | `tag__remove-button__base`                       | `tag__remove-button__button`                         |
 | ColorPicker                | `eyedropper-button__base`, `format-button__base` | `eyedropper-button__button`, `format-button__button` |
+| DateInput                  | `date-picker__base`                              | `date-picker__date-picker`                           |
+| FileInput                  | `remove-button__base`                            | `remove-button__button`                              |
+| Slider                     | `tooltip__base`                                  | `tooltip__tooltip`                                   |
 | TabGroup                   | `scroll-button__base`                            | `scroll-button__button`                              |
 | ToastItem                  | `progress-ring__base`                            | `progress-ring__progress-ring`                       |
 | Tooltip                    | `base__popup`, `base__arrow`                     | `tooltip__popup`, `tooltip__arrow`                   |

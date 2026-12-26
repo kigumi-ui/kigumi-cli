@@ -49,7 +49,7 @@ const RESET_VALIDITY: DeprecatedMethod = {
     "Call setCustomValidity('') instead, which does the same. Removed in the next major.",
 };
 
-/** Methods Web Awesome 3.16.0 stopped documenting on its form controls. */
+/** Methods every form control still has but Web Awesome does not document. */
 const FORM_CONTROL_METHODS: readonly DeprecatedMethod[] = [
   {
     name: 'formStateRestoreCallback',
@@ -1690,7 +1690,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'visiblePixelsInViewport',
         parameters: [{ name: 'element', type: 'HTMLElement | null' }],
         deprecated:
-          'Measure the element yourself with getBoundingClientRect() instead. Removed in the next major.',
+          'Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major.',
       },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/page/page.js`,

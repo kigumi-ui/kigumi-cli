@@ -16,4 +16,4 @@
 ### Deprecated
 
 - **Form controls**: `resetValidity()` (call `setCustomValidity('')`) and `formStateRestoreCallback()` (the browser calls it itself). Both still work and go in the next major
-- **Page**: `visiblePixelsInViewport()` (measure the element with `getBoundingClientRect()`). It still works and goes in the next major
+- **Page**: `visiblePixelsInViewport()` (work out the visible height from `getBoundingClientRect()` and `window.innerHeight`). It still works and goes in the next major

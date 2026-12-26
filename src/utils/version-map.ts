@@ -116,7 +116,7 @@ export const VERSION_MAP: VersionEntry[] = [
       },
       {
         description:
-          'Deprecated method, removed in the next major: `visiblePixelsInViewport()` (measure with `getBoundingClientRect()`)',
+          'Deprecated method, removed in the next major: `visiblePixelsInViewport()` (use `getBoundingClientRect()` and `window.innerHeight`)',
         affectedComponents: ['page'],
       },
       {

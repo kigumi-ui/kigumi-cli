@@ -63,7 +63,7 @@ defineExpose({
   showNavigation: () => elementRef.value?.showNavigation?.(),
   hideNavigation: () => elementRef.value?.hideNavigation?.(),
   toggleNavigation: () => elementRef.value?.toggleNavigation?.(),
-  /** @deprecated Measure the element yourself with getBoundingClientRect() instead. Removed in the next major. */
+  /** @deprecated Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major. */
   visiblePixelsInViewport: (element: HTMLElement | null) =>
     elementRef.value?.visiblePixelsInViewport?.(element),
   element: elementRef,

@@ -233,7 +233,7 @@ wa-page -> <Page>
 **Props:** disable-navigation-toggle(boolean=false), mobile-breakpoint(string=768px), navigation-placement(start|end=start), nav-open(boolean=false), view(mobile|desktop=desktop), disable-sticky(string), nonce(string)
 **Slots:** default, banner, header, subheader, menu, navigation-header, navigation, navigation-footer, navigation-toggle, navigation-toggle-icon, main-header, main-footer, aside, skip-to-content, footer
 **Methods:** showNavigation(), hideNavigation(), toggleNavigation()
-**Deprecated methods, never write in new code:** visiblePixelsInViewport() (Measure the element yourself with getBoundingClientRect() instead. Removed in the next major.)
+**Deprecated methods, never write in new code:** visiblePixelsInViewport() (Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major.)
 **Parts:** page, banner, header, subheader, body, menu, navigation, navigation-desktop, navigation-header, navigation-footer, navigation-toggle, navigation-toggle-icon, drawer, main, main-header, main-content, main-footer, aside, skip-to-content, footer
 **CSS:** --menu-width(auto), --main-width(1fr), --aside-width(auto), --banner-height(0px), --header-height(0px), --subheader-height(0px)
 

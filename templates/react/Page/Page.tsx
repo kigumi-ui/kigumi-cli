@@ -66,7 +66,7 @@ export interface PageRef {
   /** Toggles the mobile navigation drawer */
   toggleNavigation: () => void;
 
-  /** @deprecated Measure the element yourself with getBoundingClientRect() instead. Removed in the next major. */
+  /** @deprecated Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major. */
   visiblePixelsInViewport: (element: HTMLElement | null) => void;
   /** Reference to the underlying HTML element */
   element: WaPage | null;

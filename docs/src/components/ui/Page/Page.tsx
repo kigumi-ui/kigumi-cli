@@ -50,7 +50,7 @@ export interface PageProps extends Omit<HTMLAttributes<HTMLElement>, 'dir'> {
 }
 
 export interface PageRef {
-  /** @deprecated Measure the element yourself with getBoundingClientRect() instead. Removed in the next major. */
+  /** @deprecated Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major. */
   visiblePixelsInViewport: (element: HTMLElement | null) => void;
 
   /** Shows the mobile navigation drawer */

@@ -93,7 +93,7 @@ export class PageComponent implements AfterViewInit {
       }
     ).toggleNavigation();
   }
-  /** @deprecated Measure the element yourself with getBoundingClientRect() instead. Removed in the next major. */
+  /** @deprecated Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major. */
   visiblePixelsInViewport(element: HTMLElement | null): void {
     (
       this.elementRef.nativeElement as unknown as {

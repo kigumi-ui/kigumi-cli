@@ -32,7 +32,7 @@ async function listFiles(dir, baseDir = dir) {
   for (const entry of entries) {
     const fullPath = join(dir, entry.name);
     if (entry.isDirectory()) {
-      files.push(...(await listFiles(fullPath, baseDir)));
+      files.push(...await listFiles(fullPath, baseDir));
     } else {
       files.push(relative(baseDir, fullPath));
     }
@@ -81,10 +81,8 @@ function parseFrontmatter(content) {
     }
 
     // Strip quotes
-    if (
-      (value.startsWith("'") && value.endsWith("'")) ||
-      (value.startsWith('"') && value.endsWith('"'))
-    ) {
+    if ((value.startsWith("'") && value.endsWith("'")) ||
+        (value.startsWith('"') && value.endsWith('"'))) {
       value = value.slice(1, -1);
     }
     frontmatter[key] = value;
@@ -103,8 +101,8 @@ async function main() {
   // This ensures the index only lists skills that are actually being hosted.
   const entries = await readdir(OUTPUT_DIR, { withFileTypes: true });
   const skillDirs = entries
-    .filter((e) => e.isDirectory())
-    .map((e) => e.name)
+    .filter(e => e.isDirectory())
+    .map(e => e.name)
     .sort();
 
   const skills = [];
@@ -124,9 +122,7 @@ async function main() {
     const frontmatter = parseFrontmatter(content);
 
     if (!frontmatter.name || !frontmatter.description) {
-      console.warn(
-        `Skipping ${skillName}: SKILL.md missing name or description in frontmatter`
-      );
+      console.warn(`Skipping ${skillName}: SKILL.md missing name or description in frontmatter`);
       continue;
     }
 
@@ -145,15 +141,13 @@ async function main() {
   await writeFile(OUTPUT_FILE, JSON.stringify(index, null, 2) + '\n');
 
   console.log(`Generated ${OUTPUT_FILE}`);
-  console.log(
-    `  ${skills.length} skill(s): ${skills.map((s) => s.name).join(', ')}`
-  );
+  console.log(`  ${skills.length} skill(s): ${skills.map(s => s.name).join(', ')}`);
   for (const skill of skills) {
     console.log(`  ${skill.name}: ${skill.files.length} files`);
   }
 }
 
-main().catch((err) => {
+main().catch(err => {
   console.error('Failed to generate skills index:', err);
   process.exit(1);
 });

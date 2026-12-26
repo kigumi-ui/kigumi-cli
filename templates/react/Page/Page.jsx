@@ -60,7 +60,7 @@ function ensureLoaded() {
  * @property {() => void} hideNavigation - Hides the mobile navigation drawer
  * @property {() => void} showNavigation - Shows the mobile navigation drawer
  * @property {() => void} toggleNavigation - Toggles the mobile navigation drawer
- * @property {(element: HTMLElement | null) => number | void} visiblePixelsInViewport - Deprecated: Measure the element yourself with getBoundingClientRect() instead. Removed in the next major.
+ * @property {(element: HTMLElement | null) => number | void} visiblePixelsInViewport - Deprecated: Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major.
  * @property {HTMLElement | null} element - The underlying HTML element
  */
 
@@ -98,7 +98,7 @@ export const Page = React.forwardRef(
             pageRef.current.toggleNavigation();
           }
         },
-        /** @deprecated Measure the element yourself with getBoundingClientRect() instead. Removed in the next major. */
+        /** @deprecated Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major. */
         visiblePixelsInViewport: (element) => {
           if (
             pageRef.current &&

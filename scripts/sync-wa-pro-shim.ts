@@ -96,7 +96,7 @@ function stripProProse(text: string): string {
 /**
  * Verify the expected class exists in the Pro component .d.ts, then build
  * an enriched stub that includes method signatures sourced from
- * COMPONENT_METADATA and the registry's deprecated methods — the same source
+ * COMPONENT_METADATA and the registry's deprecated methods, the same source
  * of truth the React generator uses (`componentMethods()`).
  *
  * Methods are emitted as optional (methodName?(...): void) to match the

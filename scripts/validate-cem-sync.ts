@@ -236,8 +236,7 @@ export const INERT_ON_RADIAL_CHART: AttributeAllowlistEntry = {
  * (`intentional`), leaving 74 across 25 components (23 `backfill`, 51
  * `intentional`). Issue #102 then surfaced 15 of the last 23 `backfill`
  * entries as registry props and moved the other 8 to `intentional`, leaving
- * 59 across 20 components, all `intentional`. Web Awesome 3.16.0 removed
- * three of those attributes, leaving 56 across 18 components.
+ * 56 across 18 components, all `intentional`.
  *
  * See `AttributeAllowlistEntry` for what each kind covers.
  */
