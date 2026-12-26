@@ -111,6 +111,7 @@ tests/
 │   ├── three-way-merge.test.ts      # Three-way merge algorithm
 │   ├── tier.test.ts                 # Tier detection
 │   ├── tier-consistency.test.ts     # Registry/tier consistency validation
+│   ├── pro-prose.test.ts            # No description on a component only the Pro package has, in the committed component metadata (Pro-only read from the free manifest)
 │   ├── tier-restrictions.test.ts    # Tier restriction logic
 │   ├── token.test.ts                # Token detection chain: env var, user npmrc (incl. `npm_config_userconfig`, `${VAR}` values, commented lines), `.env`
 │   ├── type-installation.test.ts    # TypeScript type installation
@@ -118,7 +119,7 @@ tests/
 │   ├── update-command.test.ts       # Update command (three-way merge)
 │   ├── upgrade-command.test.ts      # Upgrade command (version management)
 │   ├── validate-changes.test.ts     # AI guard-rail checks + anti-pattern matcher
-│   ├── validate-cem-sync.test.ts    # CEM sync validation; checkPropValueDrift: an undeclared value fails unless it is in deprecatedValues; checkAttributeDrift table tests: missing, a registry prop the CEM lacks (#145), allowlisted, with-* hints, camelCase CEM names, every stale-entry direction (#100); parseCemAttributes and checkDeprecationDrift table tests: both drift directions, Kigumi-side deprecations, every stale KIGUMI_DEPRECATIONS direction, the absent-attribute message, countDrift on literal findings (#133)
+│   ├── validate-cem-sync.test.ts    # CEM sync validation; checkTierDrift: a registry tier the free package contradicts, both ways; checkPropValueDrift: an undeclared value fails unless it is in deprecatedValues; checkAttributeDrift table tests: missing, a registry prop the CEM lacks (#145), allowlisted, with-* hints, camelCase CEM names, every stale-entry direction (#100); parseCemAttributes and checkDeprecationDrift table tests: both drift directions, Kigumi-side deprecations, every stale KIGUMI_DEPRECATIONS direction, the absent-attribute message, countDrift on literal findings (#133)
 │   ├── validate-parity.test.ts      # Template parity validation
 │   ├── validate-parity-detection.test.ts  # Parity detection proven on a synthetic registry
 │   ├── validate-wa-pins.test.ts     # Web Awesome pin consistency across all six locations

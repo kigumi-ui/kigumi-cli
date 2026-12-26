@@ -105,7 +105,7 @@ describe('generateTypeScriptSource / generateCssMetadataSource (issue #34)', () 
   });
 
   it('metadata emitters output data plus a re-export, not a duplicated interface', () => {
-    const componentSource = generateTypeScriptSource({});
+    const componentSource = generateTypeScriptSource({}, new Set());
     expect(componentSource).not.toMatch(
       declarationPattern('ComponentMetadata')
     );

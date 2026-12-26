@@ -32,6 +32,7 @@ function syncResult(over: Partial<SyncResultArg> = {}): SyncResultArg {
       attributeDrift: 0,
       deprecationDrift: 0,
       defaultDrift: 0,
+      tierDrift: 0,
     },
     ...over,
   };

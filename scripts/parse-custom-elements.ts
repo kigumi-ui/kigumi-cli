@@ -20,7 +20,7 @@ import {
   readEventCatalog,
   type EventTypeResolver,
 } from './event-types.js';
-import { resolveCem } from './find-cem.js';
+import { resolveCem, type CemTier } from './find-cem.js';
 import { isEntryPoint } from './is-entry-point.js';
 import { toPascalCase, stripWaPrefix } from '../src/utils/naming.js';
 import type {
@@ -94,6 +94,11 @@ export interface CustomElementsJSON {
 interface ParsedOutput {
   components: Record<string, ComponentMetadata>;
   cssMetadata: Record<string, ComponentCSSMetadata>;
+}
+
+interface ParsedManifest extends ParsedOutput {
+  /** Keys of the components only the Pro package has; empty on a free run. */
+  proOnly: ReadonlySet<string>;
 }
 
 /**
@@ -215,44 +220,31 @@ export function extractAttributes(
 }
 
 /**
- * Web Awesome Pro components whose documentation prose must not be committed.
+ * Web Awesome Pro components' documentation prose must not be committed.
  *
  * Pro is commercial software: its license permits a seat holder to use it but
  * forbids handing Pro assets to people without a license. Names, types and
  * signatures are the interface this CLI generates against and stay; the prose
  * describing them is Fonticons' authored documentation and is dropped. Pro
  * licensees still get the real descriptions from the package in their editor.
+ *
+ * Which components are Pro comes from the packages themselves, not a list:
+ * every component the Pro manifest describes and the free one does not. A
+ * hand-kept list missed the unwrapped data grid, whose prose was committed.
  */
-const PRO_COMPONENTS = new Set([
-  'bar-chart',
-  'bubble-chart',
-  'chart',
-  'combobox',
-  'date-input',
-  'date-picker',
-  'doughnut-chart',
-  'file-input',
-  'line-chart',
-  'pie-chart',
-  'polar-area-chart',
-  'radar-chart',
-  'scatter-chart',
-  'sparkline',
-  'video',
-  'video-playlist',
-]);
 
 /**
  * Return a copy of the metadata with Pro components' descriptions removed.
  * Free-tier entries pass through untouched: that package is MIT licensed.
  */
 function stripProDescriptions(
-  metadata: Record<string, ComponentMetadata>
+  metadata: Record<string, ComponentMetadata>,
+  proOnly: ReadonlySet<string>
 ): Record<string, ComponentMetadata> {
   const result: Record<string, ComponentMetadata> = {};
 
   for (const [key, component] of Object.entries(metadata)) {
-    if (!PRO_COMPONENTS.has(key)) {
+    if (!proOnly.has(key)) {
       result[key] = component;
       continue;
     }
@@ -290,7 +282,7 @@ function formatWithPrettier(files: string[]): Promise<void> {
 /**
  * Parse custom-elements.json and extract component metadata
  */
-async function parseCustomElements(): Promise<ParsedOutput> {
+async function parseCustomElements(): Promise<ParsedManifest> {
   const resolution = await resolveCem(PROJECT_ROOT);
 
   if (!resolution.found || resolution.path === null) {
@@ -315,9 +307,45 @@ async function parseCustomElements(): Promise<ParsedOutput> {
     await readEventCatalog(path.join(path.dirname(filePath), 'events'))
   );
   // Only the Pro manifest describes every component; see ManifestCoverage.
-  return buildMetadata(data, eventTypes, {
+  const parsed = buildMetadata(data, eventTypes, {
     complete: resolution.tier === 'pro',
   });
+  return { ...parsed, proOnly: await proOnlyKeys(resolution.tier, data) };
+}
+
+/** Component keys a manifest describes (`wa-button` -> `button`). */
+function manifestKeys(data: CustomElementsJSON): Set<string> {
+  const keys = new Set<string>();
+  for (const mod of data.modules ?? []) {
+    for (const decl of mod.declarations ?? []) {
+      if (decl.tagName?.startsWith('wa-')) keys.add(decl.tagName.slice(3));
+    }
+  }
+  return keys;
+}
+
+/**
+ * The components only the Pro package has. A free run describes no Pro
+ * component, so it strips nothing; a Pro run needs the free manifest beside
+ * it, and stops rather than guess which prose may be committed.
+ */
+async function proOnlyKeys(
+  tier: CemTier | null,
+  pro: CustomElementsJSON
+): Promise<Set<string>> {
+  if (tier !== 'pro') return new Set();
+  const free = await resolveCem(PROJECT_ROOT, { tier: 'free' });
+  if (!free.found || free.path === null) {
+    throw new Error(
+      'The free Web Awesome manifest is missing, so the parser cannot tell ' +
+        'which components are Pro-only and whose prose it must drop. Run ' +
+        '`pnpm install` at the repository root.'
+    );
+  }
+  const freeKeys = manifestKeys(
+    (await fs.readJson(free.path)) as CustomElementsJSON
+  );
+  return new Set([...manifestKeys(pro)].filter((key) => !freeKeys.has(key)));
 }
 
 /**
@@ -452,9 +480,10 @@ export function buildMetadata(
  * Generate TypeScript source file.
  */
 function generateTypeScriptSource(
-  metadata: Record<string, ComponentMetadata>
+  metadata: Record<string, ComponentMetadata>,
+  proOnly: ReadonlySet<string>
 ): string {
-  const withoutProProse = stripProDescriptions(metadata);
+  const withoutProProse = stripProDescriptions(metadata, proOnly);
   return `// Auto-generated by scripts/parse-custom-elements.ts
 // DO NOT EDIT MANUALLY
 //
@@ -540,7 +569,11 @@ async function main() {
   }
 
   try {
-    const { components: metadata, cssMetadata } = await parseCustomElements();
+    const {
+      components: metadata,
+      cssMetadata,
+      proOnly,
+    } = await parseCustomElements();
     const componentCount = Object.keys(metadata).length;
     const cssCount = Object.keys(cssMetadata).length;
 
@@ -578,7 +611,7 @@ async function main() {
         );
       });
 
-    const metadataSource = generateTypeScriptSource(metadata);
+    const metadataSource = generateTypeScriptSource(metadata, proOnly);
     await fs.writeFile(metadataPath, metadataSource, 'utf-8');
     console.log(`\n✅ Generated: ${path.relative(PROJECT_ROOT, metadataPath)}`);
     console.log(

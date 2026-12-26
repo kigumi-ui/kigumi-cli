@@ -75,7 +75,8 @@ export interface SyncFinding {
     | 'deprecation-missing-from-registry'
     | 'deprecation-missing-from-cem'
     | 'default-drift'
-    | 'stale-default-allowlist-entry';
+    | 'stale-default-allowlist-entry'
+    | 'tier-drift';
   severity: 'error' | 'warning';
   message: string;
 }
@@ -601,6 +602,7 @@ interface SyncResult {
      * `REGISTRY_DEFAULT_ALLOWLIST` entries are errors, not counted here.
      */
     defaultDrift: number;
+    tierDrift: number;
   };
 }
 
@@ -728,7 +730,51 @@ function readCemAttributes(cemPath: string): CemAttributes {
   );
 }
 
+/** The component keys a manifest describes (`wa-button` -> `button`). */
+function readCemKeys(cemPath: string): Set<string> {
+  const manifest = JSON.parse(fs.readFileSync(cemPath, 'utf8')) as {
+    modules?: Array<{ declarations?: Array<{ tagName?: string }> }>;
+  };
+  const keys = new Set<string>();
+  for (const mod of manifest.modules ?? []) {
+    for (const decl of mod.declarations ?? []) {
+      if (decl.tagName?.startsWith('wa-')) keys.add(decl.tagName.slice(3));
+    }
+  }
+  return keys;
+}
+
 // ── Comparison ──────────────────────────────────────────────────────────────
+
+/**
+ * The registry's tier against the free Web Awesome package: a component the
+ * free manifest describes is free, one only the Pro manifest describes is
+ * Pro. The registry is Kigumi's only tier list, and upstream data, not a
+ * second hand-kept list, is what it answers to: Toast, Toast Item and Number
+ * Input moved to the free package while every Kigumi list still said Pro.
+ *
+ * Pure and exported so each direction is tested against literal fixtures.
+ */
+export function checkTierDrift(
+  registryMap: ReadonlyMap<string, ComponentDefinition>,
+  freeKeys: ReadonlySet<string>
+): SyncFinding[] {
+  const findings: SyncFinding[] = [];
+  for (const [key, def] of registryMap) {
+    const upstream = freeKeys.has(key) ? 'free' : 'pro';
+    if (def.tier === upstream) continue;
+    findings.push({
+      component: key,
+      category: 'tier-drift',
+      severity: 'error',
+      message:
+        upstream === 'free'
+          ? 'the registry says pro, but the free Web Awesome package has it: set tier to free'
+          : 'the registry says free, but only the Pro package has it: set tier to pro',
+    });
+  }
+  return findings;
+}
 
 function checkComponentPresence(
   cemKeys: Set<string>,
@@ -1194,6 +1240,7 @@ export function countDrift(
   | 'attributeDrift'
   | 'deprecationDrift'
   | 'defaultDrift'
+  | 'tierDrift'
 > {
   const count = (...categories: SyncFinding['category'][]) =>
     findings.filter((f) => categories.includes(f.category)).length;
@@ -1210,6 +1257,7 @@ export function countDrift(
       'deprecation-missing-from-cem'
     ),
     defaultDrift: count('default-drift'),
+    tierDrift: count('tier-drift'),
   };
 }
 
@@ -1252,8 +1300,28 @@ export async function validateCemSync(
     ? checkDefaultDrift(registryMap, cemAttributes, REGISTRY_DEFAULT_ALLOWLIST)
     : [];
 
+  // Tiers need the free manifest beside the complete one. Not finding it on a
+  // run that compared everything else is an error, never a silent skip.
+  let tierDriftFindings: SyncFinding[] = [];
+  if (cem.usable) {
+    const free = await resolveCem(root, { tier: 'free' });
+    tierDriftFindings =
+      free.found && free.path !== null
+        ? checkTierDrift(registryMap, readCemKeys(free.path))
+        : [
+            {
+              component: '*',
+              category: 'tier-drift',
+              severity: 'error',
+              message:
+                'no free Web Awesome manifest under the project, so no tier was compared',
+            },
+          ];
+  }
+
   const findings = [
     ...checkComponentPresence(cemKeys, registryMap),
+    ...tierDriftFindings,
     ...propValueFindings,
     ...attributeDriftFindings,
     ...deprecationDriftFindings,
@@ -1293,6 +1361,7 @@ function printResults(result: SyncResult): void {
   console.log(`  Attribute drift:     ${cemCoverage}`);
   console.log(`  Deprecation drift:   ${cemCoverage}`);
   console.log(`  Default drift:       ${cemCoverage}`);
+  console.log(`  Tier drift:          ${cemCoverage}`);
   console.log('');
 
   console.log(pc.bold('Statistics:'));
@@ -1321,6 +1390,11 @@ function printResults(result: SyncResult): void {
   console.log(
     `  Default drift:       ${
       result.cem.usable ? result.stats.defaultDrift : pc.yellow('not checked')
+    }`
+  );
+  console.log(
+    `  Tier drift:          ${
+      result.cem.usable ? result.stats.tierDrift : pc.yellow('not checked')
     }`
   );
   console.log('');
