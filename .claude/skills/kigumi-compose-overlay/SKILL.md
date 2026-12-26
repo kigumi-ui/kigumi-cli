@@ -32,7 +32,7 @@ Build production-ready overlay UIs: Dialog, Drawer, Dropdown, Tooltip, Popover, 
 ## Critical Rules
 
 1. **Overlays emit Web Awesome events (`wa-show`, `wa-hide`), NOT native DOM events.** Handlers receive the event class (`WaShowEvent`, `WaHideEvent`), which extends `Event`, not `CustomEvent`: never annotate `(e: CustomEvent)`. Leave inline handlers unannotated, and read any payload from `e.detail` (Dropdown `wa-select`: `e.detail.item`).
-2. **Always `requestClose()`, never `hide()`.** requestClose triggers wa-hide (cancelable). hide bypasses it.
+2. **Close Dialog and Drawer through `open`, never a method.** Set the bound state to `false`, or give a button `data-dialog="close"` (Drawer: `data-drawer="close"`). Both fire the cancelable `wa-hide`. Their `show()` and `requestClose()` are private in Web Awesome, so Kigumi wrappers expose neither.
 3. **Always provide `label` prop** on Dialog and Drawer for accessibility.
 4. **Focus trap is automatic.** No manual focus management needed.
 5. **Controlled `open` pattern:** React: `open={state}` + `onHide`. Vue: `v-model:open`.
@@ -40,29 +40,22 @@ Build production-ready overlay UIs: Dialog, Drawer, Dropdown, Tooltip, Popover, 
 7. **Vue slots:** Use `slot="footer"` attribute on child elements, NOT `<template #footer>`. Kigumi Vue wrappers pass content through to the web component's shadow DOM slots.
 8. **Icon + text in `.wa-cluster`:** Add `flex: 1; min-width: 0` to the text element to prevent wrapping.
 
-### requestClose() Pattern
+### Closing Pattern
 
-When programmatically closing overlays, prefer `requestClose()` over `hide()`. `requestClose()` fires the cancelable `wa-hide` event, allowing the close to be intercepted (e.g., to show "unsaved changes" warnings). `hide()` bypasses this.
-
-```tsx
-// CORRECT -- triggers wa-hide event (cancelable)
-dialogRef.current?.requestClose();
-
-// AVOID -- bypasses wa-hide, no chance to intercept
-dialogRef.current?.hide();
-```
-
-For the common controlled pattern, `onHide` handles close initiated by the user (ESC, backdrop click) and your `requestClose()` calls:
+Setting `open` to `false` does not close the dialog at once: Web Awesome fires the cancelable `wa-hide` first, so an "unsaved changes" check can call `event.preventDefault()` and keep it open. ESC, the backdrop and a `data-dialog="close"` button go through the same event. `onHide` keeps the state in step whichever way the close started:
 
 ```tsx
 const [open, setOpen] = useState(false);
 
 <Dialog open={open} label="Title" onHide={() => setOpen(false)}>
   <div slot="footer" className="wa-cluster wa-justify-content-end wa-gap-s">
-    <Button onClick={() => dialogRef.current?.requestClose()}>Cancel</Button>
+    <Button onClick={() => setOpen(false)}>Cancel</Button>
+    {/* Or, with no handler of its own: <Button data-dialog="close">Cancel</Button> */}
   </div>
 </Dialog>;
 ```
+
+Never call `dialogRef.current?.requestClose()` or `.hide()`: the wrapper's ref exposes only `element`, and the element's methods are private.
 
 ## Overlay Selection
 
@@ -94,7 +87,7 @@ User needs overlay
 
 **React:** `useState` for open, `onHide={() => setOpen(false)}`
 **Vue:** `v-model:open` (recommended) or `ref(false)` + `@wa-hide="open = false"`
-**Angular:** class property for open, `(hide)="open = false"`. Use `[open]="open"` for controlled state. `(showEvent)` for show (collision suffix). If `framework: "angular"`, use patterns from `references/overlay-patterns-angular.md`.
+**Angular:** class property for open, `(hide)="open = false"`. Use `[open]="open"` for controlled state. Dialog, Drawer and Dropdown emit `(show)` and `(hide)`; Popover and Tooltip have public `show()`/`hide()` methods, so theirs are `(showEvent)` and `(hideEvent)`. If `framework: "angular"`, use patterns from `references/overlay-patterns-angular.md`.
 
 ```vue
 <!-- Vue: preferred pattern with v-model -->

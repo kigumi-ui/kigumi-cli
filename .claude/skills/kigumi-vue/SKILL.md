@@ -154,14 +154,14 @@ Handlers receive the class Web Awesome dispatches (`WaHideEvent`, `WaSelectEvent
 <!-- Default slot -->
 <Card>Content here</Card>
 
-<!-- Named slot via attribute (works on any element) -->
-<div slot="header">Header</div>
-
-<!-- Named slot via template (Vue-idiomatic, preferred) -->
-<template #header>
-  <span>Header Content</span>
-</template>
+<!-- Named slot: the slot attribute on the child element -->
+<Card>
+  <div slot="header">Header</div>
+  Content here
+</Card>
 ```
+
+Never `<template #header>`: the wrapper has one default `<slot />`, so a Vue named slot renders nothing (see Slots above).
 
 ## Complex Components
 
@@ -241,7 +241,7 @@ async function handleSubmit(e: Event) {
 - [ ] All `<wa-*>` tags mapped to Kigumi components
 - [ ] `class` used everywhere (no className)
 - [ ] Events: `@wa-show` for overlays, `@input` for forms
-- [ ] Slots: `<template #name>` or `slot="name"`
+- [ ] Slots: `slot="name"` on the child element, never `<template #name>`
 - [ ] PascalCase component names
 - [ ] Imports use configured alias
 - [ ] Missing components have install commands
@@ -275,7 +275,7 @@ onBeforeUnmount(() => {
 </template>
 ```
 
-> Note: For most events, use `@wa-event` in the template. Use `addEventListener` in `onMounted` only when you need to call imperative methods like `.show()` or `.requestClose()` on the underlying web component.
+> Note: For most events, use `@wa-event` in the template. Use `addEventListener` in `onMounted` only for an event the wrapper does not emit. Dialog and Drawer open and close through `v-model:open`, never through methods: their `show()` and `requestClose()` are private.
 
 ## Troubleshooting
 
@@ -296,7 +296,7 @@ onBeforeUnmount(() => {
 
 **v-model not working:**
 
-- WA components do NOT support `v-model`. Use `:value` + `@input` instead.
+- Kigumi wrappers support `v-model` on form controls and `v-model:open` on overlays (see v-model Support). A raw `<wa-*>` tag does not: check that the Kigumi component is imported and used, not the web component.
 
 ## References
 

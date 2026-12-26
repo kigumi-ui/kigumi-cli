@@ -84,25 +84,23 @@ async function handleSubmit(e: Event) {
 </template>
 ```
 
-## Ref Access to Web Component
+## Closing a Dialog or Drawer
 
-Access the underlying web component for imperative methods:
+Close through the `open` state. Web Awesome still fires the cancelable `wa-hide` first, so a handler can keep the dialog open with `event.preventDefault()`. The wrapper exposes no close method: `show()` and `requestClose()` are private in Web Awesome, and the component ref gives only `element`.
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Dialog } from '@/components/ui';
+import { Button, Dialog } from '@/components/ui';
 
-const dialogEl = ref<HTMLElement & { requestClose: () => void }>();
-
-function closeDialog() {
-  // CORRECT: triggers wa-hide event lifecycle
-  dialogEl.value?.requestClose();
-}
+const open = ref(false);
 </script>
 
 <template>
-  <Dialog ref="dialogEl" :open="open" label="Title"> Content </Dialog>
+  <Dialog v-model:open="open" label="Title">
+    Content
+    <Button slot="footer" @click="open = false">Close</Button>
+  </Dialog>
 </template>
 ```
 

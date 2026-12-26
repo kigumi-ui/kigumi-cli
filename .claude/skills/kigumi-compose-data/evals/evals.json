@@ -18,12 +18,12 @@
     {
       "id": 2,
       "prompt": "Create a paginated table for displaying product inventory. Show 10 items per page with navigation controls.",
-      "expected_output": "Table with page state, page-size controls, Showing X-Y of Z text, prev/next navigation.",
+      "expected_output": "Table with page state, page-size controls, a range summary (Pagination with-summary prints '1–10 of 47'), page navigation.",
       "files": [],
       "expectations": [
         "Uses useState for current page",
-        "Shows 'Showing X-Y of Z' pagination info",
-        "Has prev/next navigation buttons",
+        "Shows a range summary: Pagination with-summary ('1–10 of 47') or its own 'Showing X-Y of Z' text",
+        "Has page navigation: the Pagination component, or prev/next buttons",
         "Slices data based on current page and page size"
       ]
     },

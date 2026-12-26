@@ -34,7 +34,8 @@ import {
 } from '../src/utils/registry.js';
 import { deprecatedValueEntries } from '../src/utils/registry/deprecated-values.js';
 import { CSS_METADATA } from './css-metadata.js';
-import { toKebabCase } from '../src/utils/naming.js';
+import { toKebabCase, toReactEventName } from '../src/utils/naming.js';
+import { COMPONENT_METADATA } from '../src/utils/component-metadata.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -593,10 +594,18 @@ const escapeRegExp = (text: string): string =>
  * `llms.txt` is hand-maintained and agents copy from it, so it may only teach
  * what is current.
  */
+/** What the llms.txt check holds the file to, by tag. */
+export interface LlmsTxtFacts {
+  /** The parts the CEM deprecates. */
+  deprecatedParts: ReadonlyMap<string, ReadonlySet<string>>;
+  /** The event props the generated React wrapper has. */
+  reactEvents: ReadonlyMap<string, ReadonlySet<string>>;
+}
+
 export function findLlmsTxtDrift(
   content: string,
   components: readonly ComponentDefinition[],
-  deprecatedParts: ReadonlyMap<string, ReadonlySet<string>>
+  { deprecatedParts, reactEvents }: LlmsTxtFacts
 ): string[] {
   const errors: string[] = [];
   const lines = content.split('\n');
@@ -634,6 +643,16 @@ export function findLlmsTxtDrift(
             `${at}: ${prop.name} lists the deprecated value '${value}' (use '${replacement}')`
           );
         }
+      }
+    }
+    const eventsLine =
+      section.lines.find((line) => line.startsWith('**React Events:**')) ?? '';
+    const wrapperEvents = reactEvents.get(component.tagName) ?? new Set();
+    for (const name of eventsLine.match(/\bon[A-Z]\w*/g) ?? []) {
+      if (!wrapperEvents.has(name)) {
+        errors.push(
+          `${at}: React Events lists ${name}, which the React wrapper does not have`
+        );
       }
     }
     const partsLine =
@@ -712,6 +731,16 @@ export function findLlmsTxtDrift(
   return errors;
 }
 
+/** The event props each React wrapper has, by tag, from the component metadata. */
+function reactEventsByTag(): Map<string, Set<string>> {
+  return new Map(
+    Object.values(COMPONENT_METADATA).map((metadata) => [
+      metadata.tagName,
+      new Set(metadata.events.map((event) => toReactEventName(event.name))),
+    ])
+  );
+}
+
 /** The parts the CEM deprecates, by tag, from the generated CSS metadata. */
 function deprecatedPartsByTag(): Map<string, Set<string>> {
   const byTag = new Map<string, Set<string>>();
@@ -733,7 +762,10 @@ export async function checkLlmsTxt(): Promise<string[]> {
       'scripts/css-metadata.ts marks no part deprecated, so no part was checked',
     ];
   }
-  return findLlmsTxtDrift(content, Object.values(getAllComponents()), byTag);
+  return findLlmsTxtDrift(content, Object.values(getAllComponents()), {
+    deprecatedParts: byTag,
+    reactEvents: reactEventsByTag(),
+  });
 }
 
 // ---------------------------------------------------------------------------

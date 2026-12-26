@@ -1,8 +1,8 @@
 # Overlay Patterns -- Angular
 
 Angular standalone component versions of overlay patterns.
-Overlays emit `@Output()` events: `(hide)`, `(showEvent)`, `(afterShow)`, `(afterHide)`.
-Use `requestClose()` over `hide()` for programmatic close.
+Overlays emit `@Output()` events: Dialog, Drawer and Dropdown emit `(show)`, `(hide)`, `(afterShow)`, `(afterHide)`. Popover and Tooltip have public `show()` and `hide()` methods, so their outputs are `(showEvent)` and `(hideEvent)`, with `(afterShow)` and `(afterHide)` unchanged.
+Close by setting the bound `open` property to `false`, or with a `data-dialog="close"` button; both fire the cancelable `(hide)`. Dialog and Drawer expose no close method.
 
 ## A: Confirmation Dialog
 
@@ -55,9 +55,9 @@ export class ConfirmExampleComponent {
 
 **Key points:**
 
-- `(hide)="open = false"` handles ESC, backdrop click, and `requestClose()`
+- `(hide)="open = false"` handles ESC, backdrop click and `data-dialog="close"` buttons
 - `[open]="open"` is the controlled pattern (class property, not useState/ref)
-- Use `(hide)` not `(onHide)` or `(waHide)` -- `wa-hide` maps to `(hide)` (no collision)
+- Use `(hide)` not `(onHide)` or `(waHide)` -- on Dialog and Drawer `wa-hide` maps to `(hide)` (no collision); on Popover and Tooltip it is `(hideEvent)`
 
 ---
 

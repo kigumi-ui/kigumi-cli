@@ -179,6 +179,32 @@ const navItems = [
 </template>
 ```
 
+### Pinning content to the bottom of the sidebar
+
+For a user avatar or sign-out button at the bottom, turn the `<nav>` into a `.wa-split:column` with exactly two children. The split spreads them with `space-between`, so the first group stays at the top and the second sits at the bottom; the nav is full height because the flank has `wa-align-items-stretch`.
+
+```tsx
+<nav
+  className="wa-split:column wa-align-items-stretch"
+  style={{
+    padding: 'var(--wa-space-m)',
+    backgroundColor: 'var(--wa-color-surface-lowered)',
+  }}
+  aria-label="Main navigation"
+>
+  <div className="wa-stack wa-gap-xs">
+    <strong className="wa-heading-s">My App</strong>
+    {/* navigation buttons */}
+  </div>
+  <div className="wa-cluster wa-gap-s wa-align-items-center">
+    <Avatar initials="JD" label="Jane Doe" />
+    <span style={{ flex: 1, minWidth: 0 }}>Jane Doe</span>
+  </div>
+</nav>
+```
+
+Vue and Angular use the same markup with `class`. `wa-align-items-stretch` on the nav keeps the two groups full width; without it the split centers them horizontally.
+
 ---
 
 ## B: Dashboard

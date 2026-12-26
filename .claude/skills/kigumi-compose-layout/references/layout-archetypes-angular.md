@@ -97,6 +97,8 @@ export class AppShellComponent {
 }
 ```
 
+To pin a user avatar or sign-out button to the bottom of the sidebar, make the `<nav>` a `.wa-split:column wa-align-items-stretch` with two children: a `.wa-stack` for logo and links, and the bottom group. See "Pinning content to the bottom of the sidebar" in [layout-archetypes.md](layout-archetypes.md).
+
 ---
 
 ## B: Dashboard

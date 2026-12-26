@@ -14,7 +14,7 @@ import {
   getAllComponents,
   type ComponentDefinition,
 } from '../src/utils/registry.js';
-import { toPascalCase, stripWaPrefix } from '../src/utils/naming.js';
+import { toPascalCase, toReactEventName } from '../src/utils/naming.js';
 import { COMPONENT_METADATA } from '../src/utils/component-metadata.js';
 import {
   callableWithoutArguments,
@@ -35,14 +35,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.join(__dirname, '..');
 const TEMPLATES_DIR = path.join(PROJECT_ROOT, 'templates', 'react');
-
-/**
- * Convert event name to React style (e.g., 'wa-show' → 'onShow', 'blur' → 'onBlur')
- * Strips the 'wa-' prefix since Kigumi wrappers expose simplified handler names.
- */
-function toReactEventName(eventName: string): string {
-  return 'on' + toPascalCase(stripWaPrefix(eventName));
-}
 
 /**
  * Internal handler variable name, derived from the raw event name.

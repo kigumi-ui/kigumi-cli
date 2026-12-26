@@ -110,7 +110,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** variant (neutral/brand/success/warning/danger), appearance (accent/filled-outlined/filled/outlined/plain), size (xs/s/m/l/xl), pill (boolean), disabled (boolean), loading (boolean), with-caret (boolean), href (string), target (string), type (button/submit/reset)
 **Slots:** (default), start, end
-**React Events:** onBlur, onFocus, onWaInvalid
+**React Events:** onBlur, onFocus, onInvalid
 **CSS Parts:** button, start, label, end
 
 ### ButtonGroup
@@ -132,7 +132,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** value (string), from (string), disabled (boolean), copy-label (string), success-label (string), error-label (string), feedback-duration (number), tooltip-placement (top/right/bottom/left)
 **Slots:** copy-icon, success-icon, error-icon
-**React Events:** onWaCopy, onWaError
+**React Events:** onCopy, onError
 **CSS Parts:** button, copy-icon, success-icon, error-icon
 
 ---
@@ -148,7 +148,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** type (text/email/password/number/date/tel/url/search), label (string), hint (string), placeholder (string), value (string), appearance (filled/filled-outlined/outlined), size (xs/s/m/l/xl), pill (boolean), disabled (boolean), with-clear (boolean), password-toggle (boolean), readonly (boolean), required (boolean), name (string), pattern (string), minlength (number), maxlength (number)
 **Slots:** label, start, end, clear-icon, show-password-icon, hide-password-icon, hint
-**React Events:** onInput, onChange, onBlur, onFocus, onWaClear, onWaInvalid
+**React Events:** onInput, onChange, onBlur, onFocus, onClear, onInvalid
 **Vue Events:** @input, @change, @blur, @focus, @wa-clear, @wa-invalid
 **CSS Parts:** form-control-label, hint, input-wrapper, input, start, end, clear-button
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent. Read values via e.target.value.
@@ -161,7 +161,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** checked (boolean), disabled (boolean), hint (string), indeterminate (boolean), name (string), required (boolean), size (xs/s/m/l/xl), value (string)
 **Slots:** (default), hint
-**React Events:** onChange, onBlur, onFocus, onInput, onWaInvalid
+**React Events:** onChange, onBlur, onFocus, onInput, onInvalid
 **CSS Parts:** checkbox, control, checked-icon, indeterminate-icon, label, hint
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
 
@@ -173,7 +173,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** value (string), format (hex/rgb/hsl/hsv), opacity (boolean), disabled (boolean), required (boolean), size (xs/s/m/l/xl), label (string), hint (string), name (string), open (boolean), swatches (string), inline (boolean)
 **Slots:** label, hint
-**React Events:** onChange, onInput, onWaShow, onWaAfterShow, onWaHide, onWaAfterHide, onBlur, onFocus, onWaInvalid
+**React Events:** onChange, onInput, onShow, onAfterShow, onHide, onAfterHide, onBlur, onFocus, onInvalid
 **CSS Parts:** color-picker, trigger, swatches, swatch
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
 
@@ -185,7 +185,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** allow-custom-value (boolean), appearance (filled/outlined/filled-outlined), autocomplete (list/none), disabled (boolean), hint (string), label (string), multiple (boolean), name (string), open (boolean), pill (boolean), placeholder (string), placement (top/bottom), required (boolean), size (xs/s/m/l/xl), with-clear (boolean), value (string)
 **Slots:** (default), label, start, end, clear-icon, expand-icon, hint
-**React Events:** onInput, onChange, onBlur, onFocus, onWaClear, onWaShow, onWaAfterShow, onWaHide, onWaAfterHide, onWaInvalid
+**React Events:** onInput, onChange, onBlur, onFocus, onClear, onShow, onAfterShow, onHide, onAfterHide, onInvalid
 **CSS Parts:** form-control, form-control-label, form-control-input, hint, combobox, start, end, display-input, listbox, tags, tag, clear-button, expand-icon
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
 
@@ -198,7 +198,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** label (string), hint (string), accept (string), multiple (boolean), disabled (boolean), required (boolean), size (xs/s/m/l/xl)
 **Slots:** label, hint
-**React Events:** onInput, onChange, onBlur, onFocus, onWaInvalid
+**React Events:** onInput, onChange, onBlur, onFocus, onInvalid
 **Vue Events:** @input, @change, @blur, @focus, @wa-invalid
 **CSS Parts:** form-control-label, hint, file-input, dropzone
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
@@ -212,7 +212,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** label (string), hint (string), value (number), min (number), max (number), step (number), disabled (boolean), required (boolean), placeholder (string), size (xs/s/m/l/xl), appearance (filled/outlined/filled-outlined), without-steppers (boolean)
 **Slots:** label, start, end, increment-icon, decrement-icon, hint
-**React Events:** onInput, onChange, onBlur, onFocus, onWaInvalid
+**React Events:** onInput, onChange, onBlur, onFocus, onInvalid
 **Vue Events:** @input, @change, @blur, @focus, @wa-invalid
 **CSS Parts:** form-control-label, hint, number-input, input, start, end, increment-button, decrement-button
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
@@ -248,7 +248,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** label (string), hint (string), name (string), value (string), size (xs/s/m/l/xl), required (boolean), orientation (horizontal/vertical), disabled (boolean)
 **Slots:** (default), label, hint
-**React Events:** onInput, onChange, onWaInvalid
+**React Events:** onInput, onChange, onInvalid
 **CSS Parts:** form-control, form-control-label, form-control-input, radios, hint
 **Note:** Form control -- uses native DOM events (onInput, onChange), not CustomEvent.
 
@@ -260,7 +260,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** label (string), value (number), max (number), precision (number), readonly (boolean), disabled (boolean), size (xs/s/m/l/xl)
 **Slots:** (none)
-**React Events:** onChange, onWaHover
+**React Events:** onChange, onHover
 **CSS Parts:** rating
 **Note:** Form control -- uses native DOM events (onChange), not CustomEvent.
 
@@ -272,7 +272,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** name (string), value (string), appearance (filled/outlined/filled-outlined), size (xs/s/m/l/xl), placeholder (string), multiple (boolean), max-options-visible (number), disabled (boolean), with-clear (boolean), open (boolean), hoist (boolean), placement (top/bottom), pill (boolean), label (string), hint (string), required (boolean)
 **Slots:** (default), label, start, end, clear-icon, expand-icon, hint
-**React Events:** onInput, onChange, onFocus, onBlur, onWaClear, onWaShow, onWaAfterShow, onWaHide, onWaAfterHide, onWaInvalid
+**React Events:** onInput, onChange, onFocus, onBlur, onClear, onShow, onAfterShow, onHide, onAfterHide, onInvalid
 **CSS Parts:** form-control, form-control-label, form-control-input, hint, combobox, start, end, display-input, listbox, tags, tag, clear-button, expand-icon
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
 
@@ -284,7 +284,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** name (string), value (number), label (string), hint (string), min (number), max (number), step (number), orientation (horizontal/vertical), disabled (boolean), readonly (boolean), required (boolean), range (boolean), with-markers (boolean), with-tooltip (boolean), size (xs/s/m/l/xl)
 **Slots:** label, hint, reference
-**React Events:** onChange, onBlur, onFocus, onInput, onWaInvalid
+**React Events:** onChange, onBlur, onFocus, onInput, onInvalid
 **CSS Parts:** label, hint, slider, track, indicator, markers, marker, references, thumb, thumb-min, thumb-max, tooltip
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
 
@@ -296,7 +296,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** name (string), value (string), size (xs/s/m/l/xl), disabled (boolean), checked (boolean), required (boolean), hint (string)
 **Slots:** (default), hint
-**React Events:** onChange, onInput, onBlur, onFocus, onWaInvalid
+**React Events:** onChange, onInput, onBlur, onFocus, onInvalid
 **CSS Parts:** switch, control, thumb, label, hint
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
 
@@ -308,7 +308,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** name (string), value (string), appearance (filled/outlined/filled-outlined), size (xs/s/m/l/xl), label (string), hint (string), placeholder (string), rows (number), resize (none/vertical/horizontal/both/auto), disabled (boolean), readonly (boolean), required (boolean), minlength (number), maxlength (number)
 **Slots:** label, hint
-**React Events:** onBlur, onChange, onFocus, onInput, onWaInvalid
+**React Events:** onBlur, onChange, onFocus, onInput, onInvalid
 **CSS Parts:** form-control-label, form-control-input, hint, textarea, textarea-wrapper
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
 
@@ -448,7 +448,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** placement (top/bottom/start/end), activation (auto/manual), without-scroll-controls (boolean), active (string)
 **Slots:** (default), nav
-**React Events:** onWaTabShow, onWaTabHide
+**React Events:** onTabShow, onTabHide
 **CSS Parts:** tab-group, nav, tabs, body, scroll-button, scroll-button-start, scroll-button-end
 
 ### TabPanel
@@ -470,7 +470,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** selection (single/multiple/leaf)
 **Slots:** (default), expand-icon, collapse-icon
-**React Events:** onWaSelectionChange
+**React Events:** onSelectionChange
 **CSS Parts:** tree
 
 ### TreeItem
@@ -481,7 +481,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** expanded (boolean), selected (boolean), disabled (boolean), lazy (boolean)
 **Slots:** (default), expand-icon, collapse-icon
-**React Events:** onWaExpand, onWaAfterExpand, onWaCollapse, onWaAfterCollapse, onWaLazyChange, onWaLazyLoad
+**React Events:** onExpand, onAfterExpand, onCollapse, onAfterCollapse, onLazyChange, onLazyLoad
 **CSS Parts:** tree-item, item, indentation, expand-button, spinner, label, children, checkbox
 
 ### Pagination
@@ -536,7 +536,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** open (boolean), label (string, required for a11y), without-header (boolean), light-dismiss (boolean)
 **Slots:** (default), label, header-actions, footer
-**React Events:** onWaShow, onWaAfterShow, onWaHide, onWaAfterHide
+**React Events:** onShow, onAfterShow, onHide, onAfterHide
 **Vue Events:** @wa-show, @wa-after-show, @wa-hide, @wa-after-hide
 **CSS Parts:** dialog, header, header-actions, title, close-button, close-button__base, body, footer
 **Methods:** show(), requestClose() -- use requestClose() not hide()
@@ -550,7 +550,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** open (boolean), label (string, required for a11y), placement (top/end/bottom/start), light-dismiss (boolean), without-header (boolean)
 **Slots:** (default), label, header-actions, footer
-**React Events:** onWaShow, onWaAfterShow, onWaHide, onWaAfterHide
+**React Events:** onShow, onAfterShow, onHide, onAfterHide
 **Vue Events:** @wa-show, @wa-after-show, @wa-hide, @wa-after-hide
 **CSS Parts:** dialog, header, header-actions, title, close-button, close-button__base, body, footer
 **Methods:** show(), requestClose() -- use requestClose() not hide()
@@ -563,7 +563,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** open (boolean), placement (top/top-start/top-end/bottom/bottom-start/bottom-end/right/left/...), disabled (boolean), stay-open-on-select (boolean), distance (number), skidding (number), hoist (boolean), size (xs/s/m/l/xl)
 **Slots:** (default), trigger
-**React Events:** onWaShow, onWaAfterShow, onWaHide, onWaAfterHide, onWaSelect
+**React Events:** onShow, onAfterShow, onHide, onAfterHide, onSelect
 **CSS Parts:** menu
 
 ### DropdownItem
@@ -585,7 +585,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** open (boolean), disabled (boolean), placement (top/bottom/left/right/...), trigger (click/hover/focus), distance (number), skidding (number), with-arrow (boolean), for (string)
 **Slots:** (default)
-**React Events:** onWaShow, onWaAfterShow, onWaHide, onWaAfterHide
+**React Events:** onShow, onAfterShow, onHide, onAfterHide
 **CSS Parts:** dialog, body, popup, popup__popup
 
 ### Popup
@@ -596,7 +596,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** active (boolean), anchor (string), placement (top/bottom/left/right/...), strategy (absolute/fixed), distance (number), skidding (number), arrow (boolean), flip (boolean), shift (boolean), auto-size (horizontal/vertical/both), sync (width/height/both)
 **Slots:** (default), anchor
-**React Events:** onWaReposition
+**React Events:** onReposition
 **CSS Parts:** arrow, popup, hover-bridge
 
 ### Tooltip
@@ -607,7 +607,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** placement (top/bottom/left/right/...), disabled (boolean), distance (number), open (boolean), skidding (number), trigger (string), without-arrow (boolean), show-delay (number), hide-delay (number), for (string)
 **Slots:** (default)
-**React Events:** onWaShow, onWaAfterShow, onWaHide, onWaAfterHide
+**React Events:** onShow, onAfterShow, onHide, onAfterHide
 **CSS Parts:** tooltip, base__popup, base__arrow, body
 
 ---
@@ -622,7 +622,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** src (string, required), alt (string, required), play (boolean)
 **Slots:** play-icon, pause-icon
-**React Events:** onWaLoad, onWaError
+**React Events:** onLoad, onError
 **CSS Parts:** control-box
 
 ### Avatar
@@ -633,7 +633,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** image (string), label (string, required for a11y), initials (string), loading (eager/lazy), shape (circle/square/rounded)
 **Slots:** icon
-**React Events:** onWaError
+**React Events:** onError
 **CSS Parts:** icon, initials, image
 
 ### Badge
@@ -666,7 +666,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** autoplay (boolean), autoplay-interval (number), loop (boolean), mouse-dragging (boolean), navigation (boolean), orientation (horizontal/vertical), pagination (boolean), slides-per-move (number), slides-per-page (number)
 **Slots:** (default), next-icon, previous-icon
-**React Events:** onWaSlideChange
+**React Events:** onSlideChange
 **CSS Parts:** carousel, scroll-container, pagination, pagination-item
 
 ### CarouselItem
@@ -699,7 +699,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** name (string), library (string), src (string), label (string), family (string), variant (string), auto-width (boolean), swap-opacity (boolean), rotate (number), flip (horizontal/vertical/both), animation (string)
 **Slots:** (none)
-**React Events:** onWaLoad, onWaError
+**React Events:** onLoad, onError
 **CSS Parts:** svg, use
 
 ### QrCode
@@ -744,7 +744,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** appearance (accent/filled/outlined/filled-outlined), pill (boolean), size (xs/s/m/l/xl), variant (brand/neutral/success/warning/danger), with-remove (boolean)
 **Slots:** (default)
-**React Events:** onWaRemove
+**React Events:** onRemove
 **CSS Parts:** content, remove-button, remove-button__base
 
 ### ZoomableFrame
@@ -809,7 +809,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** open (boolean), summary (string), disabled (boolean), appearance (filled/outlined/filled-outlined/plain), icon-placement (start/end), name (string)
 **Slots:** (default), summary, expand-icon, collapse-icon
-**React Events:** onWaShow, onWaAfterShow, onWaHide, onWaAfterHide
+**React Events:** onShow, onAfterShow, onHide, onAfterHide
 **CSS Parts:** details, header, summary, icon, content
 
 ### Accordion
@@ -861,7 +861,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** disable-navigation-toggle (boolean), mobile-breakpoint (string), navigation-placement (start/end), nav-open (boolean), view (mobile/desktop)
 **Slots:** (default), banner, header, subheader, navigation, navigation-toggle, footer
-**React Events:** onWaNavToggle
+**React Events:** (none)
 **CSS Parts:** page, banner, header, subheader, navigation, body, footer
 
 ### Scroller
@@ -883,7 +883,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** position (number), position-in-pixels (number), orientation (horizontal/vertical), primary (start/end), disabled (boolean), snap (string), snap-threshold (number)
 **Slots:** start, end, divider
-**React Events:** onWaReposition
+**React Events:** onReposition
 **CSS Parts:** start, end, panel, divider
 
 ---
@@ -983,7 +983,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** name (string), play (boolean), delay (number), direction (normal/reverse/alternate/alternate-reverse), duration (number), easing (string), fill (auto/backwards/both/forwards/none), iterations (number), playback-rate (number)
 **Slots:** (default)
-**React Events:** onWaCancel, onWaFinish, onWaStart
+**React Events:** onCancel, onFinish, onStart
 **CSS Parts:** (none)
 
 ### Include
@@ -994,7 +994,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** src (string), mode (cors/no-cors/same-origin), allow-scripts (boolean)
 **Slots:** (none)
-**React Events:** onWaLoad, onWaIncludeError
+**React Events:** onLoad, onIncludeError
 **CSS Parts:** (none)
 
 ### IntersectionObserver
@@ -1005,7 +1005,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** disabled (boolean), once (boolean), threshold (string), root-margin (string), intersect-class (string)
 **Slots:** (default)
-**React Events:** onWaIntersect
+**React Events:** onIntersect
 **CSS Parts:** (none)
 
 ### MutationObserver
@@ -1016,7 +1016,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** attr (string), attr-old-value (boolean), char-data (boolean), child-list (boolean), disabled (boolean), subtree (boolean)
 **Slots:** (default)
-**React Events:** onWaMutation
+**React Events:** onMutation
 **CSS Parts:** (none)
 
 ### ResizeObserver
@@ -1027,7 +1027,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** disabled (boolean)
 **Slots:** (default)
-**React Events:** onWaResize
+**React Events:** onResize
 **CSS Parts:** (none)
 
 ---
@@ -1056,7 +1056,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 
 **Key Props:** variant (brand/success/warning/danger/neutral), size (xs/s/m/l/xl), duration (number, ms; 0 = persistent)
 **Slots:** (default), icon
-**React Events:** onWaShow, onWaAfterShow, onWaHide, onWaAfterHide
+**React Events:** onShow, onAfterShow, onHide, onAfterHide
 **Vue Events:** @wa-show, @wa-after-show, @wa-hide, @wa-after-hide
 **CSS Parts:** toast-item, accent, icon, content, close-button, progress-ring
 

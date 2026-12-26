@@ -734,9 +734,9 @@ const headerStyle = {
 
 ## B3: Paginated Table
 
-Table with page navigation, page size selector, and "Showing X-Y of Z" summary.
+Table with page navigation, page size selector, and a range summary. `with-summary` makes Pagination print the range itself, localized: "1–10 of 47" in English. Add your own "Showing 1–10 of 47 users" text only when the wording must differ.
 
-**Components:** `npx kigumi add badge button icon select pagination`
+**Components:** `npx kigumi add badge button icon select option pagination`
 
 Prefer `<Pagination total={users.length} page-size={pageSize} page={page} with-summary />` for page navigation instead of custom previous/next buttons.
 
@@ -744,7 +744,7 @@ Prefer `<Pagination total={users.length} page-size={pageSize} page={page} with-s
 
 ```tsx
 import { useState, useMemo } from 'react';
-import { Badge, Pagination, Select } from '@/components/ui';
+import { Badge, Option, Pagination, Select } from '@/components/ui';
 
 interface User {
   id: number;
@@ -833,15 +833,17 @@ export function PaginatedUserTable({ users }: { users: User[] }) {
         <Select
           value={String(pageSize)}
           onChange={(e) =>
-            handlePageSizeChange(Number((e.target as HTMLSelectElement).value))
+            handlePageSizeChange(
+              Number((e.target as HTMLElement & { value: string }).value)
+            )
           }
           size="s"
           style={{ width: '80px' }}
         >
           {PAGE_SIZE_OPTIONS.map((size) => (
-            <option key={size} value={size}>
+            <Option key={size} value={String(size)}>
               {size}
-            </option>
+            </Option>
           ))}
         </Select>
         <Pagination
@@ -862,7 +864,7 @@ export function PaginatedUserTable({ users }: { users: User[] }) {
 ```vue
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { Badge, Pagination, Select } from '@/components/ui';
+import { Badge, Option, Pagination, Select } from '@/components/ui';
 import type { WaPageChangeEvent } from '@awesome.me/webawesome/dist/events/page-change.js';
 // Pro projects: '@awesome.me/webawesome-pro/dist/events/page-change.js'
 
@@ -954,9 +956,13 @@ const headerStyle = {
         style="width: 80px"
         @change="handlePageSizeChange"
       >
-        <option v-for="size in PAGE_SIZE_OPTIONS" :key="size" :value="size">
+        <Option
+          v-for="size in PAGE_SIZE_OPTIONS"
+          :key="size"
+          :value="String(size)"
+        >
           {{ size }}
-        </option>
+        </Option>
       </Select>
       <Pagination
         :total="users.length"
