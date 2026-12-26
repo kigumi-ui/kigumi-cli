@@ -22,6 +22,10 @@ function syncResult(over: Partial<SyncResultArg> = {}): SyncResultArg {
       outcome: 'complete',
       reason: 'pro Custom Elements Manifest, 84 components',
     },
+    tiers: {
+      ran: true,
+      reason: 'free Custom Elements Manifest, 70 components',
+    },
     stats: {
       metadataComponents: 84,
       registryComponents: 84,
@@ -32,6 +36,7 @@ function syncResult(over: Partial<SyncResultArg> = {}): SyncResultArg {
       attributeDrift: 0,
       deprecationDrift: 0,
       defaultDrift: 0,
+      tierDrift: 0,
     },
     ...over,
   };

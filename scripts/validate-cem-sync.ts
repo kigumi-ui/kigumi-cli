@@ -24,6 +24,7 @@
  *   the CEM does not declare (error), see `checkAttributeDrift`.
  * - Deprecations the CEM and the registry disagree on, see `checkDeprecationDrift`.
  * - Registry defaults that differ from the element's, see `checkDefaultDrift`.
+ * - Registry tiers the free Web Awesome manifest contradicts, see `checkTierDrift`.
  *
  * Prop-value drift is what silently slipped through before: `component-metadata.ts`
  * does not carry attribute value enums, so this check reads the CEM directly.
@@ -44,6 +45,7 @@ import {
 } from '../src/utils/registry.js';
 import path from 'path';
 import {
+  manifestKeys,
   resolveCem,
   assessCemCompleteness,
   type CemVerdict,
@@ -75,7 +77,8 @@ export interface SyncFinding {
     | 'deprecation-missing-from-registry'
     | 'deprecation-missing-from-cem'
     | 'default-drift'
-    | 'stale-default-allowlist-entry';
+    | 'stale-default-allowlist-entry'
+    | 'tier-drift';
   severity: 'error' | 'warning';
   message: string;
 }
@@ -569,6 +572,8 @@ interface SyncResult {
    * that would be true of only one of them.
    */
   cem: CemVerdict;
+  /** Whether tier drift ran: it reads the free manifest, not the complete one. */
+  tiers: { ran: boolean; reason: string };
   stats: {
     /**
      * Components described by the committed `COMPONENT_METADATA`, NOT by a CEM
@@ -601,6 +606,7 @@ interface SyncResult {
      * `REGISTRY_DEFAULT_ALLOWLIST` entries are errors, not counted here.
      */
     defaultDrift: number;
+    tierDrift: number;
   };
 }
 
@@ -729,6 +735,36 @@ function readCemAttributes(cemPath: string): CemAttributes {
 }
 
 // ── Comparison ──────────────────────────────────────────────────────────────
+
+/**
+ * The registry's tier against the free Web Awesome package: a component the
+ * free manifest describes is free, one only the Pro manifest describes is
+ * Pro. The registry is Kigumi's only tier list, and upstream data, not a
+ * second hand-kept list, is what it answers to: Toast, Toast Item and Number
+ * Input moved to the free package while every Kigumi list still said Pro.
+ *
+ * Pure and exported so each direction is tested against literal fixtures.
+ */
+export function checkTierDrift(
+  registryMap: ReadonlyMap<string, ComponentDefinition>,
+  freeKeys: ReadonlySet<string>
+): SyncFinding[] {
+  const findings: SyncFinding[] = [];
+  for (const [key, def] of registryMap) {
+    const upstream = freeKeys.has(key) ? 'free' : 'pro';
+    if (def.tier === upstream) continue;
+    findings.push({
+      component: key,
+      category: 'tier-drift',
+      severity: 'error',
+      message:
+        upstream === 'free'
+          ? 'the registry says pro, but the free Web Awesome package has it: set tier to free'
+          : 'the registry says free, but only the Pro package has it: set tier to pro',
+    });
+  }
+  return findings;
+}
 
 function checkComponentPresence(
   cemKeys: Set<string>,
@@ -1194,6 +1230,7 @@ export function countDrift(
   | 'attributeDrift'
   | 'deprecationDrift'
   | 'defaultDrift'
+  | 'tierDrift'
 > {
   const count = (...categories: SyncFinding['category'][]) =>
     findings.filter((f) => categories.includes(f.category)).length;
@@ -1210,6 +1247,7 @@ export function countDrift(
       'deprecation-missing-from-cem'
     ),
     defaultDrift: count('default-drift'),
+    tierDrift: count('tier-drift'),
   };
 }
 
@@ -1252,8 +1290,37 @@ export async function validateCemSync(
     ? checkDefaultDrift(registryMap, cemAttributes, REGISTRY_DEFAULT_ALLOWLIST)
     : [];
 
+  // Tiers need only the free manifest, which every run installs, so they run
+  // without Pro too. Not finding it is an error, never a silent skip.
+  const free = await resolveCem(root, { tier: 'free' });
+  const tiers =
+    free.found && free.path !== null
+      ? {
+          ran: true,
+          reason: `free Custom Elements Manifest, ${free.componentCount} components`,
+        }
+      : {
+          ran: false,
+          reason: 'no free Web Awesome manifest under the project',
+        };
+  const tierDriftFindings: SyncFinding[] =
+    free.found && free.path !== null
+      ? checkTierDrift(
+          registryMap,
+          manifestKeys(JSON.parse(fs.readFileSync(free.path, 'utf8')))
+        )
+      : [
+          {
+            component: '*',
+            category: 'tier-drift',
+            severity: 'error',
+            message: `${tiers.reason}, so no tier was compared`,
+          },
+        ];
+
   const findings = [
     ...checkComponentPresence(cemKeys, registryMap),
+    ...tierDriftFindings,
     ...propValueFindings,
     ...attributeDriftFindings,
     ...deprecationDriftFindings,
@@ -1265,6 +1332,7 @@ export async function validateCemSync(
     passed: !findings.some((f) => f.severity === 'error'),
     findings,
     cem,
+    tiers,
     stats: {
       metadataComponents: cemKeys.size,
       registryComponents: registryMap.size,
@@ -1293,6 +1361,13 @@ function printResults(result: SyncResult): void {
   console.log(`  Attribute drift:     ${cemCoverage}`);
   console.log(`  Deprecation drift:   ${cemCoverage}`);
   console.log(`  Default drift:       ${cemCoverage}`);
+  console.log(
+    `  Tier drift:          ${
+      result.tiers.ran
+        ? `${pc.green('verified')} (${result.tiers.reason})`
+        : pc.yellow(`NOT RUN - ${result.tiers.reason}`)
+    }`
+  );
   console.log('');
 
   console.log(pc.bold('Statistics:'));
@@ -1321,6 +1396,11 @@ function printResults(result: SyncResult): void {
   console.log(
     `  Default drift:       ${
       result.cem.usable ? result.stats.defaultDrift : pc.yellow('not checked')
+    }`
+  );
+  console.log(
+    `  Tier drift:          ${
+      result.tiers.ran ? result.stats.tierDrift : pc.yellow('not checked')
     }`
   );
   console.log('');
