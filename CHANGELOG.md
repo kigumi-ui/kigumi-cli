@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-26
+
+### Changed
+
+- **Toast, Toast Item, Number Input**: now Free components. Web Awesome ships them in its Free package, so `kigumi add toast` no longer asks for a Pro licence.
+- **Size props**: the long values `small`, `medium` and `large` still work, but the prop comment in every wrapper now marks them as deprecated and names the short value to use (`s`, `m`, `l`). They go in the next major.
+- **Skills and `llms.txt`**: examples use the short sizes and the current CSS parts (`button`, `input-wrapper`) instead of the deprecated `base` part, Page is no longer called a Pro component, and `llms.txt` now covers every component.
+
+### Fixed
+
+- **`overrides.css`**: the example comment `kigumi init` writes styles `wa-button::part(button)` instead of the deprecated `base` part.
+- **llms.txt**: React event props are named as the wrappers expose them (`onAfterHide`, `onInvalid`), not `onWaAfterHide`; Page lists no events, since it has none; Dialog and Drawer examples close through `open` and list no `show()` or `requestClose()`, which are private
+- **Skills**: Angular Dialog, Drawer and Dropdown outputs are `(show)` and `(hide)`; `(showEvent)` and `(hideEvent)` are taught only where the component has a public `show()` or `hide()` method
+- **Skills**: Dialog and Drawer close through their `open` state or a `data-dialog="close"` button, not `requestClose()`, which the wrappers do not expose
+- **Skills**: the Vue skill uses the `slot` attribute throughout and no longer says Kigumi wrappers lack `v-model`; the paginated table uses `Option` inside `Select` and describes the summary Pagination prints; the layout skill shows how to pin content to the bottom of a sidebar and no longer halves the flank with `flex: 1`; the conversion skills rename old `prefix`/`suffix` slots; the API surfaces drop Dialog and Drawer's private methods
+
 ## [1.3.0] - 2026-12-21
 
 ### Added
