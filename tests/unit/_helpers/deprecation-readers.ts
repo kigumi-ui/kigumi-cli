@@ -68,8 +68,10 @@ export function readPropDeprecations(
       ts.isMethodDeclaration(node)
     ) {
       const name = propertyName(node.name);
-      if (name !== null && !found.has(name)) {
-        const tag = ts.getJSDocDeprecatedTag(node);
+      const tag = ts.getJSDocDeprecatedTag(node);
+      // A Vue emit and an exposed method can share a name (`focus`), so an
+      // untagged declaration does not hide a tag on a later one.
+      if (name !== null && (!found.has(name) || (tag && !found.get(name)))) {
         found.set(
           name,
           tag ? (ts.getTextOfJSDocComment(tag.comment) ?? '') : null
