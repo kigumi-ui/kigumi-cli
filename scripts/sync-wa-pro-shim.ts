@@ -22,6 +22,7 @@ import fs from 'fs-extra';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { COMPONENT_METADATA } from '../src/utils/component-metadata.js';
+import { getAllComponents } from '../src/utils/registry.js';
 import { toPascalCase } from '../src/utils/naming.js';
 import { formatParameters } from './generator-utils.js';
 import { resolveCem } from './find-cem.js';
@@ -35,26 +36,12 @@ let PRO_PKG = '';
 const SHIMS_DIR = path.join(PROJECT_ROOT, 'typecheck-shims');
 const FREE_PATH_PREFIX = '@awesome.me/webawesome/dist/components';
 
-// The 16 Pro-only component tags (kebab-case file names).
-// Identical to current wa-pro-paths.d.ts coverage.
-const PRO_COMPONENTS = [
-  'bar-chart',
-  'bubble-chart',
-  'chart',
-  'combobox',
-  'date-input',
-  'date-picker',
-  'doughnut-chart',
-  'file-input',
-  'line-chart',
-  'pie-chart',
-  'polar-area-chart',
-  'radar-chart',
-  'scatter-chart',
-  'sparkline',
-  'video',
-  'video-playlist',
-] as const;
+// The Pro-only components, from the registry: the only tier list, held to
+// the free Web Awesome package by validate:cem-sync.
+const PRO_COMPONENTS = Object.entries(getAllComponents())
+  .filter(([, component]) => component.tier === 'pro')
+  .map(([key]) => key)
+  .sort();
 
 function classNameFor(comp: string): string {
   return 'Wa' + toPascalCase(comp);

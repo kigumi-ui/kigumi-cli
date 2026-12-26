@@ -31,6 +31,7 @@ import {
   type DefaultAllowlistEntry,
   type KigumiDeprecation,
   type SyncFinding,
+  checkTierDrift,
 } from '../../scripts/validate-cem-sync.js';
 import type { ComponentDefinition } from '../../src/utils/registry/types.js';
 import { LOCAL_REGISTRY } from '../../src/utils/registry.js';
@@ -969,6 +970,7 @@ describe('countDrift', () => {
         finding('deprecation-missing-from-cem'),
         finding('default-drift'),
         finding('property-missing-from-cem'),
+        finding('tier-drift'),
         finding('stale-allowlist-entry'),
         finding('stale-kigumi-deprecation'),
         finding('stale-default-allowlist-entry'),
@@ -981,6 +983,7 @@ describe('countDrift', () => {
       propertyDrift: 1,
       deprecationDrift: 2,
       defaultDrift: 1,
+      tierDrift: 1,
     });
   });
 });
@@ -1181,5 +1184,40 @@ describe('checkDefaultDrift', () => {
         stale(drift([], {}, { gone: { appearance: allowed } }, []))
       ).toEqual([['stale-default-allowlist-entry', 'error']]);
     });
+  });
+});
+
+describe('checkTierDrift', () => {
+  const def = (name: string, tier: 'free' | 'pro'): ComponentDefinition => ({
+    name,
+    tagName: `wa-${name}`,
+    category: 'Test',
+    description: 'Fixture component',
+    dependencies: [],
+    files: {},
+    props: [],
+    importPath: '',
+    tier,
+  });
+
+  it('passes when the free package has exactly the free components', () => {
+    const registry = new Map([
+      ['button', def('button', 'free')],
+      ['video', def('video', 'pro')],
+    ]);
+    expect(checkTierDrift(registry, new Set(['button']))).toEqual([]);
+  });
+
+  it('names a component on the wrong tier, both ways', () => {
+    const registry = new Map([
+      ['toast', def('toast', 'pro')],
+      ['video', def('video', 'free')],
+    ]);
+    expect(
+      checkTierDrift(registry, new Set(['toast'])).map((f) => f.message)
+    ).toEqual([
+      'the registry says pro, but the free Web Awesome package has it: set tier to free',
+      'the registry says free, but only the Pro package has it: set tier to pro',
+    ]);
   });
 });
