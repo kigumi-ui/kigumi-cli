@@ -73,10 +73,7 @@ import { IconComponent } from '@/components/ui/Icon/icon.component';
       </nav>
 
       <!-- Content area - use Angular Router's <router-outlet /> for routing -->
-      <main
-        class="wa-stack wa-gap-l"
-        style="padding: var(--wa-space-l); flex: 1"
-      >
+      <main class="wa-stack wa-gap-l" style="padding: var(--wa-space-l)">
         <!-- <router-outlet /> - uncomment when using @angular/router -->
         <ng-content />
       </main>

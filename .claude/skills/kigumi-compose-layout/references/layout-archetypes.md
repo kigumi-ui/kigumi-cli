@@ -95,7 +95,7 @@ export function AppShell({ children, currentPage, onNavigate }: AppShellProps) {
           Replace the <main> children with <Outlet /> */}
       <main
         className="wa-stack wa-gap-l"
-        style={{ padding: 'var(--wa-space-l)', flex: 1 }}
+        style={{ padding: 'var(--wa-space-l)' }}
       >
         {/* <Outlet /> -- uncomment when using react-router */}
         {children}
@@ -171,7 +171,7 @@ const navItems = [
     <!-- Content area - use vue-router's RouterView for routing:
          import { RouterView } from 'vue-router';
          Replace <slot /> with <RouterView /> -->
-    <main class="wa-stack wa-gap-l" style="padding: var(--wa-space-l); flex: 1">
+    <main class="wa-stack wa-gap-l" style="padding: var(--wa-space-l)">
       <!-- <RouterView /> -- uncomment when using vue-router -->
       <slot />
     </main>
@@ -203,7 +203,7 @@ For a user avatar or sign-out button at the bottom, turn the `<nav>` into a `.wa
 </nav>
 ```
 
-Vue and Angular use the same markup with `class`. `wa-align-items-stretch` on the nav keeps the two groups full width; without it the split centers them horizontally.
+Vue and Angular use the same markup with `class`. Add the user group to the install command: `npx kigumi add avatar`. `wa-align-items-stretch` on the nav keeps the two groups full width; without it the split centers them horizontally.
 
 ---
 

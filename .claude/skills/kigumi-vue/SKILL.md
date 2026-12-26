@@ -96,13 +96,16 @@ Kigumi Vue wrappers support `v-model` for form controls and overlays via `define
 
 ## Attribute Rules
 
-| WA HTML                   | Vue                                                          |
-| ------------------------- | ------------------------------------------------------------ |
-| `class="..."`             | `class="..."` (same!)                                        |
-| `style="max-width: 60ch"` | `style="max-width: 60ch"` or `:style="{ maxWidth: '60ch' }"` |
-| `disabled`                | `disabled` or `:disabled="true"`                             |
-| `slot="header"`           | `slot="header"` (NOT `<template #header>`)                   |
-| `aria-*` / `data-*`       | preserved as-is                                              |
+| WA HTML                      | Vue                                                          |
+| ---------------------------- | ------------------------------------------------------------ |
+| `class="..."`                | `class="..."` (same!)                                        |
+| `style="max-width: 60ch"`    | `style="max-width: 60ch"` or `:style="{ maxWidth: '60ch' }"` |
+| `disabled`                   | `disabled` or `:disabled="true"`                             |
+| `slot="header"`              | `slot="header"` (NOT `<template #header>`)                   |
+| `slot="prefix"` / `"suffix"` | `slot="start"` / `"end"` (Dropdown Item: `icon` / `details`) |
+| `aria-*` / `data-*`          | preserved as-is                                              |
+
+Web Awesome 3 renamed `prefix` and `suffix` to `start` and `end` (Input, Button, Select, Option, Breadcrumb Item and others), and Dropdown Item uses `icon` and `details`. Snippets from older docs still carry the old names, which render nothing: check the component's slots in the API surface and rename.
 
 ## Variant Mapping
 
@@ -248,34 +251,34 @@ async function handleSubmit(e: Event) {
 
 ## Event Listener Cleanup
 
-When using template refs to call imperative methods or add native event listeners, always clean up:
+Listen in the template first: a Kigumi wrapper emits its Web Awesome events, so `@wa-after-hide="reset"` on `<Dialog>` needs no cleanup at all. Add a listener by hand only for an event the wrapper does not emit. The component ref holds the wrapper, which exposes the web component as `element`, and the listener must be removed again:
 
 ```vue
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { Dialog } from '@/components/ui';
 
-const dialogRef = ref<HTMLElement | null>(null);
+const dialogRef = ref<{ element: HTMLElement | null } | null>(null);
 
-function handleAfterHide() {
-  // Reset form state after dialog closes
+function handleScroll() {
+  // React to scrolling inside the dialog
 }
 
 onMounted(() => {
-  dialogRef.value?.addEventListener('wa-after-hide', handleAfterHide);
+  dialogRef.value?.element?.addEventListener('scroll', handleScroll);
 });
 
 onBeforeUnmount(() => {
-  dialogRef.value?.removeEventListener('wa-after-hide', handleAfterHide);
+  dialogRef.value?.element?.removeEventListener('scroll', handleScroll);
 });
 </script>
 
 <template>
-  <Dialog ref="dialogRef" :open="open" @wa-hide="open = false"> ... </Dialog>
+  <Dialog ref="dialogRef" v-model:open="open" label="Title"> ... </Dialog>
 </template>
 ```
 
-> Note: For most events, use `@wa-event` in the template. Use `addEventListener` in `onMounted` only for an event the wrapper does not emit. Dialog and Drawer open and close through `v-model:open`, never through methods: their `show()` and `requestClose()` are private.
+`dialogRef.value?.addEventListener` fails: the ref is the wrapper component, not the element. Dialog and Drawer open and close through `v-model:open`, never through methods: their `show()` and `requestClose()` are private.
 
 ## Troubleshooting
 

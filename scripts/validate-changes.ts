@@ -150,7 +150,8 @@ async function checkGeneratedFiles(): Promise<void> {
 const ANTI_PATTERNS: ReadonlyArray<{ pattern: RegExp; message: string }> = [
   {
     pattern: /\.hide\(\)/,
-    message: 'Use requestClose() instead of hide() for dialog API',
+    message:
+      'Do not call hide(): Dialog and Drawer close through their open state',
   },
 ];
 

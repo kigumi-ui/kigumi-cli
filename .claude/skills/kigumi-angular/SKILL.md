@@ -78,7 +78,7 @@ Extract from the input:
 - `<wa-*>` tag names -> component names (`wa-button` -> `Button`)
 - Attributes -> Input bindings
 - Event handlers -> Output bindings
-- `slot="..."` attributes -> preserved as-is
+- `slot="..."` attributes -> kept, except old slot names. Web Awesome 3 renamed `prefix` and `suffix` to `start` and `end` (Input, Button, Select, Option, Breadcrumb Item and others), and Dropdown Item uses `icon` and `details`. Snippets from older docs still carry the old names, which render nothing: check the component's slots in the API surface and rename.
 - `class="wa-*"` utility classes -> preserved as-is
 - `style="--wa-*"` custom properties -> preserved as-is
 
@@ -323,7 +323,7 @@ Before outputting the converted component, verify:
 - [ ] Long sizes (`small`, `medium`, `large`) written as `s`, `m`, `l`
 - [ ] Event names use correct collision suffixes (check API surface)
 - [ ] Form controls use `[(ngModel)]` with FormsModule, not manual event wiring
-- [ ] `slot="..."` attributes preserved as-is
+- [ ] `slot="..."` attributes kept; old `prefix`/`suffix` renamed to the component's current slot
 - [ ] `class="wa-*"` utility classes preserved, no `className`
 - [ ] `@if`/`@for` used, never `*ngIf`/`*ngFor`
 - [ ] `standalone: true` and `schemas: [CUSTOM_ELEMENTS_SCHEMA]` present

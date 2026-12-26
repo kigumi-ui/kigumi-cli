@@ -219,7 +219,7 @@ export function DetailPanel({
 #### React
 
 ```tsx
-import { Button, Dropdown, DropdownItem, Icon } from '@/components/ui';
+import { Button, Divider, Dropdown, DropdownItem, Icon } from '@/components/ui';
 
 export function ActionsMenu({
   onAction,
@@ -242,7 +242,7 @@ export function ActionsMenu({
         <Icon slot="icon" name="copy" />
         Duplicate
       </DropdownItem>
-      <wa-divider />
+      <Divider />
       <DropdownItem value="delete" variant="danger">
         <Icon slot="icon" name="trash" />
         Delete
@@ -256,7 +256,7 @@ export function ActionsMenu({
 
 ```vue
 <script setup lang="ts">
-import { Dropdown, DropdownItem, Button, Icon } from '@/components/ui';
+import { Dropdown, DropdownItem, Button, Divider, Icon } from '@/components/ui';
 import type { WaSelectEvent } from '@awesome.me/webawesome/dist/events/select.js';
 // Pro projects: '@awesome.me/webawesome-pro/dist/events/select.js'
 const emit = defineEmits<{ action: [value: string] }>();
@@ -276,7 +276,7 @@ function handleSelect(e: WaSelectEvent) {
     <DropdownItem value="duplicate"
       ><Icon slot="icon" name="copy" />Duplicate</DropdownItem
     >
-    <wa-divider />
+    <Divider />
     <DropdownItem value="delete" variant="danger"
       ><Icon slot="icon" name="trash" />Delete</DropdownItem
     >
@@ -286,10 +286,10 @@ function handleSelect(e: WaSelectEvent) {
 
 ### Grouped Dropdown with Categories
 
-Use `<small>` labels and `<wa-divider>` to create visually grouped sections:
+Use `<small>` labels and `<Divider />` to create visually grouped sections:
 
 ```tsx
-import { Button, Dropdown, DropdownItem, Icon } from '@/components/ui';
+import { Button, Divider, Dropdown, DropdownItem, Icon } from '@/components/ui';
 
 export function GroupedMenu() {
   return (
@@ -317,7 +317,7 @@ export function GroupedMenu() {
         Blog Post
       </DropdownItem>
 
-      <wa-divider />
+      <Divider />
 
       {/* Group: Media */}
       <small

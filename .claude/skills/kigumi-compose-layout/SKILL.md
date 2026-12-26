@@ -52,7 +52,7 @@ Build page-level layouts using Kigumi components and Web Awesome CSS layout util
 
 3. **Use semantic HTML.** `<nav>`, `<main>`, `<aside>`, `<header>`, `<footer>` with `aria-label` on regions.
 
-4. **`.wa-flank` sidebar layouts need `wa-align-items-stretch`** for full-height sidebars. Without it, the sidebar is vertically centered.
+4. **`.wa-flank` sidebar layouts need `wa-align-items-stretch`** for full-height sidebars. Without it, the sidebar is vertically centered. Never set `flex` on a flank child: the flank sizes both, and `flex: 1` on the main area turns a 240px sidebar into half the width.
 
 ```html
 <!-- CORRECT -- sidebar stretches full height -->
