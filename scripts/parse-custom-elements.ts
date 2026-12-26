@@ -20,7 +20,7 @@ import {
   readEventCatalog,
   type EventTypeResolver,
 } from './event-types.js';
-import { resolveCem, type CemTier } from './find-cem.js';
+import { manifestKeys, resolveCem, type CemTier } from './find-cem.js';
 import { isEntryPoint } from './is-entry-point.js';
 import { toPascalCase, stripWaPrefix } from '../src/utils/naming.js';
 import type {
@@ -313,17 +313,6 @@ async function parseCustomElements(): Promise<ParsedManifest> {
   return { ...parsed, proOnly: await proOnlyKeys(resolution.tier, data) };
 }
 
-/** Component keys a manifest describes (`wa-button` -> `button`). */
-function manifestKeys(data: CustomElementsJSON): Set<string> {
-  const keys = new Set<string>();
-  for (const mod of data.modules ?? []) {
-    for (const decl of mod.declarations ?? []) {
-      if (decl.tagName?.startsWith('wa-')) keys.add(decl.tagName.slice(3));
-    }
-  }
-  return keys;
-}
-
 /**
  * The components only the Pro package has. A free run describes no Pro
  * component, so it strips nothing; a Pro run needs the free manifest beside
@@ -342,9 +331,7 @@ async function proOnlyKeys(
         '`pnpm install` at the repository root.'
     );
   }
-  const freeKeys = manifestKeys(
-    (await fs.readJson(free.path)) as CustomElementsJSON
-  );
+  const freeKeys = manifestKeys(await fs.readJson(free.path));
   return new Set([...manifestKeys(pro)].filter((key) => !freeKeys.has(key)));
 }
 

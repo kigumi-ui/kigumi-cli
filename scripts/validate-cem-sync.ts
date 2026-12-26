@@ -24,6 +24,7 @@
  *   the CEM does not declare (error), see `checkAttributeDrift`.
  * - Deprecations the CEM and the registry disagree on, see `checkDeprecationDrift`.
  * - Registry defaults that differ from the element's, see `checkDefaultDrift`.
+ * - Registry tiers the free Web Awesome manifest contradicts, see `checkTierDrift`.
  *
  * Prop-value drift is what silently slipped through before: `component-metadata.ts`
  * does not carry attribute value enums, so this check reads the CEM directly.
@@ -44,6 +45,7 @@ import {
 } from '../src/utils/registry.js';
 import path from 'path';
 import {
+  manifestKeys,
   resolveCem,
   assessCemCompleteness,
   type CemVerdict,
@@ -570,6 +572,8 @@ interface SyncResult {
    * that would be true of only one of them.
    */
   cem: CemVerdict;
+  /** Whether tier drift ran: it reads the free manifest, not the complete one. */
+  tiers: { ran: boolean; reason: string };
   stats: {
     /**
      * Components described by the committed `COMPONENT_METADATA`, NOT by a CEM
@@ -728,20 +732,6 @@ function readCemAttributes(cemPath: string): CemAttributes {
   return parseCemAttributes(
     JSON.parse(fs.readFileSync(cemPath, 'utf8')) as CemManifest
   );
-}
-
-/** The component keys a manifest describes (`wa-button` -> `button`). */
-function readCemKeys(cemPath: string): Set<string> {
-  const manifest = JSON.parse(fs.readFileSync(cemPath, 'utf8')) as {
-    modules?: Array<{ declarations?: Array<{ tagName?: string }> }>;
-  };
-  const keys = new Set<string>();
-  for (const mod of manifest.modules ?? []) {
-    for (const decl of mod.declarations ?? []) {
-      if (decl.tagName?.startsWith('wa-')) keys.add(decl.tagName.slice(3));
-    }
-  }
-  return keys;
 }
 
 // ── Comparison ──────────────────────────────────────────────────────────────
@@ -1300,24 +1290,33 @@ export async function validateCemSync(
     ? checkDefaultDrift(registryMap, cemAttributes, REGISTRY_DEFAULT_ALLOWLIST)
     : [];
 
-  // Tiers need the free manifest beside the complete one. Not finding it on a
-  // run that compared everything else is an error, never a silent skip.
-  let tierDriftFindings: SyncFinding[] = [];
-  if (cem.usable) {
-    const free = await resolveCem(root, { tier: 'free' });
-    tierDriftFindings =
-      free.found && free.path !== null
-        ? checkTierDrift(registryMap, readCemKeys(free.path))
-        : [
-            {
-              component: '*',
-              category: 'tier-drift',
-              severity: 'error',
-              message:
-                'no free Web Awesome manifest under the project, so no tier was compared',
-            },
-          ];
-  }
+  // Tiers need only the free manifest, which every run installs, so they run
+  // without Pro too. Not finding it is an error, never a silent skip.
+  const free = await resolveCem(root, { tier: 'free' });
+  const tiers =
+    free.found && free.path !== null
+      ? {
+          ran: true,
+          reason: `free Custom Elements Manifest, ${free.componentCount} components`,
+        }
+      : {
+          ran: false,
+          reason: 'no free Web Awesome manifest under the project',
+        };
+  const tierDriftFindings: SyncFinding[] =
+    free.found && free.path !== null
+      ? checkTierDrift(
+          registryMap,
+          manifestKeys(JSON.parse(fs.readFileSync(free.path, 'utf8')))
+        )
+      : [
+          {
+            component: '*',
+            category: 'tier-drift',
+            severity: 'error',
+            message: `${tiers.reason}, so no tier was compared`,
+          },
+        ];
 
   const findings = [
     ...checkComponentPresence(cemKeys, registryMap),
@@ -1333,6 +1332,7 @@ export async function validateCemSync(
     passed: !findings.some((f) => f.severity === 'error'),
     findings,
     cem,
+    tiers,
     stats: {
       metadataComponents: cemKeys.size,
       registryComponents: registryMap.size,
@@ -1361,7 +1361,13 @@ function printResults(result: SyncResult): void {
   console.log(`  Attribute drift:     ${cemCoverage}`);
   console.log(`  Deprecation drift:   ${cemCoverage}`);
   console.log(`  Default drift:       ${cemCoverage}`);
-  console.log(`  Tier drift:          ${cemCoverage}`);
+  console.log(
+    `  Tier drift:          ${
+      result.tiers.ran
+        ? `${pc.green('verified')} (${result.tiers.reason})`
+        : pc.yellow(`NOT RUN - ${result.tiers.reason}`)
+    }`
+  );
   console.log('');
 
   console.log(pc.bold('Statistics:'));
@@ -1394,7 +1400,7 @@ function printResults(result: SyncResult): void {
   );
   console.log(
     `  Tier drift:          ${
-      result.cem.usable ? result.stats.tierDrift : pc.yellow('not checked')
+      result.tiers.ran ? result.stats.tierDrift : pc.yellow('not checked')
     }`
   );
   console.log('');
