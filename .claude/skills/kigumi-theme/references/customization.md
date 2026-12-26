@@ -183,6 +183,19 @@ Web Awesome components expose their internal structure through CSS Parts. This i
 
 Style through the part named after what it draws (`button` on Button, `input-wrapper` on Input). The `base` part, and the `label` part of form controls, are deprecated by Web Awesome and go away in its next major.
 
+A component built from others passes their parts on as `<inner>__<part>`. Web Awesome 3.15 renamed the ones below. The old names still match until its next major:
+
+| Component                  | Old part                                         | Use instead                                          |
+| -------------------------- | ------------------------------------------------ | ---------------------------------------------------- |
+| Dialog, Drawer             | `close-button__base`                             | `close-button__button`                               |
+| Tag                        | `remove-button__base`                            | `remove-button__button`                              |
+| Select, Combobox, TagInput | `tag__remove-button__base`                       | `tag__remove-button__button`                         |
+| ColorPicker                | `eyedropper-button__base`, `format-button__base` | `eyedropper-button__button`, `format-button__button` |
+| TabGroup                   | `scroll-button__base`                            | `scroll-button__button`                              |
+| ToastItem                  | `progress-ring__base`                            | `progress-ring__progress-ring`                       |
+| Tooltip                    | `base__popup`, `base__arrow`                     | `tooltip__popup`, `tooltip__arrow`                   |
+| TreeItem                   | `checkbox__base`, `spinner__base`                | `checkbox__checkbox`, `spinner__spinner`             |
+
 Put these rules in `overrides.css`. Select components by their tag (`wa-button::part(button)`), which works in React, Vue and Angular alike. Only the React wrappers also put a PascalCase class on the host (`<wa-button class="Button ...">`), so `.Button::part(button)` is React-only.
 
 ```css

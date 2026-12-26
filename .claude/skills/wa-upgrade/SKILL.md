@@ -53,7 +53,7 @@ Done when every red line of the target run maps to a ledger row, and the Pro row
 
 These are the user's, each with options and a recommendation:
 
-- A name that disappears from a wrapper (prop, method, value): keep it deprecated until the next major, or remove it and ship a major.
+- A name that disappears from a wrapper (prop, method, value): keep it deprecated until the next major (`deprecated`, `deprecatedValues` or `deprecatedMethods` in the registry), or remove it and ship a major.
 - Each new component: wrap now, or list in `INTENTIONALLY_UNWRAPPED` with the reason. Experimental status alone has not been a reason to wait.
 - JavaScript-only API: how the wrapper offers it in each framework.
 - A parent that finds children by tag name among its direct children: the Angular host element hides them (issue #146).

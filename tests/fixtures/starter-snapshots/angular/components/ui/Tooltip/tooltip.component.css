@@ -8,8 +8,10 @@
  * CSS Parts:
  * - base: Deprecated. Use the `tooltip` part instead.
  * - tooltip: The component's outer wrapper.
- * - base__popup: The popup's exported `popup` part. Use this to target the tooltip's popup container.
- * - base__arrow: The popup's exported `arrow` part. Use this to target the tooltip's arrow.
+ * - base__popup: Deprecated. Use the `tooltip__popup` part instead.
+ * - base__arrow: Deprecated. Use the `tooltip__arrow` part instead.
+ * - tooltip__popup: The popup's exported `popup` part. Use this to target the tooltip's popup container.
+ * - tooltip__arrow: The popup's exported `arrow` part. Use this to target the tooltip's arrow.
  * - body: The tooltip's body where its content is rendered.
  */
 :host {

@@ -31,7 +31,7 @@ tests/
 │   ├── diff-command.test.ts         # Diff command (component comparison)
 │   ├── diff-renderer.test.ts        # Diff renderer terminal output
 │   ├── diff-roundtrip.test.ts       # Diff renderer round-trip fidelity
-│   ├── deprecated-props.test.ts     # Registry `deprecated` props (issue #129): TypeScript must report the deprecation (6385) to a consumer of a generated React Template and of both Vue dialects' props types, and every .tsx/.jsx typedef/.vue/.js.vue/Angular Template, docs wrapper and story must state exactly the registry's deprecations, both directions; the same for `deprecatedValues` on the Templates, `.jsx`, docs wrappers and skill API surfaces, and no story control offers a deprecated value (#153)
+│   ├── deprecated-props.test.ts     # Registry `deprecated` props (issue #129): TypeScript must report the deprecation (6385) to a consumer of a generated React Template and of both Vue dialects' props types, and every .tsx/.jsx typedef/.vue/.js.vue/Angular Template, docs wrapper and story must state exactly the registry's deprecations, both directions; the same for `deprecatedValues` on the Templates, `.jsx`, docs wrappers and skill API surfaces, and no story control offers a deprecated value (#153); the same for `deprecatedMethods` on the Templates, `.jsx`, docs wrappers and skill API surfaces, with the number each surface states pinned
 │   ├── display-options.test.ts      # Theme/palette/brand display data
 │   ├── doctor.test.ts               # Doctor command (import fixes)
 │   ├── docs-wrapper-callback-refs.test.ts # Docs UI wrappers must use callback refs on wa-* hosts (WA 3.13 JSX)
@@ -79,7 +79,7 @@ tests/
 │   ├── prompts-wrapper.test.ts      # Prompts wrapper (setPromptsForTesting routing)
 │   ├── react-function-harness.test.ts # jsdom CEM function harness tracer for the committed Dialog Template (issue #74)
 │   ├── react-function-harness.ts    # proveReactTemplate: the React adapter (`onAfterHide`, ref handle) over template-function-harness.ts (not a test file)
-│   ├── react-function-harness-registry.test.ts # Loops proveReactTemplate over every LOCAL_REGISTRY component (issue #75); fails closed on a missing COMPONENT_METADATA entry, on an emptied attributes/methods list, and asserts public CEM methods reach the host via the exposed ref
+│   ├── react-function-harness-registry.test.ts # Loops proveReactTemplate over every LOCAL_REGISTRY component (issue #75); fails closed on a missing COMPONENT_METADATA entry, on an emptied attributes/methods list, and asserts public methods, the CEM's and the registry's `deprecatedMethods` (`componentMethods()`, in all three loops), reach the host via the exposed ref
 │   ├── regenerate.test.ts           # File regeneration utilities
 │   ├── remote-component-selector.test.ts # getAvailableRemoteComponents + cancel path
 │   ├── remote-installer.test.ts     # Remote (community) component installer
@@ -124,7 +124,7 @@ tests/
 │   ├── validate-parity-detection.test.ts  # Parity detection proven on a synthetic registry
 │   ├── validate-wa-pins.test.ts     # Web Awesome pin consistency across all six locations
 │   ├── post-changeset-version.test.ts  # Release version markers (AGENTS.md + llms.txt)
-│   ├── validate-registry.test.ts    # Registry validator (fields, props, deprecatedValues, tags)
+│   ├── validate-registry.test.ts    # Registry validator (fields, props, deprecatedValues, deprecatedMethods, tags)
 │   ├── parse-custom-elements-css.test.ts  # CEM → CSS_METADATA extraction (deprecated parts flagged) + framework parity
 │   ├── parse-custom-elements-types.test.ts # Shared metadata types: generated modules import+re-export, never re-declare (issue #34)
 │   ├── parse-custom-elements-fields.test.ts # extractFields: described attribute-less public fields with their type, the members it drops, and no Pro prose in the committed metadata (issue #296)
@@ -207,7 +207,7 @@ tests/
 │   ├── _helpers/                               # Shared test helpers (see Test Helpers below); not test files
 │   │   ├── consumer-lint.ts                    # CONSUMER_BASELINE (`@eslint/js` + typescript-eslint `recommended`, unmodified), the one `consumerESLint` instance, SETUP_DEPENDENT_RULES (`no-undef`) and lintAsConsumer(): lint generated source as a consumer would (issue #136)
 │   │   ├── angular-omitted-inputs.ts           # ANGULAR_OMITTED_INPUTS / ANGULAR_INHERITED_OMISSIONS: the CEM attributes each Angular Template has no @Input() for, pinned as committed data independent of validate:cem-sync's allowlists
-│   │   ├── deprecation-readers.ts              # How each surface states a deprecation: readPropDeprecations() via TypeScript's own JSDoc parser (interface member, class property, defineProps key; SFCs via Vue's parser), plus the `.jsx` typedef and story argType text readers, readPropComments()/readJsxPropDescriptions() for value notes, readStoryOptions() and readSkillSurfaceProps()
+│   │   ├── deprecation-readers.ts              # How each surface states a deprecation: readPropDeprecations() via TypeScript's own JSDoc parser (interface member, class property, defineProps or defineExpose key, class method; SFCs via Vue's parser), plus the `.jsx` typedef and story argType text readers, readPropComments()/readJsxPropDescriptions() for value notes, readStoryOptions(), readSkillSurfaceProps() and readSkillSurfaceDeprecatedMethods()
 │   │   ├── deprecated-props-fixture.ts         # DEPRECATED_PROPS / DEPRECATION_MESSAGES: the plain and kebab-case deprecated props every deprecation test generates from
 │   │   ├── registry-coverage.ts                # describeRegistryCoverage(): the fail-closed metadata and eventless/methodless pin checks, and that the registry surfaces at least one JavaScript-only prop, registered by all three registry loops
 │   │   ├── javascript-only-props.ts            # javascriptOnlyPropNames(): a registry component's `javascriptOnly` props, the `properties` each registry loop hands the shared contract (issue #296)

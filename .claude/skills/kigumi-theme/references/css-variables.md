@@ -1,6 +1,6 @@
 # CSS Variables Reference
 
-Complete reference of CSS custom properties (design tokens) defined in Web Awesome themes. All values sourced from `default.css` in Web Awesome 3.14.0.
+Complete reference of CSS custom properties (design tokens) defined in Web Awesome themes. All values sourced from `default.css` in Web Awesome 3.16.0.
 
 ## Naming Convention
 
@@ -119,14 +119,16 @@ Pattern: `--wa-color-{variant}-{property}-{intensity}`
 
 ## 4. Utility Colors
 
-| Variable                    | Light Default                                                            | Dark Default                                                                  | Description                             |
-| --------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | --------------------------------------- |
-| `--wa-color-shadow`         | `color-mix(in oklab, var(--wa-color-neutral-05) calc(...), transparent)` | `color-mix(in oklab, var(--wa-color-surface-lowered) calc(...), transparent)` | Shadow color (computed from blur scale) |
-| `--wa-color-focus`          | `var(--wa-color-brand-60)`                                               | `var(--wa-color-brand-60)`                                                    | Focus ring color                        |
-| `--wa-color-overlay-modal`  | `color-mix(in oklab, var(--wa-color-neutral-05) 50%, transparent)`       | `color-mix(in oklab, black 60%, transparent)`                                 | Modal backdrop overlay                  |
-| `--wa-color-overlay-inline` | `color-mix(in oklab, var(--wa-color-neutral-80) 25%, transparent)`       | `color-mix(in oklab, var(--wa-color-neutral-50) 10%, transparent)`            | Inline overlay (skeleton, loading)      |
-| `--wa-color-mix-hover`      | `oklch(from currentColor calc(1 - l) c h) 10%`                           | `oklch(from currentColor calc(1 - l) c h) 20%`                                | Hover state color-mix value             |
-| `--wa-color-mix-active`     | `var(--wa-color-surface-default) 10%`                                    | `var(--wa-color-surface-default) 20%`                                         | Active/pressed state color-mix value    |
+| Variable                    | Light Default                                                            | Dark Default                                                                  | Description                                                             |
+| --------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `--wa-color-shadow`         | `color-mix(in oklab, var(--wa-color-neutral-05) calc(...), transparent)` | `color-mix(in oklab, var(--wa-color-surface-lowered) calc(...), transparent)` | Shadow color (computed from blur scale)                                 |
+| `--wa-color-focus`          | `var(--wa-color-brand-60)`                                               | `var(--wa-color-brand-60)`                                                    | Focus ring color                                                        |
+| `--wa-color-overlay-modal`  | `color-mix(in oklab, var(--wa-color-neutral-05) 50%, transparent)`       | `color-mix(in oklab, black 60%, transparent)`                                 | Modal backdrop overlay                                                  |
+| `--wa-color-overlay-inline` | `color-mix(in oklab, var(--wa-color-neutral-80) 25%, transparent)`       | `color-mix(in oklab, var(--wa-color-neutral-50) 10%, transparent)`            | Inline overlay (skeleton, loading)                                      |
+| `--wa-color-overlay-media`  | `color-mix(in oklab, black 90%, transparent)`                            | `color-mix(in oklab, black 90%, transparent)`                                 | Backdrop behind full-screen media; the same in light and dark           |
+| `--wa-color-scheme`         | `light`                                                                  | `dark`                                                                        | Says which scheme a subtree uses; the theme sets it, do not override it |
+| `--wa-color-mix-hover`      | `oklch(from currentColor calc(1 - l) c h) 10%`                           | `oklch(from currentColor calc(1 - l) c h) 20%`                                | Hover state color-mix value                                             |
+| `--wa-color-mix-active`     | `var(--wa-color-surface-default) 10%`                                    | `var(--wa-color-surface-default) 20%`                                         | Active/pressed state color-mix value                                    |
 
 > **Note:** `--wa-color-mix-hover` and `--wa-color-mix-active` are used inside `color-mix()` functions, not as standalone colors. Example: `color-mix(in oklab, var(--wa-color-brand-fill-loud), var(--wa-color-mix-hover))`.
 
@@ -377,5 +379,5 @@ Use browser DevTools to inspect active CSS variables:
 
 ---
 
-**Source:** Web Awesome 3.14.0 `dist/styles/themes/default.css`
+**Source:** Web Awesome 3.16.0 `dist/styles/themes/default.css`
 **Documentation:** [kigumi.style](https://kigumi.style) | [webawesome.com/docs/theming](https://webawesome.com/docs/theming)
