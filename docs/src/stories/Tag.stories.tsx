@@ -182,9 +182,11 @@ export const ChromaticOnly: Story = {
         </Tag>
       </div>
       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        <Tag size="xs">Extra Small</Tag>
         <Tag size="s">Small</Tag>
         <Tag size="m">Medium</Tag>
         <Tag size="l">Large</Tag>
+        <Tag size="xl">Extra Large</Tag>
       </div>
       <div style={{ display: 'flex', gap: '0.5rem' }}>
         <Tag pill variant="brand">

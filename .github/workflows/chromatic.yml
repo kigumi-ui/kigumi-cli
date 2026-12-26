@@ -1,10 +1,10 @@
 name: Chromatic
 
 # Visual regression. Pull requests compare against the last accepted build;
-# a push to main is accepted as the new baseline. A visual change reaches main
-# only through a pull request, where it is reviewed and accepted in Chromatic,
-# so that review is the record of every permanent change. Without the main
-# builds no pull request had a baseline, and every story showed as new.
+# every push to main builds, whatever it changed, and is accepted as the new
+# baseline. A visual change reaches main only through a pull request, where it
+# is reviewed and accepted in Chromatic, so that review is the record of every
+# permanent change.
 
 on:
   pull_request:
@@ -18,10 +18,11 @@ permissions:
   # The organization copy of Web Awesome Pro on GitHub Packages.
   packages: read
 
-# A newer commit on a pull request cancels its running build. Builds on main
-# queue instead: each one is a baseline.
+# A newer commit on a pull request cancels its running build. Each push to
+# main has a group of its own: GitHub keeps one pending run per group, so a
+# shared group would drop a baseline when three merges land close together.
 concurrency:
-  group: chromatic-${{ github.event.pull_request.number || github.ref }}
+  group: chromatic-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event.action == 'synchronize' }}
 
 jobs:
@@ -44,6 +45,10 @@ jobs:
               - 'docs/src/stories/**'
               - 'docs/src/components/**'
               - 'docs/.storybook/**'
+              - 'docs/storybook/**'
+              - 'docs/src/styles/**'
+              - 'docs/package.json'
+              - 'docs/pnpm-lock.yaml'
 
       # Building the Storybook needs the paid Web Awesome Pro package, read
       # from the organization copy on GitHub Packages, and Chromatic needs its
@@ -80,11 +85,11 @@ jobs:
           fi
 
       - name: Setup pnpm
-        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        if: steps.pro.outputs.available == 'true' && (github.event_name == 'push' || steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
         uses: pnpm/action-setup@v5
 
       - name: Setup Node.js
-        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        if: steps.pro.outputs.available == 'true' && (github.event_name == 'push' || steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
         uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -92,21 +97,21 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Install root dependencies
-        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        if: steps.pro.outputs.available == 'true' && (github.event_name == 'push' || steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
         run: pnpm install --frozen-lockfile
 
       - name: Install docs dependencies
-        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        if: steps.pro.outputs.available == 'true' && (github.event_name == 'push' || steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
         working-directory: docs
         run: pnpm install --frozen-lockfile
 
       - name: Build Storybook
-        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        if: steps.pro.outputs.available == 'true' && (github.event_name == 'push' || steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
         working-directory: docs
         run: pnpm build-storybook --stats-json
 
       - name: Run Chromatic
-        if: steps.pro.outputs.available == 'true' && (steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
+        if: steps.pro.outputs.available == 'true' && (github.event_name == 'push' || steps.visual-filter.outputs.visual == 'true' || contains(github.event.pull_request.labels.*.name, 'visual-test'))
         uses: chromaui/action@latest
         with:
           workingDir: docs

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useEffect, useState } from 'react';
 import { expect, fn, waitFor } from 'storybook/test';
 import { ColorPicker } from '@/components/ui';
 
@@ -205,16 +206,44 @@ export const ChromaticOnly: Story = {
   parameters: {
     chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
   },
-  render: () => (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '2rem',
-        padding: '1.5rem',
-      }}
-    >
-      <ColorPicker value="#4a90d9" />
-    </div>
-  ),
+  render: function Render() {
+    // Web Awesome ignores `open` on the first render, so set it one frame later.
+    const [open, setOpen] = useState(false);
+    useEffect(() => {
+      const frame = requestAnimationFrame(() => setOpen(true));
+      return () => cancelAnimationFrame(frame);
+    }, []);
+
+    return (
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '2rem',
+          padding: '1.5rem',
+        }}
+      >
+        <ColorPicker label="Default" value="#4a90d9" />
+        <ColorPicker label="Disabled" value="#4a90d9" disabled />
+        <ColorPicker label="With opacity" value="#4a90d980" opacity />
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <ColorPicker size="xs" value="#4a90d9" />
+          <ColorPicker size="s" value="#4a90d9" />
+          <ColorPicker size="m" value="#4a90d9" />
+          <ColorPicker size="l" value="#4a90d9" />
+          <ColorPicker size="xl" value="#4a90d9" />
+        </div>
+        <div style={{ minHeight: '32rem' }}>
+          <ColorPicker
+            label="Open"
+            value="#4a90d980"
+            opacity
+            swatches="#d0021b; #f5a623; #7ed321; #4a90d9; #9013fe"
+            without-format-toggle
+            open={open}
+          />
+        </div>
+      </div>
+    );
+  },
 };

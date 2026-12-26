@@ -1093,10 +1093,10 @@ The reduction is safe because: (1) starter coverage for non-react frameworks is 
 
 ### Visual Regression (Chromatic)
 
-`.github/workflows/chromatic.yml` builds the Storybook on pull requests and on every push to main. A pull request compares against the last accepted build; a push to main is accepted as the new baseline. A visual change reaches main only through a pull request, where it is reviewed and accepted in Chromatic: that acceptance is the record of a permanent change, and the pull request names the stories that changed.
+`.github/workflows/chromatic.yml` builds the Storybook on pull requests that touch the docs' visual files and on every push to main. A pull request compares against the last accepted build; a push to main is accepted as the new baseline. A visual change reaches main only through a pull request, where it is reviewed and accepted in Chromatic: that acceptance is the record of a permanent change, and the pull request names the stories that changed.
 
 - **One snapshot per component.** `docs/.storybook/preview.ts` disables snapshots; each component's `ChromaticOnly` story (tags `!dev`, `!autodocs`) turns them back on and shows every visual state in one frame: variants, appearances, sizes, disabled, selected, loading, open overlays. `pnpm validate:stories` fails on a component with neither a `ChromaticOnly` story nor a `NO_SNAPSHOT` reason.
-- **Deterministic.** In the Chromatic run, `docs/.storybook/settle-animations.ts` finishes every finite animation and stops every looping one at its first frame, inside shadow roots too (Chromatic's own pausing does not reach them, and Web Awesome's Spinner ignores reduced motion). Charts set `without-animation`. A snapshot uses no network media, no random data and no current date: images come from `docs/storybook/public/fixtures/`.
+- **Deterministic.** In the Chromatic run, `docs/.storybook/settle-animations.ts` finishes every finite animation and stops every looping one at its first frame, inside shadow roots too (Chromatic's own pausing does not reach them, and Web Awesome's Spinner ignores reduced motion). Charts set `without-animation`. Images and video posters come from `docs/storybook/public/fixtures/`, never the network; icons load from their library's CDN, which Chromatic waits for. No random data; a date is fixed, and a relative time sits mid-unit so rounding cannot flip it.
 
 ### Troubleshooting
 

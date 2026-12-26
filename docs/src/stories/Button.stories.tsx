@@ -286,9 +286,11 @@ export const ChromaticOnly: Story = {
         <Button appearance="plain">Plain</Button>
       </div>
       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        <Button size="xs">Extra Small</Button>
         <Button size="s">Small</Button>
         <Button size="m">Medium</Button>
         <Button size="l">Large</Button>
+        <Button size="xl">Extra Large</Button>
       </div>
       <div style={{ display: 'flex', gap: '0.5rem' }}>
         <Button loading>Loading</Button>

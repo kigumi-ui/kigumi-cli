@@ -39,21 +39,24 @@ function cancels(value: unknown, action: string): boolean {
   return match[1] === action;
 }
 
-describe('ci.yml cancels a run only for a newer commit', () => {
-  const concurrency = workflow('ci.yml').concurrency as {
-    'cancel-in-progress': unknown;
-  };
+describe.each(['ci.yml', 'chromatic.yml'])(
+  '%s cancels a run only for a newer commit',
+  (file) => {
+    const concurrency = workflow(file).concurrency as {
+      'cancel-in-progress': unknown;
+    };
 
-  it('a push cancels the run of the commit it replaces', () => {
-    expect(cancels(concurrency['cancel-in-progress'], 'synchronize')).toBe(
-      true
+    it('a push cancels the run of the commit it replaces', () => {
+      expect(cancels(concurrency['cancel-in-progress'], 'synchronize')).toBe(
+        true
+      );
+    });
+
+    it.each(['ready_for_review', 'labeled', 'opened', 'reopened'])(
+      '%s on the same commit queues instead of cancelling',
+      (action) => {
+        expect(cancels(concurrency['cancel-in-progress'], action)).toBe(false);
+      }
     );
-  });
-
-  it.each(['ready_for_review', 'labeled', 'opened', 'reopened'])(
-    '%s on the same commit queues instead of cancelling',
-    (action) => {
-      expect(cancels(concurrency['cancel-in-progress'], action)).toBe(false);
-    }
-  );
-});
+  }
+);

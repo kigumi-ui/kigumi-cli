@@ -243,17 +243,13 @@ export const ChromaticOnly: Story = {
     chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
   },
   render: () => (
-    <div style={{ padding: '1.5rem' }}>
-      <p
-        style={{
-          color: 'var(--wa-color-neutral-text-subtle)',
-          fontSize: '0.875rem',
-        }}
-      >
-        Drawer requires user interaction to open. Use the individual stories to
-        test drawer states.
-      </p>
-      <Button>Open Drawer (interactive only)</Button>
+    <div style={{ minHeight: '800px' }}>
+      <Drawer label="Drawer title" open>
+        <p>Drawer body text that explains what is about to happen.</p>
+        <Button slot="footer" variant="brand">
+          Confirm
+        </Button>
+      </Drawer>
     </div>
   ),
 };

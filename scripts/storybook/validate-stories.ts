@@ -50,6 +50,20 @@ const NO_SNAPSHOT: Readonly<Record<string, string>> = {
   'resize-observer': 'Renders nothing of its own; it only reports.',
 };
 
+/**
+ * Whether the file exports a `ChromaticOnly` story that turns snapshots back
+ * on. A story named so without `disableSnapshot: false` inherits the global
+ * `disableSnapshot: true` and is never captured.
+ */
+function chromaticOnlyTakesSnapshot(content: string): boolean {
+  const start = content.search(/^export const ChromaticOnly\b/m);
+  if (start < 0) return false;
+  const next = content.slice(start + 1).search(/^export const /m);
+  const story =
+    next < 0 ? content.slice(start) : content.slice(start, start + 1 + next);
+  return /disableSnapshot:\s*false/.test(story);
+}
+
 function validateStories(): ValidationError[] {
   const errors: ValidationError[] = [];
   const allStoryData = buildAllStoryData();
@@ -74,13 +88,13 @@ function validateStories(): ValidationError[] {
     const content = fs.readFileSync(storyFile, 'utf-8');
 
     // 1b. Check the component has a snapshot, or a reason it has none
-    const hasSnapshot = /export const ChromaticOnly\b/.test(content);
+    const hasSnapshot = chromaticOnlyTakesSnapshot(content);
     if (!hasSnapshot && !(key in NO_SNAPSHOT)) {
       errors.push({
         component: key,
         file: storyFile,
         type: 'missing-snapshot',
-        message: `No ChromaticOnly story, so Chromatic never snapshots it. Add one with every visual state, or a reason in NO_SNAPSHOT`,
+        message: `No ChromaticOnly story with disableSnapshot: false, so Chromatic never snapshots it. Add one with every visual state, or a reason in NO_SNAPSHOT`,
       });
     }
     if (hasSnapshot && key in NO_SNAPSHOT) {

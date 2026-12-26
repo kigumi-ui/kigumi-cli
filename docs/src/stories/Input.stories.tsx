@@ -371,9 +371,11 @@ export const ChromaticOnly: Story = {
       <Input label="Disabled" disabled value="Disabled input" />
       <Input label="Invalid" hint="This field is required" />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <Input size="xs" placeholder="Extra Small" />
         <Input size="s" placeholder="Small" />
         <Input size="m" placeholder="Medium" />
         <Input size="l" placeholder="Large" />
+        <Input size="xl" placeholder="Extra Large" />
       </div>
       <Input label="With Icons" placeholder="Search...">
         <Icon name="magnifying-glass" slot="start" />

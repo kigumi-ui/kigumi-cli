@@ -181,7 +181,9 @@ export const ChromaticOnly: Story = {
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(3, 360px)',
+        // Two columns: three overflowed Chromatic's 1200px viewport, and the
+        // clipped right border rendered differently from run to run.
+        gridTemplateColumns: 'repeat(2, 360px)',
         gap: '2rem',
         padding: '1.5rem',
       }}

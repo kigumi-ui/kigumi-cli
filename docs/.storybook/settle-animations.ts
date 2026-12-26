@@ -46,8 +46,7 @@ export function settleAnimations(root: Document = document): void {
  * Keep settling while a story renders: components upgrade and start their
  * animations after the first paint, and overlays animate when they open.
  */
-export function keepAnimationsSettled(intervalMs = 50): () => void {
+export function keepAnimationsSettled(): void {
   settleAnimations();
-  const id = setInterval(() => settleAnimations(), intervalMs);
-  return () => clearInterval(id);
+  setInterval(() => settleAnimations(), 50);
 }

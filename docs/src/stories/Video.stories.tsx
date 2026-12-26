@@ -154,10 +154,6 @@ export const NoControls: Story = {
   },
 };
 
-/** A flat local image, so the snapshot needs no network. */
-const LOCAL_POSTER =
-  'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="640" height="360"%3E%3Crect width="640" height="360" fill="%23345"/%3E%3C/svg%3E';
-
 export const ChromaticOnly: Story = {
   tags: ['!dev', '!autodocs'],
   parameters: {
@@ -174,12 +170,20 @@ export const ChromaticOnly: Story = {
       }}
     >
       <Video
-        poster={LOCAL_POSTER}
+        poster="/fixtures/poster.svg"
         title="Standard controls"
         controls="standard"
       />
-      <Video poster={LOCAL_POSTER} title="Full controls" controls="full" />
-      <Video poster={LOCAL_POSTER} title="No controls" controls="none" />
+      <Video
+        poster="/fixtures/poster.svg"
+        title="Full controls"
+        controls="full"
+      />
+      <Video
+        poster="/fixtures/poster.svg"
+        title="No controls"
+        controls="none"
+      />
     </div>
   ),
 };

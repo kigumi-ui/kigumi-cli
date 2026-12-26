@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn, userEvent } from 'storybook/test';
 import { Combobox, Option } from '@/components/ui';
@@ -446,23 +446,39 @@ export const ChromaticOnly: Story = {
   parameters: {
     chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
   },
-  render: () => (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '2rem',
-        padding: '1.5rem',
-      }}
-    >
-      <Combobox label="Fruit" placeholder="Select a fruit">
-        <Option value="apple">Apple</Option>
-        <Option value="banana">Banana</Option>
-        <Option value="cherry">Cherry</Option>
-      </Combobox>
-      <Combobox label="Disabled" disabled>
-        <Option value="a">Option A</Option>
-      </Combobox>
-    </div>
-  ),
+  render: function Render() {
+    // Web Awesome ignores `open` on the first render, so set it one frame later.
+    const [open, setOpen] = useState(false);
+    useEffect(() => {
+      const frame = requestAnimationFrame(() => setOpen(true));
+      return () => cancelAnimationFrame(frame);
+    }, []);
+
+    return (
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '2rem',
+          padding: '1.5rem',
+        }}
+      >
+        <Combobox label="Fruit" placeholder="Select a fruit">
+          <Option value="apple">Apple</Option>
+          <Option value="banana">Banana</Option>
+          <Option value="cherry">Cherry</Option>
+        </Combobox>
+        <Combobox label="Disabled" disabled>
+          <Option value="a">Option A</Option>
+        </Combobox>
+        <div style={{ minHeight: '16rem' }}>
+          <Combobox label="Open" placeholder="Select a fruit" open={open}>
+            <Option value="apple">Apple</Option>
+            <Option value="banana">Banana</Option>
+            <Option value="cherry">Cherry</Option>
+          </Combobox>
+        </div>
+      </div>
+    );
+  },
 };
