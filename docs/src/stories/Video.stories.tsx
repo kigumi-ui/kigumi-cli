@@ -153,3 +153,37 @@ export const NoControls: Story = {
     loop: true,
   },
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '2rem',
+        width: '640px',
+        padding: '1.5rem',
+      }}
+    >
+      <Video
+        poster="/fixtures/poster.svg"
+        title="Standard controls"
+        controls="standard"
+      />
+      <Video
+        poster="/fixtures/poster.svg"
+        title="Full controls"
+        controls="full"
+      />
+      <Video
+        poster="/fixtures/poster.svg"
+        title="No controls"
+        controls="none"
+      />
+    </div>
+  ),
+};

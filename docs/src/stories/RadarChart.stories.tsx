@@ -134,3 +134,31 @@ export const RadialScaleFromConfig: Story = {
     </RadarChart>
   ),
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div style={{ width: '600px', padding: '1.5rem' }}>
+      <RadarChart
+        label="Two series"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: 'Online', data: [48, 62, 55, 71] },
+                { label: 'In-Store', data: [35, 41, 38, 52] },
+              ],
+            },
+          })}
+        </script>
+      </RadarChart>
+    </div>
+  ),
+};

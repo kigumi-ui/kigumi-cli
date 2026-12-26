@@ -140,11 +140,11 @@ export const WithIcons: Story = {
         <Icon name="folder-open" slot="collapse-icon" />
         Documents
         <TreeItem>
-          <Icon name="file-earmark" slot="prefix" />
+          <Icon name="file" />
           Resume.pdf
         </TreeItem>
         <TreeItem>
-          <Icon name="file-earmark-image" slot="prefix" />
+          <Icon name="file-image" />
           Photo.jpg
         </TreeItem>
         <TreeItem>
@@ -152,10 +152,10 @@ export const WithIcons: Story = {
           <Icon name="folder-open" slot="collapse-icon" />
           Projects
           <TreeItem>
-            <Icon name="file-earmark-code" slot="prefix" /> index.html
+            <Icon name="file-code" /> index.html
           </TreeItem>
           <TreeItem>
-            <Icon name="file-earmark-code" slot="prefix" /> styles.css
+            <Icon name="file-code" /> styles.css
           </TreeItem>
         </TreeItem>
       </TreeItem>
@@ -176,5 +176,47 @@ export const Nested: Story = {
         <TreeItem>Level 2 Leaf</TreeItem>
       </TreeItem>
     </Tree>
+  ),
+};
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '2rem',
+        padding: '1.5rem',
+      }}
+    >
+      <Tree style={{ maxWidth: '300px' }}>
+        <TreeItem expanded>
+          Expanded
+          <TreeItem selected>Selected</TreeItem>
+          <TreeItem disabled>Disabled</TreeItem>
+          <TreeItem>
+            <Icon name="file" />
+            With icon
+          </TreeItem>
+        </TreeItem>
+        <TreeItem>
+          Collapsed
+          <TreeItem>Hidden child</TreeItem>
+        </TreeItem>
+        <TreeItem lazy>Lazy</TreeItem>
+      </Tree>
+      <Tree selection="multiple" style={{ maxWidth: '300px' }}>
+        <TreeItem expanded>
+          Partly checked
+          <TreeItem selected>Checked</TreeItem>
+          <TreeItem>Unchecked</TreeItem>
+          <TreeItem disabled>Disabled</TreeItem>
+        </TreeItem>
+      </Tree>
+    </div>
   ),
 };

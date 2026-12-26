@@ -171,3 +171,66 @@ export const RangeMode: Story = {
 export const WithWeekNumbers: Story = {
   args: { value: '2026-07-02', 'with-week-numbers': true },
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        // Two columns: three overflowed Chromatic's 1200px viewport, and the
+        // clipped right border rendered differently from run to run.
+        gridTemplateColumns: 'repeat(2, 360px)',
+        gap: '2rem',
+        padding: '1.5rem',
+      }}
+    >
+      <DatePicker value="2026-07-02" today="2026-07-15" locale="en-US" />
+      <DatePicker
+        mode="range"
+        value="2026-07-02/2026-07-09"
+        today="2026-07-15"
+        locale="en-US"
+      />
+      <DatePicker
+        value="2026-07-02"
+        with-week-numbers
+        with-outside-days
+        today="2026-07-15"
+        locale="en-US"
+      />
+      <DatePicker
+        value="2026-07-02"
+        min="2026-07-01"
+        max="2026-07-24"
+        disabled-days-of-week="sat sun"
+        today="2026-07-15"
+        locale="en-US"
+      />
+      <DatePicker
+        value="2026-07-02"
+        disabled
+        today="2026-07-15"
+        locale="en-US"
+      />
+      <DatePicker
+        value="2026-07-02"
+        readonly
+        today="2026-07-15"
+        locale="en-US"
+      />
+      {(['xs', 's', 'm', 'l', 'xl'] as const).map((size) => (
+        <DatePicker
+          key={size}
+          size={size}
+          value="2026-07-02"
+          today="2026-07-15"
+          locale="en-US"
+        />
+      ))}
+    </div>
+  ),
+};

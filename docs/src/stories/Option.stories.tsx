@@ -63,7 +63,7 @@ export const WithIcons: Story = {
       <Option value="low">
         <Icon
           name="arrow-down"
-          slot="prefix"
+          slot="start"
           style={{ color: 'var(--wa-color-neutral-500)' }}
         />
         Low
@@ -71,7 +71,7 @@ export const WithIcons: Story = {
       <Option value="medium">
         <Icon
           name="dash"
-          slot="prefix"
+          slot="start"
           style={{ color: 'var(--wa-color-warning-600)' }}
         />
         Medium
@@ -79,7 +79,7 @@ export const WithIcons: Story = {
       <Option value="high">
         <Icon
           name="arrow-up"
-          slot="prefix"
+          slot="start"
           style={{ color: 'var(--wa-color-danger-600)' }}
         />
         High
@@ -87,7 +87,7 @@ export const WithIcons: Story = {
       <Option value="critical">
         <Icon
           name="exclamation-triangle"
-          slot="prefix"
+          slot="start"
           style={{ color: 'var(--wa-color-danger-700)' }}
         />
         Critical
@@ -108,7 +108,7 @@ export const WithSuffix: Story = {
         <Option key={value} value={value}>
           {name}
           <span
-            slot="suffix"
+            slot="end"
             style={{
               fontSize: '0.75rem',
               color: 'var(--wa-color-neutral-500)',
@@ -176,7 +176,7 @@ export const ChromaticOnly: Story = {
           Cherry (disabled)
         </Option>
         <Option value="date">
-          <Icon name="star" slot="prefix" />
+          <Icon name="star" slot="start" />
           Date
         </Option>
       </Select>

@@ -55,3 +55,18 @@ export const Default: Story = {
     </VideoPlaylist>
   ),
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div style={{ width: '900px', padding: '1.5rem' }}>
+      <VideoPlaylist>
+        <Video title="Chapter 1" poster="/fixtures/poster.svg" />
+        <Video title="Chapter 2" poster="/fixtures/poster.svg" />
+      </VideoPlaylist>
+    </div>
+  ),
+};

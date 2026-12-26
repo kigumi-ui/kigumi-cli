@@ -137,3 +137,39 @@ export const ValueAxisOnX: Story = {
     </ScatterChart>
   ),
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div style={{ width: '600px', padding: '1.5rem' }}>
+      <ScatterChart
+        label="Points"
+        x-label="X"
+        y-label="Y"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              datasets: [
+                {
+                  label: 'Points',
+                  data: [
+                    { x: 2, y: 55 },
+                    { x: 4, y: 68 },
+                    { x: 6, y: 78 },
+                    { x: 8, y: 88 },
+                  ],
+                },
+              ],
+            },
+          })}
+        </script>
+      </ScatterChart>
+    </div>
+  ),
+};

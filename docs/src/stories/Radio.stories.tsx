@@ -176,3 +176,61 @@ export const PlanSelector: Story = {
     </RadioGroup>
   ),
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '2rem',
+        padding: '1.5rem',
+      }}
+    >
+      <RadioGroup label="Default" value="checked">
+        <Radio value="checked">Checked</Radio>
+        <Radio value="unchecked">Unchecked</Radio>
+        <Radio value="disabled" disabled>
+          Disabled
+        </Radio>
+      </RadioGroup>
+      <RadioGroup label="Disabled and checked" value="checked">
+        <Radio value="checked" disabled>
+          Disabled and checked
+        </Radio>
+      </RadioGroup>
+      {(['xs', 's', 'm', 'l', 'xl'] as const).map((size) => (
+        <RadioGroup key={size} label={`Size ${size}`} value="a">
+          <Radio value="a" size={size}>
+            Checked
+          </Radio>
+          <Radio value="b" size={size}>
+            Unchecked
+          </Radio>
+        </RadioGroup>
+      ))}
+      {(['xs', 's', 'm', 'l', 'xl'] as const).map((size) => (
+        <RadioGroup
+          key={size}
+          label={`Button ${size}`}
+          orientation="horizontal"
+          value="a"
+        >
+          <Radio value="a" appearance="button" size={size}>
+            Checked
+          </Radio>
+          <Radio value="b" appearance="button" size={size}>
+            Unchecked
+          </Radio>
+          <Radio value="c" appearance="button" size={size} disabled>
+            Disabled
+          </Radio>
+        </RadioGroup>
+      ))}
+    </div>
+  ),
+};

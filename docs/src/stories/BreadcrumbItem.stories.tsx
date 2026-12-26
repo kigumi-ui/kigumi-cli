@@ -63,7 +63,7 @@ export const ExternalLink: Story = {
         External Resource
         <Icon
           name="box-arrow-up-right"
-          slot="suffix"
+          slot="end"
           style={{ fontSize: '0.75em' }}
         />
       </BreadcrumbItem>
@@ -76,15 +76,15 @@ export const WithIcons: Story = {
   render: () => (
     <Breadcrumb>
       <BreadcrumbItem href="#">
-        <Icon name="house" slot="prefix" />
+        <Icon name="house" slot="start" />
         Home
       </BreadcrumbItem>
       <BreadcrumbItem href="#">
-        <Icon name="folder" slot="prefix" />
+        <Icon name="folder" slot="start" />
         Projects
       </BreadcrumbItem>
       <BreadcrumbItem>
-        <Icon name="file-earmark-code" slot="prefix" />
+        <Icon name="file-code" slot="start" />
         index.tsx
       </BreadcrumbItem>
     </Breadcrumb>
@@ -108,5 +108,35 @@ export const LongPath: Story = {
         </BreadcrumbItem>
       ))}
     </Breadcrumb>
+  ),
+};
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '2rem',
+        padding: '1.5rem',
+      }}
+    >
+      <Breadcrumb>
+        <BreadcrumbItem href="#">Home</BreadcrumbItem>
+        <BreadcrumbItem href="#">
+          <Icon name="folder" slot="start" />
+          With start icon
+        </BreadcrumbItem>
+        <BreadcrumbItem href="#">
+          With end icon
+          <Icon name="arrow-up-right-from-square" slot="end" />
+        </BreadcrumbItem>
+        <BreadcrumbItem>Current Page</BreadcrumbItem>
+      </Breadcrumb>
+    </div>
   ),
 };

@@ -194,9 +194,11 @@ export const ChromaticOnly: Story = {
         </Checkbox>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <Checkbox size="xs">Extra Small</Checkbox>
         <Checkbox size="s">Small</Checkbox>
         <Checkbox size="m">Medium</Checkbox>
         <Checkbox size="l">Large</Checkbox>
+        <Checkbox size="xl">Extra Large</Checkbox>
       </div>
     </div>
   ),

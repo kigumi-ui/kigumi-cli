@@ -118,13 +118,13 @@ export const Default: Story = {
         Actions
       </Button>
       <DropdownItem value="edit">
-        <Icon slot="prefix" name="pencil" /> Edit
+        <Icon slot="icon" name="pencil" /> Edit
       </DropdownItem>
       <DropdownItem value="duplicate">
-        <Icon slot="prefix" name="copy" /> Duplicate
+        <Icon slot="icon" name="copy" /> Duplicate
       </DropdownItem>
       <DropdownItem value="delete" variant="danger">
-        <Icon slot="prefix" name="trash" /> Delete
+        <Icon slot="icon" name="trash" /> Delete
       </DropdownItem>
     </Dropdown>
   ),

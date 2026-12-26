@@ -37,6 +37,7 @@ type Story = StoryObj<typeof meta>;
 
 /** A vertical scroller with overflow content and edge shadows. */
 export const Default: Story = {
+  args: { orientation: 'vertical' },
   render: (args) => (
     <Scroller
       {...args}
@@ -104,7 +105,7 @@ export const Horizontal: Story = {
 
 /** Hides the scrollbar while keeping content scrollable. */
 export const WithoutScrollbar: Story = {
-  args: { 'without-scrollbar': true },
+  args: { orientation: 'vertical', 'without-scrollbar': true },
   render: (args) => (
     <Scroller
       {...args}
@@ -131,7 +132,7 @@ export const WithoutScrollbar: Story = {
 
 /** Removes the edge shadows for a flat appearance. */
 export const WithoutShadow: Story = {
-  args: { 'without-shadow': true },
+  args: { orientation: 'vertical', 'without-shadow': true },
   render: (args) => (
     <Scroller
       {...args}
@@ -153,5 +154,58 @@ export const WithoutShadow: Story = {
         </div>
       ))}
     </Scroller>
+  ),
+};
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '2rem',
+        padding: '1.5rem',
+      }}
+    >
+      {[
+        { label: 'Vertical', props: {} },
+        { label: 'Without shadow', props: { 'without-shadow': true } },
+        { label: 'Without scrollbar', props: { 'without-scrollbar': true } },
+      ].map(({ label, props }) => (
+        <Scroller
+          key={label}
+          {...props}
+          orientation="vertical"
+          style={{ height: '120px', width: '300px' }}
+        >
+          {Array.from({ length: 10 }, (_, i) => (
+            <div key={i} style={{ padding: '0.5rem 1rem' }}>
+              {label} item {i + 1}
+            </div>
+          ))}
+        </Scroller>
+      ))}
+      <Scroller orientation="horizontal" style={{ width: '300px' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', width: 'max-content' }}>
+          {Array.from({ length: 10 }, (_, i) => (
+            <div
+              key={i}
+              style={{
+                width: '100px',
+                padding: '1.5rem 0',
+                textAlign: 'center',
+                background: 'var(--wa-color-neutral-fill-quiet)',
+              }}
+            >
+              Card {i + 1}
+            </div>
+          ))}
+        </div>
+      </Scroller>
+    </div>
   ),
 };

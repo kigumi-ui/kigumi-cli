@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useEffect, useState } from 'react';
 import { fn, userEvent } from 'storybook/test';
 import { Select, Option, Icon } from '@/components/ui';
 import { installEventProbe, waitForCalled } from '@/test-utils/play-helpers';
@@ -284,7 +285,7 @@ export const WithIcons: Story = {
     <Select {...args} style={{ maxWidth: '400px' }}>
       <Option value="active">
         <Icon
-          slot="prefix"
+          slot="start"
           name="circle-check"
           style={{ color: 'var(--wa-color-success-fill-loud)' }}
         />
@@ -292,7 +293,7 @@ export const WithIcons: Story = {
       </Option>
       <Option value="pending">
         <Icon
-          slot="prefix"
+          slot="start"
           name="clock"
           style={{ color: 'var(--wa-color-warning-fill-loud)' }}
         />
@@ -300,7 +301,7 @@ export const WithIcons: Story = {
       </Option>
       <Option value="inactive">
         <Icon
-          slot="prefix"
+          slot="start"
           name="circle-xmark"
           style={{ color: 'var(--wa-color-danger-fill-loud)' }}
         />
@@ -341,43 +342,67 @@ export const ChromaticOnly: Story = {
   parameters: {
     chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
   },
-  render: () => (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '2rem',
-        padding: '1.5rem',
-        maxWidth: '400px',
-      }}
-    >
-      <Select label="Default" placeholder="Select an option">
-        <Option value="1">Option 1</Option>
-        <Option value="2">Option 2</Option>
-        <Option value="3">Option 3</Option>
-      </Select>
-      <Select label="With Value" value="2">
-        <Option value="1">Option 1</Option>
-        <Option value="2">Option 2</Option>
-        <Option value="3">Option 3</Option>
-      </Select>
-      <Select label="Disabled" disabled>
-        <Option value="1">Option 1</Option>
-      </Select>
-      <Select label="With hint" hint="Choose the option that fits best.">
-        <Option value="1">Option 1</Option>
-      </Select>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <Select size="s" placeholder="Small">
-          <Option value="a">A</Option>
+  render: function Render() {
+    // Web Awesome ignores `open` on the first render, so set it one frame later.
+    const [open, setOpen] = useState(false);
+    useEffect(() => {
+      const frame = requestAnimationFrame(() => setOpen(true));
+      return () => cancelAnimationFrame(frame);
+    }, []);
+
+    return (
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '1rem',
+          padding: '1.5rem',
+          maxWidth: '400px',
+        }}
+      >
+        <Select label="Default" placeholder="Select an option">
+          <Option value="1">Option 1</Option>
+          <Option value="2">Option 2</Option>
+          <Option value="3">Option 3</Option>
         </Select>
-        <Select size="m" placeholder="Medium">
-          <Option value="a">A</Option>
+        <Select label="With Value" value="2">
+          <Option value="1">Option 1</Option>
+          <Option value="2">Option 2</Option>
+          <Option value="3">Option 3</Option>
         </Select>
-        <Select size="l" placeholder="Large">
-          <Option value="a">A</Option>
+        <Select label="Disabled" disabled>
+          <Option value="1">Option 1</Option>
         </Select>
+        <Select label="With hint" hint="Choose the option that fits best.">
+          <Option value="1">Option 1</Option>
+        </Select>
+        <div
+          style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}
+        >
+          <Select size="xs" placeholder="Extra Small">
+            <Option value="a">A</Option>
+          </Select>
+          <Select size="s" placeholder="Small">
+            <Option value="a">A</Option>
+          </Select>
+          <Select size="m" placeholder="Medium">
+            <Option value="a">A</Option>
+          </Select>
+          <Select size="l" placeholder="Large">
+            <Option value="a">A</Option>
+          </Select>
+          <Select size="xl" placeholder="Extra Large">
+            <Option value="a">A</Option>
+          </Select>
+        </div>
+        <div style={{ minHeight: '16rem' }}>
+          <Select label="Open" placeholder="Select an option" open={open}>
+            <Option value="1">Option 1</Option>
+            <Option value="2">Option 2</Option>
+            <Option value="3">Option 3</Option>
+          </Select>
+        </div>
       </div>
-    </div>
-  ),
+    );
+  },
 };

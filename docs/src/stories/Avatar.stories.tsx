@@ -152,17 +152,10 @@ export const ChromaticOnly: Story = {
       }}
     >
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-        <Avatar
-          image="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?w=300&h=300&fit=crop"
-          label="User"
-        />
+        <Avatar image="/fixtures/portrait.svg" label="User" />
         <Avatar initials="JD" />
         <Avatar />
-        <Avatar
-          shape="square"
-          image="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?w=300&h=300&fit=crop"
-          label="Square"
-        />
+        <Avatar shape="square" image="/fixtures/portrait.svg" label="Square" />
         <Avatar shape="square" initials="JD" />
       </div>
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>

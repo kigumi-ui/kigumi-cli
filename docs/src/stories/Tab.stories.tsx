@@ -66,15 +66,15 @@ export const WithIcons: Story = {
   render: () => (
     <TabGroup>
       <Tab slot="nav" panel="home">
-        <Icon slot="prefix" name="house" />
+        <Icon name="house" />
         Home
       </Tab>
       <Tab slot="nav" panel="settings">
-        <Icon slot="prefix" name="gear" />
+        <Icon name="gear" />
         Settings
       </Tab>
       <Tab slot="nav" panel="profile">
-        <Icon slot="prefix" name="person" />
+        <Icon name="person" />
         Profile
       </Tab>
       <TabPanel name="home">
@@ -107,5 +107,42 @@ export const ManyTabs: Story = {
         </TabPanel>
       ))}
     </TabGroup>
+  ),
+};
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '2rem',
+        padding: '1.5rem',
+      }}
+    >
+      <TabGroup active="active">
+        <Tab slot="nav" panel="active">
+          Active
+        </Tab>
+        <Tab slot="nav" panel="idle">
+          Inactive
+        </Tab>
+        <Tab slot="nav" panel="disabled" disabled>
+          Disabled
+        </Tab>
+        <Tab slot="nav" panel="icon">
+          <Icon name="gear" />
+          With icon
+        </Tab>
+        <TabPanel name="active">Active panel</TabPanel>
+        <TabPanel name="idle">Inactive panel</TabPanel>
+        <TabPanel name="disabled">Disabled panel</TabPanel>
+        <TabPanel name="icon">Icon panel</TabPanel>
+      </TabGroup>
+    </div>
   ),
 };

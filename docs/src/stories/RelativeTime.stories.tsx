@@ -105,6 +105,8 @@ export const ChromaticOnly: Story = {
   parameters: {
     chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
   },
+  // Offsets sit mid-unit: an exact hour drifts to "in 60 minutes" in the
+  // milliseconds between render and formatting.
   render: () => (
     <div
       style={{
@@ -115,16 +117,16 @@ export const ChromaticOnly: Story = {
       }}
     >
       <div>
-        <RelativeTime date={new Date(Date.now() - 60000)} />
+        <RelativeTime date={new Date(Date.now() - 5 * 60_000)} />
       </div>
       <div>
-        <RelativeTime date={new Date(Date.now() - 3600000)} />
+        <RelativeTime date={new Date(Date.now() - 3 * 3_600_000)} />
       </div>
       <div>
-        <RelativeTime date={new Date(Date.now() - 86400000)} />
+        <RelativeTime date={new Date(Date.now() - 2 * 86_400_000)} />
       </div>
       <div>
-        <RelativeTime date={new Date(Date.now() + 3600000)} />
+        <RelativeTime date={new Date(Date.now() + 3 * 3_600_000)} />
       </div>
     </div>
   ),

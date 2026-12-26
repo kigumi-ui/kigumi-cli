@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Toast, Button } from '@/components/ui';
+import { Toast, Button, ToastItem } from '@/components/ui';
 import type { ToastRef } from '@/components/ui/Toast/Toast';
 
 /**
@@ -119,4 +119,19 @@ export const Placements: Story = {
       </div>
     );
   },
+};
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <Toast placement="top-start">
+      <ToastItem duration={0}>First notification</ToastItem>
+      <ToastItem variant="success" duration={0}>
+        Second notification
+      </ToastItem>
+    </Toast>
+  ),
 };

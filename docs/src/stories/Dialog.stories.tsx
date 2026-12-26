@@ -311,17 +311,13 @@ export const ChromaticOnly: Story = {
     chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
   },
   render: () => (
-    <div style={{ padding: '1.5rem' }}>
-      <p
-        style={{
-          color: 'var(--wa-color-neutral-text-subtle)',
-          fontSize: '0.875rem',
-        }}
-      >
-        Dialog requires user interaction to open. Use the individual stories to
-        test dialog states.
-      </p>
-      <Button>Open Dialog (interactive only)</Button>
+    <div style={{ minHeight: '800px' }}>
+      <Dialog label="Dialog title" open>
+        <p>Dialog body text that explains what is about to happen.</p>
+        <Button slot="footer" variant="brand">
+          Confirm
+        </Button>
+      </Dialog>
     </div>
   ),
 };

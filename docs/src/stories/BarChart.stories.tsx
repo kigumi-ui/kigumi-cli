@@ -152,3 +152,88 @@ export const Stacked: Story = {
     </BarChart>
   ),
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(2, 560px)',
+        gap: '2rem',
+        padding: '1.5rem',
+      }}
+    >
+      <BarChart label="Vertical" without-animation style={{ height: '300px' }}>
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: 'Online', data: [48, 62, 55, 71] },
+                { label: 'In-Store', data: [35, 41, 38, 52] },
+              ],
+            },
+          })}
+        </script>
+      </BarChart>
+      <BarChart
+        label="Horizontal"
+        orientation="horizontal"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: 'Online', data: [48, 62, 55, 71] },
+                { label: 'In-Store', data: [35, 41, 38, 52] },
+              ],
+            },
+          })}
+        </script>
+      </BarChart>
+      <BarChart
+        label="Stacked"
+        stacked
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: 'Online', data: [48, 62, 55, 71] },
+                { label: 'In-Store', data: [35, 41, 38, 52] },
+              ],
+            },
+          })}
+        </script>
+      </BarChart>
+      <BarChart
+        label="Without legend"
+        without-legend
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: 'Online', data: [48, 62, 55, 71] },
+                { label: 'In-Store', data: [35, 41, 38, 52] },
+              ],
+            },
+          })}
+        </script>
+      </BarChart>
+    </div>
+  ),
+};

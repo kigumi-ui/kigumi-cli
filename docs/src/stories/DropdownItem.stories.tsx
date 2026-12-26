@@ -98,20 +98,20 @@ export const Variants: Story = {
         Options
       </Button>
       <DropdownItem value="edit">
-        <Icon name="pencil" slot="prefix" />
+        <Icon name="pencil" slot="icon" />
         Edit
       </DropdownItem>
       <DropdownItem value="copy">
-        <Icon name="copy" slot="prefix" />
+        <Icon name="copy" slot="icon" />
         Duplicate
       </DropdownItem>
       <DropdownItem value="share">
-        <Icon name="share" slot="prefix" />
+        <Icon name="share" slot="icon" />
         Share
       </DropdownItem>
       <Divider />
       <DropdownItem value="delete" variant="danger">
-        <Icon name="trash" slot="prefix" />
+        <Icon name="trash" slot="icon" />
         Delete
       </DropdownItem>
     </Dropdown>
@@ -191,7 +191,7 @@ export const WithSuffixSlot: Story = {
       <DropdownItem value="new">
         New File
         <span
-          slot="suffix"
+          slot="details"
           style={{ fontSize: '0.75rem', color: 'var(--wa-color-neutral-500)' }}
         >
           ⌘N
@@ -200,7 +200,7 @@ export const WithSuffixSlot: Story = {
       <DropdownItem value="open">
         Open…
         <span
-          slot="suffix"
+          slot="details"
           style={{ fontSize: '0.75rem', color: 'var(--wa-color-neutral-500)' }}
         >
           ⌘O
@@ -209,12 +209,55 @@ export const WithSuffixSlot: Story = {
       <DropdownItem value="save">
         Save
         <span
-          slot="suffix"
+          slot="details"
           style={{ fontSize: '0.75rem', color: 'var(--wa-color-neutral-500)' }}
         >
           ⌘S
         </span>
       </DropdownItem>
     </Dropdown>
+  ),
+};
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div style={{ minHeight: '420px', padding: '1.5rem' }}>
+      <Dropdown open>
+        <Button slot="trigger" with-caret>
+          Actions
+        </Button>
+        <DropdownItem value="edit">Plain item</DropdownItem>
+        <DropdownItem value="copy">
+          <Icon name="copy" slot="icon" />
+          With icon
+        </DropdownItem>
+        <DropdownItem value="save">
+          With details
+          <span slot="details">⌘S</span>
+        </DropdownItem>
+        <DropdownItem value="archive" disabled>
+          Disabled
+        </DropdownItem>
+        <Divider />
+        <DropdownItem type="checkbox" checked value="grid">
+          Checked
+        </DropdownItem>
+        <DropdownItem type="checkbox" value="labels">
+          Unchecked
+        </DropdownItem>
+        <DropdownItem type="checkbox" disabled value="experimental">
+          Disabled checkbox
+        </DropdownItem>
+        <Divider />
+        <DropdownItem value="delete" variant="danger">
+          <Icon name="trash" slot="icon" />
+          Danger
+        </DropdownItem>
+      </Dropdown>
+    </div>
   ),
 };

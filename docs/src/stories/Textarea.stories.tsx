@@ -293,9 +293,11 @@ export const ChromaticOnly: Story = {
       <Textarea label="Disabled" disabled value="Disabled textarea" />
       <Textarea label="Invalid" hint="This field is required." />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <Textarea size="xs" placeholder="Extra Small" rows={2} />
         <Textarea size="s" placeholder="Small" rows={2} />
         <Textarea size="m" placeholder="Medium" rows={3} />
         <Textarea size="l" placeholder="Large" rows={4} />
+        <Textarea size="xl" placeholder="Extra Large" rows={4} />
       </div>
     </div>
   ),

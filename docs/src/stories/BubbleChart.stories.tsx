@@ -109,3 +109,39 @@ export const Default: Story = {
     </BubbleChart>
   ),
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div style={{ width: '600px', padding: '1.5rem' }}>
+      <BubbleChart
+        label="Bubbles"
+        x-label="X"
+        y-label="Y"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              datasets: [
+                {
+                  label: 'Points',
+                  data: [
+                    { x: 2, y: 55, r: 12 },
+                    { x: 4, y: 68, r: 20 },
+                    { x: 6, y: 78, r: 8 },
+                    { x: 8, y: 60, r: 16 },
+                  ],
+                },
+              ],
+            },
+          })}
+        </script>
+      </BubbleChart>
+    </div>
+  ),
+};

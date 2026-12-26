@@ -297,9 +297,11 @@ export const ChromaticOnly: Story = {
       <Slider label="Step" min={0} max={100} step={25} value={50} />
       <Slider label="Disabled" value={40} disabled />
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <Slider label="Extra Small" size="xs" value={20} />
         <Slider label="Small" size="s" value={30} />
         <Slider label="Medium" size="m" value={50} />
         <Slider label="Large" size="l" value={70} />
+        <Slider label="Extra Large" size="xl" value={80} />
       </div>
     </div>
   ),

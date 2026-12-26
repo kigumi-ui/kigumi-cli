@@ -229,3 +229,46 @@ export const InlineDashboard: Story = {
     </div>
   ),
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '2rem',
+        padding: '1.5rem',
+      }}
+    >
+      {(['gradient', 'line', 'solid'] as const).map((appearance) => (
+        <div key={appearance} style={{ display: 'flex', gap: '2rem' }}>
+          {(['linear', 'natural', 'step'] as const).map((curve) => (
+            <Sparkline
+              key={curve}
+              data="10 20 30 25 40 15 35 45 30 20"
+              label={`${appearance} ${curve} sparkline`}
+              appearance={appearance}
+              curve={curve}
+              style={{ width: '160px', height: '48px' }}
+            />
+          ))}
+        </div>
+      ))}
+      <div style={{ display: 'flex', gap: '2rem' }}>
+        {(['positive', 'negative', 'neutral'] as const).map((trend) => (
+          <Sparkline
+            key={trend}
+            data="10 20 30 25 40 15 35 45 30 20"
+            label={`${trend} trend`}
+            trend={trend}
+            style={{ width: '160px', height: '48px' }}
+          />
+        ))}
+      </div>
+    </div>
+  ),
+};

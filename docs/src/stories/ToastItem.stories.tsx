@@ -1,6 +1,6 @@
 import { fn } from 'storybook/test';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ToastItem } from '@/components/ui';
+import { ToastItem, Icon } from '@/components/ui';
 
 /** A single notification banner that can be stacked inside a Toast container */
 const meta = {
@@ -137,6 +137,41 @@ export const WithIcon: Story = {
       <ToastItem variant="danger" duration={0}>
         <wa-icon slot="icon" name="triangle-exclamation" />
         Something went wrong
+      </ToastItem>
+    </div>
+  ),
+};
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '0.5rem',
+        maxWidth: '400px',
+        padding: '1.5rem',
+      }}
+    >
+      {(['brand', 'success', 'warning', 'danger', 'neutral'] as const).map(
+        (variant) => (
+          <ToastItem key={variant} variant={variant} duration={0}>
+            {variant} notification
+          </ToastItem>
+        )
+      )}
+      {(['xs', 's', 'm', 'l', 'xl'] as const).map((size) => (
+        <ToastItem key={size} size={size} duration={0}>
+          Size {size}
+        </ToastItem>
+      ))}
+      <ToastItem variant="success" duration={0}>
+        <Icon slot="icon" name="check" />
+        With icon
       </ToastItem>
     </div>
   ),

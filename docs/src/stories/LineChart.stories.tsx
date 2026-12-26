@@ -123,3 +123,59 @@ export const MultiSeries: Story = {
     </LineChart>
   ),
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(2, 560px)',
+        gap: '2rem',
+        padding: '1.5rem',
+      }}
+    >
+      <LineChart
+        label="Two series"
+        x-label="Quarter"
+        y-label="Sales"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: 'Online', data: [48, 62, 55, 71] },
+                { label: 'In-Store', data: [35, 41, 38, 52] },
+              ],
+            },
+          })}
+        </script>
+      </LineChart>
+      <LineChart
+        label="Without legend"
+        without-legend
+        grid="none"
+        without-animation
+        style={{ height: '300px' }}
+      >
+        <script type="application/json">
+          {JSON.stringify({
+            data: {
+              labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+              datasets: [
+                { label: 'Online', data: [48, 62, 55, 71] },
+                { label: 'In-Store', data: [35, 41, 38, 52] },
+              ],
+            },
+          })}
+        </script>
+      </LineChart>
+    </div>
+  ),
+};

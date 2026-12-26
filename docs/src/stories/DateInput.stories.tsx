@@ -253,3 +253,77 @@ export const Required: Story = {
 export const RangeMode: Story = {
   args: { label: 'Trip dates', mode: 'range' },
 };
+
+export const ChromaticOnly: Story = {
+  tags: ['!dev', '!autodocs'],
+  parameters: {
+    chromatic: { disableSnapshot: false, pauseAnimationAtEnd: true },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '1rem',
+        maxWidth: '360px',
+        padding: '1.5rem',
+      }}
+    >
+      <div style={{ height: '440px' }}>
+        <DateInput
+          label="Open"
+          value="2026-07-02"
+          open
+          today="2026-07-15"
+          lang="en-US"
+        />
+      </div>
+      <DateInput
+        label="Empty"
+        hint="Pick a date"
+        today="2026-07-15"
+        lang="en-US"
+      />
+      <DateInput
+        label="Required with clear"
+        value="2026-07-02"
+        required
+        with-clear
+        today="2026-07-15"
+        lang="en-US"
+      />
+      <DateInput
+        label="Range"
+        mode="range"
+        value="2026-07-02/2026-07-09"
+        today="2026-07-15"
+        lang="en-US"
+      />
+      <DateInput
+        label="Filled pill"
+        appearance="filled"
+        pill
+        value="2026-07-02"
+        today="2026-07-15"
+        lang="en-US"
+      />
+      <DateInput
+        label="Disabled"
+        value="2026-07-02"
+        disabled
+        today="2026-07-15"
+        lang="en-US"
+      />
+      {(['xs', 's', 'm', 'l', 'xl'] as const).map((size) => (
+        <DateInput
+          key={size}
+          label={`Size ${size}`}
+          size={size}
+          value="2026-07-02"
+          today="2026-07-15"
+          lang="en-US"
+        />
+      ))}
+    </div>
+  ),
+};

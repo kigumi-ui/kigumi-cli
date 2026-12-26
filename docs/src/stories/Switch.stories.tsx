@@ -171,12 +171,16 @@ export const ChromaticOnly: Story = {
         </Switch>
       </div>
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+        <Switch size="xs">Extra Small</Switch>
         <Switch size="s">Small</Switch>
         <Switch size="m" checked>
           Medium
         </Switch>
         <Switch size="l" checked>
           Large
+        </Switch>
+        <Switch size="xl" checked>
+          Extra Large
         </Switch>
       </div>
     </div>
