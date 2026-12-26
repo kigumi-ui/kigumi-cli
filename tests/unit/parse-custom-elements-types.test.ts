@@ -119,7 +119,7 @@ describe('generateTypeScriptSource / generateCssMetadataSource (issue #34)', () 
       'Descriptions are present for Free-tier components only'
     );
 
-    const cssSource = generateCssMetadataSource({});
+    const cssSource = generateCssMetadataSource({}, new Set());
     expect(cssSource).not.toMatch(declarationPattern('CSSPart'));
     expect(cssSource).not.toMatch(declarationPattern('CSSCustomProperty'));
     expect(cssSource).not.toMatch(declarationPattern('ComponentCSSMetadata'));
