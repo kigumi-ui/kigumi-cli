@@ -49,7 +49,10 @@ import {
 import { METHODLESS_COMPONENTS } from './_helpers/methodless-components.js';
 import { EVENTLESS_COMPONENTS } from './_helpers/eventless-components.js';
 import { describeRegistryCoverage } from './_helpers/registry-coverage.js';
-import { javascriptOnlyPropNames } from './_helpers/javascript-only-props.js';
+import {
+  javascriptOnlyPropNames,
+  writtenAsAttributes,
+} from './_helpers/javascript-only-props.js';
 
 const METHODLESS = new Set(METHODLESS_COMPONENTS);
 const EVENTLESS = new Set(EVENTLESS_COMPONENTS);
@@ -77,6 +80,7 @@ const ANGULAR_FORM_CONTROLS: Readonly<Record<string, FormValueProperty>> = {
   'otp-input': 'value',
   'radio-group': 'value',
   rating: 'value',
+  'rich-text-editor': 'value',
   select: 'value',
   slider: 'value',
   switch: 'checked',
@@ -219,7 +223,8 @@ describe('every Angular Template against CEM metadata', () => {
       // and Spinner declare only the inherited attributes, so Angular probes
       // none; the coverage block holds the non-empty attribute floor.
       expect(proved.attributes).toBe(
-        metadata.attributes.length - omitted.length
+        writtenAsAttributes(metadata.attributes, properties).length -
+          omitted.length
       );
       expect(proved.events).toBe(metadata.events.length);
       if (!EVENTLESS.has(slug)) {

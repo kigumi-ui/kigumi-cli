@@ -166,7 +166,10 @@ export interface TextareaRef {
   select: () => void;
 
   /** Gets or sets the textarea's scroll position. */
-  scrollPosition: (position?: { top?: number; left?: number }) => void;
+  scrollPosition: (position?: {
+    top?: number;
+    left?: number;
+  }) => { top: number; left: number } | undefined;
 
   /** Sets the start and end positions of the text selection (0-based). */
   setSelectionRange: (
@@ -252,8 +255,9 @@ export const Textarea = forwardRef<TextareaRef, TextareaProps>(
             textareaRef.current &&
             typeof textareaRef.current.scrollPosition === 'function'
           ) {
-            textareaRef.current.scrollPosition(position);
+            return textareaRef.current.scrollPosition(position);
           }
+          return undefined;
         },
         setSelectionRange: (
           selectionStart: number,

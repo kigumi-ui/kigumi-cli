@@ -115,8 +115,6 @@ export const INTENTIONALLY_UNWRAPPED: ReadonlySet<string> = new Set([
   // WA 3.11 Pro data grid: 15 events, JS-driven `data`/`columns` API, not a
   // thin attribute wrapper. Scoped effort of its own, not this bump.
   'data-grid',
-  // Web Awesome 3.16 component whose wrapper is still to come (issue #294).
-  'rich-text-editor',
 ]);
 
 /**

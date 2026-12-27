@@ -22,7 +22,7 @@ import {
   getAllComponents,
   type ComponentDefinition,
 } from '../src/utils/registry.js';
-import { toPascalCase } from '../src/utils/naming.js';
+import { toCamelCase, toPascalCase } from '../src/utils/naming.js';
 import { COMPONENT_METADATA } from '../src/utils/component-metadata.js';
 import { componentMethods } from '../src/utils/registry/deprecated-methods.js';
 import {
@@ -30,10 +30,10 @@ import {
   formatEventTypeImports,
   formatParameters,
   handlerArgument,
-  javascriptOnlyProps,
+  propertyProps,
   dateAttributeHelper,
   dateProps,
-  javascriptOnlyPropType,
+  propertyPropType,
   OWN_TARGET_GUARD,
   enumeratedProps,
   generateCssTemplate,
@@ -60,6 +60,7 @@ const VALUE_MODEL_COMPONENTS = new Set([
   'tag-input',
   'slider',
   'rating',
+  'rich-text-editor',
   'radio-group',
   'color-picker',
 ]);
@@ -347,7 +348,10 @@ function assembleVueSFC(
   );
   const propsSection = filteredProps
     .map((prop) => {
-      const quotedName = prop.name.includes('-') ? `'${prop.name}'` : prop.name;
+      // The script reads a prop it sets as a property, and Vue keeps it under
+      // its camelCase name; a consumer may write either.
+      const name = prop.acceptsList ? toCamelCase(prop.name) : prop.name;
+      const quotedName = name.includes('-') ? `'${name}'` : name;
       // Vue Templates do not document their props, so only a deprecation
       // is written: a tag-only JSDoc line above the declaration.
       const propIndent = typed ? '  ' : '    ';
@@ -355,9 +359,10 @@ function assembleVueSFC(
         .map((line) => `${line}\n`)
         .join('');
       if (typed) {
-        let type = prop.javascriptOnly
-          ? javascriptOnlyPropType(`Wa${component.name}`, prop.name)
-          : prop.type;
+        let type =
+          prop.javascriptOnly || prop.acceptsList
+            ? propertyPropType(`Wa${component.name}`, prop.name)
+            : prop.type;
         if (prop.acceptsDate) type = 'string | Date';
         if (prop.values && prop.values.length > 0) {
           type = prop.values.map((v) => `'${v}'`).join(' | ');
@@ -367,7 +372,9 @@ function assembleVueSFC(
       }
       const type = prop.acceptsDate
         ? '[String, Date]'
-        : convertToVuePropType(prop.type);
+        : prop.acceptsList
+          ? '[String, Array]'
+          : convertToVuePropType(prop.type);
       const required = prop.required ? 'true' : 'false';
       // No registry default reaches the runtime props: `hostAttributes()`
       // forwards every value that is not `undefined` or `false`, so a default
@@ -427,11 +434,11 @@ function assembleVueSFC(
       ? `${exposedMethods},\n  element: elementRef`
       : '  element: elementRef';
 
-  // JavaScript-only props (Slider's `valueFormatter`) skip `hostAttributes()`:
+  // Props set as properties (Slider's `valueFormatter`) skip `hostAttributes()`:
   // Vue would write a function as an attribute until the element registers.
   // They are set on the element on mount and whenever they change, and a
   // prop taken away gives the element its own default back.
-  const javascriptOnly = javascriptOnlyProps(filteredProps);
+  const javascriptOnly = propertyProps(filteredProps);
   const javascriptOnlyHelper =
     javascriptOnly.length > 0 ? restorePropertyHelper(typed) : '';
   const javascriptOnlyBlock =
@@ -443,7 +450,7 @@ onMounted(() => {
 ${javascriptOnly
   .map(
     (p) =>
-      `  if (props.${p.name} !== undefined) el.${p.name} = props.${p.name};`
+      `  if (props.${p.property} !== undefined) el.${p.property} = props.${p.property};`
   )
   .join('\n')}
 });
@@ -451,12 +458,12 @@ ${javascriptOnly
   .map(
     (p) => `
 watch(
-  () => props.${p.name},
+  () => props.${p.property},
   (value) => {
     const el = elementRef.value;
     if (!el) return;
-    if (value === undefined) restoreProperty(el, '${p.name}');
-    else el.${p.name} = value;
+    if (value === undefined) restoreProperty(el, '${p.property}');
+    else el.${p.property} = value;
   }
 );`
   )
@@ -595,7 +602,11 @@ onMounted(() => {
   // are Web Awesome event classes import from dist/events.
   const typeImport = typed
     ? `import type Wa${component.name} from '${component.importPath}';
-${formatCustomTypeImports(methods, component.importPath)}${formatEventTypeImports(metadata.events)}`
+${formatCustomTypeImports(
+  // `defineExpose` infers what a method returns, so only parameters are named.
+  methods.map(({ parameters }) => ({ parameters })),
+  component.importPath
+)}${formatEventTypeImports(metadata.events)}`
     : '';
 
   // Enumerated booleans (`spellcheck`, `autocorrect`): `false` is written as
@@ -670,7 +681,7 @@ ${enumerated.map((p) => `  ${p.name}: ${keywordPairLiteral(p.keywords)},`).join(
   const javascriptOnlyTable =
     javascriptOnly.length > 0
       ? `// Set on the element as properties below, never written as attributes.
-const JAVASCRIPT_ONLY = new Set([${javascriptOnly.map((p) => `'${p.name}'`).join(', ')}]);
+const JAVASCRIPT_ONLY = new Set([${javascriptOnly.map((p) => `'${p.property}'`).join(', ')}]);
 
 `
       : '';

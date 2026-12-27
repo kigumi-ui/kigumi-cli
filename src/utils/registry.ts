@@ -6820,6 +6820,256 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/video/video.js`,
     tier: 'pro',
   },
+  'rich-text-editor': {
+    name: 'RichTextEditor',
+    tagName: 'wa-rich-text-editor',
+    category: 'Form Controls',
+    description:
+      'A text field with formatting, links, images and tables, for use in forms',
+    dependencies: [],
+    files: {
+      react: ['components/RichTextEditor.tsx', 'types/rich-text-editor.d.ts'],
+      vue: ['components/RichTextEditor.vue'],
+      angular: ['components/RichTextEditor/rich-text-editor.component.ts'],
+    },
+    props: [
+      {
+        name: 'name',
+        type: 'string',
+        description: 'Name the content is submitted under in a form',
+      },
+      {
+        name: 'value',
+        type: 'string',
+        description: 'Content, as HTML or as Markdown depending on format',
+      },
+      {
+        name: 'format',
+        type: 'string',
+        values: ['html', 'markdown'],
+        default: 'html',
+        description: 'Language of the value, in and out',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        description: 'Visible name of the field; use the label slot for markup',
+      },
+      {
+        name: 'hint',
+        type: 'string',
+        default: "''",
+        description: 'Help text below the field; use the hint slot for markup',
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+        default: "''",
+        description: 'Text shown while there is no content',
+      },
+      {
+        name: 'size',
+        type: 'string',
+        values: ['xs', 's', 'm', 'l', 'xl'],
+        default: 'm',
+        description: 'Size of the control',
+      },
+      {
+        name: 'appearance',
+        type: 'string',
+        values: ['filled', 'outlined', 'filled-outlined'],
+        default: 'outlined',
+        description: 'Fill and border of the box',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        default: 'false',
+        description: 'Turns the editor off',
+      },
+      {
+        name: 'readonly',
+        type: 'boolean',
+        default: 'false',
+        description: 'Shows the content but lets nobody change it',
+      },
+      {
+        name: 'required',
+        type: 'boolean',
+        default: 'false',
+        description: 'The form cannot be submitted while the editor is empty',
+      },
+      {
+        name: 'minlength',
+        type: 'number',
+        description:
+          'Fewest characters of text a valid entry has; markup does not count',
+      },
+      {
+        name: 'maxlength',
+        type: 'number',
+        description:
+          'Most characters of text a valid entry has; typing on is possible but makes the field invalid',
+      },
+      {
+        name: 'with-count',
+        type: 'boolean',
+        default: 'false',
+        description:
+          'Counts the characters below the editor, or the ones left with maxlength',
+      },
+      {
+        name: 'toolbar',
+        type: 'string',
+        default:
+          'block | bold italic format-menu | link image table | lists | undo redo',
+        description:
+          'Tools in the toolbar, separated by spaces, with | for a divider and actions for the slot of that name; empty removes the toolbar',
+      },
+      {
+        name: 'toolbar-placement',
+        type: 'string',
+        values: ['top', 'bottom'],
+        default: 'top',
+        description: 'Edge the toolbar is on',
+      },
+      {
+        name: 'icon-library',
+        type: 'string',
+        default: 'system',
+        description: 'Icon library the buttons take their icons from',
+      },
+      {
+        name: 'disabled-features',
+        type: 'string',
+        default: "''",
+        description:
+          'Features to switch off for good, separated by spaces; their markup is dropped from the value and from pasted text too',
+      },
+      {
+        name: 'heading-levels',
+        type: 'string',
+        default: '1 2 3',
+        description:
+          'Heading levels to offer, from 1 to 6 and separated by spaces; empty removes headings',
+      },
+      {
+        name: 'text-colors',
+        type: 'string',
+        acceptsList: true,
+        description:
+          'Text colors to offer: CSS colors separated by semicolons, or a list of colors or { color, label } objects. Empty removes the choice',
+      },
+      {
+        name: 'highlight-colors',
+        type: 'string',
+        acceptsList: true,
+        description: 'Marker colors to offer, given like text-colors',
+      },
+      {
+        name: 'link-target',
+        type: 'string',
+        default: "''",
+        description: 'Where links made in the editor open, such as _blank',
+      },
+      {
+        name: 'link-rel',
+        type: 'string',
+        default: "''",
+        description: 'Value for rel on links made in the editor',
+      },
+      {
+        name: 'without-smart-punctuation',
+        type: 'boolean',
+        default: 'false',
+        description:
+          'Keeps straight quotes, three dots and double hyphens as typed',
+      },
+      {
+        name: 'without-markdown-shortcuts',
+        type: 'boolean',
+        default: 'false',
+        description:
+          'Stops typed Markdown, such as # and a space, from turning into formatting',
+      },
+      {
+        name: 'without-autolink',
+        type: 'boolean',
+        default: 'false',
+        description: 'Leaves typed web addresses as plain text',
+      },
+      {
+        name: 'autocapitalize',
+        type: 'string',
+        values: ['off', 'none', 'on', 'sentences', 'words', 'characters'],
+        description: 'Capital letters the virtual keyboard adds on its own',
+      },
+      {
+        name: 'autocorrect',
+        type: 'boolean',
+        keywords: { true: 'on', false: 'off' },
+        description:
+          'Turns the correction of typing errors by the browser on or off',
+      },
+      {
+        name: 'enterkeyhint',
+        type: 'string',
+        values: ['enter', 'done', 'go', 'next', 'previous', 'search', 'send'],
+        description: 'Label of the Enter key on a virtual keyboard',
+      },
+      {
+        name: 'spellcheck',
+        type: 'boolean',
+        keywords: { true: 'true', false: 'false' },
+        description: 'Turns spell checking on or off; on when unset',
+      },
+      {
+        name: 'inputmode',
+        type: 'string',
+        values: [
+          'none',
+          'text',
+          'decimal',
+          'numeric',
+          'tel',
+          'search',
+          'email',
+          'url',
+        ],
+        description: 'Virtual keyboard to show',
+      },
+      {
+        name: 'custom-error',
+        type: 'string',
+        description:
+          'Custom validation message; the control is invalid while it is set',
+      },
+      {
+        name: 'imageProvider',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Supplies images: called with a dropped or pasted file, or with nothing when the image button is pressed. Return a promise of an address, of { src, alt }, or of null to cancel. Without it, files end up inside the value as data URLs',
+      },
+      {
+        name: 'embedProvider',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Decides what may be embedded: called with the address or code the user entered. Return a promise of an address or { src, title, width, height }, of null to refuse it, or of undefined to leave it to the editor',
+      },
+      {
+        name: 'suggestions',
+        type: 'array',
+        javascriptOnly: true,
+        description:
+          'Menus that open while typing, such as mentions: each has a trigger character, a dataSource that returns the matches, and optionally a formatter for a row',
+      },
+    ],
+    importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/rich-text-editor/rich-text-editor.js`,
+    tier: 'pro',
+  },
   'video-playlist': {
     name: 'VideoPlaylist',
     tagName: 'wa-video-playlist',

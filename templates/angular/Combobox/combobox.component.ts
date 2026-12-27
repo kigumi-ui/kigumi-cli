@@ -357,9 +357,11 @@ export class ComboboxComponent
     }
   }
 
-  reload(): void {
-    (
-      this.elementRef.nativeElement as unknown as { reload: () => void }
+  reload(): Promise<void> {
+    return (
+      this.elementRef.nativeElement as unknown as {
+        reload: () => Promise<void>;
+      }
     ).reload();
   }
   show(): void {

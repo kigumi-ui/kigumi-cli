@@ -24,6 +24,7 @@ import type WaLineChart from '@awesome.me/webawesome/dist/components/line-chart/
 import type WaPieChart from '@awesome.me/webawesome/dist/components/pie-chart/pie-chart.js';
 import type WaPolarAreaChart from '@awesome.me/webawesome/dist/components/polar-area-chart/polar-area-chart.js';
 import type WaRadarChart from '@awesome.me/webawesome/dist/components/radar-chart/radar-chart.js';
+import type WaRichTextEditor from '@awesome.me/webawesome/dist/components/rich-text-editor/rich-text-editor.js';
 import type WaScatterChart from '@awesome.me/webawesome/dist/components/scatter-chart/scatter-chart.js';
 import type WaSparkline from '@awesome.me/webawesome/dist/components/sparkline/sparkline.js';
 import type WaVideo from '@awesome.me/webawesome/dist/components/video/video.js';
@@ -1016,6 +1017,159 @@ export type WaRadarChartProps = {
   internals?: WaRadarChart["internals"];
 };
 
+export type WaRichTextEditorProps = {
+  name?: WaRichTextEditor["name"];
+  
+  value?: WaRichTextEditor["defaultValue"];
+  
+  defaultValue?: WaRichTextEditor["defaultValue"];
+  
+  format?: WaRichTextEditor["format"];
+  
+  label?: WaRichTextEditor["label"];
+  
+  hint?: WaRichTextEditor["hint"];
+  
+  "with-label"?: WaRichTextEditor["withLabel"];
+  
+  withLabel?: WaRichTextEditor["withLabel"];
+  
+  "with-hint"?: WaRichTextEditor["withHint"];
+  
+  withHint?: WaRichTextEditor["withHint"];
+  
+  placeholder?: WaRichTextEditor["placeholder"];
+  
+  size?: WaRichTextEditor["size"];
+  
+  appearance?: WaRichTextEditor["appearance"];
+  
+  disabled?: WaRichTextEditor["disabled"];
+  
+  readonly?: WaRichTextEditor["readonly"];
+  
+  required?: WaRichTextEditor["required"];
+  
+  minlength?: WaRichTextEditor["minlength"];
+  
+  maxlength?: WaRichTextEditor["maxlength"];
+  
+  "with-count"?: WaRichTextEditor["withCount"];
+  
+  withCount?: WaRichTextEditor["withCount"];
+  
+  toolbar?: WaRichTextEditor["toolbar"];
+  
+  "toolbar-placement"?: WaRichTextEditor["toolbarPlacement"];
+  
+  toolbarPlacement?: WaRichTextEditor["toolbarPlacement"];
+  
+  "icon-library"?: WaRichTextEditor["iconLibrary"];
+  
+  iconLibrary?: WaRichTextEditor["iconLibrary"];
+  
+  "disabled-features"?: WaRichTextEditor["disabledFeatures"];
+  
+  disabledFeatures?: WaRichTextEditor["disabledFeatures"];
+  
+  "heading-levels"?: WaRichTextEditor["headingLevels"];
+  
+  headingLevels?: WaRichTextEditor["headingLevels"];
+  
+  "text-colors"?: WaRichTextEditor["textColors"];
+  
+  textColors?: WaRichTextEditor["textColors"];
+  
+  "highlight-colors"?: WaRichTextEditor["highlightColors"];
+  
+  highlightColors?: WaRichTextEditor["highlightColors"];
+  
+  "link-target"?: WaRichTextEditor["linkTarget"];
+  
+  linkTarget?: WaRichTextEditor["linkTarget"];
+  
+  "link-rel"?: WaRichTextEditor["linkRel"];
+  
+  linkRel?: WaRichTextEditor["linkRel"];
+  
+  "without-smart-punctuation"?: WaRichTextEditor["withoutSmartPunctuation"];
+  
+  withoutSmartPunctuation?: WaRichTextEditor["withoutSmartPunctuation"];
+  
+  "without-markdown-shortcuts"?: WaRichTextEditor["withoutMarkdownShortcuts"];
+  
+  withoutMarkdownShortcuts?: WaRichTextEditor["withoutMarkdownShortcuts"];
+  
+  "without-autolink"?: WaRichTextEditor["withoutAutolink"];
+  
+  withoutAutolink?: WaRichTextEditor["withoutAutolink"];
+  
+  autocapitalize?: WaRichTextEditor["autocapitalize"];
+  
+  autocorrect?: WaRichTextEditor["autocorrect"];
+  
+  enterkeyhint?: WaRichTextEditor["enterkeyhint"];
+  
+  spellcheck?: WaRichTextEditor["spellcheck"];
+  
+  inputmode?: WaRichTextEditor["inputmode"];
+  
+  "custom-error"?: WaRichTextEditor["customError"];
+  
+  customError?: WaRichTextEditor["customError"];
+  
+  dir?: WaRichTextEditor["dir"];
+  
+  lang?: WaRichTextEditor["lang"];
+  
+  "did-ssr"?: WaRichTextEditor["didSSR"];
+  
+  didSSR?: WaRichTextEditor["didSSR"];
+  
+  assumeInteractionOn?: WaRichTextEditor["assumeInteractionOn"];
+  
+  imageProvider?: WaRichTextEditor["imageProvider"];
+  
+  embedProvider?: WaRichTextEditor["embedProvider"];
+  
+  suggestions?: WaRichTextEditor["suggestions"];
+  
+  input?: WaRichTextEditor["input"];
+  
+  valueHasChanged?: WaRichTextEditor["valueHasChanged"];
+  
+  hasInteracted?: WaRichTextEditor["hasInteracted"];
+  
+  states?: WaRichTextEditor["states"];
+  
+  emitInvalid?: WaRichTextEditor["emitInvalid"];
+  
+  form?: WaRichTextEditor["form"];
+  
+  initialReflectedProperties?: WaRichTextEditor["initialReflectedProperties"];
+  
+  internals?: WaRichTextEditor["internals"];
+
+  
+  oninput?: (e: InputEvent) => void;
+  
+  onselectionchange?: (e: Event) => void;
+  
+  ontype?: (e: FocusEvent) => void;
+  
+  onchange?: (e: Event) => void;
+  
+  onfocus?: (e: Event) => void;
+  
+  onblur?: (e: Event) => void;
+  
+  "onwa-invalid"?: (e: Event) => void;
+  
+  "onwa-select"?: (e: Event) => void;
+  
+  "onwa-suggestions-error"?: (e: Event) => void;
+};
+
 export type WaScatterChartProps = {
   type?: WaScatterChart["type"];
   
@@ -1232,6 +1386,9 @@ interface WaProIntrinsicElements {
   >;
   'wa-radar-chart': Partial<
     WaRadarChartProps & BaseProps<WaRadarChart> & BaseEvents
+  >;
+  'wa-rich-text-editor': Partial<
+    WaRichTextEditorProps & BaseProps<WaRichTextEditor> & BaseEvents
   >;
   'wa-scatter-chart': Partial<
     WaScatterChartProps & BaseProps<WaScatterChart> & BaseEvents

@@ -1,0 +1,559 @@
+import {
+  forwardRef,
+  useRef,
+  useCallback,
+  useImperativeHandle,
+  useEffect,
+  type HTMLAttributes,
+} from 'react';
+import clsx from 'clsx';
+import type WaRichTextEditor from '@awesome.me/webawesome-pro/dist/components/rich-text-editor/rich-text-editor.js';
+import '@awesome.me/webawesome-pro/dist/components/rich-text-editor/rich-text-editor.js';
+import type { RichTextEditorCommandOptions } from '@awesome.me/webawesome-pro/dist/components/rich-text-editor/rich-text-editor.js';
+import type { WaInvalidEvent } from '@awesome.me/webawesome-pro/dist/events/invalid.js';
+import type { WaSelectEvent } from '@awesome.me/webawesome-pro/dist/events/select.js';
+import type { WaSuggestionsErrorEvent } from '@awesome.me/webawesome-pro/dist/events/suggestions-error.js';
+import './RichTextEditor.css';
+
+let loadPromise: Promise<unknown> | null = null;
+function ensureLoaded() {
+  return (loadPromise ??=
+    import('@awesome.me/webawesome-pro/dist/components/rich-text-editor/rich-text-editor.js'));
+}
+
+/**
+ * Write a boolean as the keyword an enumerated attribute expects ("on"/"off",
+ * "true"/"false"), or remove the attribute when the prop is unset so the
+ * element keeps its own default.
+ */
+function setEnumeratedAttribute(
+  el: Pick<Element, 'setAttribute' | 'removeAttribute'>,
+  name: string,
+  value: boolean | undefined,
+  keywords: { true: string; false: string }
+): void {
+  if (value === undefined) el.removeAttribute(name);
+  else el.setAttribute(name, value ? keywords.true : keywords.false);
+}
+
+/**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = (document.createElement(el.localName) as E)[name];
+  }
+}
+
+/**
+ * A text field with formatting, links, images and tables, for use in forms
+ *
+ * @example
+ * ```tsx
+ * // Basic usage
+ * <RichTextEditor />
+ *
+ * // With event handlers
+ * <RichTextEditor
+ *   onInput={(e) => console.log(e)} />
+ *
+ * // With ref methods
+ * const ref = useRef<RichTextEditorRef>(null);
+ * <button onClick={() => ref.current?.deleteSelection()}>Call Method</button>
+ * <RichTextEditor ref={ref} />
+ * ```
+ */
+export interface RichTextEditorProps extends Omit<
+  HTMLAttributes<HTMLElement>,
+  | 'onInput'
+  | 'onSelectionchange'
+  | 'onChange'
+  | 'onFocus'
+  | 'onBlur'
+  | 'onInvalid'
+  | 'onSelect'
+  | 'onSuggestionsError'
+  | 'dir'
+> {
+  /** Name the content is submitted under in a form */
+  name?: string;
+
+  /** Content, as HTML or as Markdown depending on format */
+  value?: string;
+
+  /** Language of the value, in and out */
+  format?: 'html' | 'markdown';
+
+  /** Visible name of the field; use the label slot for markup */
+  label?: string;
+
+  /** Help text below the field; use the hint slot for markup */
+  hint?: string;
+
+  /** Text shown while there is no content */
+  placeholder?: string;
+
+  /** Size of the control */
+  size?: 'xs' | 's' | 'm' | 'l' | 'xl';
+
+  /** Fill and border of the box */
+  appearance?: 'filled' | 'outlined' | 'filled-outlined';
+
+  /** Turns the editor off */
+  disabled?: boolean;
+
+  /** Shows the content but lets nobody change it */
+  readonly?: boolean;
+
+  /** The form cannot be submitted while the editor is empty */
+  required?: boolean;
+
+  /** Fewest characters of text a valid entry has; markup does not count */
+  minlength?: number;
+
+  /** Most characters of text a valid entry has; typing on is possible but makes the field invalid */
+  maxlength?: number;
+
+  /** Counts the characters below the editor, or the ones left with maxlength */
+  'with-count'?: boolean;
+
+  /** Tools in the toolbar, separated by spaces, with | for a divider and actions for the slot of that name; empty removes the toolbar */
+  toolbar?: string;
+
+  /** Edge the toolbar is on */
+  'toolbar-placement'?: 'top' | 'bottom';
+
+  /** Icon library the buttons take their icons from */
+  'icon-library'?: string;
+
+  /** Features to switch off for good, separated by spaces; their markup is dropped from the value and from pasted text too */
+  'disabled-features'?: string;
+
+  /** Heading levels to offer, from 1 to 6 and separated by spaces; empty removes headings */
+  'heading-levels'?: string;
+
+  /** Text colors to offer: CSS colors separated by semicolons, or a list of colors or { color, label } objects. Empty removes the choice */
+  'text-colors'?: WaRichTextEditor['textColors'];
+
+  /** Marker colors to offer, given like text-colors */
+  'highlight-colors'?: WaRichTextEditor['highlightColors'];
+
+  /** Where links made in the editor open, such as _blank */
+  'link-target'?: string;
+
+  /** Value for rel on links made in the editor */
+  'link-rel'?: string;
+
+  /** Keeps straight quotes, three dots and double hyphens as typed */
+  'without-smart-punctuation'?: boolean;
+
+  /** Stops typed Markdown, such as # and a space, from turning into formatting */
+  'without-markdown-shortcuts'?: boolean;
+
+  /** Leaves typed web addresses as plain text */
+  'without-autolink'?: boolean;
+
+  /** Capital letters the virtual keyboard adds on its own */
+  autocapitalize?: 'off' | 'none' | 'on' | 'sentences' | 'words' | 'characters';
+
+  /** Turns the correction of typing errors by the browser on or off */
+  autocorrect?: boolean;
+
+  /** Label of the Enter key on a virtual keyboard */
+  enterkeyhint?:
+    'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send';
+
+  /** Turns spell checking on or off; on when unset */
+  spellcheck?: boolean;
+
+  /** Virtual keyboard to show */
+  inputmode?:
+    | 'none'
+    | 'text'
+    | 'decimal'
+    | 'numeric'
+    | 'tel'
+    | 'search'
+    | 'email'
+    | 'url';
+
+  /** Custom validation message; the control is invalid while it is set */
+  'custom-error'?: string;
+
+  /** Supplies images: called with a dropped or pasted file, or with nothing when the image button is pressed. Return a promise of an address, of { src, alt }, or of null to cancel. Without it, files end up inside the value as data URLs */
+  imageProvider?: WaRichTextEditor['imageProvider'];
+
+  /** Decides what may be embedded: called with the address or code the user entered. Return a promise of an address or { src, title, width, height }, of null to refuse it, or of undefined to leave it to the editor */
+  embedProvider?: WaRichTextEditor['embedProvider'];
+
+  /** Menus that open while typing, such as mentions: each has a trigger character, a dataSource that returns the matches, and optionally a formatter for a row */
+  suggestions?: WaRichTextEditor['suggestions'];
+
+  onInput?: (event: InputEvent) => void;
+
+  onSelectionchange?: (event: Event) => void;
+
+  onChange?: (event: Event) => void;
+
+  onFocus?: (event: FocusEvent) => void;
+
+  onBlur?: (event: FocusEvent) => void;
+
+  onInvalid?: (event: WaInvalidEvent) => void;
+
+  onSelect?: (event: WaSelectEvent) => void;
+
+  onSuggestionsError?: (event: WaSuggestionsErrorEvent) => void;
+}
+
+export interface RichTextEditorRef {
+  runCommand: (
+    name: string,
+    options?: RichTextEditorCommandOptions
+  ) => boolean | undefined;
+
+  isActive: (name: string) => boolean | undefined;
+
+  insertHtml: (html: string) => void;
+
+  insertText: (text: string) => void;
+
+  deleteSelection: () => void;
+
+  selectAll: () => void;
+
+  undo: () => boolean | undefined;
+
+  redo: () => boolean | undefined;
+
+  getSelection: () => { from: number; to: number; empty: boolean } | undefined;
+
+  focus: (options?: FocusOptions) => void;
+
+  blur: () => void;
+
+  setCustomValidity: (message: string) => void;
+  /** Reference to the underlying HTML element */
+  element: WaRichTextEditor | null;
+}
+
+export const RichTextEditor = forwardRef<
+  RichTextEditorRef,
+  RichTextEditorProps
+>(
+  (
+    {
+      children,
+      className,
+      onInput,
+      onSelectionchange,
+      onChange,
+      onFocus,
+      onBlur,
+      onInvalid,
+      onSelect,
+      onSuggestionsError,
+      autocorrect,
+      spellcheck,
+      'text-colors': textColors,
+      'highlight-colors': highlightColors,
+      imageProvider,
+      embedProvider,
+      suggestions,
+      ...props
+    },
+    ref
+  ) => {
+    const richtexteditorRef = useRef<WaRichTextEditor | null>(null);
+    const setRichTextEditorRef = useCallback((el: WaRichTextEditor | null) => {
+      richtexteditorRef.current = el;
+    }, []);
+
+    useImperativeHandle(
+      ref,
+      () => ({
+        runCommand: (name: string, options?: RichTextEditorCommandOptions) => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.runCommand === 'function'
+          ) {
+            return richtexteditorRef.current.runCommand(name, options);
+          }
+          return undefined;
+        },
+        isActive: (name: string) => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.isActive === 'function'
+          ) {
+            return richtexteditorRef.current.isActive(name);
+          }
+          return undefined;
+        },
+        insertHtml: (html: string) => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.insertHtml === 'function'
+          ) {
+            richtexteditorRef.current.insertHtml(html);
+          }
+        },
+        insertText: (text: string) => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.insertText === 'function'
+          ) {
+            richtexteditorRef.current.insertText(text);
+          }
+        },
+        deleteSelection: () => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.deleteSelection === 'function'
+          ) {
+            richtexteditorRef.current.deleteSelection();
+          }
+        },
+        selectAll: () => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.selectAll === 'function'
+          ) {
+            richtexteditorRef.current.selectAll();
+          }
+        },
+        undo: () => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.undo === 'function'
+          ) {
+            return richtexteditorRef.current.undo();
+          }
+          return undefined;
+        },
+        redo: () => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.redo === 'function'
+          ) {
+            return richtexteditorRef.current.redo();
+          }
+          return undefined;
+        },
+        getSelection: () => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.getSelection === 'function'
+          ) {
+            return richtexteditorRef.current.getSelection();
+          }
+          return undefined;
+        },
+        focus: (options?: FocusOptions) => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.focus === 'function'
+          ) {
+            richtexteditorRef.current.focus(options);
+          }
+        },
+        blur: () => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.blur === 'function'
+          ) {
+            richtexteditorRef.current.blur();
+          }
+        },
+        setCustomValidity: (message: string) => {
+          if (
+            richtexteditorRef.current &&
+            typeof richtexteditorRef.current.setCustomValidity === 'function'
+          ) {
+            richtexteditorRef.current.setCustomValidity(message);
+          }
+        },
+        get element() {
+          return richtexteditorRef.current;
+        },
+      }),
+      []
+    );
+
+    useEffect(() => {
+      ensureLoaded();
+      const el = richtexteditorRef.current;
+      if (!el) return;
+
+      const handleInput = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        if (onInput) onInput(e as InputEvent);
+      };
+
+      const handleSelectionchange = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        if (onSelectionchange) onSelectionchange(e);
+      };
+
+      const handleChange = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        if (onChange) onChange(e);
+      };
+
+      const handleFocus = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        if (onFocus) onFocus(e as FocusEvent);
+      };
+
+      const handleBlur = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        if (onBlur) onBlur(e as FocusEvent);
+      };
+
+      const handleWaInvalid = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        if (onInvalid) onInvalid(e as WaInvalidEvent);
+      };
+
+      const handleWaSelect = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        if (onSelect) onSelect(e as WaSelectEvent);
+      };
+
+      const handleWaSuggestionsError = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        if (onSuggestionsError)
+          onSuggestionsError(e as WaSuggestionsErrorEvent);
+      };
+
+      el.addEventListener('input', handleInput);
+      el.addEventListener('selectionchange', handleSelectionchange);
+      el.addEventListener('change', handleChange);
+      el.addEventListener('focus', handleFocus);
+      el.addEventListener('blur', handleBlur);
+      el.addEventListener('wa-invalid', handleWaInvalid);
+      el.addEventListener('wa-select', handleWaSelect);
+      el.addEventListener('wa-suggestions-error', handleWaSuggestionsError);
+
+      return () => {
+        el.removeEventListener('input', handleInput);
+        el.removeEventListener('selectionchange', handleSelectionchange);
+        el.removeEventListener('change', handleChange);
+        el.removeEventListener('focus', handleFocus);
+        el.removeEventListener('blur', handleBlur);
+        el.removeEventListener('wa-invalid', handleWaInvalid);
+        el.removeEventListener('wa-select', handleWaSelect);
+        el.removeEventListener(
+          'wa-suggestions-error',
+          handleWaSuggestionsError
+        );
+      };
+    }, [
+      onInput,
+      onSelectionchange,
+      onChange,
+      onFocus,
+      onBlur,
+      onInvalid,
+      onSelect,
+      onSuggestionsError,
+    ]);
+
+    useEffect(() => {
+      const el = richtexteditorRef.current;
+      if (!el) return;
+      setEnumeratedAttribute(el, 'autocorrect', autocorrect, {
+        true: 'on',
+        false: 'off',
+      });
+      setEnumeratedAttribute(el, 'spellcheck', spellcheck, {
+        true: 'true',
+        false: 'false',
+      });
+    }, [autocorrect, spellcheck]);
+
+    const textColorsSet = useRef(false);
+    useEffect(() => {
+      const el = richtexteditorRef.current;
+      if (!el) return;
+      if (textColors !== undefined) {
+        el.textColors = textColors;
+        textColorsSet.current = true;
+      } else if (textColorsSet.current) {
+        restoreProperty(el, 'textColors');
+        textColorsSet.current = false;
+      }
+    }, [textColors]);
+
+    const highlightColorsSet = useRef(false);
+    useEffect(() => {
+      const el = richtexteditorRef.current;
+      if (!el) return;
+      if (highlightColors !== undefined) {
+        el.highlightColors = highlightColors;
+        highlightColorsSet.current = true;
+      } else if (highlightColorsSet.current) {
+        restoreProperty(el, 'highlightColors');
+        highlightColorsSet.current = false;
+      }
+    }, [highlightColors]);
+
+    const imageProviderSet = useRef(false);
+    useEffect(() => {
+      const el = richtexteditorRef.current;
+      if (!el) return;
+      if (imageProvider !== undefined) {
+        el.imageProvider = imageProvider;
+        imageProviderSet.current = true;
+      } else if (imageProviderSet.current) {
+        restoreProperty(el, 'imageProvider');
+        imageProviderSet.current = false;
+      }
+    }, [imageProvider]);
+
+    const embedProviderSet = useRef(false);
+    useEffect(() => {
+      const el = richtexteditorRef.current;
+      if (!el) return;
+      if (embedProvider !== undefined) {
+        el.embedProvider = embedProvider;
+        embedProviderSet.current = true;
+      } else if (embedProviderSet.current) {
+        restoreProperty(el, 'embedProvider');
+        embedProviderSet.current = false;
+      }
+    }, [embedProvider]);
+
+    const suggestionsSet = useRef(false);
+    useEffect(() => {
+      const el = richtexteditorRef.current;
+      if (!el) return;
+      if (suggestions !== undefined) {
+        el.suggestions = suggestions;
+        suggestionsSet.current = true;
+      } else if (suggestionsSet.current) {
+        restoreProperty(el, 'suggestions');
+        suggestionsSet.current = false;
+      }
+    }, [suggestions]);
+
+    return (
+      <wa-rich-text-editor
+        ref={setRichTextEditorRef}
+        class={clsx('RichTextEditor', className)}
+        {...({ suppressHydrationWarning: true, ...props } as Record<
+          string,
+          unknown
+        >)}
+      >
+        {children}
+      </wa-rich-text-editor>
+    );
+  }
+);
+
+RichTextEditor.displayName = 'RichTextEditor';

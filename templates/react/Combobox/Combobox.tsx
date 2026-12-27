@@ -213,7 +213,7 @@ export interface ComboboxProps extends Omit<
 }
 
 export interface ComboboxRef {
-  reload: () => void;
+  reload: () => Promise<void> | undefined;
 
   show: () => void;
 
@@ -276,8 +276,9 @@ export const Combobox = forwardRef<ComboboxRef, ComboboxProps>(
             comboboxRef.current &&
             typeof comboboxRef.current.reload === 'function'
           ) {
-            comboboxRef.current.reload();
+            return comboboxRef.current.reload();
           }
+          return undefined;
         },
         show: () => {
           if (

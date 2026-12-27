@@ -161,10 +161,10 @@ export interface TimeInputRef {
   blur: () => void;
 
   /** Opens the popup. */
-  show: () => void;
+  show: () => Promise<void> | undefined;
 
   /** Closes the popup. */
-  hide: () => void;
+  hide: () => Promise<void> | undefined;
 
   /** Sets a custom validation message. While the message is set, the form control is invalid and the message is shown
 when validity is reported. Pass an empty string to clear it. */
@@ -227,16 +227,18 @@ export const TimeInput = forwardRef<TimeInputRef, TimeInputProps>(
             timeinputRef.current &&
             typeof timeinputRef.current.show === 'function'
           ) {
-            timeinputRef.current.show();
+            return timeinputRef.current.show();
           }
+          return undefined;
         },
         hide: () => {
           if (
             timeinputRef.current &&
             typeof timeinputRef.current.hide === 'function'
           ) {
-            timeinputRef.current.hide();
+            return timeinputRef.current.hide();
           }
+          return undefined;
         },
         setCustomValidity: (message: string) => {
           if (

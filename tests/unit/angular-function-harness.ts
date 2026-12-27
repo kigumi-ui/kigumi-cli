@@ -273,7 +273,7 @@ async function proveCompiled(
 
   const properties = probe.properties ?? [];
   for (const name of properties) {
-    if (!inputs.has(name)) {
+    if (!inputs.has(toCamelCase(name))) {
       violations.push(
         `@Input() ${name} for JavaScript-only prop ${name} is not declared`
       );
@@ -283,7 +283,9 @@ async function proveCompiled(
   const shared = await proveTemplate({
     adapter,
     metadata: probe.metadata,
-    attributes: probeAttributes(probed),
+    attributes: probeAttributes(
+      probed.filter((attribute) => !properties.includes(attribute.name))
+    ),
     properties,
     // No class seam to prove yet (#125): a class set on the `k-*` element
     // would stay there, and nothing would read it.
@@ -307,8 +309,10 @@ async function proveCompiled(
             return bound ? [inputBinding(bound, () => value)] : [];
           }),
           ...properties
-            .filter((name) => inputs.has(name))
-            .map((name) => inputBinding(name, () => current.properties[name])),
+            .filter((name) => inputs.has(toCamelCase(name)))
+            .map((name) =>
+              inputBinding(toCamelCase(name), () => current.properties[name])
+            ),
           ...Object.entries(input.handlers).flatMap(([name, handler]) =>
             outputs.has(name) ? [outputBinding(name, handler)] : []
           ),

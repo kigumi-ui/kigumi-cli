@@ -230,11 +230,15 @@ export class TimeInputComponent implements AfterViewInit, OnDestroy {
   blur(): void {
     (this.elementRef.nativeElement as unknown as { blur: () => void }).blur();
   }
-  show(): void {
-    (this.elementRef.nativeElement as unknown as { show: () => void }).show();
+  show(): Promise<void> {
+    return (
+      this.elementRef.nativeElement as unknown as { show: () => Promise<void> }
+    ).show();
   }
-  hide(): void {
-    (this.elementRef.nativeElement as unknown as { hide: () => void }).hide();
+  hide(): Promise<void> {
+    return (
+      this.elementRef.nativeElement as unknown as { hide: () => Promise<void> }
+    ).hide();
   }
   setCustomValidity(message: string): void {
     (

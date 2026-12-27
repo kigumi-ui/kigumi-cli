@@ -27,8 +27,8 @@ import {
   enumeratedProps,
   generateCssTemplate,
   handlerArgument,
-  javascriptOnlyProps,
-  javascriptOnlyPropType,
+  propertyProps,
+  propertyPropType,
   OWN_TARGET_GUARD,
   keywordPairLiteral,
   restorePropertyHelper,
@@ -77,6 +77,17 @@ function convertToReactPropType(tsType: string, values?: string[]): string {
 }
 
 /**
+ * What a ref method returns. The element may not be there yet, so a method
+ * with a result can also give `undefined`.
+ */
+function refReturn(method: { returns?: string }): string {
+  if (!method.returns) return 'void';
+  return /\| undefined$/.test(method.returns)
+    ? method.returns
+    : `${method.returns} | undefined`;
+}
+
+/**
  * Generate React TypeScript component template
  */
 export function generateReactTypescriptTemplate(
@@ -94,11 +105,12 @@ export function generateReactTypescriptTemplate(
   const propsFromRegistry = component.props
     .map((prop) => {
       const quotedName = prop.name.includes('-') ? `'${prop.name}'` : prop.name;
-      const type = prop.javascriptOnly
-        ? javascriptOnlyPropType(`Wa${component.name}`, prop.name)
-        : prop.acceptsDate
-          ? 'string | Date'
-          : convertToReactPropType(prop.type, prop.values);
+      const type =
+        prop.javascriptOnly || prop.acceptsList
+          ? propertyPropType(`Wa${component.name}`, prop.name)
+          : prop.acceptsDate
+            ? 'string | Date'
+            : convertToReactPropType(prop.type, prop.values);
       const optional = prop.required ? '' : '?';
       const comment = propJsdocLines(prop, '  ')
         .map((line) => `\n${line}`)
@@ -144,9 +156,9 @@ ${ownProps}
         .join('');
       if (method.parameters && method.parameters.length > 0) {
         const params = formatParameters(method.parameters);
-        return `${comment}\n  ${method.name}: (${params}) => void;`;
+        return `${comment}\n  ${method.name}: (${params}) => ${refReturn(method)};`;
       } else {
-        return `${comment}\n  ${method.name}: () => void;`;
+        return `${comment}\n  ${method.name}: () => ${refReturn(method)};`;
       }
     })
     .join('\n');
@@ -165,14 +177,14 @@ ${ownProps}
         const args = method.parameters.map((p) => p.name).join(', ');
         return `        ${methodName}: (${params}) => {
           if (${component.name.toLowerCase()}Ref.current && typeof ${component.name.toLowerCase()}Ref.current.${methodName} === 'function') {
-            ${component.name.toLowerCase()}Ref.current.${methodName}(${args});
-          }
+            ${method.returns ? 'return ' : ''}${component.name.toLowerCase()}Ref.current.${methodName}(${args});
+          }${method.returns ? '\n          return undefined;' : ''}
         },`;
       } else {
         return `        ${methodName}: () => {
           if (${component.name.toLowerCase()}Ref.current && typeof ${component.name.toLowerCase()}Ref.current.${methodName} === 'function') {
-            ${component.name.toLowerCase()}Ref.current.${methodName}();
-          }
+            ${method.returns ? 'return ' : ''}${component.name.toLowerCase()}Ref.current.${methodName}();
+          }${method.returns ? '\n          return undefined;' : ''}
         },`;
       }
     })
@@ -263,7 +275,7 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
 `
       : '';
 
-  // 8c. JavaScript-only props (Slider's `valueFormatter`). Neither React 18
+  // 8c. Props set as properties (Slider's `valueFormatter`). Neither React 18
   // nor 19 can be trusted with them: 18 writes every prop as an attribute,
   // and 19 sets a property only once the element is registered, which
   // happens after mount here. So they leave the rest spread, and one effect
@@ -271,27 +283,29 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
   // element its own default back. A ref remembers whether the wrapper set it,
   // so an inline function that changes identity every render is only
   // reassigned, never restored in between.
-  const javascriptOnly = javascriptOnlyProps(component.props);
+  const javascriptOnly = propertyProps(component.props);
   const javascriptOnlyDestructure = javascriptOnly
-    .map((p) => `, ${p.name}`)
+    .map((p) =>
+      p.name === p.property ? `, ${p.name}` : `, '${p.name}': ${p.property}`
+    )
     .join('');
   const javascriptOnlyHelper =
     javascriptOnly.length > 0 ? restorePropertyHelper(true) : '';
   const javascriptOnlyEffects = javascriptOnly
     .map(
       (p) => `
-    const ${p.name}Set = useRef(false);
+    const ${p.property}Set = useRef(false);
     useEffect(() => {
       const el = ${refName}.current;
       if (!el) return;
-      if (${p.name} !== undefined) {
-        el.${p.name} = ${p.name};
-        ${p.name}Set.current = true;
-      } else if (${p.name}Set.current) {
-        restoreProperty(el, '${p.name}');
-        ${p.name}Set.current = false;
+      if (${p.property} !== undefined) {
+        el.${p.property} = ${p.property};
+        ${p.property}Set.current = true;
+      } else if (${p.property}Set.current) {
+        restoreProperty(el, '${p.property}');
+        ${p.property}Set.current = false;
       }
-    }, [${p.name}]);
+    }, [${p.property}]);
 `
     )
     .join('');
@@ -309,8 +323,11 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
   // own module; other names named-import from this component's importPath.
   // Handler types that are Web Awesome event classes import from dist/events.
   const typeImport =
-    formatCustomTypeImports(methods, component.importPath) +
-    formatEventTypeImports(metadata.events);
+    formatCustomTypeImports(
+      methods,
+      component.importPath,
+      `Wa${component.name}`
+    ) + formatEventTypeImports(metadata.events);
 
   // The JSDoc ref example calls a method with no arguments, so it has to be
   // one that allows that; with none, the example is left out. It never

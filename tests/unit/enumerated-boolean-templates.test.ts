@@ -69,6 +69,7 @@ describe('enumerated-boolean targets', () => {
     expect([...new Set(TARGETS.map((target) => target.slug))].sort()).toEqual([
       'combobox',
       'input',
+      'rich-text-editor',
       'tag-input',
       'textarea',
     ]);

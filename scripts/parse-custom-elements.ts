@@ -64,6 +64,7 @@ export interface CustomElementDeclaration {
     attribute?: string;
     type?: { text?: string };
     parameters?: CemParameter[];
+    return?: { type?: { text?: string } };
   }>;
   attributes?: Array<{
     name?: string;
@@ -475,11 +476,15 @@ export function buildMetadata(
         )
         .map((method) => {
           const params = methodParameters(method.parameters ?? []);
+          const returns = method.return?.type?.text
+            ?.replace(/\s+/g, ' ')
+            .trim();
 
           return {
             name: method.name!,
             description: method.description!,
             parameters: params.length > 0 ? params : undefined,
+            ...(returns && returns !== 'void' ? { returns } : {}),
           };
         });
 

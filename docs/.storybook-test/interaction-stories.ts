@@ -46,6 +46,7 @@ export const INTERACTION_STORIES = [
   'Radio',
   'RadioGroup',
   'Rating',
+  'RichTextEditor',
   'Select',
   'Slider',
   'SplitPanel',

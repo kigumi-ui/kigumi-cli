@@ -6,7 +6,8 @@ import { generateVueTypescriptTemplate } from '../../../scripts/generate-vue-tem
 import { generateComponentTS } from '../../../scripts/generate-angular-templates.js';
 
 /**
- * Cross-framework parity for method parameter optionality (issue #108).
+ * Cross-framework parity for method parameter optionality (issue #108) and for
+ * what a method returns, which React and Angular used to drop (issue #323).
  *
  * The metadata records which parameters a call may leave out. Each generator
  * used to decide on its own instead: React and Vue required every argument,
@@ -52,16 +53,24 @@ describe('method parameter optionality in every framework', () => {
       component.tagName.replace(/^wa-/, '')
     );
 
-    // React: the ref interface member and the useImperativeHandle entry.
-    expect(react).toContain(`${method.name}: (${signature}) => void;`);
+    // React: the ref interface member and the useImperativeHandle entry. The
+    // element may be missing, so a result can also be `undefined`.
+    const returns = method.returns ?? 'void';
+    const orUndefined =
+      returns === 'void' || returns.endsWith('| undefined')
+        ? returns
+        : `${returns} | undefined`;
+    expect(react).toContain(
+      `${method.name}: (${signature}) => ${orUndefined};`
+    );
     expect(react).toContain(`${method.name}: (${signature}) => {`);
     // Vue: the defineExpose entry.
     expect(vue).toMatch(
       new RegExp(`${escape(method.name)}: \\(${escape(signature)}\\) =>`)
     );
     // Angular: the public method and the cast it forwards through.
-    expect(angular).toContain(`${method.name}(${signature}): void {`);
-    expect(angular).toContain(`${method.name}: (${signature}) => void`);
+    expect(angular).toContain(`${method.name}(${signature}): ${returns} {`);
+    expect(angular).toContain(`${method.name}: (${signature}) => ${returns}`);
   });
 });
 

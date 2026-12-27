@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import type WaElement from '@awesome.me/webawesome/dist/components/tree-item/tree-item.js';
+import type WaTreeItem from '@awesome.me/webawesome/dist/components/tree-item/tree-item.js';
 import type { WaAfterCollapseEvent } from '@awesome.me/webawesome/dist/events/after-collapse.js';
 import type { WaAfterExpandEvent } from '@awesome.me/webawesome/dist/events/after-expand.js';
 import type { WaCollapseEvent } from '@awesome.me/webawesome/dist/events/collapse.js';
@@ -172,10 +173,12 @@ export class TreeItemComponent implements AfterViewInit, OnDestroy {
     this.cleanups.forEach((fn) => fn());
   }
 
-  getChildrenItems(options?: { includeDisabled?: boolean }): void {
-    (
+  getChildrenItems(options?: { includeDisabled?: boolean }): WaTreeItem[] {
+    return (
       this.elementRef.nativeElement as unknown as {
-        getChildrenItems: (options?: { includeDisabled?: boolean }) => void;
+        getChildrenItems: (options?: {
+          includeDisabled?: boolean;
+        }) => WaTreeItem[];
       }
     ).getChildrenItems(options);
   }

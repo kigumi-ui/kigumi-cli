@@ -9,7 +9,7 @@
  */
 
 import { CSS_METADATA } from './css-metadata.js';
-import { toKebabCase } from '../src/utils/naming.js';
+import { toCamelCase, toKebabCase } from '../src/utils/naming.js';
 import type { ComponentProp } from '../src/utils/registry/types.js';
 import { deprecatedValuesNote } from '../src/utils/registry/deprecated-values.js';
 import type {
@@ -22,6 +22,7 @@ import type { WrapperMethod } from '../src/utils/registry/deprecated-methods.js'
 export const DOM_GLOBALS = new Set([
   // Element / event types
   'HTMLElement',
+  'HTMLVideoElement',
   'Element',
   'Node',
   'Event',
@@ -95,13 +96,16 @@ export function callableWithoutArguments(method: {
 }
 
 export function extractCustomTypeImports(
-  methods: { parameters?: Array<{ name: string; type: string }> }[]
+  methods: {
+    parameters?: Array<{ name: string; type: string }>;
+    returns?: string;
+  }[]
 ): string[] {
   const found = new Set<string>();
   for (const m of methods) {
-    for (const p of m.parameters ?? []) {
-      const matches = p.type.match(/\b[A-Z][A-Za-z0-9_]*\b/g) ?? [];
-      for (const id of matches) {
+    const types = [...(m.parameters ?? []).map((p) => p.type), m.returns ?? ''];
+    for (const type of types) {
+      for (const id of type.match(/\b[A-Z][A-Za-z0-9_]*\b/g) ?? []) {
         if (!DOM_GLOBALS.has(id)) found.add(id);
       }
     }
@@ -116,13 +120,19 @@ export function extractCustomTypeImports(
  * import from the component's own `importPath` (e.g. `ToastCreateOptions`).
  */
 export function formatCustomTypeImports(
-  methods: { parameters?: Array<{ name: string; type: string }> }[],
-  selfImportPath: string
+  methods: {
+    parameters?: Array<{ name: string; type: string }>;
+    returns?: string;
+  }[],
+  selfImportPath: string,
+  /** An element type the Template imports already, under this name. */
+  importedType?: string
 ): string {
   const siblingLines: string[] = [];
   const namedFromSelf: string[] = [];
 
   for (const typeName of extractCustomTypeImports(methods)) {
+    if (typeName === importedType) continue;
     const kebab = waElementTypeToKebab(typeName);
     if (kebab) {
       siblingLines.push(
@@ -410,26 +420,31 @@ export function methodJsdocLines(
 }
 
 /**
- * The registry props Web Awesome reads only as JavaScript properties (Slider's
- * `valueFormatter`). Templates keep them out of the attribute path and set
- * them on the element instead, see `restorePropertyHelper`.
+ * The registry props a Template sets as JavaScript properties: the ones Web
+ * Awesome reads no other way (Slider's `valueFormatter`), and the ones that
+ * also take a list, which no attribute can carry (Rich Text Editor's
+ * `text-colors`). Templates keep them out of the attribute path, see
+ * `restorePropertyHelper`. `property` is the name on the element, which is
+ * also the identifier a Template uses.
  */
-export function javascriptOnlyProps(
+export function propertyProps(
   props: readonly ComponentProp[]
-): ComponentProp[] {
-  return props.filter((prop) => prop.javascriptOnly);
+): (ComponentProp & { property: string })[] {
+  return props
+    .filter((prop) => prop.javascriptOnly || prop.acceptsList)
+    .map((prop) => ({ ...prop, property: toCamelCase(prop.name) }));
 }
 
 /**
- * The type a Template declares for a JavaScript-only prop: the field's own
+ * The type a Template declares for a prop it sets as a property: the field's own
  * type on the Web Awesome element, so it follows the package rather than a
  * copy (`WaSlider['valueFormatter']`).
  */
-export function javascriptOnlyPropType(
+export function propertyPropType(
   elementType: string,
   propName: string
 ): string {
-  return `${elementType}['${propName}']`;
+  return `${elementType}['${toCamelCase(propName)}']`;
 }
 
 /** The registry props that take a `Date` beside text (Counter's `date`). */

@@ -90,11 +90,19 @@ export const EVENT_CLASS_OVERRIDES: EventClassOverrides = {
   },
 };
 
-/** A manifest artifact, and the real event it shadows. */
-export interface ManifestEventArtifact {
-  /** The event the component really fires with the artifact's class. */
-  shadows: string;
-}
+/** A manifest artifact, and the real event or events behind it. */
+export type ManifestEventArtifact =
+  | {
+      /** The event the component really fires with the artifact's class. */
+      shadows: string;
+    }
+  | {
+      /**
+       * The native events one call passes on (`new FocusEvent(type)`), which
+       * the manifest names after the argument.
+       */
+      relays: readonly string[];
+    };
 
 /** Component tag -> manifest event name -> what the artifact shadows. */
 export type ManifestEventArtifacts = Readonly<
@@ -138,6 +146,9 @@ export interface ResolvedManifestEvent<E extends ManifestEvent> {
  * manifest analyzer records a second event named after the argument, here
  * `detail`, typed with the class. A handler for it would never run.
  *
+ * A component that passes native events on (`new FocusEvent(type)`) leaves the
+ * same kind of trace, named after the argument.
+ *
  * Each entry names the real event carrying the same class, and
  * `resolveEvents()` drops the artifact. The resolver keeps the list honest the
  * same way it keeps `EVENT_CLASS_OVERRIDES`: it refuses an entry whose real
@@ -148,6 +159,7 @@ export interface ResolvedManifestEvent<E extends ManifestEvent> {
 export const MANIFEST_EVENT_ARTIFACTS: ManifestEventArtifacts = {
   'wa-combobox': { request: { shadows: 'wa-options-request' } },
   'wa-data-grid': { request: { shadows: 'wa-data-request' } },
+  'wa-rich-text-editor': { type: { relays: ['focus', 'blur'] } },
   'wa-stepper': { detail: { shadows: 'wa-step-change' } },
 };
 
@@ -529,6 +541,21 @@ export function createEventTypeResolver(
     used.add(where);
 
     const declaredType = event.type?.text?.trim();
+    if ('relays' in entry) {
+      for (const real of entry.relays) {
+        if (
+          !declared.includes(real) ||
+          declaredType !== NATIVE_EVENT_TYPES[real]
+        ) {
+          throw new Error(
+            `${where}: MANIFEST_EVENT_ARTIFACTS says it relays ${real}, but ` +
+              `${tagName} does not declare that event with the same type ` +
+              `(${declaredType ?? 'none'}).`
+          );
+        }
+      }
+      return true;
+    }
     const realClass = catalog.registered.get(entry.shadows);
     if (!declaredType || declaredType !== realClass) {
       throw new Error(

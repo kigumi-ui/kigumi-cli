@@ -17,6 +17,7 @@ Quick reference: which Kigumi component for which input type.
 | Number (basic)             | `<Input type="number">`                   | free    | `npx kigumi add input`                   |
 | Number (steppers)          | `<NumberInput>`                           | free    | `npx kigumi add number-input`            |
 | Multi-line text            | `<Textarea resize="auto">`                | free    | `npx kigumi add textarea`                |
+| Formatted text             | `<RichTextEditor>`                        | **pro** | `npx kigumi add rich-text-editor`        |
 | Single select              | `<Select>` + `<Option>`                   | free    | `npx kigumi add select option`           |
 | Multi select               | `<Select multiple>` + `<Option>`          | free    | `npx kigumi add select option`           |
 | Searchable select          | `<Combobox>` + `<Option>`                 | **pro** | `npx kigumi add combobox option`         |
@@ -43,6 +44,45 @@ Quick reference: which Kigumi component for which input type.
 ### Textarea
 
 `label` `hint` `rows` `resize` (none|vertical|horizontal|both|auto) `placeholder` `value` `required` `disabled` `readonly` `minlength` `maxlength` `name` `size` `appearance`
+
+### RichTextEditor (Pro)
+
+`label` `hint` `placeholder` `value` `format` (html|markdown) `required` `disabled` `readonly` `minlength` `maxlength` `with-count` `name` `size` `appearance` `toolbar` `toolbar-placement` (top|bottom) `disabled-features` `heading-levels` `text-colors` `highlight-colors` `link-target`
+
+Experimental: Web Awesome may still change it in a minor release. It adds about 180 kB gzip on top of a Button and loads only where it renders, so use `Textarea` for plain text. In a Free project `kigumi add` refuses it.
+
+- **Value:** React `value` with `onInput={(e) => setText((e.target as HTMLElement & { value: string }).value)}`, Vue `v-model="text"`, Angular `[(ngModel)]` or `[formControl]`. HTML, or Markdown with `format="markdown"`.
+- **Safety:** the value is HTML your users wrote. Sanitize it on the server before you show it to anyone else.
+- **Toolbar:** names separated by spaces, `|` for a divider, such as `toolbar="bold italic | link | lists"`. `toolbar=""` removes it. Your own `<Button slot="actions">` joins it.
+- **Colors:** `text-colors="#0053c0; #a62424"`, or a list with names for screen readers: `[{ color: '#0053c0', label: 'Ocean' }]` (Vue `:text-colors`, Angular `[textColors]`).
+
+These three have no attribute, so bind them from code (Vue `:image-provider`, Angular `[imageProvider]`):
+
+- `imageProvider`: `(file?) => Promise<string | { src, alt } | null>`. Upload the file and answer its address. Without it, pasted images end up inside the value as data URLs. The image button calls it without a file; answer `null` to cancel.
+- `embedProvider`: `(input) => Promise<string | { src, title, width, height } | null | undefined>`. `null` refuses an address, `undefined` leaves it to the editor.
+- `suggestions`: mentions, one entry per trigger character:
+
+```tsx
+const mentions = [
+  {
+    trigger: '@',
+    dataSource: async ({ query, signal }) => {
+      const people = await searchPeople(query, signal);
+      return people.map((p) => ({ label: p.name, value: p.id }));
+    },
+  },
+];
+
+<RichTextEditor
+  label="Comment"
+  suggestions={mentions}
+  onSuggestionsError={(e) => report(e.detail.error)}
+/>;
+```
+
+With a `value`, the choice is saved as `<span data-mention="ID">Name</span>`. A `formatter` returns HTML for a row, so escape what users wrote.
+
+**From code:** `runCommand('bold')`, `runCommand('heading', { level: 2 })`, `isActive('bold')`, `insertText()`, `insertHtml()`, `undo()`, `redo()`, `getSelection()`. The selected text is `selectedText` on the element: React `ref.current?.element?.selectedText`, Vue `editor.value?.element?.selectedText`, Angular `editor.elementRef.nativeElement.selectedText`. Keep your own buttons in step in `onSelectionchange` (Vue `@selectionchange`, Angular `(selectionchange)`).
 
 ### Select
 
