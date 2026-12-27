@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn, userEvent } from 'storybook/test';
-import { Combobox, Option } from '@/components/ui';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
+import { Combobox, Option, type ComboboxProps } from '@/components/ui';
 import { installEventProbe, waitForCalled } from '@/test-utils/play-helpers';
 
 const fruits = [
@@ -23,6 +23,25 @@ const fruits = [
   'Strawberry',
   'Watermelon',
 ];
+
+/** Type into the combobox's own text field, which sits in its shadow root. */
+async function typeInto(canvas: HTMLElement, text: string): Promise<void> {
+  const host = canvas.querySelector('wa-combobox');
+  const input = await waitFor(() => {
+    const el = host?.shadowRoot?.querySelector<HTMLInputElement>(
+      'input[role="combobox"]'
+    );
+    if (!el) throw new Error('combobox input not rendered');
+    return el;
+  });
+  await userEvent.type(input, text);
+}
+
+function visibleOptions(canvas: HTMLElement): string[] {
+  return [...canvas.querySelectorAll<HTMLElement>('wa-option')]
+    .filter((option) => !option.hidden)
+    .map((option) => option.textContent.trim());
+}
 
 /** Combines a text input with a listbox for filtering and selecting options */
 const meta = {
@@ -153,6 +172,25 @@ const meta = {
       description:
         'Milliseconds of typing pause before options are requested in server mode',
       table: { defaultValue: { summary: '250' } },
+    },
+    filter: {
+      control: false,
+      description:
+        'Decides which options stay while the user types: gets an option and the typed text, returns true to keep it. Without it, options whose label contains the text stay. Not used in server mode',
+      table: {
+        type: { summary: '(option: WaOption, query: string) => boolean' },
+      },
+    },
+    dataSource: {
+      control: false,
+      description:
+        'Loads the options for the typed text, such as from your API: gets { query, signal } and returns { value, label } objects, elements or trusted HTML, directly or as a promise. Pass the same function on every render: a new one loads again while the list is open',
+      table: {
+        type: {
+          summary:
+            '(request: { query: string; signal: AbortSignal }) => Promise<ComboboxOptions> | ComboboxOptions',
+        },
+      },
     },
     onInput: {
       action: 'input',
@@ -420,6 +458,82 @@ export const ServerMode: Story = {
           ))}
         </Combobox>
       </div>
+    );
+  },
+};
+
+/** Keeps only options that start with the typed text, instead of any match. */
+export const Filter: Story = {
+  tags: ['interaction'],
+  args: {
+    label: 'Fruit',
+    filter: (option, query) =>
+      option.label.toLowerCase().startsWith(query.toLowerCase()),
+  },
+  render: (args) => (
+    <div style={{ maxWidth: '300px' }}>
+      <Combobox {...args}>
+        {fruits.map((f) => (
+          <Option key={f} value={f.toLowerCase()}>
+            {f}
+          </Option>
+        ))}
+      </Combobox>
+    </div>
+  ),
+  // Without the filter, "ap" also matches Grape and Pineapple.
+  play: async ({ canvasElement }) => {
+    await typeInto(canvasElement, 'ap');
+    await waitFor(() =>
+      expect(visibleOptions(canvasElement)).toEqual(['Apple', 'Apricot'])
+    );
+  },
+};
+
+/** Stands in for a server: answers after a short delay, unless aborted. */
+const searchFruits: ComboboxProps['dataSource'] = ({ query, signal }) =>
+  new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      const q = query.toLowerCase();
+      resolve(
+        fruits
+          .filter((f) => f.toLowerCase().includes(q))
+          .map((f) => ({ value: f.toLowerCase(), label: f }))
+      );
+    }, 400);
+    signal.addEventListener('abort', () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    });
+  });
+
+/**
+ * `dataSource` loads the options for what the user typed. Declare the
+ * function outside the component (or memoize it): a new one on each render
+ * loads again while the list is open.
+ */
+export const DataSource: Story = {
+  tags: ['interaction'],
+  args: {
+    label: 'Fruit',
+    placeholder: 'Type to search',
+    dataSource: searchFruits,
+  },
+  render: (args) => (
+    <div style={{ maxWidth: '300px' }}>
+      <Combobox {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await typeInto(canvasElement, 'an');
+    await waitFor(
+      () =>
+        expect(visibleOptions(canvasElement)).toEqual([
+          'Banana',
+          'Mango',
+          'Orange',
+        ]),
+      { timeout: 5000 }
     );
   },
 };

@@ -23,6 +23,19 @@ function ensureLoaded() {
 }
 
 /**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = (document.createElement(el.localName) as E)[name];
+  }
+}
+
+/**
  * A segmented date field with an optional popup calendar, for use in forms
  *
  * @example
@@ -152,6 +165,12 @@ export interface DateInputProps extends Omit<
   /** Custom validation message; the control is invalid while it is set */
   'custom-error'?: string;
 
+  /** Blocks each day of the popup calendar it returns true for, on top of min, max and the other disabling props. A typed date is not checked, so validate it as well */
+  isDateDisabled?: WaDateInput['isDateDisabled'];
+
+  /** Returns what a day in the popup calendar shows in place of its number: trusted HTML, a Lit template, or null to keep the number. Screen readers announce only the date */
+  dayContent?: WaDateInput['dayContent'];
+
   onInput?: (event: InputEvent) => void;
 
   onChange?: (event: Event) => void;
@@ -210,6 +229,8 @@ export const DateInput = forwardRef<DateInputRef, DateInputProps>(
       onHide,
       onAfterHide,
       onInvalid,
+      isDateDisabled,
+      dayContent,
       ...props
     },
     ref
@@ -383,6 +404,32 @@ export const DateInput = forwardRef<DateInputRef, DateInputProps>(
       onAfterHide,
       onInvalid,
     ]);
+
+    const isDateDisabledSet = useRef(false);
+    useEffect(() => {
+      const el = dateinputRef.current;
+      if (!el) return;
+      if (isDateDisabled !== undefined) {
+        el.isDateDisabled = isDateDisabled;
+        isDateDisabledSet.current = true;
+      } else if (isDateDisabledSet.current) {
+        restoreProperty(el, 'isDateDisabled');
+        isDateDisabledSet.current = false;
+      }
+    }, [isDateDisabled]);
+
+    const dayContentSet = useRef(false);
+    useEffect(() => {
+      const el = dateinputRef.current;
+      if (!el) return;
+      if (dayContent !== undefined) {
+        el.dayContent = dayContent;
+        dayContentSet.current = true;
+      } else if (dayContentSet.current) {
+        restoreProperty(el, 'dayContent');
+        dayContentSet.current = false;
+      }
+    }, [dayContent]);
 
     return (
       <wa-date-input

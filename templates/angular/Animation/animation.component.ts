@@ -9,6 +9,8 @@ import {
   Output,
   EventEmitter,
   OnDestroy,
+  OnChanges,
+  type SimpleChanges,
 } from '@angular/core';
 import type WaElement from '@awesome.me/webawesome/dist/components/animation/animation.js';
 import type { WaCancelEvent } from '@awesome.me/webawesome/dist/events/cancel.js';
@@ -19,6 +21,19 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/animation/animation.js'));
+}
+
+/**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = (document.createElement(el.localName) as E)[name];
+  }
 }
 
 /**
@@ -50,7 +65,7 @@ function ensureLoaded() {
   `,
   styleUrl: './animation.component.css',
 })
-export class AnimationComponent implements AfterViewInit, OnDestroy {
+export class AnimationComponent implements AfterViewInit, OnDestroy, OnChanges {
   @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
 
@@ -76,12 +91,24 @@ export class AnimationComponent implements AfterViewInit, OnDestroy {
   @Input() iterationStart?: number;
   /** Sets the animation's playback rate */
   @Input() playbackRate?: number;
+  /** Your own keyframes, as the Web Animations API takes them; they replace the built-in animation. Pass the same array on every render: a new one restarts the animation */
+  @Input() keyframes?: WaElement['keyframes'];
 
   @Output() cancelEvent = new EventEmitter<WaCancelEvent>();
   @Output() finishEvent = new EventEmitter<WaFinishEvent>();
   @Output() start = new EventEmitter<WaStartEvent>();
 
   private cleanups: (() => void)[] = [];
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const el = this.elementRef.nativeElement;
+    // Only JavaScript can set these: no attribute carries them.
+    const keyframesChange = changes['keyframes'];
+    if (keyframesChange) {
+      if (this.keyframes !== undefined) el.keyframes = this.keyframes;
+      else if (!keyframesChange.firstChange) restoreProperty(el, 'keyframes');
+    }
+  }
 
   ngAfterViewInit(): void {
     ensureLoaded();

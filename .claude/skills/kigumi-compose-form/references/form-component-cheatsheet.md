@@ -13,13 +13,14 @@ Quick reference: which Kigumi component for which input type.
 | Phone                      | `<Input type="tel">`                      | free    | `npx kigumi add input`                   |
 | Search                     | `<Input type="search" with-clear>`        | free    | `npx kigumi add input`                   |
 | Date                       | `<Input type="date">`                     | free    | `npx kigumi add input`                   |
+| Date (blocked days)        | `<DateInput>`, inline `<DatePicker>`      | **pro** | `npx kigumi add date-input date-picker`  |
 | Number (basic)             | `<Input type="number">`                   | free    | `npx kigumi add input`                   |
 | Number (steppers)          | `<NumberInput>`                           | free    | `npx kigumi add number-input`            |
 | Multi-line text            | `<Textarea resize="auto">`                | free    | `npx kigumi add textarea`                |
 | Single select              | `<Select>` + `<Option>`                   | free    | `npx kigumi add select option`           |
 | Multi select               | `<Select multiple>` + `<Option>`          | free    | `npx kigumi add select option`           |
 | Searchable select          | `<Combobox>` + `<Option>`                 | **pro** | `npx kigumi add combobox option`         |
-| Server-side search         | `<Combobox server>` + `<Option>`          | **pro** | `npx kigumi add combobox option`         |
+| Server-side search         | `<Combobox dataSource={fn}>`              | **pro** | `npx kigumi add combobox option`         |
 | Yes/No toggle              | `<Switch>`                                | free    | `npx kigumi add switch`                  |
 | Checkbox                   | `<Checkbox>`                              | free    | `npx kigumi add checkbox`                |
 | Checkbox set               | `<CheckboxGroup>` + `<Checkbox>`          | free    | `npx kigumi add checkbox-group checkbox` |
@@ -93,9 +94,23 @@ Quick reference: which Kigumi component for which input type.
 
 ### Combobox (Pro)
 
-`label` `hint` `placeholder` `value` `multiple` `allow-custom-value` `required` `disabled` `size` `appearance` `server` `loading` `filter-debounce`
+`label` `hint` `placeholder` `value` `multiple` `allow-custom-value` `required` `disabled` `size` `appearance` `server` `loading` `filter-debounce` `filter` `dataSource`
 
 Server mode (`server`): the combobox stops filtering and fires `onOptionsRequest` (Vue `@wa-options-request`, Angular `(optionsRequest)`) with `event.detail.query` and an `AbortSignal`. Replace the `<Option>` children with the results, then set `loading` back to `false`. The `loading`, `no-results`, `empty` and `error` slots cover the in-between states.
+
+`filter` and `dataSource` are functions, so bind them from code; they have no attribute:
+
+- `filter`: `(option, query) => boolean`, which options stay while the user types.
+- `dataSource`: `({ query, signal }) => options`, or a promise of them, as `{ value, label }` objects. The shorter way to load from a server: no `server`, no `loading`, no `<Option>` children. It turns `filter` off. Declare it outside the component or memoize it; a new function on each render loads again while the list is open. A string result is inserted as HTML, so never build one from user input.
+
+### DatePicker and DateInput (Pro)
+
+`value` `mode` (single|range) `min` `max` `disabled-dates` `disabled-days-of-week` `disable-past` `disable-future` `min-range` `max-range` `months` `first-day-of-week` `size` `isDateDisabled` `dayContent`; DateInput also `label` `hint` `name` `required` `with-clear` `appearance`
+
+`isDateDisabled` and `dayContent` are functions, so bind them from code; they have no attribute:
+
+- `isDateDisabled`: `(date) => boolean`, blocks a day no other prop can describe, such as a public holiday. In DateInput it blocks the popup calendar only: check a typed date yourself.
+- `dayContent`: `(date) => string | null`, replaces the day number, or keeps it for `null`. The string is inserted as HTML, so never build one from user input. Screen readers announce only the date, so say anything important elsewhere too.
 
 ### OtpInput
 

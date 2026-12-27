@@ -7,6 +7,7 @@ import {
   type HTMLAttributes,
 } from 'react';
 import clsx from 'clsx';
+import type WaCombobox from '@awesome.me/webawesome-pro/dist/components/combobox/combobox.js';
 import '@awesome.me/webawesome-pro/dist/components/combobox/combobox.js';
 import './Combobox.css';
 import type { WaAfterHideEvent } from '@awesome.me/webawesome-pro/dist/events/after-hide.js';
@@ -33,6 +34,19 @@ function setEnumeratedAttribute(
 ): void {
   if (value === undefined) el.removeAttribute(name);
   else el.setAttribute(name, value ? keywords.true : keywords.false);
+}
+
+/**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = (document.createElement(el.localName) as E)[name];
+  }
 }
 
 /**
@@ -161,6 +175,12 @@ export interface ComboboxProps extends Omit<
   /** Milliseconds of typing pause before options are requested in server mode */
   'filter-debounce'?: number;
 
+  /** Decides which options stay while the user types: gets an option and the typed text, returns true to keep it. Without it, options whose label contains the text stay. Not used in server mode */
+  filter?: WaCombobox['filter'];
+
+  /** Loads the options for the typed text, such as from your API: gets { query, signal } and returns { value, label } objects, elements or trusted HTML, directly or as a promise. Pass the same function on every render: a new one loads again while the list is open */
+  dataSource?: WaCombobox['dataSource'];
+
   /** Emitted when the control receives input. */
   onInput?: (event: InputEvent) => void;
 
@@ -241,6 +261,8 @@ export const Combobox = forwardRef<ComboboxRef, ComboboxProps>(
       onOptionsError,
       autocorrect,
       spellcheck,
+      filter,
+      dataSource,
       ...props
     },
     ref
@@ -460,6 +482,32 @@ export const Combobox = forwardRef<ComboboxRef, ComboboxProps>(
         false: 'false',
       });
     }, [autocorrect, spellcheck]);
+
+    const filterSet = useRef(false);
+    useEffect(() => {
+      const el = comboboxRef.current as WaCombobox | null;
+      if (!el) return;
+      if (filter !== undefined) {
+        el.filter = filter;
+        filterSet.current = true;
+      } else if (filterSet.current) {
+        restoreProperty(el, 'filter');
+        filterSet.current = false;
+      }
+    }, [filter]);
+
+    const dataSourceSet = useRef(false);
+    useEffect(() => {
+      const el = comboboxRef.current as WaCombobox | null;
+      if (!el) return;
+      if (dataSource !== undefined) {
+        el.dataSource = dataSource;
+        dataSourceSet.current = true;
+      } else if (dataSourceSet.current) {
+        restoreProperty(el, 'dataSource');
+        dataSourceSet.current = false;
+      }
+    }, [dataSource]);
 
     return (
       <wa-combobox

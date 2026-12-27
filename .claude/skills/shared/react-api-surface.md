@@ -85,7 +85,7 @@ wa-animated-image -> <AnimatedImage>
 Display | free | Animate elements declaratively with nearly 100 baked-in presets, or roll your own with custom keyframes
 wa-animation -> <Animation>
 
-**Props:** name(string=none), play(boolean=false), delay(number=0), direction(normal|reverse|alternate|alternate-reverse=normal), duration(number=1000), easing(string=linear), end-delay(number=0), fill(auto|backwards|both|forwards|none=auto), iterations(number=Infinity), iteration-start(number=0), playback-rate(number=1)
+**Props:** name(string=none), play(boolean=false), delay(number=0), direction(normal|reverse|alternate|alternate-reverse=normal), duration(number=1000), easing(string=linear), end-delay(number=0), fill(auto|backwards|both|forwards|none=auto), iterations(number=Infinity), iteration-start(number=0), playback-rate(number=1), keyframes(array, javascript-only)
 **Events:** onCancel, onFinish, onStart
 **Slots:** default
 **Methods:** cancel(), finish()
@@ -205,7 +205,7 @@ wa-color-picker -> <ColorPicker>
 Form Controls | pro | Combines a text input with a listbox for filtering and selecting options
 wa-combobox -> <Combobox>
 
-**Props:** allow-custom-value(boolean=false), appearance(filled|outlined|filled-outlined=outlined), allow-create(boolean=false), autocapitalize(off|none|on|sentences|words|characters), autocorrect(boolean), disabled(boolean=false), enterkeyhint(enter|done|go|next|previous|search|send), hint(string=''), inputmode(none|text|decimal|numeric|tel|search|email|url), label(string=''), max-options-visible(number=3), multiple(boolean=false), name(string=''), open(boolean=false), pill(boolean=false), placeholder(string=''), placement(top|bottom=bottom), required(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), spellcheck(boolean), with-clear(boolean=false), value(string), custom-error(string), server(boolean=false), loading(boolean=false), filter-debounce(number=250)
+**Props:** allow-custom-value(boolean=false), appearance(filled|outlined|filled-outlined=outlined), allow-create(boolean=false), autocapitalize(off|none|on|sentences|words|characters), autocorrect(boolean), disabled(boolean=false), enterkeyhint(enter|done|go|next|previous|search|send), hint(string=''), inputmode(none|text|decimal|numeric|tel|search|email|url), label(string=''), max-options-visible(number=3), multiple(boolean=false), name(string=''), open(boolean=false), pill(boolean=false), placeholder(string=''), placement(top|bottom=bottom), required(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), spellcheck(boolean), with-clear(boolean=false), value(string), custom-error(string), server(boolean=false), loading(boolean=false), filter-debounce(number=250), filter(function, javascript-only), dataSource(function, javascript-only)
 **Events:** onInput, onChange, onFocus, onBlur, onClear, onShow, onAfterShow, onHide, onAfterHide, onCreate, onInvalid, onOptionsRequest, onOptionsError
 **Slots:** default, label, start, end, clear-icon, expand-icon, hint, loading, no-results, empty, error
 **Methods:** reload(), show(), hide(), focus(), blur()
@@ -880,7 +880,7 @@ wa-video-playlist -> <VideoPlaylist>
 Form Controls | pro | An inline calendar for selecting a single date or a date range
 wa-date-picker -> <DatePicker>
 
-**Props:** mode(single|range=single), value(string), min(string), max(string), today(string), focused-date(string), view(months|days|years=days), months(1|2=1), page-by(single|months=months), first-day-of-week(auto|sun|mon|tue|wed|thu|fri|sat=auto), with-outside-days(boolean=false), with-week-numbers(boolean=false), weekday-format(narrow|short|long=short), disabled(boolean=false), readonly(boolean=false), disabled-dates(string), disabled-days-of-week(string), disable-past(boolean=false), disable-future(boolean=false), min-range(number=0), max-range(number=0), size(xs|s|m|l|xl=m), locale(string)
+**Props:** mode(single|range=single), value(string), min(string), max(string), today(string), focused-date(string), view(months|days|years=days), months(1|2=1), page-by(single|months=months), first-day-of-week(auto|sun|mon|tue|wed|thu|fri|sat=auto), with-outside-days(boolean=false), with-week-numbers(boolean=false), weekday-format(narrow|short|long=short), disabled(boolean=false), readonly(boolean=false), disabled-dates(string), disabled-days-of-week(string), disable-past(boolean=false), disable-future(boolean=false), min-range(number=0), max-range(number=0), size(xs|s|m|l|xl=m), locale(string), isDateDisabled(function, javascript-only), dayContent(function, javascript-only)
 **Events:** onInput, onChange, onFocusDay, onViewChange
 **Slots:** previous-icon, next-icon, header, footer, day-YYYY-MM-DD
 **Methods:** focus(), goToDate(), goToToday(), clear()
@@ -891,7 +891,7 @@ wa-date-picker -> <DatePicker>
 Form Controls | pro | A segmented date field with an optional popup calendar, for use in forms
 wa-date-input -> <DateInput>
 
-**Props:** name(string), value(string), mode(single|range=single), label(string), hint(string), size(xs|s|m|l|xl=m), appearance(filled|outlined|filled-outlined=outlined), pill(boolean=false), required(boolean=false), readonly(boolean=false), disabled(boolean=false), autocomplete(string), with-clear(boolean=false), min(string), max(string), today(string), first-day-of-week(auto|sun|mon|tue|wed|thu|fri|sat=auto), disabled-dates(string), disabled-days-of-week(string), disable-past(boolean=false), disable-future(boolean=false), min-range(number=0), max-range(number=0), months(1|2=1), page-by(months|single=months), with-outside-days(boolean=false), with-week-numbers(boolean=false), weekday-format(narrow|short|long=short), open(boolean=false), placement(top|top-start|top-end|bottom|bottom-start|bottom-end=bottom-start), distance(number=0), custom-error(string)
+**Props:** name(string), value(string), mode(single|range=single), label(string), hint(string), size(xs|s|m|l|xl=m), appearance(filled|outlined|filled-outlined=outlined), pill(boolean=false), required(boolean=false), readonly(boolean=false), disabled(boolean=false), autocomplete(string), with-clear(boolean=false), min(string), max(string), today(string), first-day-of-week(auto|sun|mon|tue|wed|thu|fri|sat=auto), disabled-dates(string), disabled-days-of-week(string), disable-past(boolean=false), disable-future(boolean=false), min-range(number=0), max-range(number=0), months(1|2=1), page-by(months|single=months), with-outside-days(boolean=false), with-week-numbers(boolean=false), weekday-format(narrow|short|long=short), open(boolean=false), placement(top|top-start|top-end|bottom|bottom-start|bottom-end=bottom-start), distance(number=0), custom-error(string), isDateDisabled(function, javascript-only), dayContent(function, javascript-only)
 **Events:** onInput, onChange, onFocus, onBlur, onClear, onShow, onAfterShow, onHide, onAfterHide, onInvalid
 **Slots:** label, hint, start, end, clear-icon, expand-icon, footer, previous-icon, next-icon, day-YYYY-MM-DD
 **Methods:** focus(), blur(), show(), hide(), clear()

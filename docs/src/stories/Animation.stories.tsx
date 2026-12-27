@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { useState } from 'react';
 import { Animation, Button, Badge } from '@/components/ui';
 
@@ -73,6 +73,12 @@ const meta = {
       control: 'number',
       description: "Sets the animation's playback rate",
       table: { defaultValue: { summary: '1' } },
+    },
+    keyframes: {
+      control: false,
+      description:
+        'Your own keyframes, as the Web Animations API takes them; they replace the built-in animation. Pass the same array on every render: a new one restarts the animation',
+      table: { type: { summary: 'Keyframe[]' } },
     },
     onCancel: {
       action: 'cancel',
@@ -172,6 +178,37 @@ export const FadeIn: Story = {
         <Button onClick={() => setKey((k) => k + 1)}>Replay</Button>
       </div>
     );
+  },
+};
+
+const tilt: Keyframe[] = [
+  { transform: 'rotate(0deg)' },
+  { transform: 'rotate(8deg)' },
+  { transform: 'rotate(0deg)' },
+];
+
+/**
+ * Your own keyframes instead of a built-in animation. Declare the array
+ * outside the component (or memoize it): a new one on each render restarts
+ * the animation.
+ */
+export const CustomKeyframes: Story = {
+  tags: ['interaction'],
+  args: { keyframes: tilt, play: true, duration: 1200 },
+  render: (args) => (
+    <Animation {...args}>
+      <Badge>Tilting</Badge>
+    </Animation>
+  ),
+  play: async ({ canvasElement }) => {
+    const badge = canvasElement.querySelector('wa-animation')?.children[0];
+    await waitFor(() => {
+      const effect = badge?.getAnimations()[0]?.effect as
+        KeyframeEffect | undefined;
+      expect(effect?.getKeyframes().map((k) => k.transform)).toEqual(
+        tilt.map((k) => k.transform)
+      );
+    });
   },
 };
 

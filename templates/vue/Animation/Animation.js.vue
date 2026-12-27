@@ -1,11 +1,24 @@
 <script setup>
-import { ref, onMounted, useAttrs, onBeforeUnmount } from 'vue';
+import { ref, onMounted, useAttrs, onBeforeUnmount, watch } from 'vue';
 import './Animation.css';
 
 let loadPromise = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/animation/animation.js'));
+}
+
+/**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty(el, name) {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = document.createElement(el.localName)[name];
+  }
 }
 
 /**
@@ -23,9 +36,13 @@ const props = defineProps({
   iterations: { type: Number, required: false },
   'iteration-start': { type: Number, required: false },
   'playback-rate': { type: Number, required: false },
+  keyframes: { type: Array, required: false },
 });
 
 defineOptions({ inheritAttrs: false });
+
+// Set on the element as properties below, never written as attributes.
+const JAVASCRIPT_ONLY = new Set(['keyframes']);
 
 // Forward props and fallthrough attributes to the web component yourself,
 // rather than through Vue's default fallthrough:
@@ -48,6 +65,7 @@ function hostAttributes() {
     result[key] = value;
   }
   for (const [key, value] of Object.entries(props)) {
+    if (JAVASCRIPT_ONLY.has(key)) continue;
     if (value === undefined || value === false) continue;
     result[key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)] = value;
   }
@@ -61,6 +79,22 @@ const elementRef = ref(null);
 onMounted(() => {
   ensureLoaded();
 });
+
+onMounted(() => {
+  const el = elementRef.value;
+  if (!el) return;
+  if (props.keyframes !== undefined) el.keyframes = props.keyframes;
+});
+
+watch(
+  () => props.keyframes,
+  (value) => {
+    const el = elementRef.value;
+    if (!el) return;
+    if (value === undefined) restoreProperty(el, 'keyframes');
+    else el.keyframes = value;
+  }
+);
 
 const handleWaCancel = (e) => {
   if (e.target !== e.currentTarget) return;

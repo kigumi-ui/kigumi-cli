@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty(el, name) {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = document.createElement(el.localName)[name];
+  }
+}
+
+/**
  * Combines a text input with a listbox for filtering and selecting options
  */
 const props = defineProps({
@@ -38,6 +51,8 @@ const props = defineProps({
   server: { type: Boolean, required: false },
   loading: { type: Boolean, required: false },
   'filter-debounce': { type: Number, required: false },
+  filter: { type: Function, required: false },
+  dataSource: { type: Function, required: false },
 });
 
 defineOptions({ inheritAttrs: false });
@@ -48,6 +63,9 @@ const ENUMERATED_ATTRIBUTES = {
   autocorrect: { true: 'on', false: 'off' },
   spellcheck: { true: 'true', false: 'false' },
 };
+
+// Set on the element as properties below, never written as attributes.
+const JAVASCRIPT_ONLY = new Set(['filter', 'dataSource']);
 
 // Forward props and fallthrough attributes to the web component yourself,
 // rather than through Vue's default fallthrough:
@@ -70,6 +88,7 @@ function hostAttributes() {
     result[key] = value;
   }
   for (const [key, value] of Object.entries(props)) {
+    if (JAVASCRIPT_ONLY.has(key)) continue;
     const keywords = ENUMERATED_ATTRIBUTES[key];
     if (keywords && value !== undefined) {
       result[`^${key}`] = value ? keywords.true : keywords.false;
@@ -109,6 +128,33 @@ watch(model, (val) => {
 onMounted(() => {
   ensureLoaded();
 });
+
+onMounted(() => {
+  const el = elementRef.value;
+  if (!el) return;
+  if (props.filter !== undefined) el.filter = props.filter;
+  if (props.dataSource !== undefined) el.dataSource = props.dataSource;
+});
+
+watch(
+  () => props.filter,
+  (value) => {
+    const el = elementRef.value;
+    if (!el) return;
+    if (value === undefined) restoreProperty(el, 'filter');
+    else el.filter = value;
+  }
+);
+
+watch(
+  () => props.dataSource,
+  (value) => {
+    const el = elementRef.value;
+    if (!el) return;
+    if (value === undefined) restoreProperty(el, 'dataSource');
+    else el.dataSource = value;
+  }
+);
 
 const handleInput = (e) => {
   if (e.target !== e.currentTarget) return;

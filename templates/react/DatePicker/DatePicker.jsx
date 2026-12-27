@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty(el, name) {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = document.createElement(el.localName)[name];
+  }
+}
+
+/**
  * An inline calendar for selecting a single date or a date range
  *
  * @example
@@ -49,6 +62,8 @@ function ensureLoaded() {
  * @property {number} [max-range] - Maximum range length in days (range mode)
  * @property {string} [size] - The visual size: xs | s | m | l | xl
  * @property {string} [locale] - A BCP-47 locale override
+ * @property {function} [isDateDisabled] - Blocks each day it returns true for
+ * @property {function} [dayContent] - Returns what a day shows in place of its number: trusted HTML, a Lit template, or null
  * @property {function} [onInput] - Event fired when the value changes during interaction
  * @property {function} [onChange] - Event fired when the user commits a new value
  * @property {function} [onFocusDay] - Event fired when the focused day changes
@@ -64,6 +79,8 @@ export const DatePicker = React.forwardRef(
       onChange,
       onFocusDay,
       onViewChange,
+      isDateDisabled,
+      dayContent,
       ...props
     },
     ref
@@ -149,6 +166,33 @@ export const DatePicker = React.forwardRef(
         el.removeEventListener('wa-view-change', handleViewChange);
       };
     }, [onInput, onChange, onFocusDay, onViewChange]);
+
+    // `isDateDisabled` and `dayContent` have no attribute: they are set on the element itself.
+    const isDateDisabledSet = React.useRef(false);
+    React.useEffect(() => {
+      const el = datepickerRef.current;
+      if (!el) return;
+      if (isDateDisabled !== undefined) {
+        el.isDateDisabled = isDateDisabled;
+        isDateDisabledSet.current = true;
+      } else if (isDateDisabledSet.current) {
+        restoreProperty(el, 'isDateDisabled');
+        isDateDisabledSet.current = false;
+      }
+    }, [isDateDisabled]);
+
+    const dayContentSet = React.useRef(false);
+    React.useEffect(() => {
+      const el = datepickerRef.current;
+      if (!el) return;
+      if (dayContent !== undefined) {
+        el.dayContent = dayContent;
+        dayContentSet.current = true;
+      } else if (dayContentSet.current) {
+        restoreProperty(el, 'dayContent');
+        dayContentSet.current = false;
+      }
+    }, [dayContent]);
 
     return (
       <wa-date-picker

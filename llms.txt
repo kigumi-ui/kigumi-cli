@@ -187,6 +187,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Slots:** (default), label, start, end, clear-icon, expand-icon, hint
 **React Events:** onInput, onChange, onBlur, onFocus, onClear, onShow, onAfterShow, onHide, onAfterHide, onInvalid
 **CSS Parts:** form-control, form-control-label, form-control-input, hint, combobox, start, end, display-input, listbox, tags, tag, clear-button, expand-icon
+**JavaScript-only props:** filter (function `(option, query) => boolean`): which options stay while the user types, in place of the built-in "label contains the text". dataSource (function `({ query, signal }) => options`, or a promise of them): loads the options for the typed text, as `{ value, label }` objects, elements or trusted HTML; it is not combined with `filter`. Neither has an attribute, so pass them from code, e.g. `<Combobox label="City" dataSource={searchCities} />` (Vue `:data-source="searchCities"`, Angular `[dataSource]="searchCities"`). Declare `dataSource` outside the component or memoize it: a new function on each render loads again while the list is open.
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
 
 ### FileInput
@@ -390,6 +391,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **React Events:** onInput, onChange, onFocusDay, onViewChange
 **Vue Events:** @input, @change, @wa-focus-day, @wa-view-change
 **CSS Parts:** date-picker, header, title, nav, previous, next, months, month, month-label, weekdays, weekday, weeknumbers, weeknumber, grid, day, day-today, day-outside, day-weekend, day-disabled, day-selected, day-range-start, day-range-end, day-range-inner, day-range-preview, day-label, day-placeholder, view-grid, view-row, view-cell, view-item, view-item-today, view-item-selected, view-item-disabled, footer
+**JavaScript-only props:** isDateDisabled (function `(date: Date) => boolean`): blocks each day it returns true for. dayContent (function `(date: Date) => string | null`): what a day shows in place of its number, inserted as HTML, so never pass user input. Neither has an attribute, so pass them from code, e.g. `<DatePicker isDateDisabled={isHoliday} dayContent={(d) => (isHoliday(d) ? '🎉' : null)} />` (Vue `:is-date-disabled="isHoliday"`, Angular `[isDateDisabled]="isHoliday"`). Screen readers announce only the date, never the day content.
 
 ### DateInput
 
@@ -403,6 +405,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **React Events:** onInput, onChange, onFocus, onBlur, onClear, onShow, onAfterShow, onHide, onAfterHide, onInvalid
 **Vue Events:** @input, @change, @focus, @blur, @wa-clear, @wa-show, @wa-after-show, @wa-hide, @wa-after-hide, @wa-invalid
 **CSS Parts:** form-control, form-control-label, form-control-input, hint, date-input, input-wrapper, start, end, input, segment, segment-literal, range-separator, clear-button, expand-button, expand-icon, popup, date-picker
+**JavaScript-only props:** isDateDisabled (function `(date: Date) => boolean`): blocks each day of the popup calendar it returns true for; a typed date is not checked, so validate it as well. dayContent (function `(date: Date) => string | null`): what a day in the popup shows in place of its number, inserted as HTML, so never pass user input. Neither has an attribute, so pass them from code, e.g. `<DateInput isDateDisabled={isHoliday} dayContent={(d) => (isHoliday(d) ? '🎉' : null)} />` (Vue `:is-date-disabled="isHoliday"`, Angular `[isDateDisabled]="isHoliday"`). Screen readers announce only the date, never the day content.
 
 ---
 
@@ -986,6 +989,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Slots:** (default)
 **React Events:** onCancel, onFinish, onStart
 **CSS Parts:** (none)
+**JavaScript-only prop:** keyframes (`Keyframe[]`): your own keyframes in place of a built-in animation. It has no attribute, so pass it from code, e.g. `<Animation keyframes={tilt} play />` (Vue `:keyframes="tilt"`, Angular `[keyframes]="tilt"`). Declare the array outside the component or memoize it: a new array on each render restarts the animation.
 
 ### Include
 

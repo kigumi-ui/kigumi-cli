@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty(el, name) {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = document.createElement(el.localName)[name];
+  }
+}
+
+/**
  * Animate elements declaratively with nearly 100 baked-in presets, or roll your own with custom keyframes
  *
  * @example
@@ -38,13 +51,17 @@ function ensureLoaded() {
  * @property {string} [fill] - Sets how the animation applies styles before and after execution: auto | backwards | both | forwards | none
  * @property {number} [iteration-start] - The offset at which to start the animation
  * @property {number} [playback-rate] - Sets the animation's playback rate
+ * @property {Keyframe[]} [keyframes] - Your own keyframes, in place of the built-in animation; a new array restarts it
  * @property {function} [onCancel] - Event fired when canceled
  * @property {function} [onFinish] - Event fired when finished
  * @property {function} [onStart] - Event fired when started
  */
 
 export const Animation = React.forwardRef(
-  ({ children, className, onCancel, onFinish, onStart, ...props }, ref) => {
+  (
+    { children, className, onCancel, onFinish, onStart, keyframes, ...props },
+    ref
+  ) => {
     const animationRef = React.useRef(null);
 
     React.useImperativeHandle(
@@ -103,6 +120,20 @@ export const Animation = React.forwardRef(
         el.removeEventListener('wa-start', handleStart);
       };
     }, [onCancel, onFinish, onStart]);
+
+    // `keyframes` has no attribute: it is set on the element itself.
+    const keyframesSet = React.useRef(false);
+    React.useEffect(() => {
+      const el = animationRef.current;
+      if (!el) return;
+      if (keyframes !== undefined) {
+        el.keyframes = keyframes;
+        keyframesSet.current = true;
+      } else if (keyframesSet.current) {
+        restoreProperty(el, 'keyframes');
+        keyframesSet.current = false;
+      }
+    }, [keyframes]);
 
     return (
       <wa-animation
