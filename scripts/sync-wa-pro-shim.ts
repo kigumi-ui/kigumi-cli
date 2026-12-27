@@ -29,7 +29,7 @@ import { componentMethods } from '../src/utils/registry/deprecated-methods.js';
 import {
   DOM_GLOBALS,
   formatParameters,
-  javascriptOnlyProps,
+  propertyProps,
 } from './generator-utils.js';
 import { resolveCem } from './find-cem.js';
 import { isEntryPoint } from './is-entry-point.js';
@@ -133,7 +133,7 @@ function declareTypesIn(
 }
 
 /**
- * The registry's JavaScript-only props of a component, declared as the Pro
+ * The registry props of a component a Template sets as properties, declared as the Pro
  * class declares them, so a Template's `WaCombobox['filter']` resolves
  * without the package (issue #297).
  */
@@ -142,8 +142,8 @@ function buildFields(
   cls: ClassDeclaration,
   types: Map<string, string>
 ): string[] {
-  return javascriptOnlyProps(LOCAL_REGISTRY[comp].props).map((prop) => {
-    const field = cls.getProperty(prop.name);
+  return propertyProps(LOCAL_REGISTRY[comp].props).map((prop) => {
+    const field = cls.getProperty(prop.property);
     const type = field?.getTypeNode()?.getText();
     if (!field || !type) {
       throw new Error(
@@ -151,7 +151,7 @@ function buildFields(
       );
     }
     declareTypesIn(type, cls.getSourceFile(), types);
-    return `    ${prop.name}${field.hasQuestionToken() ? '?' : ''}: ${type};`;
+    return `    ${prop.property}${field.hasQuestionToken() ? '?' : ''}: ${type};`;
   });
 }
 
@@ -162,7 +162,7 @@ function buildFields(
  * of truth the React generator uses (`componentMethods()`), and the fields
  * `buildFields()` returns.
  *
- * Methods are emitted as optional (methodName?(...): void), except those
+ * Methods are emitted as optional (methodName?(...): Result), except those
  * every element has (`HTML_ELEMENT_METHODS`), to match the
  * `typeof xRef.current.method === 'function'` guard pattern in the generator.
  *
@@ -214,7 +214,8 @@ function buildClassDeclaration(comp: string): {
       })
       .join(', ');
     const optional = HTML_ELEMENT_METHODS.has(m.name) ? '' : '?';
-    return `    ${m.name}${optional}(${params}): void;`;
+    if (m.returns) declareTypesIn(m.returns, sf, types);
+    return `    ${m.name}${optional}(${params}): ${m.returns ?? 'void'};`;
   });
 
   const className = classNameFor(comp);

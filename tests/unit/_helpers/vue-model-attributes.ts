@@ -18,6 +18,7 @@ export const VUE_MODEL_ATTRIBUTE: Readonly<
   'otp-input': 'value',
   'radio-group': 'value',
   rating: 'value',
+  'rich-text-editor': 'value',
   select: 'value',
   slider: 'value',
   switch: 'checked',

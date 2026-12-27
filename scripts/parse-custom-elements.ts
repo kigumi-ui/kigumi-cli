@@ -64,6 +64,7 @@ export interface CustomElementDeclaration {
     attribute?: string;
     type?: { text?: string };
     parameters?: CemParameter[];
+    return?: { type?: { text?: string } };
   }>;
   attributes?: Array<{
     name?: string;
@@ -390,6 +391,12 @@ async function proOnlyKeys(
 }
 
 /**
+ * Return types a wrapper does not pass on. A promise of nothing carries no
+ * result, and handing it back would break `useEffect(() => ref.current?.show())`.
+ */
+const NO_RESULT = new Set(['void', 'Promise<void>']);
+
+/**
  * Component and CSS metadata for every component a manifest declares: the
  * parser without its I/O.
  *
@@ -475,11 +482,15 @@ export function buildMetadata(
         )
         .map((method) => {
           const params = methodParameters(method.parameters ?? []);
+          const returns = method.return?.type?.text
+            ?.replace(/\s+/g, ' ')
+            .trim();
 
           return {
             name: method.name!,
             description: method.description!,
             parameters: params.length > 0 ? params : undefined,
+            ...(returns && !NO_RESULT.has(returns) ? { returns } : {}),
           };
         });
 

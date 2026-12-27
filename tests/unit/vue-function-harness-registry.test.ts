@@ -41,7 +41,10 @@ import { METHODLESS_COMPONENTS } from './_helpers/methodless-components.js';
 import { EVENTLESS_COMPONENTS } from './_helpers/eventless-components.js';
 import { describeRegistryCoverage } from './_helpers/registry-coverage.js';
 import { VUE_MODEL_ATTRIBUTE } from './_helpers/vue-model-attributes.js';
-import { javascriptOnlyPropNames } from './_helpers/javascript-only-props.js';
+import {
+  javascriptOnlyPropNames,
+  writtenAsAttributes,
+} from './_helpers/javascript-only-props.js';
 
 const METHODLESS = new Set(METHODLESS_COMPONENTS);
 const EVENTLESS = new Set(EVENTLESS_COMPONENTS);
@@ -115,9 +118,12 @@ describe('every Vue Template against CEM metadata', () => {
       if (!Template) return;
 
       const properties = javascriptOnlyPropNames(definition);
+      const attributes = probeAttributes(
+        writtenAsAttributes(metadata.attributes, properties)
+      );
       const { violations, proved } = await proveVueTemplate({
         metadata,
-        attributes: probeAttributes(metadata.attributes),
+        attributes,
         properties,
         className: 'probe-class',
         emits: Template.emits,
@@ -128,7 +134,7 @@ describe('every Vue Template against CEM metadata', () => {
 
       expect(violations).toEqual([]);
 
-      expect(proved.attributes).toBe(metadata.attributes.length);
+      expect(proved.attributes).toBe(attributes.length);
       expect(proved.attributes).toBeGreaterThan(0);
       expect(proved.events).toBe(metadata.events.length);
       if (!EVENTLESS.has(slug)) {

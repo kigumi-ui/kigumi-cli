@@ -121,9 +121,18 @@ export interface VideoRef {
 
   exitFullscreen: () => void;
 
-  getVideoElement: () => void;
+  getVideoElement: () => HTMLVideoElement | null | undefined;
 
-  getState: () => void;
+  getState: () =>
+    | {
+        playing: boolean;
+        currentTime: number;
+        duration: number;
+        volume: number;
+        muted: boolean;
+        playbackRate: number;
+      }
+    | undefined;
   /** Reference to the underlying HTML element */
   element: WaVideo | null;
 }
@@ -223,16 +232,18 @@ export const Video = forwardRef<VideoRef, VideoProps>(
             videoRef.current &&
             typeof videoRef.current.getVideoElement === 'function'
           ) {
-            videoRef.current.getVideoElement();
+            return videoRef.current.getVideoElement();
           }
+          return undefined;
         },
         getState: () => {
           if (
             videoRef.current &&
             typeof videoRef.current.getState === 'function'
           ) {
-            videoRef.current.getState();
+            return videoRef.current.getState();
           }
+          return undefined;
         },
         get element() {
           return videoRef.current;

@@ -108,6 +108,30 @@ describe('buildMetadata events', () => {
     ]);
   });
 
+  it('drops an artifact named after the events it relays, and only then', () => {
+    const editor = (...names: string[]) => ({
+      kind: 'class',
+      name: 'WaEditor',
+      tagName: 'wa-editor',
+      events: names.map((name) =>
+        name === 'type' ? { name, type: { text: 'FocusEvent' } } : { name }
+      ),
+    });
+    const parse = (...names: string[]) =>
+      buildMetadata(
+        manifest(editor(...names)),
+        createEventTypeResolver(
+          CATALOG,
+          {},
+          { 'wa-editor': { type: { relays: ['focus', 'blur'] } } }
+        ),
+        { complete: true }
+      ).components.editor?.events.map((event) => event.name);
+
+    expect(parse('type', 'focus', 'blur')).toEqual(['focus', 'blur']);
+    expect(() => parse('type', 'focus')).toThrow(/relays blur/);
+  });
+
   it('parses a partial manifest that lacks a pinned entry’s component', () => {
     // The free manifest has no wa-combobox. Its artifact entry goes
     // unconsulted, and that is not a reason to stop the build.

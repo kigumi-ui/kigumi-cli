@@ -59,6 +59,14 @@ export interface ComponentProp {
    * new but equal `Date` changes nothing on the element.
    */
   acceptsDate?: true;
+  /**
+   * Marks a `string` prop that also takes a list (Rich Text Editor's
+   * `text-colors`), which no attribute can carry. Templates set it on the
+   * element as a property, text included, the way they set a
+   * `javascriptOnly` prop, and take its exact type from the Web Awesome
+   * package. It keeps its attribute name and takes no `default` or `values`.
+   */
+  acceptsList?: true;
 }
 
 /**

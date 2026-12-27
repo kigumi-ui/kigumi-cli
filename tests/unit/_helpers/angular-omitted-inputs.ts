@@ -49,6 +49,7 @@ export const ANGULAR_OMITTED_INPUTS: Readonly<
   popup: ['flip-boundary', 'shift-boundary', 'auto-size-boundary'],
   'radio-group': ['with-label', 'with-hint'],
   rating: ['role', 'get-symbol'],
+  'rich-text-editor': ['with-label', 'with-hint'],
   select: ['with-label', 'with-hint'],
   slider: ['with-label', 'with-hint'],
   step: ['with-description', 'role'],

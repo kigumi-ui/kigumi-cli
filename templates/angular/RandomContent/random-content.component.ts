@@ -92,9 +92,9 @@ export class RandomContentComponent implements AfterViewInit, OnDestroy {
     this.cleanups.forEach((fn) => fn());
   }
 
-  randomize(): void {
-    (
-      this.elementRef.nativeElement as unknown as { randomize: () => void }
+  randomize(): Element[] {
+    return (
+      this.elementRef.nativeElement as unknown as { randomize: () => Element[] }
     ).randomize();
   }
 }

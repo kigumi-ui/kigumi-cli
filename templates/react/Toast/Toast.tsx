@@ -8,6 +8,7 @@ import {
 } from 'react';
 import clsx from 'clsx';
 import type WaToast from '@awesome.me/webawesome/dist/components/toast/toast.js';
+import type WaToastItem from '@awesome.me/webawesome/dist/components/toast-item/toast-item.js';
 import type { ToastCreateOptions } from '@awesome.me/webawesome/dist/components/toast/toast.js';
 import './Toast.css';
 
@@ -44,7 +45,10 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLElement>, 'dir'> {
 export interface ToastRef {
   /** Creates a toast notification programmatically and adds it to the stack. Returns a reference to the created toast
 item element. */
-  create: (message: string, options?: ToastCreateOptions) => void;
+  create: (
+    message: string,
+    options?: ToastCreateOptions
+  ) => Promise<WaToastItem> | undefined;
   /** Reference to the underlying HTML element */
   element: WaToast | null;
 }
@@ -64,8 +68,9 @@ export const Toast = forwardRef<ToastRef, ToastProps>(
             toastRef.current &&
             typeof toastRef.current.create === 'function'
           ) {
-            toastRef.current.create(message, options);
+            return toastRef.current.create(message, options);
           }
+          return undefined;
         },
         get element() {
           return toastRef.current;

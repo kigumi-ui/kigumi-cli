@@ -49,6 +49,8 @@ export interface ComponentMetadata {
     name: string;
     description?: string;
     parameters?: MethodParameter[];
+    /** What a call returns, as the CEM writes it. Absent when it has no result. */
+    returns?: string;
   }>;
   /**
    * Public instance fields Web Awesome describes but declares no attribute

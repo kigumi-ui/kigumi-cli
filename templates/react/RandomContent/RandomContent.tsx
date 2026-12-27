@@ -61,7 +61,7 @@ export interface RandomContentProps extends Omit<
 
 export interface RandomContentRef {
   /** Selects a new set of children using the current mode. Returns the elements now shown. */
-  randomize: () => void;
+  randomize: () => Element[] | undefined;
   /** Reference to the underlying HTML element */
   element: WaRandomContent | null;
 }
@@ -81,8 +81,9 @@ export const RandomContent = forwardRef<RandomContentRef, RandomContentProps>(
             randomcontentRef.current &&
             typeof randomcontentRef.current.randomize === 'function'
           ) {
-            randomcontentRef.current.randomize();
+            return randomcontentRef.current.randomize();
           }
+          return undefined;
         },
         get element() {
           return randomcontentRef.current;

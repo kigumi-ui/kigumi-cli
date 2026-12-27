@@ -22,7 +22,7 @@ import {
   getAllComponents,
   type ComponentDefinition,
 } from '../src/utils/registry.js';
-import { toPascalCase } from '../src/utils/naming.js';
+import { toCamelCase, toPascalCase } from '../src/utils/naming.js';
 import { COMPONENT_METADATA } from '../src/utils/component-metadata.js';
 import { componentMethods } from '../src/utils/registry/deprecated-methods.js';
 import {
@@ -30,10 +30,11 @@ import {
   formatEventTypeImports,
   formatParameters,
   handlerArgument,
-  javascriptOnlyProps,
+  isSetAsProperty,
+  propertyProps,
   dateAttributeHelper,
   dateProps,
-  javascriptOnlyPropType,
+  propertyPropType,
   OWN_TARGET_GUARD,
   enumeratedProps,
   generateCssTemplate,
@@ -60,6 +61,7 @@ const VALUE_MODEL_COMPONENTS = new Set([
   'tag-input',
   'slider',
   'rating',
+  'rich-text-editor',
   'radio-group',
   'color-picker',
 ]);
@@ -347,7 +349,10 @@ function assembleVueSFC(
   );
   const propsSection = filteredProps
     .map((prop) => {
-      const quotedName = prop.name.includes('-') ? `'${prop.name}'` : prop.name;
+      // The script reads a prop it sets as a property, and Vue keeps it under
+      // its camelCase name; a consumer may write either.
+      const name = prop.acceptsList ? toCamelCase(prop.name) : prop.name;
+      const quotedName = name.includes('-') ? `'${name}'` : name;
       // Vue Templates do not document their props, so only a deprecation
       // is written: a tag-only JSDoc line above the declaration.
       const propIndent = typed ? '  ' : '    ';
@@ -355,8 +360,8 @@ function assembleVueSFC(
         .map((line) => `${line}\n`)
         .join('');
       if (typed) {
-        let type = prop.javascriptOnly
-          ? javascriptOnlyPropType(`Wa${component.name}`, prop.name)
+        let type = isSetAsProperty(prop)
+          ? propertyPropType(`Wa${component.name}`, prop.name)
           : prop.type;
         if (prop.acceptsDate) type = 'string | Date';
         if (prop.values && prop.values.length > 0) {
@@ -367,7 +372,9 @@ function assembleVueSFC(
       }
       const type = prop.acceptsDate
         ? '[String, Date]'
-        : convertToVuePropType(prop.type);
+        : prop.acceptsList
+          ? '[String, Array]'
+          : convertToVuePropType(prop.type);
       const required = prop.required ? 'true' : 'false';
       // No registry default reaches the runtime props: `hostAttributes()`
       // forwards every value that is not `undefined` or `false`, so a default
@@ -427,36 +434,36 @@ function assembleVueSFC(
       ? `${exposedMethods},\n  element: elementRef`
       : '  element: elementRef';
 
-  // JavaScript-only props (Slider's `valueFormatter`) skip `hostAttributes()`:
+  // Props set as properties (Slider's `valueFormatter`) skip `hostAttributes()`:
   // Vue would write a function as an attribute until the element registers.
   // They are set on the element on mount and whenever they change, and a
   // prop taken away gives the element its own default back.
-  const javascriptOnly = javascriptOnlyProps(filteredProps);
-  const javascriptOnlyHelper =
-    javascriptOnly.length > 0 ? restorePropertyHelper(typed) : '';
-  const javascriptOnlyBlock =
-    javascriptOnly.length > 0
+  const asProperties = propertyProps(filteredProps);
+  const asPropertiesHelper =
+    asProperties.length > 0 ? restorePropertyHelper(typed) : '';
+  const asPropertiesBlock =
+    asProperties.length > 0
       ? `
 onMounted(() => {
   const el = elementRef.value;
   if (!el) return;
-${javascriptOnly
+${asProperties
   .map(
     (p) =>
-      `  if (props.${p.name} !== undefined) el.${p.name} = props.${p.name};`
+      `  if (props.${p.property} !== undefined) el.${p.property} = props.${p.property};`
   )
   .join('\n')}
 });
-${javascriptOnly
+${asProperties
   .map(
     (p) => `
 watch(
-  () => props.${p.name},
+  () => props.${p.property},
   (value) => {
     const el = elementRef.value;
     if (!el) return;
-    if (value === undefined) restoreProperty(el, '${p.name}');
-    else el.${p.name} = value;
+    if (value === undefined) restoreProperty(el, '${p.property}');
+    else el.${p.property} = value;
   }
 );`
   )
@@ -477,7 +484,7 @@ watch(
   // Build imports
   const vueImports: string[] = ['ref', 'onMounted', 'useAttrs'];
   if (listeners.length > 0) vueImports.push('onBeforeUnmount');
-  if (hasAnyModel || javascriptOnly.length > 0) vueImports.push('watch');
+  if (hasAnyModel || asProperties.length > 0) vueImports.push('watch');
 
   // Build defineModel declarations
   const modelDeclarations: string[] = [];
@@ -595,7 +602,11 @@ onMounted(() => {
   // are Web Awesome event classes import from dist/events.
   const typeImport = typed
     ? `import type Wa${component.name} from '${component.importPath}';
-${formatCustomTypeImports(methods, component.importPath)}${formatEventTypeImports(metadata.events)}`
+${formatCustomTypeImports(
+  // `defineExpose` infers what a method returns, so only parameters are named.
+  methods.map(({ parameters }) => ({ parameters })),
+  component.importPath
+)}${formatEventTypeImports(metadata.events)}`
     : '';
 
   // Enumerated booleans (`spellcheck`, `autocorrect`): `false` is written as
@@ -662,21 +673,21 @@ ${enumerated.map((p) => `  ${p.name}: ${keywordPairLiteral(p.keywords)},`).join(
       : '';
 
   // Props go back to kebab-case attributes; nothing to do without props.
-  const javascriptOnlySkip =
-    javascriptOnly.length > 0
+  const asPropertiesSkip =
+    asProperties.length > 0
       ? `
     if (JAVASCRIPT_ONLY.has(key)) continue;`
       : '';
-  const javascriptOnlyTable =
-    javascriptOnly.length > 0
+  const asPropertiesTable =
+    asProperties.length > 0
       ? `// Set on the element as properties below, never written as attributes.
-const JAVASCRIPT_ONLY = new Set([${javascriptOnly.map((p) => `'${p.name}'`).join(', ')}]);
+const JAVASCRIPT_ONLY = new Set([${asProperties.map((p) => `'${p.property}'`).join(', ')}]);
 
 `
       : '';
   const propsLoop = hasProps
     ? `
-  for (const [key, value] of Object.entries(${typed ? 'props as Record<string, unknown>' : 'props'})) {${javascriptOnlySkip}${enumeratedBranch}
+  for (const [key, value] of Object.entries(${typed ? 'props as Record<string, unknown>' : 'props'})) {${asPropertiesSkip}${enumeratedBranch}
     if (value === undefined || value === false) continue;
     result[key.replace(/[A-Z]/g, (c) => \`-\${c.toLowerCase()}\`)] = value;
   }${datesAssignment}`
@@ -729,11 +740,11 @@ let loadPromise${typed ? ': Promise<unknown> | null' : ''} = null;
 function ensureLoaded() {
   return (loadPromise ??= import('${component.importPath}'));
 }
-${javascriptOnlyHelper}${datesHelper}
+${asPropertiesHelper}${datesHelper}
 ${buildJsdocBlock(componentKey, component.description)}
 ${propsBlock}defineOptions({ inheritAttrs: false });
 
-${enumeratedTable}${javascriptOnlyTable}// Forward props and fallthrough attributes to the web component yourself,
+${enumeratedTable}${asPropertiesTable}// Forward props and fallthrough attributes to the web component yourself,
 // rather than through Vue's default fallthrough:
 // - Web Awesome reads attribute presence as truthy, so \`false\` must never
 //   reach <wa-*>. Vue materializes every absent optional Boolean prop as
@@ -747,7 +758,7 @@ ${enumeratedTable}${javascriptOnlyTable}// Forward props and fallthrough attribu
 ${hostAttributesBlock}
 
 ${emitBlock}${modelDeclarations.length > 0 ? modelDeclarations.join('\n') + '\n\n' : ''}const elementRef = ref${typed ? `<Wa${component.name} | null>` : ''}(null);
-${modelWatchers.length > 0 ? '\n' + modelWatchers.join('\n\n') + '\n' : ''}${loadBlock}${javascriptOnlyBlock}${lifecycleBlock}
+${modelWatchers.length > 0 ? '\n' + modelWatchers.join('\n\n') + '\n' : ''}${loadBlock}${asPropertiesBlock}${lifecycleBlock}
 defineExpose({
 ${exposeContent},
 });

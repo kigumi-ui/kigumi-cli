@@ -47,10 +47,11 @@ import {
   formatParameters,
   generateCssTemplate,
   handlerArgument,
-  javascriptOnlyProps,
+  isSetAsProperty,
+  propertyProps,
   dateAttributeHelper,
   dateProps,
-  javascriptOnlyPropType,
+  propertyPropType,
   keywordExpression,
   OWN_TARGET_GUARD,
   restorePropertyHelper,
@@ -80,6 +81,7 @@ const CVA_VALUE_COMPONENTS = new Set([
   'tag-input',
   'slider',
   'rating',
+  'rich-text-editor',
   'radio-group',
   'color-picker',
   'file-input',
@@ -214,9 +216,9 @@ export function generateComponentTS(
   // bind. ngOnChanges sets them on the element once an input arrives, and
   // gives the element its own default back when one is taken away; an input
   // never bound leaves the element alone.
-  const javascriptOnly = javascriptOnlyProps(component.props);
+  const asProperties = propertyProps(component.props);
   const needsOnChanges =
-    classWrittenProps.length > 0 || javascriptOnly.length > 0;
+    classWrittenProps.length > 0 || asProperties.length > 0;
 
   if (directChild && (needsCVA || needsOnChanges)) {
     throw new Error(
@@ -240,7 +242,7 @@ export function generateComponentTS(
     coreImports.push('OnDestroy');
   }
   if (needsOnChanges) coreImports.push('OnChanges');
-  if (javascriptOnly.length > 0) coreImports.push('type SimpleChanges');
+  if (asProperties.length > 0) coreImports.push('type SimpleChanges');
   if (needsCVA) coreImports.push('forwardRef');
 
   const lines: string[] = [];
@@ -270,7 +272,7 @@ export function generateComponentTS(
   lines.push(`function ensureLoaded() {`);
   lines.push(`  return (loadPromise ??= import('${component.importPath}'));`);
   lines.push(`}`);
-  if (javascriptOnly.length > 0) {
+  if (asProperties.length > 0) {
     lines.push(...restorePropertyHelper(true).trimEnd().split('\n'));
   }
   // Props that take a `Date` (Counter's `date`) are written as text.
@@ -287,7 +289,7 @@ export function generateComponentTS(
   // Pass props as attributes
   const boundAttrs: { name: string; value: string }[] = [];
   for (const prop of component.props) {
-    if (classWrittenProps.includes(prop) || prop.javascriptOnly) continue;
+    if (classWrittenProps.includes(prop) || isSetAsProperty(prop)) continue;
     const propName = toCamelCase(prop.name);
     let value = propName;
     if (prop.keywords) {
@@ -443,9 +445,9 @@ export function generateComponentTS(
 
     lines.push(...propJsdocLines(prop, '  '));
 
-    if (prop.javascriptOnly) {
+    if (isSetAsProperty(prop)) {
       lines.push(
-        `  @Input() ${propName}?: ${javascriptOnlyPropType('WaElement', prop.name)};`
+        `  @Input() ${propName}?: ${propertyPropType('WaElement', prop.name)};`
       );
     } else if (prop.values && prop.values.length > 0) {
       const unionType = prop.values.map((v) => `'${v}'`).join(' | ');
@@ -490,7 +492,7 @@ export function generateComponentTS(
   if (needsOnChanges) {
     lines.push('');
     lines.push(
-      javascriptOnly.length > 0
+      asProperties.length > 0
         ? '  ngOnChanges(changes: SimpleChanges): void {'
         : '  ngOnChanges(): void {'
     );
@@ -505,12 +507,14 @@ export function generateComponentTS(
       const propName = toCamelCase(prop.name);
       lines.push(`    el.toggleAttribute('${prop.name}', !!this.${propName});`);
     }
-    if (javascriptOnly.length > 0) {
+    if (asProperties.length > 0) {
       lines.push(
-        '    // Only JavaScript can set these: no attribute carries them.'
+        component.props.some((prop) => prop.acceptsList)
+          ? '    // Set as properties: no attribute carries every value.'
+          : '    // Only JavaScript can set these: no attribute carries them.'
       );
     }
-    for (const prop of javascriptOnly) {
+    for (const prop of asProperties) {
       const propName = toCamelCase(prop.name);
       lines.push(`    const ${propName}Change = changes['${propName}'];`);
       lines.push(`    if (${propName}Change) {`);
@@ -690,9 +694,10 @@ export function generateComponentTS(
       const argNames = method.parameters.map((p) => p.name).join(', ');
       const argTypes = signature;
       lines.push(...methodJsdocLines(method, '  ', { describe: false }));
-      lines.push(`  ${method.name}(${signature}): void {`);
+      const returns = method.returns ?? 'void';
+      lines.push(`  ${method.name}(${signature}): ${returns} {`);
       lines.push(
-        `    (this.elementRef.nativeElement as unknown as { ${method.name}: (${argTypes}) => void }).${method.name}(${argNames});`
+        `    ${method.returns ? 'return ' : ''}(this.elementRef.nativeElement as unknown as { ${method.name}: (${argTypes}) => ${returns} }).${method.name}(${argNames});`
       );
       lines.push('  }');
     }

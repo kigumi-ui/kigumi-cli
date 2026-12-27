@@ -99,6 +99,7 @@ User needs a form
 | Password          | `Input type="password"`                           | free | password-toggle              |
 | Number            | `NumberInput` (steppers) or `Input type="number"` | free | min, max, step               |
 | Multi-line text   | `Textarea`                                        | free | rows, resize="auto"          |
+| Formatted text    | `RichTextEditor` (experimental)                   | pro  | format, toolbar, required    |
 | Single select     | `Select` + `Option`                               | free | label, required              |
 | Searchable select | `Combobox` + `Option`                             | pro  | allow-custom-value           |
 | Toggle            | `Switch`                                          | free | checked                      |

@@ -57,7 +57,10 @@ constructor (`detail`, `request`). Web Awesome 3.14 produced two on wrapped
 components, `wa-stepper`'s `detail` and `wa-combobox`'s `request`, and an
 earlier release one on the unwrapped `wa-data-grid`. Accepting them would have
 shipped a handler that can never run. Each is pinned in `MANIFEST_EVENT_ARTIFACTS`
-against the real event it shadows, and the parser drops it. The resolver keeps
+against the real event it shadows, and the parser drops it. A component that
+passes native events on (`new FocusEvent(type)`) leaves the same trace:
+`wa-rich-text-editor`'s `type` is pinned against the events it relays, `focus`
+and `blur`, which must be declared with the same type. The resolver keeps
 that list honest the same way as the overrides: an entry whose real event
 fires a different class, or which the component does not declare, is refused,
 and an entry nothing matches is stale. Staleness is judged against what the

@@ -95,6 +95,7 @@ import codeHighlighterImage from '@/assets/components/code-highlighter.png';
 import counterImage from '@/assets/components/counter.png';
 import numberTickerImage from '@/assets/components/number-ticker.png';
 import ambianceImage from '@/assets/components/ambiance.png';
+import richTextEditorImage from '@/assets/components/rich-text-editor.png';
 import './StorybookComponentGrid.css';
 
 type ComponentEntry = {
@@ -296,6 +297,12 @@ const componentsByCategory: Record<string, ComponentEntry[]> = {
       description: 'Captures a numeric score via a row of star symbols.',
       kind: 'Components/Rating',
       imageUrl: ratingImage,
+    },
+    {
+      name: 'Rich Text Editor',
+      description: 'Text field with formatting, links, images and tables.',
+      kind: 'Components/Rich Text Editor',
+      imageUrl: richTextEditorImage,
     },
     {
       name: 'Select',

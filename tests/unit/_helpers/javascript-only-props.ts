@@ -1,15 +1,28 @@
 /**
- * The registry's JavaScript-only props for one component, by name: what each
+ * The registry props of one component that a Template sets as properties,
+ * JavaScript-only or taking a list, by name: what each
  * registry function harness hands the shared contract as `properties`
  * (issue #296). Read from the registry, not the metadata, so the metadata
  * cannot bless a prop the registry never surfaced.
  */
+import type { ComponentMetadata } from '../../../src/utils/metadata-types.js';
 import type { ComponentDefinition } from '../../../src/utils/registry/types.js';
 
 export function javascriptOnlyPropNames(
   definition: Pick<ComponentDefinition, 'props'>
 ): string[] {
   return definition.props
-    .filter((prop) => prop.javascriptOnly)
+    .filter((prop) => prop.javascriptOnly || prop.acceptsList)
     .map((prop) => prop.name);
+}
+
+/**
+ * The CEM attributes a Template writes as attributes: all but the ones whose
+ * prop also takes a list (`acceptsList`), which are proved as properties.
+ */
+export function writtenAsAttributes(
+  attributes: ComponentMetadata['attributes'],
+  properties: readonly string[]
+): ComponentMetadata['attributes'] {
+  return attributes.filter((attribute) => !properties.includes(attribute.name));
 }

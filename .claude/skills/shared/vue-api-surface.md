@@ -942,6 +942,17 @@ wa-video -> <Video>
 **CSS:** --controls-color(white), --controls-background(var(--wa-color-surface-default)), --poster-play-button-background(var(--wa-color-surface-default))
 **Requires:** Dropdown, DropdownItem, Popover, Slider, Button, Icon
 
+## RichTextEditor
+Form Controls | pro | A text field with formatting, links, images and tables, for use in forms
+wa-rich-text-editor -> <RichTextEditor>
+
+**Props:** name(string), value(string), format(html|markdown=html), label(string=''), hint(string=''), placeholder(string=''), size(xs|s|m|l|xl=m), appearance(filled|outlined|filled-outlined=outlined), disabled(boolean=false), readonly(boolean=false), required(boolean=false), minlength(number), maxlength(number), with-count(boolean=false), toolbar(string=block | bold italic format-menu | link image table | lists | undo redo), toolbar-placement(top|bottom=top), icon-library(string=system), disabled-features(string=''), heading-levels(string=1 2 3), text-colors(string|array), highlight-colors(string|array), link-target(string=''), link-rel(string=''), without-smart-punctuation(boolean=false), without-markdown-shortcuts(boolean=false), without-autolink(boolean=false), autocapitalize(off|none|on|sentences|words|characters), autocorrect(boolean), enterkeyhint(enter|done|go|next|previous|search|send), spellcheck(boolean), inputmode(none|text|decimal|numeric|tel|search|email|url), custom-error(string), imageProvider(function, javascript-only), embedProvider(function, javascript-only), suggestions(array, javascript-only)
+**Events:** @input, @selectionchange, @change, @focus, @blur, @wa-invalid, @wa-select, @wa-suggestions-error
+**Slots:** default, label, hint, actions, table-actions
+**Methods:** runCommand(), isActive(), insertHtml(), insertText(), deleteSelection(), selectAll(), undo(), redo(), getSelection(), focus(), blur()
+**Parts:** form-control-label, hint, count, rich-text-editor, toolbar, toolbar-button, toolbar-divider, content, link-popover, image-popover, embed-popover, color-menu, table-picker, table-menu, suggestion-menu, suggestion-item, suggestion-item-active
+**CSS:** --content-min-height(8em), --content-max-height(none), --show-duration(var(--wa-transition-fast)), --hide-duration(var(--wa-transition-fast)), --shadow-color(var(--wa-form-control-background-color)), --shadow-size(2em)
+
 ## VideoPlaylist
 Media | pro | Several videos in one player, with a list to choose from
 wa-video-playlist -> <VideoPlaylist>

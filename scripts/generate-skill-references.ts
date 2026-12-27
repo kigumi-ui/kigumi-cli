@@ -277,7 +277,9 @@ function formatCompactProps(props: readonly ComponentProp[]): string {
         ? currentValues(p).join('|')
         : p.acceptsDate
           ? 'string|Date'
-          : p.type;
+          : p.acceptsList
+            ? 'string|array'
+            : p.type;
       const def = p.default ? `=${p.default}` : '';
       const req = p.required ? ', required' : '';
       const dep = p.deprecated ? ', deprecated' : '';

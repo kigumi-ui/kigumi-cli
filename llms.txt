@@ -60,7 +60,7 @@ Check installed components by listing subdirectories of `componentsDir`.
 
 An installed package wins over a token. npm and pnpm read the Pro token only from an npmrc, never from `.env`: `kigumi init` writes a project `.npmrc` that references `WEBAWESOME_NPM_TOKEN` (unless the user npmrc already holds the token). To move a Free project to Pro, run `npx kigumi init --token YOUR_TOKEN`.
 
-Pro-only components: Chart, BarChart, LineChart, BubbleChart, DoughnutChart, PieChart, PolarAreaChart, RadarChart, ScatterChart, Combobox, FileInput, DatePicker, DateInput, Sparkline, Video, VideoPlaylist
+Pro-only components: Chart, BarChart, LineChart, BubbleChart, DoughnutChart, PieChart, PolarAreaChart, RadarChart, ScatterChart, Combobox, FileInput, RichTextEditor, DatePicker, DateInput, Sparkline, Video, VideoPlaylist
 
 ## Critical Rules
 
@@ -190,6 +190,24 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **CSS Parts:** form-control, form-control-label, form-control-input, hint, combobox, start, end, display-input, listbox, tags, tag, clear-button, expand-icon
 **JavaScript-only props:** filter (function `(option, query) => boolean`): which options stay while the user types, in place of the built-in "label contains the text". dataSource (function `({ query, signal }) => options`, or a promise of them): loads the options for the typed text, as `{ value, label }` objects, elements or trusted HTML; it is not combined with `filter`. Neither has an attribute, so pass them from code, e.g. `<Combobox label="City" dataSource={searchCities} />` (Vue `:data-source="searchCities"`, Angular `[dataSource]="searchCities"`). Declare `dataSource` outside the component or memoize it: a new function on each render loads again while the list is open.
 **Note:** Form control -- uses native DOM events (onInput, onChange, onBlur, onFocus), not CustomEvent.
+
+### RichTextEditor
+
+**Experimental:** Web Awesome may still change it in a minor release.
+**Tag:** `wa-rich-text-editor` | **Category:** Form Controls | **Tier:** pro
+**Install:** `npx kigumi add rich-text-editor`
+**React:** `import { RichTextEditor } from '@/components/ui'`
+**Vue:** `import { RichTextEditor } from '@/components/ui'` (`v-model`)
+
+**Key Props:** value (string), format (html/markdown), label (string), hint (string), placeholder (string), name (string), required (boolean), disabled (boolean), readonly (boolean), minlength (number), maxlength (number), with-count (boolean), size (xs/s/m/l/xl), appearance (filled/outlined/filled-outlined), toolbar (string), toolbar-placement (top/bottom), disabled-features (string), heading-levels (string), text-colors and highlight-colors (string or list), link-target (string), link-rel (string), without-smart-punctuation (boolean), without-markdown-shortcuts (boolean), without-autolink (boolean)
+**Slots:** (default): first content, label, hint, actions: your own toolbar buttons, table-actions: `<DropdownItem>`s for the table menu
+**React Events:** onInput, onChange, onFocus, onBlur, onSelectionchange, onInvalid, onSelect, onSuggestionsError
+**Vue Events:** @input, @change, @focus, @blur, @selectionchange, @wa-invalid, @wa-select, @wa-suggestions-error
+**CSS Parts:** form-control-label, hint, count, rich-text-editor, toolbar, toolbar-button, toolbar-divider, content, link-popover, image-popover, embed-popover, color-menu, table-picker, table-menu, suggestion-menu, suggestion-item, suggestion-item-active
+**Methods:** runCommand(name, options), isActive(name), insertText(text), insertHtml(html), deleteSelection(), selectAll(), undo(), redo(), getSelection(), focus(), blur(), setCustomValidity(message)
+**JavaScript-only props:** imageProvider (function `(file?) => Promise<string | { src, alt } | null>`): uploads a pasted or dropped file and answers its address. embedProvider (function `(input) => Promise<string | { src, title, width, height } | null | undefined>`): allows, refuses (`null`) or leaves (`undefined`) an embed. suggestions (list of `{ trigger, dataSource, formatter }`): mentions and other menus while typing.
+
+Adds about 180 kB gzip on top of a Button, loaded only where it renders. The value is HTML your users wrote: sanitize it on the server before you show it to others.
 
 ### FileInput
 

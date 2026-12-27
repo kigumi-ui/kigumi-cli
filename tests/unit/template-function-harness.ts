@@ -16,7 +16,7 @@
  */
 
 import type { ComponentMetadata } from '../../src/utils/metadata-types.js';
-import { toKebabCase } from '../../src/utils/naming.js';
+import { toCamelCase, toKebabCase } from '../../src/utils/naming.js';
 import { ENUMERATED_BOOLEAN_ATTRIBUTES } from './_helpers/enumerated-boolean-attributes.js';
 
 export interface MountedTemplate<
@@ -80,11 +80,12 @@ export interface TemplateProbe<
 > {
   adapter: TemplateAdapter;
   metadata: Pick<ComponentMetadata, 'tagName' | 'events' | 'methods'> &
-    Partial<Pick<ComponentMetadata, 'fields'>>;
+    Partial<Pick<ComponentMetadata, 'attributes' | 'fields'>>;
   attributes: readonly { name: string; value: string | boolean }[];
   /**
    * The registry's JavaScript-only props for this Template (Slider's
-   * `valueFormatter`), each of which must name a field in `metadata`.
+   * `valueFormatter`), each of which must name a field in `metadata`, and
+   * the ones that also take a list, which name an attribute there.
    * Absent or empty when the Template has none.
    */
   properties?: readonly string[];
@@ -406,17 +407,19 @@ function proveMethods(
     }
 
     let calls = 0;
+    const result = {};
+    let returned: unknown;
     const record = host as unknown as Record<string, unknown>;
     const owned = Object.prototype.hasOwnProperty.call(record, method.name);
     const original = record[method.name];
-    record[method.name] = (...args: unknown[]) => {
+    record[method.name] = () => {
       calls += 1;
-      return args;
+      return result;
     };
 
     let thrown: { error: unknown } | null = null;
     try {
-      (member as (...args: unknown[]) => unknown).call(handle);
+      returned = (member as (...args: unknown[]) => unknown).call(handle);
     } catch (error) {
       // Boxed, so a method that throws `undefined` still counts as a throw.
       thrown = { error };
@@ -437,6 +440,10 @@ function proveMethods(
     if (calls === 0) {
       violations.push(
         `calling ${method.name} on the ${probe.adapter.handleName} did not invoke the host's ${method.name}`
+      );
+    } else if (method.returns && returned !== result) {
+      violations.push(
+        `calling ${method.name} on the ${probe.adapter.handleName} lost what the host returned (${method.returns})`
       );
     } else {
       proved.methods += 1;
@@ -598,14 +605,18 @@ async function proveProperties<ClassName extends string | null>(
   const names = probe.properties ?? [];
   if (names.length === 0) return [];
   const violations: string[] = [];
-  const fields = new Set((probe.metadata.fields ?? []).map((f) => f.name));
+  const declared = new Set([
+    ...(probe.metadata.fields ?? []).map((f) => f.name),
+    ...(probe.metadata.attributes ?? []).map((a) => a.name),
+  ]);
   const tagName = probe.metadata.tagName;
 
   for (const name of names) {
+    const property = toCamelCase(name);
     const failed: string[] = [];
-    if (!fields.has(name)) {
+    if (!declared.has(name)) {
       failed.push(
-        `property ${name} is not a field Web Awesome declares on ${tagName}`
+        `property ${name} is not declared by Web Awesome on ${tagName}`
       );
     }
     const first = (): string => 'first';
@@ -619,9 +630,9 @@ async function proveProperties<ClassName extends string | null>(
       properties,
     });
     const read = (host: Element): unknown =>
-      (host as unknown as Record<string, unknown>)[name];
+      (host as unknown as Record<string, unknown>)[property];
     const owns = (host: Element): boolean =>
-      Object.prototype.hasOwnProperty.call(host, name);
+      Object.prototype.hasOwnProperty.call(host, property);
 
     const unset = (): void => {
       const mounted = probe.mount(input({}));
@@ -672,7 +683,7 @@ async function proveProperties<ClassName extends string | null>(
             );
           }
           await mounted.update(input({ [name]: first }));
-          probeElement(tagName, names);
+          probeElement(tagName, names.map(toCamelCase));
           // A detached container is not upgraded by `define` itself.
           customElements.upgrade(host);
           if (read(host) !== first) {

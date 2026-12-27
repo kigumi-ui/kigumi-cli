@@ -22,6 +22,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import ts from 'typescript';
 import { LOCAL_REGISTRY } from '../../src/utils/registry.js';
+import { toCamelCase } from '../../src/utils/naming.js';
 import { extractVueSurface } from '../../scripts/check-generated-fresh.js';
 import { VUE_MODEL_ATTRIBUTE } from './_helpers/vue-model-attributes.js';
 
@@ -254,7 +255,10 @@ describe('registry props are typed in every React and Vue Template', () => {
       const surface = extractVueSurface(source);
       expect(surface.unreadable).toEqual([]);
       const model = VUE_MODEL_ATTRIBUTE[slug];
-      const missing = propNames
+      // A prop the script sets as a property is declared under its camelCase
+      // name, which Vue accepts in either case.
+      const missing = component.props
+        .map((prop) => (prop.acceptsList ? toCamelCase(prop.name) : prop.name))
         .map((name) => (name === model ? 'modelValue' : name))
         .filter((name) => !surface.props.has(name));
       expect(missing).toEqual([]);

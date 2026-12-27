@@ -8,6 +8,7 @@ import {
   Input,
 } from '@angular/core';
 import type WaElement from '@awesome.me/webawesome/dist/components/toast/toast.js';
+import type WaToastItem from '@awesome.me/webawesome/dist/components/toast-item/toast-item.js';
 import type { ToastCreateOptions } from '@awesome.me/webawesome/dist/components/toast/toast.js';
 
 let loadPromise: Promise<unknown> | null = null;
@@ -62,10 +63,13 @@ export class ToastComponent implements AfterViewInit {
     }
   }
 
-  create(message: string, options?: ToastCreateOptions): void {
-    (
+  create(message: string, options?: ToastCreateOptions): Promise<WaToastItem> {
+    return (
       this.elementRef.nativeElement as unknown as {
-        create: (message: string, options?: ToastCreateOptions) => void;
+        create: (
+          message: string,
+          options?: ToastCreateOptions
+        ) => Promise<WaToastItem>;
       }
     ).create(message, options);
   }

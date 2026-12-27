@@ -263,16 +263,32 @@ export class VideoComponent implements AfterViewInit, OnDestroy {
       this.elementRef.nativeElement as unknown as { exitFullscreen: () => void }
     ).exitFullscreen();
   }
-  getVideoElement(): void {
-    (
+  getVideoElement(): HTMLVideoElement | null {
+    return (
       this.elementRef.nativeElement as unknown as {
-        getVideoElement: () => void;
+        getVideoElement: () => HTMLVideoElement | null;
       }
     ).getVideoElement();
   }
-  getState(): void {
-    (
-      this.elementRef.nativeElement as unknown as { getState: () => void }
+  getState(): {
+    playing: boolean;
+    currentTime: number;
+    duration: number;
+    volume: number;
+    muted: boolean;
+    playbackRate: number;
+  } {
+    return (
+      this.elementRef.nativeElement as unknown as {
+        getState: () => {
+          playing: boolean;
+          currentTime: number;
+          duration: number;
+          volume: number;
+          muted: boolean;
+          playbackRate: number;
+        };
+      }
     ).getState();
   }
 }

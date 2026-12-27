@@ -308,7 +308,7 @@ export interface DialogProps extends Omit<HTMLAttributes<HTMLElement>, 'onLoad' 
 
 ### 7. No `'use client'` in React Templates
 
-React templates stay framework-agnostic: do **not** put `'use client';` at the top of any `.tsx` / `.jsx` file. The directive is injected at generation time by `src/utils/template.ts#generateComponent` when `isNextProject(cwd)` returns true. This keeps a single set of 97 React templates working for Vite-React, Next App Router, and Next Pages Router without duplicating the tree.
+React templates stay framework-agnostic: do **not** put `'use client';` at the top of any `.tsx` / `.jsx` file. The directive is injected at generation time by `src/utils/template.ts#generateComponent` when `isNextProject(cwd)` returns true. This keeps a single set of 98 React templates working for Vite-React, Next App Router, and Next Pages Router without duplicating the tree.
 
 ### 8. `suppressHydrationWarning` on the `<wa-*>` Host
 
@@ -405,6 +405,14 @@ The wrapper passes on whatever it gets, so a prop whose element acts on every ne
 ### 15. A prop that takes a `Date` is written as text (issue #322)
 
 A registry prop marked `acceptsDate: true` (Counter's `date`) is typed `string | Date` and stays an attribute. Each Template carries `dateAttribute()`, emitted by `dateAttributeHelper()` in `scripts/generator-utils.ts`, which writes a `Date` as ISO text. A property would hand the element a new object on every render of `date={new Date(...)}`, and Counter starts a paused count over whenever its date changes. `tests/unit/counter-date.test.ts` holds every variant to it.
+
+### 16. A prop that takes text or a list is set as a property (issue #323)
+
+A registry prop marked `acceptsList: true` (Rich Text Editor's `text-colors` and `highlight-colors`) names an attribute, but a list fits no attribute. `propertyProps()` in `scripts/generator-utils.ts` puts it beside the `javascriptOnly` props, so it follows rule 14, text included. React keeps the attribute name (`'text-colors'`); the Vue script declares it in camelCase, which a consumer may still write either way.
+
+### 17. A method gives back what the element returns (issue #323)
+
+The metadata records `returns` for each public method that has a result; `Promise<void>` counts as none, since handing it back would break an arrow function in `useEffect`. The React ref types it as `Result | undefined`, since the element may not be there yet, and Angular as `Result`; Vue infers it. The function harnesses fail on a wrapper that drops the result.
 
 ---
 

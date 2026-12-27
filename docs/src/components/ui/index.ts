@@ -95,3 +95,4 @@ export * from './CodeHighlighter/CodeHighlighter';
 export * from './Counter/Counter';
 export * from './NumberTicker/NumberTicker';
 export * from './Ambiance/Ambiance';
+export * from './RichTextEditor/RichTextEditor';

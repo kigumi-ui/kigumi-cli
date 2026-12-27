@@ -109,6 +109,77 @@ declare module '@awesome.me/webawesome/dist/components/radar-chart/radar-chart.j
   export default class WaRadarChart extends HTMLElement {}
 }
 
+declare module '@awesome.me/webawesome/dist/components/rich-text-editor/rich-text-editor.js' {
+  export interface RichTextEditorSwatch {
+      color: string;
+      label?: string;
+  }
+  export type RichTextEditorImage = string | {
+      src: string;
+      alt?: string;
+  };
+  export type RichTextEditorEmbed = string | {
+      src: string;
+      title?: string;
+      width?: number;
+      height?: number;
+  };
+  export interface RichTextEditorSuggestionSource {
+      trigger: string;
+      dataSource: (request: RichTextEditorSuggestionRequest) => RichTextEditorSuggestionItem[] | Promise<RichTextEditorSuggestionItem[]>;
+      formatter?: (item: RichTextEditorSuggestionItem) => string | TemplateResult | Node;
+  }
+  export interface RichTextEditorSuggestionRequest {
+      query: string;
+      signal: AbortSignal;
+  }
+  export interface RichTextEditorSuggestionItem {
+      label: string;
+      value?: string;
+      description?: string;
+      [key: string]: unknown;
+  }
+  export type TemplateResult = unknown;
+  export interface RichTextEditorCommandOptions {
+      level?: number;
+      align?: Alignment | ImageAlignment | null;
+      href?: string;
+      target?: string | null;
+      rel?: string | null;
+      src?: string;
+      alt?: string | null;
+      title?: string | null;
+      caption?: boolean | string;
+      width?: number;
+      height?: number;
+      rows?: number;
+      columns?: number;
+      color?: string | null;
+      highlight?: string | true | null;
+  }
+  export type Alignment = unknown;
+  export type ImageAlignment = unknown;
+  export default class WaRichTextEditor extends HTMLElement {
+    textColors: string | (string | RichTextEditorSwatch)[] | undefined;
+    highlightColors: string | (string | RichTextEditorSwatch)[] | undefined;
+    imageProvider: ((file?: File) => Promise<RichTextEditorImage | null | undefined>) | undefined;
+    embedProvider: ((input: string) => Promise<RichTextEditorEmbed | null | undefined>) | undefined;
+    suggestions: RichTextEditorSuggestionSource[];
+    runCommand?(name: string, options?: RichTextEditorCommandOptions): boolean;
+    isActive?(name: string): boolean;
+    insertHtml?(html: string): void;
+    insertText?(text: string): void;
+    deleteSelection?(): void;
+    selectAll?(): void;
+    undo?(): boolean;
+    redo?(): boolean;
+    getSelection?(): { from: number; to: number; empty: boolean };
+    focus(options?: FocusOptions): void;
+    blur(): void;
+    setCustomValidity?(message: string): void;
+  }
+}
+
 declare module '@awesome.me/webawesome/dist/components/scatter-chart/scatter-chart.js' {
   export default class WaScatterChart extends HTMLElement {}
 }
@@ -128,8 +199,8 @@ declare module '@awesome.me/webawesome/dist/components/video/video.js' {
     setPlaybackRate?(rate: number): void;
     requestFullscreen?(): void;
     exitFullscreen?(): void;
-    getVideoElement?(): void;
-    getState?(): void;
+    getVideoElement?(): HTMLVideoElement | null;
+    getState?(): { playing: boolean; currentTime: number; duration: number; volume: number; muted: boolean; playbackRate: number; };
   }
 }
 

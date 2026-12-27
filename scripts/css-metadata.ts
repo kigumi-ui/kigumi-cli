@@ -3429,6 +3429,88 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     ],
     docsUrl: 'https://webawesome.com/docs/components/rating',
   },
+  'rich-text-editor': {
+    parts: [
+      {
+        name: 'form-control-label',
+      },
+      {
+        name: 'hint',
+      },
+      {
+        name: 'count',
+      },
+      {
+        name: 'rich-text-editor',
+      },
+      {
+        name: 'toolbar',
+      },
+      {
+        name: 'toolbar-button',
+      },
+      {
+        name: 'toolbar-divider',
+      },
+      {
+        name: 'content',
+      },
+      {
+        name: 'link-popover',
+      },
+      {
+        name: 'image-popover',
+      },
+      {
+        name: 'embed-popover',
+      },
+      {
+        name: 'color-menu',
+      },
+      {
+        name: 'table-picker',
+      },
+      {
+        name: 'table-menu',
+      },
+      {
+        name: 'suggestion-menu',
+      },
+      {
+        name: 'suggestion-item',
+      },
+      {
+        name: 'suggestion-item-active',
+      },
+    ],
+    customProperties: [
+      {
+        name: '--content-min-height',
+        default: '8em',
+      },
+      {
+        name: '--content-max-height',
+        default: 'none',
+      },
+      {
+        name: '--show-duration',
+        default: 'var(--wa-transition-fast)',
+      },
+      {
+        name: '--hide-duration',
+        default: 'var(--wa-transition-fast)',
+      },
+      {
+        name: '--shadow-color',
+        default: 'var(--wa-form-control-background-color)',
+      },
+      {
+        name: '--shadow-size',
+        default: '2em',
+      },
+    ],
+    docsUrl: 'https://webawesome.com/docs/components/rich-text-editor',
+  },
   'scatter-chart': {
     parts: [],
     customProperties: [

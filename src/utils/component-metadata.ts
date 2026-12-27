@@ -1011,6 +1011,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
             optional: true,
           },
         ],
+        returns: 'WaTreeItem[]',
       },
     ],
     fields: [],
@@ -4166,6 +4167,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
             type: 'string',
           },
         ],
+        returns: "'left' | 'right' | false",
       },
       {
         name: 'focus',
@@ -4212,9 +4214,11 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'getVisibleRows',
+        returns: 'Row[]',
       },
       {
         name: 'getProcessedRows',
+        returns: 'Row[]',
       },
       {
         name: 'getColumnFacets',
@@ -4224,6 +4228,8 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
             type: 'string',
           },
         ],
+        returns:
+          '{ uniqueValues: Map<unknown, number>; minMax: [number, number] | undefined }',
       },
       {
         name: 'reload',
@@ -4280,6 +4286,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
             optional: true,
           },
         ],
+        returns: 'string',
       },
       {
         name: 'exportDataAsCsv',
@@ -4300,9 +4307,11 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
             optional: true,
           },
         ],
+        returns: 'Promise<number>',
       },
       {
         name: 'getState',
+        returns: 'DataGridState',
       },
       {
         name: 'setState',
@@ -7902,6 +7911,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         name: 'randomize',
         description:
           'Selects a new set of children using the current mode. Returns the elements now shown.',
+        returns: 'Element[]',
       },
     ],
     fields: [],
@@ -8260,11 +8270,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         eventType: 'Event',
       },
       {
-        name: 'type',
-        reactName: 'onType',
-        eventType: 'FocusEvent',
-      },
-      {
         name: 'change',
         reactName: 'onChange',
         eventType: 'Event',
@@ -8329,6 +8334,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
             optional: true,
           },
         ],
+        returns: 'boolean',
       },
       {
         name: 'isActive',
@@ -8338,6 +8344,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
             type: 'string',
           },
         ],
+        returns: 'boolean',
       },
       {
         name: 'insertHtml',
@@ -8365,12 +8372,15 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'undo',
+        returns: 'boolean',
       },
       {
         name: 'redo',
+        returns: 'boolean',
       },
       {
         name: 'getSelection',
+        returns: '{ from: number; to: number; empty: boolean }',
       },
       {
         name: 'focus',
@@ -9741,6 +9751,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
             optional: true,
           },
         ],
+        returns: '{ top: number; left: number } | undefined',
       },
       {
         name: 'setSelectionRange',
@@ -10310,6 +10321,7 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
             optional: true,
           },
         ],
+        returns: 'Promise<WaToastItem>',
       },
     ],
     fields: [],
@@ -10567,9 +10579,12 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'getVideoElement',
+        returns: 'HTMLVideoElement | null',
       },
       {
         name: 'getState',
+        returns:
+          '{ playing: boolean; currentTime: number; duration: number; volume: number; muted: boolean; playbackRate: number; }',
       },
     ],
     fields: [],

@@ -28,7 +28,10 @@ import {
 import { METHODLESS_COMPONENTS } from './_helpers/methodless-components.js';
 import { EVENTLESS_COMPONENTS } from './_helpers/eventless-components.js';
 import { describeRegistryCoverage } from './_helpers/registry-coverage.js';
-import { javascriptOnlyPropNames } from './_helpers/javascript-only-props.js';
+import {
+  javascriptOnlyPropNames,
+  writtenAsAttributes,
+} from './_helpers/javascript-only-props.js';
 
 afterEach(() => {
   cleanup();
@@ -64,8 +67,10 @@ describe('every React Template against CEM metadata', () => {
         `templates/react/${definition.name}/${definition.name}.tsx does not export "${definition.name}"`
       ).toBeDefined();
 
-      const attributes = probeAttributes(metadata.attributes);
       const properties = javascriptOnlyPropNames(definition);
+      const attributes = probeAttributes(
+        writtenAsAttributes(metadata.attributes, properties)
+      );
 
       const { violations, proved } = await proveReactTemplate({
         metadata,
@@ -107,7 +112,7 @@ describe('every React Template against CEM metadata', () => {
       // member was observed on the host, every registry component has
       // attributes, and only the pinned eventless / methodless ones may prove
       // zero events / methods (ADR 0003).
-      expect(proved.attributes).toBe(metadata.attributes.length);
+      expect(proved.attributes).toBe(attributes.length);
       expect(proved.attributes).toBeGreaterThan(0);
       expect(proved.events).toBe(metadata.events.length);
       if (!EVENTLESS.has(slug)) {
