@@ -133,7 +133,7 @@ const meta = {
     server: {
       control: 'boolean',
       description:
-        'Leaves sorting, filtering and pages to your server without dataSource: the grid only asks, and you set data, total and loading',
+        'For rows your own code loads: the grid asks with an event, and shows the data, total and loading state you give it',
       table: { defaultValue: { summary: 'false' } },
     },
     total: {
@@ -155,12 +155,12 @@ const meta = {
     'child-rows': {
       control: false,
       description:
-        'Where a row keeps the rows below it: the name of a field, or a function that returns them',
+        'Turns the rows into a tree: name the field with the rows below, such as files, or pass a function that finds them',
       table: { type: { summary: 'string | ((row) => row[] | undefined)' } },
     },
     'filter-from-leaf-rows': {
       control: 'boolean',
-      description: 'Keeps the rows above a match visible in a tree',
+      description: 'In a tree, a match deep down brings its parent rows along',
       table: { defaultValue: { summary: 'false' } },
     },
     rowDetail: {
@@ -178,7 +178,7 @@ const meta = {
     rowClass: {
       control: false,
       description:
-        'Returns CSS classes for a row. They apply inside the shadow root, where the CSS of your page does not reach',
+        'Your own class names per row, given the row; none with null. Reach them with a stylesheet inside the shadow root',
       table: { type: { summary: '(row) => string | null | undefined' } },
     },
     columnOrder: {
@@ -289,13 +289,14 @@ const meta = {
     },
     onColumnVisibilityChange: {
       action: 'column-visibility-change',
-      description: 'Fires when the user hides or shows a column.',
+      description:
+        'Fires for each change in the columns menu, with `column` and `visible` in `event.detail`.',
       table: { category: 'Events' },
     },
     onColumnPin: {
       action: 'column-pin',
       description:
-        'Fires when the user fixes a column to an edge or lets it go.',
+        'Fires when a column sticks to an edge or scrolls again, with `column` and `side` in `event.detail`.',
       table: { category: 'Events' },
     },
     onCellClick: {
@@ -307,7 +308,7 @@ const meta = {
     onCellContextmenu: {
       action: 'cell-contextmenu',
       description:
-        'Fires on a right click in a cell; prevent it to show your own menu.',
+        'Fires before the context menu of a cell; call `preventDefault()` to open one of your own.',
       table: { category: 'Events' },
     },
   },
@@ -618,7 +619,13 @@ export const ServerData: Story = {
  */
 export const ServerEvents: Story = {
   tags: ['interaction'],
-  args: { label: 'Staff', 'row-key': 'id', server: true, paginate: true },
+  args: {
+    label: 'Staff',
+    'row-key': 'id',
+    server: true,
+    paginate: true,
+    sort: BY_NAME_DOWN,
+  },
   render: function Render(args) {
     const [state, setState] = useState({
       rows: [] as Record<string, unknown>[],
@@ -633,6 +640,7 @@ export const ServerEvents: Story = {
         total={state.total}
         loading={state.loading}
         onDataRequest={(event) => {
+          args.onDataRequest?.(event);
           setState((before) => ({ ...before, loading: true }));
           void loadStaff(event.detail).then((answer) =>
             setState({ ...answer, loading: false })
@@ -641,10 +649,13 @@ export const ServerEvents: Story = {
       />
     );
   },
-  play: async ({ canvasElement }) => {
+  play: async ({ args, canvasElement }) => {
     const grid = await gridIn(canvasElement);
     await waitFor(() => expect(namesIn(grid)).toHaveLength(6));
+    await expect(namesIn(grid)[0]).toBe('Finn');
     await expect(grid.loading).toBe(false);
+    // One request, and it has the start sorting.
+    await expect(args.onDataRequest).toHaveBeenCalledTimes(1);
   },
 };
 
@@ -681,7 +692,7 @@ const FOLDER_COLUMNS: DataGridColumn[] = [
 ];
 const OPEN_FOLDERS = ['recipes'];
 
-/** `child-rows` names the field with the rows below, and `expandedKeys` opens them. */
+/** `child-rows` names the field with the rows below, and `expandedKeys` holds the open ones. */
 export const TreeRows: Story = {
   tags: ['interaction'],
   args: {
@@ -690,7 +701,17 @@ export const TreeRows: Story = {
     columns: FOLDER_COLUMNS,
     'row-key': 'id',
     'child-rows': 'files',
-    expandedKeys: OPEN_FOLDERS,
+  },
+  render: function Render(args) {
+    const [open, setOpen] = useState(OPEN_FOLDERS);
+    return (
+      <div className="wa-stack">
+        <div>
+          <Button onClick={() => setOpen([])}>Close all</Button>
+        </div>
+        <DataGrid {...args} expandedKeys={open} />
+      </div>
+    );
   },
   play: async ({ canvasElement }) => {
     const grid = await gridIn(canvasElement);
@@ -700,6 +721,11 @@ export const TreeRows: Story = {
       ).toBeGreaterThanOrEqual(4)
     );
     await expect(grid.shadowRoot?.textContent).toContain('Rye bread');
+
+    await clickTrigger(within(canvasElement), 'Close all');
+    await waitFor(() =>
+      expect(grid.shadowRoot?.textContent).not.toContain('Rye bread')
+    );
   },
 };
 
@@ -774,6 +800,7 @@ export const BadgeInCell: Story = {
 };
 
 const TEAM_FIRST = ['team', 'name', 'city', 'hours'];
+const CITY_FIRST = ['city', 'name', 'team', 'hours'];
 
 /** Users can move, resize, fix and hide columns, and you can put them back. */
 export const ColumnControls: Story = {
@@ -783,7 +810,6 @@ export const ColumnControls: Story = {
     data: STAFF,
     columns: COLUMNS,
     'row-key': 'id',
-    columnOrder: TEAM_FIRST,
     reorderable: true,
     resizable: true,
     pinnable: true,
@@ -792,14 +818,21 @@ export const ColumnControls: Story = {
   },
   render: function Render(args) {
     const grid = useRef<DataGridRef>(null);
+    const [order, setOrder] = useState(TEAM_FIRST);
     return (
       <div className="wa-stack">
-        <div>
+        <div className="wa-cluster">
+          <Button onClick={() => setOrder(CITY_FIRST)}>City first</Button>
           <Button onClick={() => grid.current?.resetColumns()}>
             Reset columns
           </Button>
         </div>
-        <DataGrid {...args} ref={grid} />
+        <DataGrid
+          {...args}
+          ref={grid}
+          columnOrder={order}
+          onColumnMove={(event) => setOrder(event.detail.columnOrder)}
+        />
       </div>
     );
   },
@@ -810,6 +843,8 @@ export const ColumnControls: Story = {
         ...(grid.shadowRoot?.querySelectorAll('[part~="header-cell"]') ?? []),
       ].map((cell) => cell.textContent?.trim().split(/\s/)[0]);
     await waitFor(() => expect(headers()[0]).toBe('Team'));
+    await clickTrigger(within(canvasElement), 'City first');
+    await waitFor(() => expect(headers()[0]).toBe('City'));
     await clickTrigger(within(canvasElement), 'Reset columns');
     await waitFor(() => expect(headers()[0]).toBe('Name'));
   },
@@ -854,8 +889,10 @@ export const Export: Story = {
 const FIRST_TWO = [1, 3];
 const NO_ROWS: Record<string, unknown>[] = [];
 
+const NOT_IN_ROME = [{ id: 'city', value: 'l' }];
+
 /**
- * A larger grid that starts on its second page. Add a `page-size` of your own
+ * A larger grid that starts on its second page, with a filter. Add a `page-size` of your own
  * to `pageSizeOptions` too, or the picker stays empty.
  */
 export const SizeAndPage: Story = {
@@ -866,14 +903,17 @@ export const SizeAndPage: Story = {
     columns: COLUMNS,
     'row-key': 'id',
     size: 'l',
+    filters: NOT_IN_ROME,
     paginate: true,
     page: 1,
-    'page-size': 4,
+    'page-size': 2,
     pageSizeOptions: SMALL_PAGES,
   },
-  play: async ({ canvasElement }) => {
+  play: async ({ args, canvasElement }) => {
     const grid = await gridIn(canvasElement);
-    await waitFor(() => expect(namesIn(grid)).toEqual(['Elif', 'Finn']));
+    // Start filters leave the start page alone.
+    await waitFor(() => expect(namesIn(grid)).toEqual(['Dan', 'Finn']));
+    await expect(args.onPageChange).not.toHaveBeenCalled();
     // Rows set before the first render would be spaced for size m and overlap.
     await waitFor(() => {
       const [first, second] = [

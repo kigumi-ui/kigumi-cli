@@ -416,7 +416,14 @@ The metadata records `returns` for each public method that has a result; `Promis
 
 ### 18. Some props are set only once the element is ready (issue #330)
 
-A registry prop marked `onceReady: true` is set through `whenReady()`, emitted by `whenReadyHelper()`, after the element has registered and rendered once. Data Grid needs it twice over. `sort`, `filters`, `selectedKeys`, `expandedKeys` and `columnOrder` are plain accessors: Lit takes over an early value only for reactive properties, so here it would stay on the element and hide the accessor for good. `data` that is there at the first render gets rows spaced for `size="m"`. Before surfacing a new `javascriptOnly` prop, check that the class declares it with Lit's `@property` or `@state`; if it only has a getter and setter, it needs this mark, and an entry in `ONCE_READY` (`tests/unit/_helpers/javascript-only-props.ts`).
+A registry prop marked `onceReady` is set through `whenReady()`, emitted by `whenReadyHelper()`, at one of two moments:
+
+- **`registered`**, before the first render: Data Grid's `sort` and `filters`, so a grid in server mode asks once, with both.
+- **`rendered`**, after it: `data`, since rows that are there earlier are spaced for `size="m"`, and `selectedKeys`, `expandedKeys` and `columnOrder`.
+
+All but `data` are plain accessors: Lit takes over a value set before the element registers only for reactive properties, so here it would stay on the element and hide the accessor for good. `onceReadyStatement()` holds what a first value needs beyond that, and skips `sort` and `filters` the element already has, which it would answer with another request. In React the effects of such a component are layout effects (`useEarlyEffect`): a plain effect runs after the first render, when the first request has gone out unheard.
+
+Before surfacing a new `javascriptOnly` prop, check that the class declares it with Lit's `@property` or `@state`. If it only has a getter and setter, it needs this mark, and an entry in `ONCE_READY` (`tests/unit/_helpers/javascript-only-props.ts`).
 
 ---
 

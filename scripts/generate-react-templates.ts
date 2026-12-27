@@ -33,6 +33,8 @@ import {
   OWN_TARGET_GUARD,
   keywordPairLiteral,
   restorePropertyHelper,
+  hasStartStatement,
+  onceReadyStatement,
   whenReadyHelper,
   writeFormatted,
   methodJsdocLines,
@@ -307,8 +309,15 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
     useEffect(() => {
       const el = ${refName}.current;
       if (!el) return;
-${p.onceReady ? '      return whenReady(el, () => {\n' : ''}      if (${p.property} !== undefined) {
-        el.${p.property} = ${p.property};
+${p.onceReady ? `      return whenReady(el, '${p.onceReady}', () => {\n` : ''}      if (${p.property} !== undefined) {
+${
+  p.onceReady
+    ? hasStartStatement(p)
+      ? `        if (${p.property}Set.current) { ${onceReadyStatement(p, p.property, false, true)} }
+        else { ${onceReadyStatement(p, p.property, true, true)} }`
+      : `        ${onceReadyStatement(p, p.property, false, true)}`
+    : `        el.${p.property} = ${p.property};`
+}
         ${p.property}Set.current = true;
       } else if (${p.property}Set.current) {
         restoreProperty(el, '${p.property}');
@@ -363,8 +372,34 @@ ${p.onceReady ? '      });\n' : ''}    }, [${p.property}]);
   // Convert "AnimatedImage" → "animated-image" for the WA Free path.
   const kebabName = component.tagName.replace(/^wa-/, '');
 
+  // The first render of an element with `onceReady` props decides what it
+  // asks a server for, and React runs plain effects after it: the listeners
+  // would miss the request, and it would lack the sorting.
+  const early = asProperties.some((p) => p.onceReady);
+  const earlyEffects = (source: string): string =>
+    early
+      ? source
+          .replaceAll('    useEffect(', '    useEarlyEffect(')
+          .replace(
+            'useEffect, type HTMLAttributes',
+            'useEffect, useLayoutEffect, type HTMLAttributes'
+          )
+          .replace(
+            '\nlet loadPromise',
+            `
+/**
+ * Runs before the element's first update, so it misses no request and no start
+ * value. On a server, where layout effects do nothing but warn, a plain effect.
+ */
+const useEarlyEffect =
+  typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+let loadPromise`
+          )
+      : source;
+
   // Template
-  return `import { forwardRef, useRef, useCallback, useImperativeHandle, useEffect, type HTMLAttributes } from 'react';
+  return earlyEffects(`import { forwardRef, useRef, useCallback, useImperativeHandle, useEffect, type HTMLAttributes } from 'react';
 import clsx from 'clsx';
 import type Wa${component.name} from '@awesome.me/webawesome/dist/components/${kebabName}/${kebabName}.js';
 ${typeImport}import './${component.name}.css';
@@ -451,7 +486,7 @@ ${removeEventListeners}
 );
 
 ${component.name}.displayName = '${component.name}';
-`;
+`);
 }
 
 /**

@@ -66,7 +66,7 @@ const columns: DataGridColumn[] = [
 | Open rows    | `expandedKeys`                               | `onRowExpand`, `onRowCollapse`: `row`         |
 | Column order | `columnOrder`                                | `onColumnMove`: `columnOrder`, `finished`     |
 
-Vue `@wa-sort-change`, Angular `(sortChange)`, and so on. The props without a dash have no attribute: Vue `:selected-keys`, Angular `[selectedKeys]`.
+Vue `@wa-sort-change`, Angular `(sortChange)`, and so on. Lists and functions have no attribute, so bind them: Vue `:selected-keys`, Angular `[selectedKeys]`. Passing back what an event gave you is safe: the grid is not asked twice.
 
 ## A Badge in a Cell
 

@@ -55,6 +55,8 @@ import {
   keywordExpression,
   OWN_TARGET_GUARD,
   restorePropertyHelper,
+  hasStartStatement,
+  onceReadyStatement,
   whenReadyHelper,
   writeFormatted,
   methodJsdocLines,
@@ -522,14 +524,27 @@ export function generateComponentTS(
       const propName = toCamelCase(prop.name);
       lines.push(`    const ${propName}Change = changes['${propName}'];`);
       lines.push(`    if (${propName}Change) {`);
-      if (prop.onceReady) lines.push('      whenReady(el, () => {');
+      if (prop.onceReady) {
+        const value = `this.${propName}`;
+        const later = onceReadyStatement(prop, value, false, true);
+        lines.push(
+          `      whenReady(el, '${prop.onceReady}', () => {`,
+          `        if (${value} !== undefined) {`,
+          hasStartStatement(prop)
+            ? `          if (${propName}Change.firstChange) { ${onceReadyStatement(prop, value, true, true)} } else { ${later} }`
+            : `          ${later}`,
+          `        } else if (!${propName}Change.firstChange) restoreProperty(el, '${propName}');`,
+          '      });',
+          '    }'
+        );
+        continue;
+      }
       lines.push(
         `      if (this.${propName} !== undefined) el.${propName} = this.${propName};`
       );
       lines.push(
         `      else if (!${propName}Change.firstChange) restoreProperty(el, '${propName}');`
       );
-      if (prop.onceReady) lines.push('      });');
       lines.push('    }');
     }
     lines.push('  }');

@@ -40,6 +40,7 @@ import {
   generateCssTemplate,
   keywordPairLiteral,
   restorePropertyHelper,
+  onceReadyStatement,
   whenReadyHelper,
   writeFormatted,
   methodJsdocLines,
@@ -451,8 +452,10 @@ onMounted(() => {
   if (!el) return;
 ${asProperties
   .map((p) => {
-    const set = `if (props.${p.property} !== undefined) el.${p.property} = props.${p.property};`;
-    return p.onceReady ? `  whenReady(el, () => { ${set} });` : `  ${set}`;
+    const value = `props.${p.property}`;
+    return p.onceReady
+      ? `  whenReady(el, '${p.onceReady}', () => { if (${value} !== undefined) { ${onceReadyStatement(p, value, true, typed)} } });`
+      : `  if (${value} !== undefined) el.${p.property} = ${value};`;
   })
   .join('\n')}
 });
@@ -465,9 +468,9 @@ watch(
   () => {
     const el = elementRef.value;
     if (!el) return;
-    whenReady(el, () => {
+    whenReady(el, '${p.onceReady}', () => {
       if (props.${p.property} === undefined) restoreProperty(el, '${p.property}');
-      else el.${p.property} = props.${p.property};
+      else { ${onceReadyStatement(p, `props.${p.property}`, false, typed)} }
     });
   }
 );`

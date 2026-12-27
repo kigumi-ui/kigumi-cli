@@ -49,21 +49,36 @@ function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
 }
 
 /**
- * Run `apply` once the element is registered and has rendered: it loses or
- * misreads some settings that are there earlier. Returns a function that
- * calls it off.
+ * Run `apply` once the element is registered, or has rendered as well: it
+ * loses or misreads some settings that are there earlier. Returns a function
+ * that calls it off.
  */
-function whenReady(el: HTMLElement, apply: () => void): () => void {
+function whenReady(
+  el: HTMLElement,
+  moment: 'registered' | 'rendered',
+  apply: () => void
+): () => void {
+  if (moment === 'registered' && customElements.get(el.localName)) {
+    apply();
+    return () => {};
+  }
   let wanted = true;
-  void customElements
-    .whenDefined(el.localName)
-    .then(() => (el as { updateComplete?: Promise<unknown> }).updateComplete)
-    .then(() => {
-      if (wanted) apply();
-    });
+  void customElements.whenDefined(el.localName).then(async () => {
+    if (moment === 'rendered')
+      await (el as { updateComplete?: Promise<unknown> }).updateComplete;
+    if (wanted) apply();
+  });
   return () => {
     wanted = false;
   };
+}
+
+/**
+ * Whether two lists hold different entries. Handing the element back the state
+ * it just reported would make it ask the server again.
+ */
+function differs(a: unknown, b: unknown): boolean {
+  return JSON.stringify(a) !== JSON.stringify(b);
 }
 
 /**
@@ -153,7 +168,7 @@ export class DataGridComponent implements AfterViewInit, OnDestroy, OnChanges {
   @Input() pageSizeOptions?: WaElement['pageSizeOptions'];
   /** Loads the rows from your server: it receives sorting, filters, search text, page and an abort signal, and resolves to { rows, total }. Declare it once, since a new function loads again */
   @Input() dataSource?: WaElement['dataSource'];
-  /** Leaves sorting, filtering and pages to your server without dataSource: the grid only asks, and you set data, total and loading */
+  /** For rows your own code loads: the grid asks with an event, and shows the data, total and loading state you give it */
   @Input() server?: boolean;
   /** Number of rows on the server, for the page count */
   @Input() total?: number;
@@ -161,15 +176,15 @@ export class DataGridComponent implements AfterViewInit, OnDestroy, OnChanges {
   @Input() loading?: boolean;
   /** Column to group the rows by, or a list of columns for groups within groups */
   @Input() groupBy?: WaElement['groupBy'];
-  /** Where a row keeps the rows below it: the name of a field, or a function that returns them */
+  /** Turns the rows into a tree: name the field with the rows below, such as files, or pass a function that finds them */
   @Input() childRows?: WaElement['childRows'];
-  /** Keeps the rows above a match visible in a tree */
+  /** In a tree, a match deep down brings its parent rows along */
   @Input() filterFromLeafRows?: boolean;
   /** Adds a panel that opens below a row; returns its content as text, a DOM node or a Lit template */
   @Input() rowDetail?: WaElement['rowDetail'];
   /** Open rows, by their row-key value. Keep the list the same between renders, or the grid takes it as a new one each time */
   @Input() expandedKeys?: WaElement['expandedKeys'];
-  /** Returns CSS classes for a row. They apply inside the shadow root, where the CSS of your page does not reach */
+  /** Your own class names per row, given the row; none with null. Reach them with a stylesheet inside the shadow root */
   @Input() rowClass?: WaElement['rowClass'];
   /** Order of the columns, by their ids. Keep the list the same between renders, or the grid takes it as a new one each time */
   @Input() columnOrder?: WaElement['columnOrder'];
@@ -213,9 +228,14 @@ export class DataGridComponent implements AfterViewInit, OnDestroy, OnChanges {
     // Set as properties: no attribute carries every value.
     const dataChange = changes['data'];
     if (dataChange) {
-      whenReady(el, () => {
-        if (this.data !== undefined) el.data = this.data;
-        else if (!dataChange.firstChange) restoreProperty(el, 'data');
+      whenReady(el, 'rendered', () => {
+        if (this.data !== undefined) {
+          if (dataChange.firstChange) {
+            if (this.data.length > 0) el.data = this.data;
+          } else {
+            el.data = this.data;
+          }
+        } else if (!dataChange.firstChange) restoreProperty(el, 'data');
       });
     }
     const columnsChange = changes['columns'];
@@ -232,25 +252,35 @@ export class DataGridComponent implements AfterViewInit, OnDestroy, OnChanges {
     }
     const selectedKeysChange = changes['selectedKeys'];
     if (selectedKeysChange) {
-      whenReady(el, () => {
-        if (this.selectedKeys !== undefined)
+      whenReady(el, 'rendered', () => {
+        if (this.selectedKeys !== undefined) {
           el.selectedKeys = this.selectedKeys;
-        else if (!selectedKeysChange.firstChange)
+        } else if (!selectedKeysChange.firstChange)
           restoreProperty(el, 'selectedKeys');
       });
     }
     const sortChange = changes['sort'];
     if (sortChange) {
-      whenReady(el, () => {
-        if (this.sort !== undefined) el.sort = this.sort;
-        else if (!sortChange.firstChange) restoreProperty(el, 'sort');
+      whenReady(el, 'registered', () => {
+        if (this.sort !== undefined) {
+          if (differs(el.sort, this.sort)) el.sort = this.sort;
+        } else if (!sortChange.firstChange) restoreProperty(el, 'sort');
       });
     }
     const filtersChange = changes['filters'];
     if (filtersChange) {
-      whenReady(el, () => {
-        if (this.filters !== undefined) el.filters = this.filters;
-        else if (!filtersChange.firstChange) restoreProperty(el, 'filters');
+      whenReady(el, 'registered', () => {
+        if (this.filters !== undefined) {
+          if (filtersChange.firstChange) {
+            el.setState?.({
+              version: 1,
+              filters: this.filters,
+              page: (el as unknown as { page: number }).page,
+            });
+          } else {
+            if (differs(el.filters, this.filters)) el.filters = this.filters;
+          }
+        } else if (!filtersChange.firstChange) restoreProperty(el, 'filters');
       });
     }
     const searchTermChange = changes['searchTerm'];
@@ -292,10 +322,10 @@ export class DataGridComponent implements AfterViewInit, OnDestroy, OnChanges {
     }
     const expandedKeysChange = changes['expandedKeys'];
     if (expandedKeysChange) {
-      whenReady(el, () => {
-        if (this.expandedKeys !== undefined)
+      whenReady(el, 'rendered', () => {
+        if (this.expandedKeys !== undefined) {
           el.expandedKeys = this.expandedKeys;
-        else if (!expandedKeysChange.firstChange)
+        } else if (!expandedKeysChange.firstChange)
           restoreProperty(el, 'expandedKeys');
       });
     }
@@ -306,9 +336,10 @@ export class DataGridComponent implements AfterViewInit, OnDestroy, OnChanges {
     }
     const columnOrderChange = changes['columnOrder'];
     if (columnOrderChange) {
-      whenReady(el, () => {
-        if (this.columnOrder !== undefined) el.columnOrder = this.columnOrder;
-        else if (!columnOrderChange.firstChange)
+      whenReady(el, 'rendered', () => {
+        if (this.columnOrder !== undefined) {
+          el.columnOrder = this.columnOrder;
+        } else if (!columnOrderChange.firstChange)
           restoreProperty(el, 'columnOrder');
       });
     }

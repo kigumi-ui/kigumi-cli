@@ -22,21 +22,31 @@ function restoreProperty(el, name) {
 }
 
 /**
- * Run `apply` once the element is registered and has rendered: it loses or
- * misreads some settings that are there earlier. Returns a function that
- * calls it off.
+ * Run `apply` once the element is registered, or has rendered as well: it
+ * loses or misreads some settings that are there earlier. Returns a function
+ * that calls it off.
  */
-function whenReady(el, apply) {
+function whenReady(el, moment, apply) {
+  if (moment === 'registered' && customElements.get(el.localName)) {
+    apply();
+    return () => {};
+  }
   let wanted = true;
-  void customElements
-    .whenDefined(el.localName)
-    .then(() => el.updateComplete)
-    .then(() => {
-      if (wanted) apply();
-    });
+  void customElements.whenDefined(el.localName).then(async () => {
+    if (moment === 'rendered') await el.updateComplete;
+    if (wanted) apply();
+  });
   return () => {
     wanted = false;
   };
+}
+
+/**
+ * Whether two lists hold different entries. Handing the element back the state
+ * it just reported would make it ask the server again.
+ */
+function differs(a, b) {
+  return JSON.stringify(a) !== JSON.stringify(b);
 }
 
 /**
@@ -160,20 +170,28 @@ onMounted(() => {
 onMounted(() => {
   const el = elementRef.value;
   if (!el) return;
-  whenReady(el, () => {
-    if (props.data !== undefined) el.data = props.data;
+  whenReady(el, 'rendered', () => {
+    if (props.data !== undefined) {
+      if (props.data.length > 0) el.data = props.data;
+    }
   });
   if (props.columns !== undefined) el.columns = props.columns;
   if (props.selectableRows !== undefined)
     el.selectableRows = props.selectableRows;
-  whenReady(el, () => {
-    if (props.selectedKeys !== undefined) el.selectedKeys = props.selectedKeys;
+  whenReady(el, 'rendered', () => {
+    if (props.selectedKeys !== undefined) {
+      el.selectedKeys = props.selectedKeys;
+    }
   });
-  whenReady(el, () => {
-    if (props.sort !== undefined) el.sort = props.sort;
+  whenReady(el, 'registered', () => {
+    if (props.sort !== undefined) {
+      if (differs(el.sort, props.sort)) el.sort = props.sort;
+    }
   });
-  whenReady(el, () => {
-    if (props.filters !== undefined) el.filters = props.filters;
+  whenReady(el, 'registered', () => {
+    if (props.filters !== undefined) {
+      el.setState?.({ version: 1, filters: props.filters, page: el.page });
+    }
   });
   if (props.searchTerm !== undefined) el.searchTerm = props.searchTerm;
   if (props.searchFn !== undefined) el.searchFn = props.searchFn;
@@ -183,12 +201,16 @@ onMounted(() => {
   if (props.groupBy !== undefined) el.groupBy = props.groupBy;
   if (props.childRows !== undefined) el.childRows = props.childRows;
   if (props.rowDetail !== undefined) el.rowDetail = props.rowDetail;
-  whenReady(el, () => {
-    if (props.expandedKeys !== undefined) el.expandedKeys = props.expandedKeys;
+  whenReady(el, 'rendered', () => {
+    if (props.expandedKeys !== undefined) {
+      el.expandedKeys = props.expandedKeys;
+    }
   });
   if (props.rowClass !== undefined) el.rowClass = props.rowClass;
-  whenReady(el, () => {
-    if (props.columnOrder !== undefined) el.columnOrder = props.columnOrder;
+  whenReady(el, 'rendered', () => {
+    if (props.columnOrder !== undefined) {
+      el.columnOrder = props.columnOrder;
+    }
   });
 });
 
@@ -197,9 +219,11 @@ watch(
   () => {
     const el = elementRef.value;
     if (!el) return;
-    whenReady(el, () => {
+    whenReady(el, 'rendered', () => {
       if (props.data === undefined) restoreProperty(el, 'data');
-      else el.data = props.data;
+      else {
+        el.data = props.data;
+      }
     });
   }
 );
@@ -229,9 +253,11 @@ watch(
   () => {
     const el = elementRef.value;
     if (!el) return;
-    whenReady(el, () => {
+    whenReady(el, 'rendered', () => {
       if (props.selectedKeys === undefined) restoreProperty(el, 'selectedKeys');
-      else el.selectedKeys = props.selectedKeys;
+      else {
+        el.selectedKeys = props.selectedKeys;
+      }
     });
   }
 );
@@ -241,9 +267,11 @@ watch(
   () => {
     const el = elementRef.value;
     if (!el) return;
-    whenReady(el, () => {
+    whenReady(el, 'registered', () => {
       if (props.sort === undefined) restoreProperty(el, 'sort');
-      else el.sort = props.sort;
+      else {
+        if (differs(el.sort, props.sort)) el.sort = props.sort;
+      }
     });
   }
 );
@@ -253,9 +281,11 @@ watch(
   () => {
     const el = elementRef.value;
     if (!el) return;
-    whenReady(el, () => {
+    whenReady(el, 'registered', () => {
       if (props.filters === undefined) restoreProperty(el, 'filters');
-      else el.filters = props.filters;
+      else {
+        if (differs(el.filters, props.filters)) el.filters = props.filters;
+      }
     });
   }
 );
@@ -335,9 +365,11 @@ watch(
   () => {
     const el = elementRef.value;
     if (!el) return;
-    whenReady(el, () => {
+    whenReady(el, 'rendered', () => {
       if (props.expandedKeys === undefined) restoreProperty(el, 'expandedKeys');
-      else el.expandedKeys = props.expandedKeys;
+      else {
+        el.expandedKeys = props.expandedKeys;
+      }
     });
   }
 );
@@ -357,9 +389,11 @@ watch(
   () => {
     const el = elementRef.value;
     if (!el) return;
-    whenReady(el, () => {
+    whenReady(el, 'rendered', () => {
       if (props.columnOrder === undefined) restoreProperty(el, 'columnOrder');
-      else el.columnOrder = props.columnOrder;
+      else {
+        el.columnOrder = props.columnOrder;
+      }
     });
   }
 );

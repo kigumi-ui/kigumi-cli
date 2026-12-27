@@ -69,15 +69,19 @@ export interface ComponentProp {
    */
   alsoAccepts?: 'list' | 'function';
   /**
-   * Marks a `javascriptOnly` prop Templates may set only once the element is
-   * registered and has rendered. Data Grid's `sort` and four more sit behind
-   * plain accessors instead of reactive properties: Lit does not take over a
-   * value set earlier, which would stay on the element as an own property and
-   * hide the accessor for good. Its `data` is a reactive property, but rows
-   * that are there at the first render get the row height of `size="m"`
-   * whatever the size, so they overlap in a larger grid.
+   * When a Template may set a `javascriptOnly` prop the element loses or
+   * misreads if it is there too early. Data Grid's `sort` and four more sit
+   * behind plain accessors instead of reactive properties: Lit does not take
+   * over a value set before the element registers, which would stay on the
+   * element as an own property and hide the accessor for good.
+   *
+   * - `registered`: as soon as the element exists, before its first render, so
+   *   a grid in server mode asks once, with the sorting and filters.
+   * - `rendered`: after the first render. Rows (`data`) that are there earlier
+   *   get the row height of `size="m"` whatever the size, and overlap in a
+   *   larger grid; `selectedKeys` needs the rows.
    */
-  onceReady?: true;
+  onceReady?: 'registered' | 'rendered';
 }
 
 /**

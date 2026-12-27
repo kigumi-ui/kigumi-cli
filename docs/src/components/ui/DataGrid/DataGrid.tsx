@@ -4,6 +4,7 @@ import {
   useCallback,
   useImperativeHandle,
   useEffect,
+  useLayoutEffect,
   type HTMLAttributes,
 } from 'react';
 import clsx from 'clsx';
@@ -26,6 +27,13 @@ import type { WaRowSelectEvent } from '@awesome.me/webawesome-pro/dist/events/ro
 import type { WaSortChangeEvent } from '@awesome.me/webawesome-pro/dist/events/sort-change.js';
 import './DataGrid.css';
 
+/**
+ * Runs before the element's first update, so it misses no request and no start
+ * value. On a server, where layout effects do nothing but warn, a plain effect.
+ */
+const useEarlyEffect =
+  typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??=
@@ -46,21 +54,36 @@ function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
 }
 
 /**
- * Run `apply` once the element is registered and has rendered: it loses or
- * misreads some settings that are there earlier. Returns a function that
- * calls it off.
+ * Run `apply` once the element is registered, or has rendered as well: it
+ * loses or misreads some settings that are there earlier. Returns a function
+ * that calls it off.
  */
-function whenReady(el: HTMLElement, apply: () => void): () => void {
+function whenReady(
+  el: HTMLElement,
+  moment: 'registered' | 'rendered',
+  apply: () => void
+): () => void {
+  if (moment === 'registered' && customElements.get(el.localName)) {
+    apply();
+    return () => {};
+  }
   let wanted = true;
-  void customElements
-    .whenDefined(el.localName)
-    .then(() => (el as { updateComplete?: Promise<unknown> }).updateComplete)
-    .then(() => {
-      if (wanted) apply();
-    });
+  void customElements.whenDefined(el.localName).then(async () => {
+    if (moment === 'rendered')
+      await (el as { updateComplete?: Promise<unknown> }).updateComplete;
+    if (wanted) apply();
+  });
   return () => {
     wanted = false;
   };
+}
+
+/**
+ * Whether two lists hold different entries. Handing the element back the state
+ * it just reported would make it ask the server again.
+ */
+function differs(a: unknown, b: unknown): boolean {
+  return JSON.stringify(a) !== JSON.stringify(b);
 }
 
 /**
@@ -162,7 +185,7 @@ export interface DataGridProps extends Omit<
   /** Loads the rows from your server: it receives sorting, filters, search text, page and an abort signal, and resolves to { rows, total }. Declare it once, since a new function loads again */
   dataSource?: WaDataGrid['dataSource'];
 
-  /** Leaves sorting, filtering and pages to your server without dataSource: the grid only asks, and you set data, total and loading */
+  /** For rows your own code loads: the grid asks with an event, and shows the data, total and loading state you give it */
   server?: boolean;
 
   /** Number of rows on the server, for the page count */
@@ -174,10 +197,10 @@ export interface DataGridProps extends Omit<
   /** Column to group the rows by, or a list of columns for groups within groups */
   'group-by'?: WaDataGrid['groupBy'];
 
-  /** Where a row keeps the rows below it: the name of a field, or a function that returns them */
+  /** Turns the rows into a tree: name the field with the rows below, such as files, or pass a function that finds them */
   'child-rows'?: WaDataGrid['childRows'];
 
-  /** Keeps the rows above a match visible in a tree */
+  /** In a tree, a match deep down brings its parent rows along */
   'filter-from-leaf-rows'?: boolean;
 
   /** Adds a panel that opens below a row; returns its content as text, a DOM node or a Lit template */
@@ -186,7 +209,7 @@ export interface DataGridProps extends Omit<
   /** Open rows, by their row-key value. Keep the list the same between renders, or the grid takes it as a new one each time */
   expandedKeys?: WaDataGrid['expandedKeys'];
 
-  /** Returns CSS classes for a row. They apply inside the shadow root, where the CSS of your page does not reach */
+  /** Your own class names per row, given the row; none with null. Reach them with a stylesheet inside the shadow root */
   rowClass?: WaDataGrid['rowClass'];
 
   /** Order of the columns, by their ids. Keep the list the same between renders, or the grid takes it as a new one each time */
@@ -583,7 +606,7 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
       []
     );
 
-    useEffect(() => {
+    useEarlyEffect(() => {
       ensureLoaded();
       const el = datagridRef.current;
       if (!el) return;
@@ -714,12 +737,16 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     ]);
 
     const dataSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'rendered', () => {
         if (data !== undefined) {
-          el.data = data;
+          if (dataSet.current) {
+            el.data = data;
+          } else {
+            if (data.length > 0) el.data = data;
+          }
           dataSet.current = true;
         } else if (dataSet.current) {
           restoreProperty(el, 'data');
@@ -729,7 +756,7 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [data]);
 
     const columnsSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
       if (columns !== undefined) {
@@ -742,7 +769,7 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [columns]);
 
     const selectableRowsSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
       if (selectableRows !== undefined) {
@@ -755,10 +782,10 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [selectableRows]);
 
     const selectedKeysSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'rendered', () => {
         if (selectedKeys !== undefined) {
           el.selectedKeys = selectedKeys;
           selectedKeysSet.current = true;
@@ -770,12 +797,12 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [selectedKeys]);
 
     const sortSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'registered', () => {
         if (sort !== undefined) {
-          el.sort = sort;
+          if (differs(el.sort, sort)) el.sort = sort;
           sortSet.current = true;
         } else if (sortSet.current) {
           restoreProperty(el, 'sort');
@@ -785,12 +812,20 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [sort]);
 
     const filtersSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'registered', () => {
         if (filters !== undefined) {
-          el.filters = filters;
+          if (filtersSet.current) {
+            if (differs(el.filters, filters)) el.filters = filters;
+          } else {
+            el.setState?.({
+              version: 1,
+              filters: filters,
+              page: (el as unknown as { page: number }).page,
+            });
+          }
           filtersSet.current = true;
         } else if (filtersSet.current) {
           restoreProperty(el, 'filters');
@@ -800,7 +835,7 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [filters]);
 
     const searchTermSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
       if (searchTerm !== undefined) {
@@ -813,7 +848,7 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [searchTerm]);
 
     const searchFnSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
       if (searchFn !== undefined) {
@@ -826,7 +861,7 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [searchFn]);
 
     const pageSizeOptionsSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
       if (pageSizeOptions !== undefined) {
@@ -839,7 +874,7 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [pageSizeOptions]);
 
     const dataSourceSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
       if (dataSource !== undefined) {
@@ -852,7 +887,7 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [dataSource]);
 
     const groupBySet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
       if (groupBy !== undefined) {
@@ -865,7 +900,7 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [groupBy]);
 
     const childRowsSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
       if (childRows !== undefined) {
@@ -878,7 +913,7 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [childRows]);
 
     const rowDetailSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
       if (rowDetail !== undefined) {
@@ -891,10 +926,10 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [rowDetail]);
 
     const expandedKeysSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'rendered', () => {
         if (expandedKeys !== undefined) {
           el.expandedKeys = expandedKeys;
           expandedKeysSet.current = true;
@@ -906,7 +941,7 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [expandedKeys]);
 
     const rowClassSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
       if (rowClass !== undefined) {
@@ -919,10 +954,10 @@ export const DataGrid = forwardRef<DataGridRef, DataGridProps>(
     }, [rowClass]);
 
     const columnOrderSet = useRef(false);
-    useEffect(() => {
+    useEarlyEffect(() => {
       const el = datagridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'rendered', () => {
         if (columnOrder !== undefined) {
           el.columnOrder = columnOrder;
           columnOrderSet.current = true;

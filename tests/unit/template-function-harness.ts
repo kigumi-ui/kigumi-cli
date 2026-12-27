@@ -577,6 +577,12 @@ function probeElement(
         (this as unknown as Record<string, unknown>)[name] = value;
       }
     }
+    /** Data Grid's way to restore a view, which its wrapper starts with. */
+    setState(state: Record<string, unknown>) {
+      for (const name of properties) {
+        if (name in state) Object.assign(this, { [name]: state[name] });
+      }
+    }
   }
   for (const name of properties) {
     Object.defineProperty(ProbeElement.prototype, name, {
@@ -625,8 +631,8 @@ async function proveProperties<ClassName extends string | null>(
   ]);
   const tagName = probe.metadata.tagName;
 
-  const first = (): string => 'first';
-  const second = (): string => 'second';
+  const first = ['first'];
+  const second = ['second'];
   const input = (value?: unknown, only = names): MountInput<ClassName> => ({
     attributes: {},
     className: probe.className,
@@ -748,7 +754,10 @@ async function proveProperties<ClassName extends string | null>(
         (name) =>
           `taking ${name} away did not give the element its own default back ${when}`
       );
+      // The value the element registers under is not the one it mounted with,
+      // so a wrapper that remembers its first value fails.
       await update(first);
+      await update(second);
       onceReadyUntouched();
       probeElement(tagName, names.map(toCamelCase), onceReady);
       // A detached container is not upgraded by `define` itself.
@@ -756,13 +765,13 @@ async function proveProperties<ClassName extends string | null>(
       await settle();
       expectEach(
         names,
-        (name) => read(host, name) === first,
+        (name) => read(host, name) === second,
         (name) => `${name} was lost when the element registered`
       );
-      await update(second);
+      await update(first);
       expectEach(
         names,
-        (name) => read(host, name) === second,
+        (name) => read(host, name) === first,
         (name) =>
           `a changed ${name} did not reach the host after the element registered`
       );

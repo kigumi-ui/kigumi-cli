@@ -2,6 +2,13 @@ import React from 'react';
 import clsx from 'clsx';
 import './DataGrid.css';
 
+/**
+ * Runs before the element's first update, so it misses no request and no start
+ * value. On a server, where layout effects do nothing but warn, a plain effect.
+ */
+const useEarlyEffect =
+  typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
+
 let loadPromise = null;
 function ensureLoaded() {
   return (loadPromise ??=
@@ -22,21 +29,31 @@ function restoreProperty(el, name) {
 }
 
 /**
- * Run `apply` once the element is registered and has rendered: it loses or
- * misreads some settings that are there earlier. Returns a function that
- * calls it off.
+ * Run `apply` once the element is registered, or has rendered as well: it
+ * loses or misreads some settings that are there earlier. Returns a function
+ * that calls it off.
  */
-function whenReady(el, apply) {
+function whenReady(el, moment, apply) {
+  if (moment === 'registered' && customElements.get(el.localName)) {
+    apply();
+    return () => {};
+  }
   let wanted = true;
-  void customElements
-    .whenDefined(el.localName)
-    .then(() => el.updateComplete)
-    .then(() => {
-      if (wanted) apply();
-    });
+  void customElements.whenDefined(el.localName).then(async () => {
+    if (moment === 'rendered') await el.updateComplete;
+    if (wanted) apply();
+  });
   return () => {
     wanted = false;
   };
+}
+
+/**
+ * Whether two lists hold different entries. Handing the element back the state
+ * it just reported would make it ask the server again.
+ */
+function differs(a, b) {
+  return JSON.stringify(a) !== JSON.stringify(b);
 }
 
 /**
@@ -68,6 +85,7 @@ export const DataGrid = React.forwardRef(
       onDataError,
       onColumnMove,
       onColumnResize,
+      onColumnVisibilityChange,
       onColumnPin,
       onCellClick,
       onCellContextmenu,
@@ -134,7 +152,7 @@ export const DataGrid = React.forwardRef(
       []
     );
 
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       ensureLoaded();
       const el = dataGridRef.current;
       if (!el) return;
@@ -179,6 +197,10 @@ export const DataGrid = React.forwardRef(
         if (e.target !== e.currentTarget) return;
         onColumnResize?.(e);
       };
+      const handleColumnVisibilityChange = (e) => {
+        if (e.target !== e.currentTarget) return;
+        onColumnVisibilityChange?.(e);
+      };
       const handleColumnPin = (e) => {
         if (e.target !== e.currentTarget) return;
         onColumnPin?.(e);
@@ -202,6 +224,10 @@ export const DataGrid = React.forwardRef(
       el.addEventListener('wa-data-error', handleDataError);
       el.addEventListener('wa-column-move', handleColumnMove);
       el.addEventListener('wa-column-resize', handleColumnResize);
+      el.addEventListener(
+        'wa-column-visibility-change',
+        handleColumnVisibilityChange
+      );
       el.addEventListener('wa-column-pin', handleColumnPin);
       el.addEventListener('wa-cell-click', handleCellClick);
       el.addEventListener('wa-cell-contextmenu', handleCellContextmenu);
@@ -217,6 +243,10 @@ export const DataGrid = React.forwardRef(
         el.removeEventListener('wa-data-error', handleDataError);
         el.removeEventListener('wa-column-move', handleColumnMove);
         el.removeEventListener('wa-column-resize', handleColumnResize);
+        el.removeEventListener(
+          'wa-column-visibility-change',
+          handleColumnVisibilityChange
+        );
         el.removeEventListener('wa-column-pin', handleColumnPin);
         el.removeEventListener('wa-cell-click', handleCellClick);
         el.removeEventListener('wa-cell-contextmenu', handleCellContextmenu);
@@ -232,6 +262,7 @@ export const DataGrid = React.forwardRef(
       onDataError,
       onColumnMove,
       onColumnResize,
+      onColumnVisibilityChange,
       onColumnPin,
       onCellClick,
       onCellContextmenu,
@@ -239,12 +270,16 @@ export const DataGrid = React.forwardRef(
 
     // These are set on the element itself: no attribute carries them.
     const dataSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'rendered', () => {
         if (data !== undefined) {
-          el.data = data;
+          if (dataSet.current) {
+            el.data = data;
+          } else {
+            if (data.length > 0) el.data = data;
+          }
           dataSet.current = true;
         } else if (dataSet.current) {
           restoreProperty(el, 'data');
@@ -254,7 +289,7 @@ export const DataGrid = React.forwardRef(
     }, [data]);
 
     const columnsSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
       if (columns !== undefined) {
@@ -267,7 +302,7 @@ export const DataGrid = React.forwardRef(
     }, [columns]);
 
     const selectableRowsSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
       if (selectableRows !== undefined) {
@@ -280,10 +315,10 @@ export const DataGrid = React.forwardRef(
     }, [selectableRows]);
 
     const selectedKeysSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'rendered', () => {
         if (selectedKeys !== undefined) {
           el.selectedKeys = selectedKeys;
           selectedKeysSet.current = true;
@@ -295,12 +330,12 @@ export const DataGrid = React.forwardRef(
     }, [selectedKeys]);
 
     const sortSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'registered', () => {
         if (sort !== undefined) {
-          el.sort = sort;
+          if (differs(el.sort, sort)) el.sort = sort;
           sortSet.current = true;
         } else if (sortSet.current) {
           restoreProperty(el, 'sort');
@@ -310,12 +345,20 @@ export const DataGrid = React.forwardRef(
     }, [sort]);
 
     const filtersSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'registered', () => {
         if (filters !== undefined) {
-          el.filters = filters;
+          if (filtersSet.current) {
+            if (differs(el.filters, filters)) el.filters = filters;
+          } else {
+            el.setState?.({
+              version: 1,
+              filters: filters,
+              page: el.page,
+            });
+          }
           filtersSet.current = true;
         } else if (filtersSet.current) {
           restoreProperty(el, 'filters');
@@ -325,7 +368,7 @@ export const DataGrid = React.forwardRef(
     }, [filters]);
 
     const searchTermSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
       if (searchTerm !== undefined) {
@@ -338,7 +381,7 @@ export const DataGrid = React.forwardRef(
     }, [searchTerm]);
 
     const searchFnSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
       if (searchFn !== undefined) {
@@ -351,7 +394,7 @@ export const DataGrid = React.forwardRef(
     }, [searchFn]);
 
     const pageSizeOptionsSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
       if (pageSizeOptions !== undefined) {
@@ -364,7 +407,7 @@ export const DataGrid = React.forwardRef(
     }, [pageSizeOptions]);
 
     const dataSourceSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
       if (dataSource !== undefined) {
@@ -377,7 +420,7 @@ export const DataGrid = React.forwardRef(
     }, [dataSource]);
 
     const groupBySet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
       if (groupBy !== undefined) {
@@ -390,7 +433,7 @@ export const DataGrid = React.forwardRef(
     }, [groupBy]);
 
     const childRowsSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
       if (childRows !== undefined) {
@@ -403,7 +446,7 @@ export const DataGrid = React.forwardRef(
     }, [childRows]);
 
     const rowDetailSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
       if (rowDetail !== undefined) {
@@ -416,10 +459,10 @@ export const DataGrid = React.forwardRef(
     }, [rowDetail]);
 
     const expandedKeysSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'rendered', () => {
         if (expandedKeys !== undefined) {
           el.expandedKeys = expandedKeys;
           expandedKeysSet.current = true;
@@ -431,7 +474,7 @@ export const DataGrid = React.forwardRef(
     }, [expandedKeys]);
 
     const rowClassSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
       if (rowClass !== undefined) {
@@ -444,10 +487,10 @@ export const DataGrid = React.forwardRef(
     }, [rowClass]);
 
     const columnOrderSet = React.useRef(false);
-    React.useEffect(() => {
+    useEarlyEffect(() => {
       const el = dataGridRef.current;
       if (!el) return;
-      return whenReady(el, () => {
+      return whenReady(el, 'rendered', () => {
         if (columnOrder !== undefined) {
           el.columnOrder = columnOrder;
           columnOrderSet.current = true;

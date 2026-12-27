@@ -7087,7 +7087,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'data',
         type: 'array',
         javascriptOnly: true,
-        onceReady: true,
+        onceReady: 'rendered',
         description: 'Your rows, as plain objects',
       },
       {
@@ -7125,7 +7125,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'selectedKeys',
         type: 'array',
         javascriptOnly: true,
-        onceReady: true,
+        onceReady: 'rendered',
         description:
           'Selected rows, by their row-key value. Keep the list the same between renders, or the grid takes it as a new one each time',
       },
@@ -7133,7 +7133,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'sort',
         type: 'array',
         javascriptOnly: true,
-        onceReady: true,
+        onceReady: 'registered',
         description:
           'Current sorting, such as [{ id: "name", desc: false }]; several entries sort by several columns. Keep the list the same between renders, or the grid takes it as a new one each time',
       },
@@ -7160,7 +7160,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'filters',
         type: 'array',
         javascriptOnly: true,
-        onceReady: true,
+        onceReady: 'registered',
         description:
           'Current column filters, such as [{ id: "city", value: "Oslo" }]. Keep the list the same between renders, or the grid takes it as a new one each time',
       },
@@ -7227,7 +7227,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'boolean',
         default: 'false',
         description:
-          'Leaves sorting, filtering and pages to your server without dataSource: the grid only asks, and you set data, total and loading',
+          'For rows your own code loads: the grid asks with an event, and shows the data, total and loading state you give it',
       },
       {
         name: 'total',
@@ -7253,13 +7253,14 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         alsoAccepts: 'function',
         description:
-          'Where a row keeps the rows below it: the name of a field, or a function that returns them',
+          'Turns the rows into a tree: name the field with the rows below, such as files, or pass a function that finds them',
       },
       {
         name: 'filter-from-leaf-rows',
         type: 'boolean',
         default: 'false',
-        description: 'Keeps the rows above a match visible in a tree',
+        description:
+          'In a tree, a match deep down brings its parent rows along',
       },
       {
         name: 'rowDetail',
@@ -7272,7 +7273,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'expandedKeys',
         type: 'array',
         javascriptOnly: true,
-        onceReady: true,
+        onceReady: 'rendered',
         description:
           'Open rows, by their row-key value. Keep the list the same between renders, or the grid takes it as a new one each time',
       },
@@ -7281,13 +7282,13 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'function',
         javascriptOnly: true,
         description:
-          'Returns CSS classes for a row. They apply inside the shadow root, where the CSS of your page does not reach',
+          'Your own class names per row, given the row; none with null. Reach them with a stylesheet inside the shadow root',
       },
       {
         name: 'columnOrder',
         type: 'array',
         javascriptOnly: true,
-        onceReady: true,
+        onceReady: 'rendered',
         description:
           'Order of the columns, by their ids. Keep the list the same between renders, or the grid takes it as a new one each time',
       },

@@ -409,7 +409,7 @@ const UNEXPORTED_TYPES: Readonly<Record<string, string>> = {
  * carry a description but are no API: calling one repeats a step the element
  * takes itself.
  */
-const PROPERTY_WATCHER = /^handle[A-Z]/;
+export const PROPERTY_WATCHER = /^handle[A-Z]/;
 
 /**
  * Component and CSS metadata for every component a manifest declares: the
