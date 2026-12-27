@@ -104,41 +104,45 @@ function stripProProse(text: string): string {
 }
 
 /**
+ * Add a declaration to `types` for each name in `typeText` the shim module
+ * would not know. A type the Pro file declares itself is copied without its
+ * prose, a Web Awesome element is imported from the registry's component,
+ * and anything else (Lit's `TemplateResult`) becomes `unknown`.
+ */
+function declareTypesIn(
+  typeText: string,
+  sf: SourceFile,
+  types: Map<string, string>
+): void {
+  for (const name of collectUnknownTypeIdents(typeText)) {
+    if (types.has(name)) continue;
+    const local = sf.getInterface(name) ?? sf.getTypeAlias(name);
+    const element = Object.values(LOCAL_REGISTRY).find(
+      (c) => `Wa${c.name}` === name
+    );
+    if (local) {
+      const text = stripProProse(local.getText()).replace(/^\s*\n/gm, '');
+      types.set(name, text);
+      declareTypesIn(text, sf, types);
+    } else if (element) {
+      types.set(name, `import type ${name} from '${element.importPath}';`);
+    } else {
+      types.set(name, `export type ${name} = unknown;`);
+    }
+  }
+}
+
+/**
  * The registry's JavaScript-only props of a component, declared as the Pro
  * class declares them, so a Template's `WaCombobox['filter']` resolves
- * without the package (issue #297). A type the Pro file declares itself is
- * copied without its prose, a Web Awesome element is imported from the
- * registry's component, and anything else (Lit's `TemplateResult`) becomes
- * `unknown`.
+ * without the package (issue #297).
  */
 function buildFields(
   comp: string,
-  sf: SourceFile,
-  cls: ClassDeclaration
-): { types: Map<string, string>; fieldLines: string[] } {
-  const types = new Map<string, string>();
-
-  function declareTypesIn(typeText: string): void {
-    for (const name of collectUnknownTypeIdents(typeText)) {
-      if (types.has(name)) continue;
-      const local = sf.getInterface(name) ?? sf.getTypeAlias(name);
-      const element = Object.values(LOCAL_REGISTRY).find(
-        (c) => `Wa${c.name}` === name
-      );
-      if (local) {
-        const text = stripProProse(local.getText()).replace(/^\s*\n/gm, '');
-        types.set(name, text);
-        declareTypesIn(text);
-      } else if (element) {
-        types.set(name, `import type ${name} from '${element.importPath}';`);
-      } else {
-        types.set(name, `export type ${name} = unknown;`);
-      }
-    }
-  }
-
-  const component = LOCAL_REGISTRY[comp];
-  const fieldLines = javascriptOnlyProps(component.props).map((prop) => {
+  cls: ClassDeclaration,
+  types: Map<string, string>
+): string[] {
+  return javascriptOnlyProps(LOCAL_REGISTRY[comp].props).map((prop) => {
     const field = cls.getProperty(prop.name);
     const type = field?.getTypeNode()?.getText();
     if (!field || !type) {
@@ -146,10 +150,9 @@ function buildFields(
         `${classNameFor(comp)} declares no typed field "${prop.name}", which the registry surfaces`
       );
     }
-    declareTypesIn(type);
+    declareTypesIn(type, cls.getSourceFile(), types);
     return `    ${prop.name}${field.hasQuestionToken() ? '?' : ''}: ${type};`;
   });
-  return { types, fieldLines };
 }
 
 /**
@@ -163,9 +166,8 @@ function buildFields(
  * every element has (`HTML_ELEMENT_METHODS`), to match the
  * `typeof xRef.current.method === 'function'` guard pattern in the generator.
  *
- * For parameter types that reference Pro-specific identifiers (e.g.
- * ToastCreateOptions) we emit `export type X = unknown;` alongside the class
- * so TS can resolve the name without importing the real Pro package.
+ * Types the members name are declared beside the class (`declareTypesIn()`),
+ * so TS resolves them without importing the real Pro package.
  */
 function buildClassDeclaration(comp: string): {
   typeLines: string[];
@@ -202,14 +204,12 @@ function buildClassDeclaration(comp: string): {
   );
   const methods = componentMethods(metadata, component);
 
-  const extraTypeIdents: string[] = [];
+  const types = new Map<string, string>();
+  const fieldLines = buildFields(comp, cls, types);
   const methodLines = methods.map((m) => {
     const params = (m.parameters ?? [])
       .map((p) => {
-        // Collect any unknown PascalCase type idents for stub export
-        collectUnknownTypeIdents(p.type).forEach((t) => {
-          if (!extraTypeIdents.includes(t)) extraTypeIdents.push(t);
-        });
+        declareTypesIn(p.type, sf, types);
         return formatParameters([p]);
       })
       .join(', ');
@@ -218,7 +218,6 @@ function buildClassDeclaration(comp: string): {
   });
 
   const className = classNameFor(comp);
-  const { types, fieldLines } = buildFields(comp, sf, cls);
   const members = [...fieldLines, ...methodLines];
 
   if (members.length === 0) {
@@ -229,12 +228,7 @@ function buildClassDeclaration(comp: string): {
   }
 
   return {
-    typeLines: [
-      ...types.values(),
-      ...extraTypeIdents
-        .filter((t) => !types.has(t))
-        .map((t) => `export type ${t} = unknown;`),
-    ],
+    typeLines: [...types.values()],
     classDecl: `class ${className} extends HTMLElement {
 ${members.join('\n')}
   }`,

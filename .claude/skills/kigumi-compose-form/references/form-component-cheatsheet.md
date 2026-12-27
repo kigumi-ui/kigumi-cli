@@ -110,7 +110,7 @@ Server mode (`server`): the combobox stops filtering and fires `onOptionsRequest
 `isDateDisabled` and `dayContent` are functions, so bind them from code; they have no attribute:
 
 - `isDateDisabled`: `(date) => boolean`, blocks a day no other prop can describe, such as a public holiday. In DateInput it blocks the popup calendar only: check a typed date yourself.
-- `dayContent`: `(date) => string | null`, replaces the day number, or keeps it for `null`. The string is inserted as HTML, so never build one from user input. Screen readers announce only the date, so say anything important elsewhere too.
+- `dayContent`: `(date) => string | TemplateResult | null`, replaces the day number, or keeps it for `null`. A string is inserted as HTML, so never build one from user input. Screen readers announce only the date, so say anything important elsewhere too.
 
 ### OtpInput
 

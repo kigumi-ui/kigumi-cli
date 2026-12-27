@@ -483,8 +483,7 @@ const TYPED_TEXT = 'text the user is typing, which the element keeps itself';
 
 /**
  * Described fields with no attribute that Kigumi deliberately does not
- * surface as props (issue #297), by the exact field name. Most are state the
- * element keeps rather than a setting.
+ * surface as props (issue #297), by the exact field name.
  */
 export const PROPERTY_ALLOWLIST: PropertyPolicy = {
   global: {
@@ -520,7 +519,7 @@ export const PROPERTY_ALLOWLIST: PropertyPolicy = {
     },
     popover: {
       anchor:
-        'Element or virtual-element reference; `for` names the anchor, as with Popup boundaries',
+        'a setting, for an anchor without an id such as a point on the page; no prop yet, so set it on the element through the ref; `for` covers an anchor with an id',
     },
     popup: {
       popup: 'reference to the container inside the element, not a setting',
