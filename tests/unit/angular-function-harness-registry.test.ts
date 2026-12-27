@@ -51,6 +51,7 @@ import { EVENTLESS_COMPONENTS } from './_helpers/eventless-components.js';
 import { describeRegistryCoverage } from './_helpers/registry-coverage.js';
 import {
   javascriptOnlyPropNames,
+  ONCE_READY,
   writtenAsAttributes,
 } from './_helpers/javascript-only-props.js';
 
@@ -205,6 +206,7 @@ describe('every Angular Template against CEM metadata', () => {
         Template,
         metadata,
         properties,
+        onceReady: ONCE_READY[slug],
         directChild,
         tag,
         omittedInputs: ANGULAR_OMITTED_INPUTS[slug] ?? [],

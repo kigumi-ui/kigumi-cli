@@ -6957,14 +6957,14 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'text-colors',
         type: 'string',
-        acceptsList: true,
+        alsoAccepts: 'list',
         description:
           'Your own text colors instead of the built-in ones, such as "#0053c0; #a62424" or [{ color: "#0053c0", label: "Ocean" }]; none with ""',
       },
       {
         name: 'highlight-colors',
         type: 'string',
-        acceptsList: true,
+        alsoAccepts: 'list',
         description: 'Your own marker colors, written like text-colors',
       },
       {
@@ -7068,6 +7068,281 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/rich-text-editor/rich-text-editor.js`,
+    tier: 'pro',
+  },
+  'data-grid': {
+    name: 'DataGrid',
+    tagName: 'wa-data-grid',
+    category: 'Data Display',
+    description:
+      'A table for many rows, with sorting, filters, selection, pages, groups and server data',
+    dependencies: [],
+    files: {
+      react: ['components/DataGrid.tsx', 'types/data-grid.d.ts'],
+      vue: ['components/DataGrid.vue'],
+      angular: ['components/DataGrid/data-grid.component.ts'],
+    },
+    props: [
+      {
+        name: 'data',
+        type: 'array',
+        javascriptOnly: true,
+        onceReady: true,
+        description: 'Your rows, as plain objects',
+      },
+      {
+        name: 'columns',
+        type: 'array',
+        javascriptOnly: true,
+        description:
+          'What each column shows and can do, as objects such as { field: "name", label: "Name", filterable: true }',
+      },
+      {
+        name: 'row-key',
+        type: 'string',
+        description:
+          'Field that identifies a row, such as id; needed for selected and expanded rows',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        description: 'Accessible name of the grid',
+      },
+      {
+        name: 'selectable',
+        type: 'string',
+        values: ['', 'single', 'multiple', 'none'],
+        default: 'none',
+        description: 'Lets users select one row or several',
+      },
+      {
+        name: 'selectableRows',
+        type: 'function',
+        javascriptOnly: true,
+        description: 'Says per row whether it can be selected, given the row',
+      },
+      {
+        name: 'selectedKeys',
+        type: 'array',
+        javascriptOnly: true,
+        onceReady: true,
+        description:
+          'Selected rows, by their row-key value. Keep the list the same between renders, or the grid takes it as a new one each time',
+      },
+      {
+        name: 'sort',
+        type: 'array',
+        javascriptOnly: true,
+        onceReady: true,
+        description:
+          'Current sorting, such as [{ id: "name", desc: false }]; several entries sort by several columns. Keep the list the same between renders, or the grid takes it as a new one each time',
+      },
+      {
+        name: 'without-sort-removal',
+        type: 'boolean',
+        default: 'false',
+        description:
+          'Once a column is sorted, clicks only turn the direction around',
+      },
+      {
+        name: 'sort-desc-first',
+        type: 'boolean',
+        default: 'false',
+        description: 'The first click on a column sorts from high to low',
+      },
+      {
+        name: 'max-multi-sort',
+        type: 'number',
+        default: '0',
+        description: 'How many columns can sort together; 0 for any number',
+      },
+      {
+        name: 'filters',
+        type: 'array',
+        javascriptOnly: true,
+        onceReady: true,
+        description:
+          'Current column filters, such as [{ id: "city", value: "Oslo" }]. Keep the list the same between renders, or the grid takes it as a new one each time',
+      },
+      {
+        name: 'filter-debounce',
+        type: 'number',
+        default: '250',
+        description:
+          'Pause after typing before the server is asked, in milliseconds',
+      },
+      {
+        name: 'with-search',
+        type: 'boolean',
+        default: 'false',
+        description: 'Adds a search field above the grid',
+      },
+      {
+        name: 'searchTerm',
+        type: 'string',
+        javascriptOnly: true,
+        description:
+          'Text in the search field; also searches without the field',
+      },
+      {
+        name: 'searchFn',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Your own search: given a cell value, the text and the row, it says whether the cell matches',
+      },
+      {
+        name: 'paginate',
+        type: 'boolean',
+        default: 'false',
+        description: 'Splits the rows into pages',
+      },
+      {
+        name: 'page',
+        type: 'number',
+        default: '0',
+        description: 'Page on show, where 0 is the first',
+      },
+      {
+        name: 'page-size',
+        type: 'number',
+        default: '20',
+        description: 'Rows on a page',
+      },
+      {
+        name: 'pageSizeOptions',
+        type: 'array',
+        javascriptOnly: true,
+        description: 'Page sizes users can pick from, such as [10, 50]',
+      },
+      {
+        name: 'dataSource',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Loads the rows from your server: it receives sorting, filters, search text, page and an abort signal, and resolves to { rows, total }. Declare it once, since a new function loads again',
+      },
+      {
+        name: 'server',
+        type: 'boolean',
+        default: 'false',
+        description:
+          'Leaves sorting, filtering and pages to your server without dataSource: the grid only asks, and you set data, total and loading',
+      },
+      {
+        name: 'total',
+        type: 'number',
+        default: '-1',
+        description: 'Number of rows on the server, for the page count',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        default: 'false',
+        description: 'Shows that rows are on their way',
+      },
+      {
+        name: 'group-by',
+        type: 'string',
+        alsoAccepts: 'list',
+        description:
+          'Column to group the rows by, or a list of columns for groups within groups',
+      },
+      {
+        name: 'child-rows',
+        type: 'string',
+        alsoAccepts: 'function',
+        description:
+          'Where a row keeps the rows below it: the name of a field, or a function that returns them',
+      },
+      {
+        name: 'filter-from-leaf-rows',
+        type: 'boolean',
+        default: 'false',
+        description: 'Keeps the rows above a match visible in a tree',
+      },
+      {
+        name: 'rowDetail',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Adds a panel that opens below a row; returns its content as text, a DOM node or a Lit template',
+      },
+      {
+        name: 'expandedKeys',
+        type: 'array',
+        javascriptOnly: true,
+        onceReady: true,
+        description:
+          'Open rows, by their row-key value. Keep the list the same between renders, or the grid takes it as a new one each time',
+      },
+      {
+        name: 'rowClass',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Returns CSS classes for a row. They apply inside the shadow root, where the CSS of your page does not reach',
+      },
+      {
+        name: 'columnOrder',
+        type: 'array',
+        javascriptOnly: true,
+        onceReady: true,
+        description:
+          'Order of the columns, by their ids. Keep the list the same between renders, or the grid takes it as a new one each time',
+      },
+      {
+        name: 'resizable',
+        type: 'boolean',
+        default: 'false',
+        description: 'Lets users drag columns wider or narrower',
+      },
+      {
+        name: 'reorderable',
+        type: 'boolean',
+        default: 'false',
+        description: 'Lets users drag columns to another place',
+      },
+      {
+        name: 'pinnable',
+        type: 'boolean',
+        default: 'false',
+        description: 'Lets users fix columns to an edge while the rest scrolls',
+      },
+      {
+        name: 'with-column-menu',
+        type: 'boolean',
+        default: 'false',
+        description: 'Gives each column header a menu',
+      },
+      {
+        name: 'with-columns-menu',
+        type: 'boolean',
+        default: 'false',
+        description: 'Adds a menu above the grid to show and hide columns',
+      },
+      {
+        name: 'striped',
+        type: 'boolean',
+        default: 'false',
+        description: 'Shades every other row',
+      },
+      {
+        name: 'appearance',
+        type: 'string',
+        values: ['outlined', 'plain'],
+        default: 'outlined',
+        description: 'With or without a frame',
+      },
+      {
+        name: 'size',
+        type: 'string',
+        values: ['xs', 's', 'm', 'l', 'xl'],
+        default: 'm',
+        description: 'Size of the text and height of the rows',
+      },
+    ],
+    importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/data-grid/data-grid.js`,
     tier: 'pro',
   },
   'video-playlist': {

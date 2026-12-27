@@ -68,6 +68,7 @@ export const DOM_GLOBALS = new Set([
   'Promise',
   'Error',
   'RegExp',
+  'Record',
   'Symbol',
   'Number',
   'String',
@@ -189,8 +190,10 @@ export async function writeFormatted(
   filePath: string,
   content: string
 ): Promise<void> {
-  const formatted = await formatWithPrettier(filePath, content);
-  await fs.writeFile(filePath, formatted);
+  // Prettier settles a long function type with a union result only on its
+  // second pass (Data Grid's `getColumnFacets`), and format:check would object.
+  const once = await formatWithPrettier(filePath, content);
+  await fs.writeFile(filePath, await formatWithPrettier(filePath, once));
 }
 
 /**
@@ -421,14 +424,14 @@ export function methodJsdocLines(
 
 /** Whether a Template sets this prop as a property, see `propertyProps`. */
 export function isSetAsProperty(prop: ComponentProp): boolean {
-  return Boolean(prop.javascriptOnly || prop.acceptsList);
+  return Boolean(prop.javascriptOnly || prop.alsoAccepts);
 }
 
 /**
  * The registry props a Template sets as JavaScript properties: the ones Web
  * Awesome reads no other way (Slider's `valueFormatter`), and the ones that
- * also take a list, which no attribute can carry (Rich Text Editor's
- * `text-colors`). Templates keep them out of the attribute path, see
+ * also take a list or a function, which no attribute can carry (Rich Text
+ * Editor's `text-colors`). Templates keep them out of the attribute path, see
  * `restorePropertyHelper`. `property` is the name on the element, which is
  * also the identifier a Template uses.
  */
@@ -450,6 +453,40 @@ export function propertyPropType(
   propName: string
 ): string {
   return `${elementType}['${toCamelCase(propName)}']`;
+}
+
+/**
+ * The module-level helper every Template with a `onceReady` prop carries. It
+ * waits for the first update too, since a setting may read the others (Data
+ * Grid's `selectedKeys` leaves out locked rows) and since rows are measured
+ * after it.
+ */
+export function whenReadyHelper(typed: boolean): string {
+  const signature = typed
+    ? 'function whenReady(el: HTMLElement, apply: () => void): () => void'
+    : 'function whenReady(el, apply)';
+  const rendered = typed
+    ? '(el as { updateComplete?: Promise<unknown> }).updateComplete'
+    : 'el.updateComplete';
+  return `
+/**
+ * Run \`apply\` once the element is registered and has rendered: it loses or
+ * misreads some settings that are there earlier. Returns a function that
+ * calls it off.
+ */
+${signature} {
+  let wanted = true;
+  void customElements
+    .whenDefined(el.localName)
+    .then(() => ${rendered})
+    .then(() => {
+      if (wanted) apply();
+    });
+  return () => {
+    wanted = false;
+  };
+}
+`;
 }
 
 /** The registry props that take a `Date` beside text (Counter's `date`). */

@@ -49,6 +49,150 @@ declare module '@awesome.me/webawesome/dist/components/combobox/combobox.js' {
   }
 }
 
+declare module '@awesome.me/webawesome/dist/components/data-grid/data-grid.js' {
+  type Row = Record<string, unknown>;
+  export interface DataGridColumn {
+      field?: string;
+      id?: string;
+      value?: (row: Row) => unknown;
+      label?: string;
+      align?: 'start' | 'center' | 'end';
+      headerAlign?: 'start' | 'center' | 'end';
+      sortable?: boolean;
+      sortFn?: 'alphanumeric' | 'alphanumericCaseSensitive' | 'text' | 'textCaseSensitive' | 'datetime' | 'basic';
+      sortUndefined?: false | -1 | 1 | 'first' | 'last';
+      sortDescFirst?: boolean;
+      searchable?: boolean;
+      filterable?: boolean;
+      filterType?: 'text' | 'equals' | 'number-range' | 'date-range' | 'set' | 'includes-any' | 'includes-all';
+      filterFn?: (value: unknown, filterValue: unknown, row: Row) => boolean;
+      filterOptions?: {
+          value: string;
+          label?: string;
+          count?: number;
+      }[];
+      hidden?: boolean;
+      hideable?: boolean;
+      resizable?: boolean;
+      movable?: boolean;
+      pinnable?: boolean;
+      pinned?: 'left' | 'right';
+      width?: number;
+      minWidth?: number;
+      maxWidth?: number;
+      flex?: number;
+      comparator?: (a: unknown, b: unknown, rowA: Row, rowB: Row) => number;
+      formatter?: (value: unknown, row: Row) => string | TemplateResult | Node;
+      footer?: string | ((rows: Row[]) => string | TemplateResult | Node);
+      aggregation?: 'sum' | 'min' | 'max' | 'extent' | 'mean' | 'median' | 'unique' | 'uniqueCount' | 'count' | ((values: unknown[], rows: Row[]) => unknown);
+      aggregatedFormatter?: (value: unknown, rows: Row[]) => string | TemplateResult | Node;
+      cellClass?: string | ((value: unknown, row: Row) => string);
+  }
+  export type TemplateResult = unknown;
+  export type SortingState = unknown;
+  export interface DataGridRequest {
+      sort: {
+          id: string;
+          desc: boolean;
+      }[];
+      filters: {
+          id: string;
+          value: unknown;
+      }[];
+      search: string;
+      page: number;
+      pageSize: number;
+      signal: AbortSignal;
+  }
+  export interface DataGridResponse {
+      rows: Row[];
+      total: number;
+  }
+  export interface DataGridState {
+      version: 1;
+      columnOrder?: string[];
+      columnWidths?: Record<string, number>;
+      columnVisibility?: Record<string, boolean>;
+      columnPinning?: {
+          left: string[];
+          right: string[];
+      };
+      sort?: {
+          id: string;
+          desc: boolean;
+      }[];
+      filters?: {
+          id: string;
+          value: unknown;
+      }[];
+      search?: string;
+      selectedKeys?: (string | number)[];
+      expandedKeys?: (string | number)[];
+      page?: number;
+      pageSize?: number;
+  }
+  export default class WaDataGrid extends HTMLElement {
+    data: Row[];
+    columns: DataGridColumn[];
+    selectableRows: ((row: Row) => boolean) | null;
+    selectedKeys: (string | number)[];
+    sort: SortingState;
+    filters: {
+        id: string;
+        value: unknown;
+    }[];
+    searchTerm: string;
+    searchFn: ((value: unknown, searchTerm: string, row: Row) => boolean) | null;
+    pageSizeOptions: number[];
+    dataSource: ((request: DataGridRequest) => Promise<DataGridResponse>) | null;
+    groupBy: string | string[] | null;
+    childRows: string | ((row: Row) => Row[] | undefined) | null;
+    rowDetail: ((row: Row) => string | TemplateResult | Node) | null;
+    expandedKeys: (string | number)[];
+    rowClass: ((row: Row) => string | null | undefined) | null;
+    columnOrder: string[];
+    pinColumn?(columnId: string, side: 'left' | 'right' | false): void;
+    getColumnPin?(columnId: string): 'left' | 'right' | false;
+    focus(options?: FocusOptions): void;
+    expandRow?(key: string | number): void;
+    collapseRow?(key: string | number): void;
+    expandAllRows?(): void;
+    collapseAllRows?(): void;
+    getVisibleRows?(): Record<string, unknown>[];
+    getProcessedRows?(): Record<string, unknown>[];
+    getColumnFacets?(columnId: string): { uniqueValues: Map<unknown, number>; minMax: [number, number] | undefined };
+    reload?(): void;
+    toggleColumn?(columnId: string, visible?: boolean): void;
+    autoSizeColumn?(columnId: string): void;
+    autoSizeColumns?(): void;
+    sizeColumnsToFit?(): void;
+    scrollToIndex?(index: number, options?: { align?: 'start' | 'center' | 'end' }): void;
+    getDataAsCsv?(options?: {
+    columnIds?: string[];
+    includeHeaders?: boolean;
+    delimiter?: string;
+    escapeFormulas?: boolean;
+  }): string;
+    exportDataAsCsv?(options?: {
+    fileName?: string;
+    columnIds?: string[];
+    includeHeaders?: boolean;
+    delimiter?: string;
+    escapeFormulas?: boolean;
+  }): void;
+    copySelectedRows?(options?: {
+    columnIds?: string[];
+    includeHeaders?: boolean;
+    format?: 'tsv' | 'csv';
+    escapeFormulas?: boolean;
+  }): Promise<number>;
+    getState?(): DataGridState;
+    setState?(state: DataGridState): void;
+    resetState?(): void;
+    resetColumns?(): void;
+  }
+}
+
 declare module '@awesome.me/webawesome/dist/components/date-input/date-input.js' {
   export type WaDateInputDayContent = (date: Date) => string | TemplateResult | null;
   export type TemplateResult = unknown;

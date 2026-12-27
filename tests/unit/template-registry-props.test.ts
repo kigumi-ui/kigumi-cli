@@ -258,7 +258,7 @@ describe('registry props are typed in every React and Vue Template', () => {
       // A prop the script sets as a property is declared under its camelCase
       // name, which Vue accepts in either case.
       const missing = component.props
-        .map((prop) => (prop.acceptsList ? toCamelCase(prop.name) : prop.name))
+        .map((prop) => (prop.alsoAccepts ? toCamelCase(prop.name) : prop.name))
         .map((name) => (name === model ? 'modelValue' : name))
         .filter((name) => !surface.props.has(name));
       expect(missing).toEqual([]);

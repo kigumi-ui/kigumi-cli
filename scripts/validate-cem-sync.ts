@@ -111,11 +111,7 @@ const REGISTRY_VALUE_ALLOWLIST: Record<string, readonly string[]> = {
  * warnings; any NEW unwrapped CEM component still warns. Adding a wrapper for
  * one of these is a separate scoped effort — remove its entry here when doing so.
  */
-export const INTENTIONALLY_UNWRAPPED: ReadonlySet<string> = new Set([
-  // WA 3.11 Pro data grid: 15 events, JS-driven `data`/`columns` API, not a
-  // thin attribute wrapper. Scoped effort of its own, not this bump.
-  'data-grid',
-]);
+export const INTENTIONALLY_UNWRAPPED: ReadonlySet<string> = new Set([]);
 
 /**
  * CEM attributes every custom element carries that Kigumi never surfaces as a
@@ -504,6 +500,10 @@ export const PROPERTY_ALLOWLIST: PropertyPolicy = {
         'option the user is keying through, tracked by the element',
       getTag: RENDERS_TAGS,
       inputValue: TYPED_TEXT,
+    },
+    'data-grid': {
+      selectedRows:
+        'the selection as row objects; `selectedKeys` sets the same selection, and the element gives the rows back',
     },
     'date-input': {
       assumeInteractionOn:

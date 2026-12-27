@@ -96,3 +96,4 @@ export * from './Counter/Counter';
 export * from './NumberTicker/NumberTicker';
 export * from './Ambiance/Ambiance';
 export * from './RichTextEditor/RichTextEditor';
+export * from './DataGrid/DataGrid';

@@ -33,6 +33,7 @@ import {
   OWN_TARGET_GUARD,
   keywordPairLiteral,
   restorePropertyHelper,
+  whenReadyHelper,
   writeFormatted,
   methodJsdocLines,
   propJsdocLines,
@@ -297,7 +298,8 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
     )
     .join('');
   const asPropertiesHelper =
-    asProperties.length > 0 ? restorePropertyHelper(true) : '';
+    (asProperties.length > 0 ? restorePropertyHelper(true) : '') +
+    (asProperties.some((p) => p.onceReady) ? whenReadyHelper(true) : '');
   const asPropertiesEffects = asProperties
     .map(
       (p) => `
@@ -305,14 +307,14 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
     useEffect(() => {
       const el = ${refName}.current;
       if (!el) return;
-      if (${p.property} !== undefined) {
+${p.onceReady ? '      return whenReady(el, () => {\n' : ''}      if (${p.property} !== undefined) {
         el.${p.property} = ${p.property};
         ${p.property}Set.current = true;
       } else if (${p.property}Set.current) {
         restoreProperty(el, '${p.property}');
         ${p.property}Set.current = false;
       }
-    }, [${p.property}]);
+${p.onceReady ? '      });\n' : ''}    }, [${p.property}]);
 `
     )
     .join('');

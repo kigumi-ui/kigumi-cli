@@ -60,7 +60,7 @@ Check installed components by listing subdirectories of `componentsDir`.
 
 An installed package wins over a token. npm and pnpm read the Pro token only from an npmrc, never from `.env`: `kigumi init` writes a project `.npmrc` that references `WEBAWESOME_NPM_TOKEN` (unless the user npmrc already holds the token). To move a Free project to Pro, run `npx kigumi init --token YOUR_TOKEN`.
 
-Pro-only components: Chart, BarChart, LineChart, BubbleChart, DoughnutChart, PieChart, PolarAreaChart, RadarChart, ScatterChart, Combobox, FileInput, RichTextEditor, DatePicker, DateInput, Sparkline, Video, VideoPlaylist
+Pro-only components: Chart, BarChart, LineChart, BubbleChart, DoughnutChart, PieChart, PolarAreaChart, RadarChart, ScatterChart, Combobox, DataGrid, FileInput, RichTextEditor, DatePicker, DateInput, Sparkline, Video, VideoPlaylist
 
 ## Critical Rules
 
@@ -1349,6 +1349,23 @@ A click on an item opens the viewer without your code. When `open` is state, set
 **Slots:** (default)
 **React Events:** (none)
 **CSS Parts:** (none)
+
+### DataGrid
+
+**Tag:** `wa-data-grid` | **Category:** Data Display | **Tier:** pro
+**Install:** `npx kigumi add data-grid`
+**React:** `import { DataGrid } from '@/components/ui'`
+**Vue:** `import { DataGrid } from '@/components/ui'`
+
+**Key Props:** row-key (string), label (string), selectable (single/multiple/none), with-search (boolean), paginate (boolean), page (number, from 0), page-size (number), group-by (string or list), child-rows (field name or function), server (boolean), total (number), loading (boolean), resizable (boolean), reorderable (boolean), pinnable (boolean), with-column-menu (boolean), with-columns-menu (boolean), striped (boolean), appearance (outlined/plain), size (xs/s/m/l/xl), without-sort-removal (boolean), sort-desc-first (boolean), max-multi-sort (number), filter-debounce (number), filter-from-leaf-rows (boolean)
+**Slots:** empty, no-results, loading
+**React Events:** onSortChange, onFilterChange, onRowSelect, onPageChange, onRowExpand, onRowCollapse, onDataRequest, onDataError, onColumnMove, onColumnResize, onColumnVisibilityChange, onColumnPin, onCellClick, onCellContextmenu
+**Vue Events:** @wa-sort-change, @wa-filter-change, @wa-row-select, @wa-page-change, @wa-row-expand, @wa-row-collapse, @wa-data-request, @wa-data-error, @wa-column-move, @wa-column-resize, @wa-column-visibility-change, @wa-column-pin, @wa-cell-click, @wa-cell-contextmenu
+**CSS Parts:** data-grid, toolbar, search, select-all-checkbox, columns-menu, table, header, header-cell, sort-indicator, sort-number, resize-handle, column-menu, column-menu-button, filter-button, filter-panel, pin-indicator, drag-ghost, body, empty, no-results, row, cell, expand-button, row-detail, loading-overlay, live-region, group-row, group-value, group-count, footer-row, footer-cell, footer, pager, pager-button, page, page-current, ellipsis, first-button, previous-button, next-button, last-button, page-size
+**Methods:** expandRow(key), collapseRow(key), expandAllRows(), collapseAllRows(), getVisibleRows(), getProcessedRows(), getColumnFacets(columnId), reload(), pinColumn(columnId, side), getColumnPin(columnId), toggleColumn(columnId, visible), autoSizeColumn(columnId), autoSizeColumns(), sizeColumnsToFit(), scrollToIndex(index, options), getDataAsCsv(options), exportDataAsCsv(options), copySelectedRows(options), getState(), setState(state), resetState(), resetColumns(), focus()
+**JavaScript-only props:** data, columns, sort, filters, searchTerm, searchFn, selectedKeys, selectableRows, expandedKeys, rowDetail, rowClass, columnOrder, pageSizeOptions, dataSource
+
+Keep `columns` and the other lists and functions the same between renders. A column's `formatter` returns text, a DOM node or a Lit template, not a React, Vue or Angular component. Keys come back as text.
 
 ---
 

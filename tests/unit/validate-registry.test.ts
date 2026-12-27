@@ -113,7 +113,7 @@ describe('validateProps', () => {
         props: [
           { name: 'formatter', type: 'function', javascriptOnly: true },
           { name: 'callback', type: 'function' },
-          { name: 'data', type: 'string', javascriptOnly: true },
+          { name: 'count', type: 'number', javascriptOnly: true },
           {
             name: 'filter',
             type: 'function',
@@ -127,7 +127,7 @@ describe('validateProps', () => {
     expect(errors).toHaveLength(3);
     expect(errors[0]).toContain("('callback') has invalid type 'function'");
     expect(errors[1]).toContain(
-      "('data') is javascriptOnly with type 'string'"
+      "('count') is javascriptOnly with type 'number'"
     );
     expect(errors[2]).toContain("('filter') is javascriptOnly and takes no");
   });

@@ -277,8 +277,8 @@ function formatCompactProps(props: readonly ComponentProp[]): string {
         ? currentValues(p).join('|')
         : p.acceptsDate
           ? 'string|Date'
-          : p.acceptsList
-            ? 'string|array'
+          : p.alsoAccepts
+            ? `string|${p.alsoAccepts === 'list' ? 'array' : 'function'}`
             : p.type;
       const def = p.default ? `=${p.default}` : '';
       const req = p.required ? ', required' : '';

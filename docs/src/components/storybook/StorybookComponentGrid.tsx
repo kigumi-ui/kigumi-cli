@@ -96,6 +96,7 @@ import counterImage from '@/assets/components/counter.png';
 import numberTickerImage from '@/assets/components/number-ticker.png';
 import ambianceImage from '@/assets/components/ambiance.png';
 import richTextEditorImage from '@/assets/components/rich-text-editor.png';
+import dataGridImage from '@/assets/components/data-grid.png';
 import './StorybookComponentGrid.css';
 
 type ComponentEntry = {
@@ -558,6 +559,12 @@ const componentsByCategory: Record<string, ComponentEntry[]> = {
     },
   ],
   'Data Display': [
+    {
+      name: 'Data Grid',
+      description: 'Table for many rows, with sorting, filters and selection.',
+      kind: 'Components/Data Grid',
+      imageUrl: dataGridImage,
+    },
     {
       name: 'Chart',
       description:

@@ -289,7 +289,7 @@ What this enables:
 - **Pages Router CSS policy**: Next forbids global CSS imports anywhere other than `pages/_app.tsx`. Kigumi handles this at generation time by (a) omitting the `layers.css` import from the generated `lib/kigumi.ts` and (b) stripping the per-component `import './<Name>.css';` line from each generated wrapper. Both are unconditional when `detectNextRouter(cwd) === 'pages'`, and unchanged for App Router. Per-component stub CSS files are still emitted so users can add imports to `_app.tsx` if they want custom styles.
 - `generateGitIgnore` adds `.kigumi/cache/` in addition to `.kigumi/foreign/`. `.kigumi/snapshots/` stays tracked (three-way merge depends on it); `.npmrc` stays committable: it holds no secret, only the registry URL and, on Pro, a `${WEBAWESOME_NPM_TOKEN}` reference unless the user npmrc holds the token.
 
-Do not add a `'next'` entry to the `framework` enum — duplicating templates under `templates/nextjs/` would force parallel maintenance of 98 components for no gain.
+Do not add a `'next'` entry to the `framework` enum — duplicating templates under `templates/nextjs/` would force parallel maintenance of 99 components for no gain.
 
 ---
 
@@ -327,7 +327,7 @@ Reference: https://webawesome.com/docs/utilities/ and https://webawesome.com/doc
 | Free | `@awesome.me/webawesome` in package.json | `@awesome.me/webawesome` | 3 themes |
 | Pro | `@awesome.me/webawesome-pro` in package.json | `@awesome.me/webawesome-pro` | 11 themes |
 
-**Pro-only components:** chart, bar-chart, line-chart, bubble-chart, doughnut-chart, pie-chart, polar-area-chart, radar-chart, scatter-chart, combobox, file-input, rich-text-editor, sparkline, video, video-playlist, date-picker, date-input
+**Pro-only components:** chart, bar-chart, line-chart, bubble-chart, doughnut-chart, pie-chart, polar-area-chart, radar-chart, scatter-chart, combobox, data-grid, file-input, rich-text-editor, sparkline, video, video-playlist, date-picker, date-input
 
 ### Tier Detection Logic
 
@@ -442,7 +442,7 @@ flowchart TD
     end
 
     subgraph Utils["utils/"]
-        registry["registry.ts\n98 ComponentDefinitions\nprops, deps, files, importPath"]
+        registry["registry.ts\n99 ComponentDefinitions\nprops, deps, files, importPath"]
         template["template.ts\nmaterializeTemplate (read + tier swap)"]
         tier["tier.ts\nFree/Pro detection\ndetectTier"]
         config["config.ts\ncosmiconfig loader\nloadConfig, saveConfig, getConfig"]
@@ -479,9 +479,9 @@ flowchart TD
     end
 
     subgraph Templates["templates/"]
-        tpl_react["react/ — 98 components\n.tsx, .jsx, .css"]
-        tpl_vue["vue/ — 98 components\n.vue, .js.vue, .css"]
-        tpl_angular["angular/ — 98 components\n.component.ts, .component.css"]
+        tpl_react["react/ — 99 components\n.tsx, .jsx, .css"]
+        tpl_vue["vue/ — 99 components\n.vue, .js.vue, .css"]
+        tpl_angular["angular/ — 99 components\n.component.ts, .component.css"]
     end
 
     CLI --> Commands

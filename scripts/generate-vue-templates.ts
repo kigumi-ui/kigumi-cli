@@ -40,6 +40,7 @@ import {
   generateCssTemplate,
   keywordPairLiteral,
   restorePropertyHelper,
+  whenReadyHelper,
   writeFormatted,
   methodJsdocLines,
   propJsdocLines,
@@ -351,7 +352,7 @@ function assembleVueSFC(
     .map((prop) => {
       // The script reads a prop it sets as a property, and Vue keeps it under
       // its camelCase name; a consumer may write either.
-      const name = prop.acceptsList ? toCamelCase(prop.name) : prop.name;
+      const name = prop.alsoAccepts ? toCamelCase(prop.name) : prop.name;
       const quotedName = name.includes('-') ? `'${name}'` : name;
       // Vue Templates do not document their props, so only a deprecation
       // is written: a tag-only JSDoc line above the declaration.
@@ -372,8 +373,8 @@ function assembleVueSFC(
       }
       const type = prop.acceptsDate
         ? '[String, Date]'
-        : prop.acceptsList
-          ? '[String, Array]'
+        : prop.alsoAccepts
+          ? `[String, ${prop.alsoAccepts === 'list' ? 'Array' : 'Function'}]`
           : convertToVuePropType(prop.type);
       const required = prop.required ? 'true' : 'false';
       // No registry default reaches the runtime props: `hostAttributes()`
@@ -440,7 +441,8 @@ function assembleVueSFC(
   // prop taken away gives the element its own default back.
   const asProperties = propertyProps(filteredProps);
   const asPropertiesHelper =
-    asProperties.length > 0 ? restorePropertyHelper(typed) : '';
+    (asProperties.length > 0 ? restorePropertyHelper(typed) : '') +
+    (asProperties.some((p) => p.onceReady) ? whenReadyHelper(typed) : '');
   const asPropertiesBlock =
     asProperties.length > 0
       ? `
@@ -448,15 +450,28 @@ onMounted(() => {
   const el = elementRef.value;
   if (!el) return;
 ${asProperties
-  .map(
-    (p) =>
-      `  if (props.${p.property} !== undefined) el.${p.property} = props.${p.property};`
-  )
+  .map((p) => {
+    const set = `if (props.${p.property} !== undefined) el.${p.property} = props.${p.property};`;
+    return p.onceReady ? `  whenReady(el, () => { ${set} });` : `  ${set}`;
+  })
   .join('\n')}
 });
 ${asProperties
-  .map(
-    (p) => `
+  .map((p) =>
+    p.onceReady
+      ? `
+watch(
+  () => props.${p.property},
+  () => {
+    const el = elementRef.value;
+    if (!el) return;
+    whenReady(el, () => {
+      if (props.${p.property} === undefined) restoreProperty(el, '${p.property}');
+      else el.${p.property} = props.${p.property};
+    });
+  }
+);`
+      : `
 watch(
   () => props.${p.property},
   (value) => {

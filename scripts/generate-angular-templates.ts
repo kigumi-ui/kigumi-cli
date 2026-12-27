@@ -55,6 +55,7 @@ import {
   keywordExpression,
   OWN_TARGET_GUARD,
   restorePropertyHelper,
+  whenReadyHelper,
   writeFormatted,
   methodJsdocLines,
   propJsdocLines,
@@ -274,6 +275,9 @@ export function generateComponentTS(
   lines.push(`}`);
   if (asProperties.length > 0) {
     lines.push(...restorePropertyHelper(true).trimEnd().split('\n'));
+  }
+  if (asProperties.some((prop) => prop.onceReady)) {
+    lines.push(...whenReadyHelper(true).trimEnd().split('\n'));
   }
   // Props that take a `Date` (Counter's `date`) are written as text.
   const dates = dateProps(component.props);
@@ -509,7 +513,7 @@ export function generateComponentTS(
     }
     if (asProperties.length > 0) {
       lines.push(
-        component.props.some((prop) => prop.acceptsList)
+        component.props.some((prop) => prop.alsoAccepts)
           ? '    // Set as properties: no attribute carries every value.'
           : '    // Only JavaScript can set these: no attribute carries them.'
       );
@@ -518,12 +522,14 @@ export function generateComponentTS(
       const propName = toCamelCase(prop.name);
       lines.push(`    const ${propName}Change = changes['${propName}'];`);
       lines.push(`    if (${propName}Change) {`);
+      if (prop.onceReady) lines.push('      whenReady(el, () => {');
       lines.push(
         `      if (this.${propName} !== undefined) el.${propName} = this.${propName};`
       );
       lines.push(
         `      else if (!${propName}Change.firstChange) restoreProperty(el, '${propName}');`
       );
+      if (prop.onceReady) lines.push('      });');
       lines.push('    }');
     }
     lines.push('  }');
