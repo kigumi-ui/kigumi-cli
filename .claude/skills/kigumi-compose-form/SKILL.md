@@ -87,7 +87,7 @@ User needs a form
 |   --> Pattern C (Settings) with Details sections
 |
 +-- Multi-step process?
-|   --> Pattern D (Wizard) with Stepper (Angular: ProgressBar)
+|   --> Pattern D (Wizard) with Stepper
 ```
 
 ## Form Component Selection

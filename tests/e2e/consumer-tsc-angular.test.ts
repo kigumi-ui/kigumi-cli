@@ -26,10 +26,43 @@ import fs from 'fs-extra';
 import path from 'path';
 import { ANGULAR_CLI_VERSION } from '../../src/constants.js';
 import { toKebabCase } from '../../src/utils/naming.js';
-import { describeConsumers, TSC_TIMEOUT_MS } from './_helpers/consumer.js';
+import {
+  commandText,
+  describeConsumers,
+  TSC_TIMEOUT_MS,
+} from './_helpers/consumer.js';
 
 /** The import `init` tells an Angular user to add to `src/main.ts`. */
 const SETUP_IMPORT = "import './lib/kigumi';";
+
+/**
+ * A direct child on its `wa-*` tag (ADR 0019), without
+ * `CUSTOM_ELEMENTS_SCHEMA`, so Angular checks the tag and its inputs.
+ */
+function directChildSource(options: {
+  name: string;
+  imports: string;
+  disabled: string;
+}): string {
+  return `import { Component } from '@angular/core';
+import { TabComponent } from './Tab/tab.component';
+import { TabGroupComponent } from './TabGroup/tab-group.component';
+
+@Component({
+  selector: 'app-${toKebabCase(options.name)}',
+  imports: [${options.imports}],
+  template: \`
+    <k-tab-group>
+      <wa-tab panel="a" [disabled]="${options.disabled}">A</wa-tab>
+      <k-tab panel="b">B</k-tab>
+    </k-tab-group>
+  \`,
+})
+export class ${options.name} {
+  tab = TabComponent;
+}
+`;
+}
 
 describeConsumers(
   {
@@ -96,6 +129,59 @@ describeConsumers(
     },
   },
   (consumer) => {
+    it(
+      'typechecks a direct child on both tags',
+      async () => {
+        const planted = {
+          file: 'direct-child.ts',
+          source: directChildSource({
+            name: 'DirectChild',
+            imports: 'TabGroupComponent, TabComponent',
+            disabled: 'true',
+          }),
+        };
+        const result = await consumer.withPlanted(planted, consumer.typecheck);
+        expect(result.exitCode, commandText(result)).toBe(0);
+      },
+      TSC_TIMEOUT_MS
+    );
+
+    it.each([
+      {
+        mistake: 'a wrong value',
+        imports: 'TabGroupComponent, TabComponent',
+        disabled: "'yes'",
+        diagnostics: [
+          'error TS2322',
+          "Type '\"yes\"' is not assignable to type 'boolean | undefined'",
+        ],
+      },
+      {
+        mistake: 'a forgotten import',
+        imports: 'TabGroupComponent',
+        disabled: 'true',
+        diagnostics: ['error NG8001', "'wa-tab' is not a known element"],
+      },
+    ])(
+      'rejects $mistake on a direct child',
+      async ({ mistake, imports, disabled, diagnostics }) => {
+        const planted = {
+          file: 'direct-child-error.ts',
+          source: directChildSource({
+            name: 'DirectChildError',
+            imports,
+            disabled,
+          }),
+          diagnostics,
+          failsBecause: `which holds ${mistake} on <wa-tab>`,
+        };
+        await consumer.withPlanted(planted, async () => {
+          consumer.expectRejected(await consumer.typecheck(), 'ngc', planted);
+        });
+      },
+      TSC_TIMEOUT_MS
+    );
+
     it(
       'builds with `ng build`, layers.css included',
       async () => {

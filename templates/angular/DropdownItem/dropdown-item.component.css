@@ -13,6 +13,6 @@
  * - submenu-icon: The submenu indicator icon (a `<wa-icon>` element).
  * - submenu: The submenu container.
  */
-:host {
+:host(k-dropdown-item) {
   display: contents;
 }

@@ -7,6 +7,7 @@ import {
   inject,
   Input,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import type WaElement from '@awesome.me/webawesome/dist/components/breadcrumb-item/breadcrumb-item.js';
 
 let loadPromise: Promise<unknown> | null = null;
@@ -19,26 +20,47 @@ function ensureLoaded() {
  * Breadcrumb Items are used inside breadcrumbs to represent different links
  *
  * @see https://webawesome.com/docs/components/breadcrumb-item
+ *
+ * @remarks Inside `<k-breadcrumb>`, write `<wa-breadcrumb-item>` with this component imported. The `<k-breadcrumb-item>` tag is deprecated, because its parent does not recognise it, and is removed in the next major.
  */
 @Component({
-  selector: 'k-breadcrumb-item',
+  selector: 'k-breadcrumb-item, wa-breadcrumb-item:not([data-kigumi])',
   standalone: true,
+  imports: [NgTemplateOutlet],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  host: {
+    '[attr.href]': "hostAttribute('href', href)",
+    '[attr.target]': "hostAttribute('target', target)",
+    '[attr.rel]': "hostAttribute('rel', rel)",
+  },
   template: `
-    <wa-breadcrumb-item
-      #element
-      [attr.href]="href"
-      [attr.target]="target"
-      [attr.rel]="rel"
-    >
-      <ng-content />
-    </wa-breadcrumb-item>
+    <ng-template #content><ng-content /></ng-template>
+    @if (isElement) {
+      <ng-container [ngTemplateOutlet]="content" />
+    } @else {
+      <wa-breadcrumb-item
+        #element
+        data-kigumi
+        [attr.href]="href"
+        [attr.target]="target"
+        [attr.rel]="rel"
+      >
+        <ng-container [ngTemplateOutlet]="content" />
+      </wa-breadcrumb-item>
+    }
   `,
   styleUrl: './breadcrumb-item.component.css',
 })
 export class BreadcrumbItemComponent implements AfterViewInit {
-  @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
+  /** Whether the consumer wrote `<wa-breadcrumb-item>`, so this host is the element. */
+  protected isElement =
+    this.hostRef.nativeElement.localName === 'wa-breadcrumb-item';
+  @ViewChild('element') private innerRef?: ElementRef<WaElement>;
+  /** The `wa-breadcrumb-item` element, on either tag. */
+  get elementRef(): ElementRef<WaElement> {
+    return this.innerRef ?? this.hostRef;
+  }
 
   /** Optional URL to direct the user to when activated */
   @Input() href?: string;
@@ -47,20 +69,29 @@ export class BreadcrumbItemComponent implements AfterViewInit {
   /** The rel attribute to use on the link */
   @Input() rel?: string;
 
+  /** On `<k-breadcrumb-item>`, what the consumer wrote there stays as it is. */
+  protected hostAttribute(name: string, value: unknown): unknown {
+    return this.isElement
+      ? value
+      : this.hostRef.nativeElement.getAttribute(name);
+  }
+
   ngAfterViewInit(): void {
     ensureLoaded();
     const el = this.elementRef.nativeElement;
 
-    // Forward host attributes to inner wa-* element
-    const host = this.hostRef.nativeElement;
-    const hostStyle = host.getAttribute('style');
-    if (hostStyle) {
-      el.setAttribute('style', hostStyle);
-      host.removeAttribute('style');
-    }
-    // When slotted, override display:contents so ::slotted() margins apply
-    if (host.hasAttribute('slot')) {
-      host.style.display = 'inline';
+    if (!this.isElement) {
+      // Forward host attributes to inner wa-* element
+      const host = this.hostRef.nativeElement;
+      const hostStyle = host.getAttribute('style');
+      if (hostStyle) {
+        el.setAttribute('style', hostStyle);
+        host.removeAttribute('style');
+      }
+      // When slotted, override display:contents so ::slotted() margins apply
+      if (host.hasAttribute('slot')) {
+        host.style.display = 'inline';
+      }
     }
   }
 }

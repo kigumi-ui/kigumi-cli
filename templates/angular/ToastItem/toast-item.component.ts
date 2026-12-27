@@ -10,6 +10,7 @@ import {
   EventEmitter,
   OnDestroy,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import type WaElement from '@awesome.me/webawesome/dist/components/toast-item/toast-item.js';
 import type { WaAfterHideEvent } from '@awesome.me/webawesome/dist/events/after-hide.js';
 import type { WaAfterShowEvent } from '@awesome.me/webawesome/dist/events/after-show.js';
@@ -26,26 +27,47 @@ function ensureLoaded() {
  * A single notification banner that can be stacked inside a Toast container
  *
  * @see https://webawesome.com/docs/components/toast-item
+ *
+ * @remarks Inside `<k-toast>`, write `<wa-toast-item>` with this component imported. The `<k-toast-item>` tag is deprecated, because its parent does not recognise it, and is removed in the next major.
  */
 @Component({
-  selector: 'k-toast-item',
+  selector: 'k-toast-item, wa-toast-item:not([data-kigumi])',
   standalone: true,
+  imports: [NgTemplateOutlet],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  host: {
+    '[attr.variant]': "hostAttribute('variant', variant)",
+    '[attr.size]': "hostAttribute('size', size)",
+    '[attr.duration]': "hostAttribute('duration', duration)",
+  },
   template: `
-    <wa-toast-item
-      #element
-      [attr.variant]="variant"
-      [attr.size]="size"
-      [attr.duration]="duration"
-    >
-      <ng-content />
-    </wa-toast-item>
+    <ng-template #content><ng-content /></ng-template>
+    @if (isElement) {
+      <ng-container [ngTemplateOutlet]="content" />
+    } @else {
+      <wa-toast-item
+        #element
+        data-kigumi
+        [attr.variant]="variant"
+        [attr.size]="size"
+        [attr.duration]="duration"
+      >
+        <ng-container [ngTemplateOutlet]="content" />
+      </wa-toast-item>
+    }
   `,
   styleUrl: './toast-item.component.css',
 })
 export class ToastItemComponent implements AfterViewInit, OnDestroy {
-  @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
+  /** Whether the consumer wrote `<wa-toast-item>`, so this host is the element. */
+  protected isElement =
+    this.hostRef.nativeElement.localName === 'wa-toast-item';
+  @ViewChild('element') private innerRef?: ElementRef<WaElement>;
+  /** The `wa-toast-item` element, on either tag. */
+  get elementRef(): ElementRef<WaElement> {
+    return this.innerRef ?? this.hostRef;
+  }
 
   /** Colour scheme reflecting the notification intent */
   @Input() variant?: 'brand' | 'success' | 'warning' | 'danger' | 'neutral';
@@ -65,20 +87,29 @@ export class ToastItemComponent implements AfterViewInit, OnDestroy {
 
   private cleanups: (() => void)[] = [];
 
+  /** On `<k-toast-item>`, what the consumer wrote there stays as it is. */
+  protected hostAttribute(name: string, value: unknown): unknown {
+    return this.isElement
+      ? value
+      : this.hostRef.nativeElement.getAttribute(name);
+  }
+
   ngAfterViewInit(): void {
     ensureLoaded();
     const el = this.elementRef.nativeElement;
 
-    // Forward host attributes to inner wa-* element
-    const host = this.hostRef.nativeElement;
-    const hostStyle = host.getAttribute('style');
-    if (hostStyle) {
-      el.setAttribute('style', hostStyle);
-      host.removeAttribute('style');
-    }
-    // When slotted, override display:contents so ::slotted() margins apply
-    if (host.hasAttribute('slot')) {
-      host.style.display = 'inline';
+    if (!this.isElement) {
+      // Forward host attributes to inner wa-* element
+      const host = this.hostRef.nativeElement;
+      const hostStyle = host.getAttribute('style');
+      if (hostStyle) {
+        el.setAttribute('style', hostStyle);
+        host.removeAttribute('style');
+      }
+      // When slotted, override display:contents so ::slotted() margins apply
+      if (host.hasAttribute('slot')) {
+        host.style.display = 'inline';
+      }
     }
 
     const handleShow = (e: Event) => {

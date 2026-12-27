@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { generateComponentTS } from '../../../scripts/generate-angular-templates.js';
+import {
+  generateComponentTS,
+  generateCSS,
+} from '../../../scripts/generate-angular-templates.js';
 import {
   getComponent,
   type ComponentDefinition,
@@ -356,5 +359,20 @@ describe('deprecated props (issue #129)', () => {
   it('leaves every other @Input() undeprecated', () => {
     expect(tags.get('pill')).toBeNull();
     expect(tags.get('variant')).toBeNull();
+  });
+});
+
+describe('a direct child with only its wa-* tag (ADR 0019)', () => {
+  it('has no k-* tag, no inner element and keeps its box', () => {
+    const child = { parent: 'tree', oldTag: 'none' } as const;
+    const component = generateComponentTS(BUTTON_FIXTURE, 'button', child);
+
+    expect(component).toContain("selector: 'wa-button',");
+    expect(component).toContain('\'[attr.pill]\': "pill || null"');
+    expect(component).not.toContain('k-button');
+    expect(component).not.toContain('</wa-button>');
+    expect(generateCSS(BUTTON_FIXTURE, 'button', child)).not.toContain(
+      'display: contents'
+    );
   });
 });

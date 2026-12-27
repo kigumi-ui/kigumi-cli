@@ -6,6 +6,7 @@ import {
   AfterViewInit,
   inject,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import type WaElement from '@awesome.me/webawesome/dist/components/carousel-item/carousel-item.js';
 
 let loadPromise: Promise<unknown> | null = null;
@@ -18,36 +19,53 @@ function ensureLoaded() {
  * Represents an individual slide within a carousel component
  *
  * @see https://webawesome.com/docs/components/carousel-item
+ *
+ * @remarks Inside `<k-carousel>`, write `<wa-carousel-item>` with this component imported. The `<k-carousel-item>` tag is deprecated, because its parent does not recognise it, and is removed in the next major.
  */
 @Component({
-  selector: 'k-carousel-item',
+  selector: 'k-carousel-item, wa-carousel-item:not([data-kigumi])',
   standalone: true,
+  imports: [NgTemplateOutlet],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <wa-carousel-item #element>
-      <ng-content />
-    </wa-carousel-item>
+    <ng-template #content><ng-content /></ng-template>
+    @if (isElement) {
+      <ng-container [ngTemplateOutlet]="content" />
+    } @else {
+      <wa-carousel-item #element data-kigumi>
+        <ng-container [ngTemplateOutlet]="content" />
+      </wa-carousel-item>
+    }
   `,
   styleUrl: './carousel-item.component.css',
 })
 export class CarouselItemComponent implements AfterViewInit {
-  @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
+  /** Whether the consumer wrote `<wa-carousel-item>`, so this host is the element. */
+  protected isElement =
+    this.hostRef.nativeElement.localName === 'wa-carousel-item';
+  @ViewChild('element') private innerRef?: ElementRef<WaElement>;
+  /** The `wa-carousel-item` element, on either tag. */
+  get elementRef(): ElementRef<WaElement> {
+    return this.innerRef ?? this.hostRef;
+  }
 
   ngAfterViewInit(): void {
     ensureLoaded();
     const el = this.elementRef.nativeElement;
 
-    // Forward host attributes to inner wa-* element
-    const host = this.hostRef.nativeElement;
-    const hostStyle = host.getAttribute('style');
-    if (hostStyle) {
-      el.setAttribute('style', hostStyle);
-      host.removeAttribute('style');
-    }
-    // When slotted, override display:contents so ::slotted() margins apply
-    if (host.hasAttribute('slot')) {
-      host.style.display = 'inline';
+    if (!this.isElement) {
+      // Forward host attributes to inner wa-* element
+      const host = this.hostRef.nativeElement;
+      const hostStyle = host.getAttribute('style');
+      if (hostStyle) {
+        el.setAttribute('style', hostStyle);
+        host.removeAttribute('style');
+      }
+      // When slotted, override display:contents so ::slotted() margins apply
+      if (host.hasAttribute('slot')) {
+        host.style.display = 'inline';
+      }
     }
   }
 }

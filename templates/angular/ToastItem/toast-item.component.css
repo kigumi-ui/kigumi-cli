@@ -23,6 +23,6 @@
  * - close-icon: The close icon element.
  * - close-icon__svg: The close icon's exported svg part.
  */
-:host {
+:host(k-toast-item) {
   display: contents;
 }

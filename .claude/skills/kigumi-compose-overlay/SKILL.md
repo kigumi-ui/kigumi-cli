@@ -26,7 +26,7 @@ Build production-ready overlay UIs: Dialog, Drawer, Dropdown, Tooltip, Popover, 
 
 ## Prerequisites
 
-1. **Install overlay components BEFORE generating code.** Never use raw `<wa-dialog>` or `<wa-drawer>`.
+1. **Install overlay components BEFORE generating code.** Never use raw `<wa-dialog>` or `<wa-drawer>`. In Angular, `<wa-dropdown-item>` and `<wa-toast-item>` are the Kigumi components' own tags ([why](../kigumi-angular/SKILL.md#direct-children-keep-their-wa--tag)).
 2. Check installed components via `ls {componentsDir}/` and install missing ones.
 
 ## Critical Rules

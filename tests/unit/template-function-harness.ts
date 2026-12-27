@@ -56,6 +56,13 @@ export interface TemplateAdapter {
   callbackName: (eventName: string) => string;
   /** How violation messages name the exposed handle, e.g. `ref`. */
   handleName: string;
+  /**
+   * CEM events whose callback the framework itself attaches to the host as a
+   * DOM listener, so no Template code can filter a descendant's bubbling
+   * event: Angular's `(focus)` on a `wa-*` tag. Only for events that do not
+   * bubble in a browser.
+   */
+  domEvents?: ReadonlySet<string>;
 }
 
 /**
@@ -199,6 +206,7 @@ async function proveWithListeners<ClassName extends string | null>(
   const descendant = document.createElement('span');
   host.appendChild(descendant);
   for (const event of probe.metadata.events) {
+    if (probe.adapter.domEvents?.has(event.name)) continue;
     descendant.dispatchEvent(new Event(event.name, { bubbles: true }));
     if ((calls.get(event.name) ?? 0) !== 0) {
       violations.push(

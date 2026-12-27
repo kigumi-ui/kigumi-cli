@@ -178,8 +178,8 @@ TabGroup + collapsible Details sections.
 
 Tab and TabPanel components are linked by matching string identifiers:
 
-1. Each `<k-tab>` needs `slot="nav"` and `panel="panelName"`
-2. Each `<k-tab-panel>` needs `name="panelName"` (must match the Tab's `panel` prop)
+1. Each `<wa-tab>` needs `slot="nav"` and `panel="panelName"`
+2. Each `<wa-tab-panel>` needs `name="panelName"` (must match the Tab's `panel` prop)
 
 ```typescript
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -216,11 +216,11 @@ import { TabPanelComponent } from '@/components/ui/TabPanel/tab-panel.component'
     <div class="wa-stack wa-gap-l" style="max-width: 800px">
       <h1 class="wa-heading-xl">Settings</h1>
       <k-tab-group>
-        <k-tab slot="nav" panel="general">General</k-tab>
-        <k-tab slot="nav" panel="notifications">Notifications</k-tab>
-        <k-tab slot="nav" panel="security">Security</k-tab>
+        <wa-tab slot="nav" panel="general">General</wa-tab>
+        <wa-tab slot="nav" panel="notifications">Notifications</wa-tab>
+        <wa-tab slot="nav" panel="security">Security</wa-tab>
 
-        <k-tab-panel name="general">
+        <wa-tab-panel name="general">
           <div class="wa-stack wa-gap-m">
             <k-details summary="Profile" [open]="true">
               <div class="wa-stack wa-gap-m">
@@ -245,23 +245,23 @@ import { TabPanelComponent } from '@/components/ui/TabPanel/tab-panel.component'
               </div>
             </k-details>
           </div>
-        </k-tab-panel>
+        </wa-tab-panel>
 
-        <k-tab-panel name="notifications">
+        <wa-tab-panel name="notifications">
           <div class="wa-stack wa-gap-m">
             <k-switch [checked]="true">Email notifications</k-switch>
             <k-switch>Push notifications</k-switch>
           </div>
-        </k-tab-panel>
+        </wa-tab-panel>
 
-        <k-tab-panel name="security">
+        <wa-tab-panel name="security">
           <!-- Use kigumi-compose-form skill for validated form submission -->
           <div class="wa-stack wa-gap-m">
             <k-input label="Current password" type="password" />
             <k-input label="New password" type="password" />
             <k-button variant="brand">Update password</k-button>
           </div>
-        </k-tab-panel>
+        </wa-tab-panel>
       </k-tab-group>
     </div>
   `,
@@ -447,16 +447,16 @@ import { TabPanelComponent } from '@/components/ui/TabPanel/tab-panel.component'
       <main class="wa-stack wa-gap-m">
         <h1 class="wa-heading-xl">Products</h1>
         <k-tab-group>
-          <k-tab slot="nav" panel="list">List</k-tab>
-          <k-tab slot="nav" panel="grid">Grid</k-tab>
-          <k-tab-panel name="list">
+          <wa-tab slot="nav" panel="list">List</wa-tab>
+          <wa-tab slot="nav" panel="grid">Grid</wa-tab>
+          <wa-tab-panel name="list">
             <p class="wa-body-m">Data table goes here</p>
-          </k-tab-panel>
-          <k-tab-panel name="grid">
+          </wa-tab-panel>
+          <wa-tab-panel name="grid">
             <div class="wa-grid" style="--min-column-size: 200px">
               <!-- Grid cards here -->
             </div>
-          </k-tab-panel>
+          </wa-tab-panel>
         </k-tab-group>
       </main>
     </div>

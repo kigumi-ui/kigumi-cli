@@ -31,6 +31,7 @@ import {
   toPascalCase,
   stripWaPrefix,
 } from '../src/utils/naming.js';
+import { ANGULAR_DIRECT_CHILDREN } from './angular-direct-children.js';
 import { resolveCem, assessCemCompleteness } from './find-cem.js';
 import { isEntryPoint } from './is-entry-point.js';
 
@@ -646,6 +647,18 @@ async function detectCVAComponents(): Promise<Set<string>> {
   return cvaComponents;
 }
 
+/** The tag to write in an Angular template, and where (ADR 0019). */
+function angularSelector(tagName: string): string {
+  const slug = tagName.replace('wa-', '');
+  const child = ANGULAR_DIRECT_CHILDREN[slug];
+  if (!child) return `k-${slug}`;
+  const inParent = `${tagName} inside k-${child.parent}`;
+  if (child.oldTag === 'none') return inParent;
+  return child.oldTag === 'standalone'
+    ? `k-${slug}, or ${inParent}`
+    : `${inParent}; k-${slug} is deprecated`;
+}
+
 /**
  * Generate a compact Angular API surface for all components.
  */
@@ -664,6 +677,7 @@ function generateCompactAngularSurface(
   md += `| HTML | Angular |\n`;
   md += `|------|--------|\n`;
   md += `| \`<wa-button>\` | \`<k-button>\` |\n`;
+  md += `| \`<wa-tab>\` in a \`<wa-tab-group>\` | \`<wa-tab>\`, with \`TabComponent\` imported (a direct child keeps its \`wa-*\` tag; its selector below says so) |\n`;
   md += `| \`class="..."\` | \`class="..."\` (no change) |\n`;
   md += `| \`variant="primary"\` | \`[variant]="'brand'"\` |\n`;
   md += `| \`disabled\` | \`[disabled]="true"\` |\n`;
@@ -677,11 +691,11 @@ function generateCompactAngularSurface(
   // Components
   for (const [, component] of Object.entries(LOCAL_REGISTRY)) {
     const ce = ceMap.get(component.tagName);
-    const selectorKebab = component.tagName.replace('wa-', 'k-');
+    const selector = angularSelector(component.tagName);
 
     md += `## ${component.name}\n`;
     md += `${component.category} | ${component.tier} | ${component.description}\n`;
-    md += `${component.tagName} -> <${component.name}> (selector: ${selectorKebab})\n\n`;
+    md += `${component.tagName} -> <${component.name}> (selector: ${selector})\n\n`;
 
     // Props
     md += `**Props:** ${formatCompactProps(component.props)}\n`;

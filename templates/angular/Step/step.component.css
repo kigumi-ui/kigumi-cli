@@ -16,6 +16,6 @@
  * - status: Visually hidden text that tells assistive technology whether the step is completed, not completed, or locked.
  * - description: The step's description.
  */
-:host {
+:host(k-step) {
   display: contents;
 }

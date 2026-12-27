@@ -10,6 +10,7 @@ import {
   EventEmitter,
   OnDestroy,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import type WaElement from '@awesome.me/webawesome/dist/components/dropdown-item/dropdown-item.js';
 
 let loadPromise: Promise<unknown> | null = null;
@@ -22,33 +23,61 @@ function ensureLoaded() {
  * Dropdown items are used inside dropdowns to represent individual menu items
  *
  * @see https://webawesome.com/docs/components/dropdown-item
+ *
+ * @remarks Inside `<k-dropdown>`, write `<wa-dropdown-item>` with this component imported. The `<k-dropdown-item>` tag is deprecated, because its parent does not recognise it, and is removed in the next major.
  */
 @Component({
-  selector: 'k-dropdown-item',
+  selector: 'k-dropdown-item, wa-dropdown-item:not([data-kigumi])',
   standalone: true,
+  imports: [NgTemplateOutlet],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  host: {
+    '[attr.type]': "hostAttribute('type', type)",
+    '[attr.checked]': "hostAttribute('checked', checked || null)",
+    '[attr.value]': "hostAttribute('value', value)",
+    '[attr.disabled]': "hostAttribute('disabled', disabled || null)",
+    '[attr.loading]': "hostAttribute('loading', loading || null)",
+    '[attr.variant]': "hostAttribute('variant', variant)",
+    '[attr.href]': "hostAttribute('href', href)",
+    '[attr.target]': "hostAttribute('target', target)",
+    '[attr.rel]': "hostAttribute('rel', rel)",
+    '[attr.download]': "hostAttribute('download', download)",
+  },
   template: `
-    <wa-dropdown-item
-      #element
-      [attr.type]="type"
-      [attr.checked]="checked || null"
-      [attr.value]="value"
-      [attr.disabled]="disabled || null"
-      [attr.loading]="loading || null"
-      [attr.variant]="variant"
-      [attr.href]="href"
-      [attr.target]="target"
-      [attr.rel]="rel"
-      [attr.download]="download"
-    >
-      <ng-content />
-    </wa-dropdown-item>
+    <ng-template #content><ng-content /></ng-template>
+    @if (isElement) {
+      <ng-container [ngTemplateOutlet]="content" />
+    } @else {
+      <wa-dropdown-item
+        #element
+        data-kigumi
+        [attr.type]="type"
+        [attr.checked]="checked || null"
+        [attr.value]="value"
+        [attr.disabled]="disabled || null"
+        [attr.loading]="loading || null"
+        [attr.variant]="variant"
+        [attr.href]="href"
+        [attr.target]="target"
+        [attr.rel]="rel"
+        [attr.download]="download"
+      >
+        <ng-container [ngTemplateOutlet]="content" />
+      </wa-dropdown-item>
+    }
   `,
   styleUrl: './dropdown-item.component.css',
 })
 export class DropdownItemComponent implements AfterViewInit, OnDestroy {
-  @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
+  /** Whether the consumer wrote `<wa-dropdown-item>`, so this host is the element. */
+  protected isElement =
+    this.hostRef.nativeElement.localName === 'wa-dropdown-item';
+  @ViewChild('element') private innerRef?: ElementRef<WaElement>;
+  /** The `wa-dropdown-item` element, on either tag. */
+  get elementRef(): ElementRef<WaElement> {
+    return this.innerRef ?? this.hostRef;
+  }
 
   /** The type of menu item */
   @Input() type?: 'normal' | 'checkbox';
@@ -80,34 +109,46 @@ export class DropdownItemComponent implements AfterViewInit, OnDestroy {
 
   private cleanups: (() => void)[] = [];
 
+  /** On `<k-dropdown-item>`, what the consumer wrote there stays as it is. */
+  protected hostAttribute(name: string, value: unknown): unknown {
+    return this.isElement
+      ? value
+      : this.hostRef.nativeElement.getAttribute(name);
+  }
+
   ngAfterViewInit(): void {
     ensureLoaded();
     const el = this.elementRef.nativeElement;
 
-    // Forward host attributes to inner wa-* element
-    const host = this.hostRef.nativeElement;
-    const hostStyle = host.getAttribute('style');
-    if (hostStyle) {
-      el.setAttribute('style', hostStyle);
-      host.removeAttribute('style');
-    }
-    // When slotted, override display:contents so ::slotted() margins apply
-    if (host.hasAttribute('slot')) {
-      host.style.display = 'inline';
+    if (!this.isElement) {
+      // Forward host attributes to inner wa-* element
+      const host = this.hostRef.nativeElement;
+      const hostStyle = host.getAttribute('style');
+      if (hostStyle) {
+        el.setAttribute('style', hostStyle);
+        host.removeAttribute('style');
+      }
+      // When slotted, override display:contents so ::slotted() margins apply
+      if (host.hasAttribute('slot')) {
+        host.style.display = 'inline';
+      }
     }
 
-    const handleBlur = (e: Event) => {
-      if (e.target !== e.currentTarget) return;
-      this.blur.emit(e as FocusEvent);
-    };
-    el.addEventListener('blur', handleBlur);
-    this.cleanups.push(() => el.removeEventListener('blur', handleBlur));
-    const handleFocus = (e: Event) => {
-      if (e.target !== e.currentTarget) return;
-      this.focus.emit(e as FocusEvent);
-    };
-    el.addEventListener('focus', handleFocus);
-    this.cleanups.push(() => el.removeEventListener('focus', handleFocus));
+    // On <wa-dropdown-item> Angular already calls these handlers for the DOM event
+    if (!this.isElement) {
+      const handleBlur = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        this.blur.emit(e as FocusEvent);
+      };
+      el.addEventListener('blur', handleBlur);
+      this.cleanups.push(() => el.removeEventListener('blur', handleBlur));
+      const handleFocus = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        this.focus.emit(e as FocusEvent);
+      };
+      el.addEventListener('focus', handleFocus);
+      this.cleanups.push(() => el.removeEventListener('focus', handleFocus));
+    }
   }
 
   ngOnDestroy(): void {

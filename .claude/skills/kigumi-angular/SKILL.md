@@ -99,6 +99,7 @@ Always output install commands BEFORE the component code.
 | `<wa-button>`                     | `<k-button>`                                |
 | `<wa-dialog>`                     | `<k-dialog>`                                |
 | `<wa-option>`                     | `<k-option>`                                |
+| `<wa-tab>` and other children     | `<wa-tab>`, see below                       |
 | `variant="primary"`               | `[variant]="'brand'"` or `variant="brand"`  |
 | `variant="default"`               | omit (default is absence)                   |
 | `disabled`                        | `[disabled]="true"` (never bare `disabled`) |
@@ -106,6 +107,33 @@ Always output install commands BEFORE the component code.
 | `class="wa-stack wa-gap-l"`       | `class="wa-stack wa-gap-l"` (same)          |
 | `style="--wa-panel-padding: ..."` | `style="--wa-panel-padding: ..."` (same)    |
 | `<div slot="header">`             | `<div slot="header">` (same)                |
+
+### Direct children keep their `wa-*` tag
+
+Some Web Awesome parents recognise only their direct children. Angular keeps a component's own tag in the page, so `<k-tab>` would hide its `<wa-tab>` from the Tab Group. These components match the Web Awesome tag instead. This is the one exception to the `k-` prefix:
+
+| Inside               | Write                                              |
+| -------------------- | -------------------------------------------------- |
+| `<k-accordion>`      | `<wa-accordion-item>`                              |
+| `<k-breadcrumb>`     | `<wa-breadcrumb-item>`                             |
+| `<k-carousel>`       | `<wa-carousel-item>`                               |
+| `<k-dropdown>`       | `<wa-dropdown-item>`, submenu items included       |
+| `<k-stepper>`        | `<wa-step>`                                        |
+| `<k-tab-group>`      | `<wa-tab>`, `<wa-tab-panel>`                       |
+| `<k-toast>`          | `<wa-toast-item>`                                  |
+| `<k-tree>`           | `<wa-tree-item>`, nested items included            |
+| `<k-video-playlist>` | `<wa-video>`. A video on its own stays `<k-video>` |
+
+```html
+<k-tab-group>
+  <wa-tab panel="account">Account</wa-tab>
+  <wa-tab-panel name="account">...</wa-tab-panel>
+</k-tab-group>
+```
+
+- **Import the component as usual** (`TabComponent`, `TabPanelComponent`). Inputs, outputs and methods are the same as on the old tag. With `CUSTOM_ELEMENTS_SCHEMA` Angular does not report a forgotten import, so check it yourself.
+- **Nothing in between:** no `<div>` or component of your own around the child. `@for` and `@if` are fine.
+- The old tags (`<k-tab>`, `<k-step>` and so on) still compile but are deprecated. Replace them when you touch the markup.
 
 ### Attribute Binding Rules
 
@@ -317,7 +345,7 @@ Setting CSS custom properties via `style="--wa-x: y"` is correct usage, not an "
 
 Before outputting the converted component, verify:
 
-- [ ] All `<wa-*>` tags converted to `<k-*>` equivalents
+- [ ] All `<wa-*>` tags converted to `<k-*>` equivalents, except direct children, which keep `<wa-*>` and are imported
 - [ ] `variant="primary"` mapped to `variant="brand"`
 - [ ] `variant="default"` removed entirely
 - [ ] Long sizes (`small`, `medium`, `large`) written as `s`, `m`, `l`

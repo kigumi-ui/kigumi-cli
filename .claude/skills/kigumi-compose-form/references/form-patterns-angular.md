@@ -16,6 +16,8 @@ Kigumi Angular wrappers support `[(ngModel)]` natively via CVA. **Do not manuall
 <k-input (inputEvent)="email = $event.target.value" label="Email" />
 ```
 
+`<wa-tab>`, `<wa-tab-panel>` and `<wa-step>` below are Kigumi components too: a direct child keeps its Web Awesome tag in Angular, with its component imported.
+
 For forms that only need `name` attributes (FormData-based submission), `[(ngModel)]` is optional -- native form behavior works.
 
 ---
@@ -249,11 +251,11 @@ import { TabPanelComponent } from '@/components/ui/TabPanel/tab-panel.component'
       <h1>Settings</h1>
 
       <k-tab-group>
-        <k-tab slot="nav" panel="profile">Profile</k-tab>
-        <k-tab slot="nav" panel="preferences">Preferences</k-tab>
-        <k-tab slot="nav" panel="notifications">Notifications</k-tab>
+        <wa-tab slot="nav" panel="profile">Profile</wa-tab>
+        <wa-tab slot="nav" panel="preferences">Preferences</wa-tab>
+        <wa-tab slot="nav" panel="notifications">Notifications</wa-tab>
 
-        <k-tab-panel name="profile">
+        <wa-tab-panel name="profile">
           <div class="wa-stack wa-gap-m">
             <k-details summary="Personal Information" [open]="true">
               <div class="wa-stack wa-gap-m">
@@ -269,9 +271,9 @@ import { TabPanelComponent } from '@/components/ui/TabPanel/tab-panel.component'
               <k-input label="Job title" name="jobTitle" />
             </k-details>
           </div>
-        </k-tab-panel>
+        </wa-tab-panel>
 
-        <k-tab-panel name="preferences">
+        <wa-tab-panel name="preferences">
           <div class="wa-stack wa-gap-m">
             <k-select label="Language" name="language">
               <k-option value="en">English</k-option>
@@ -289,9 +291,9 @@ import { TabPanelComponent } from '@/components/ui/TabPanel/tab-panel.component'
               <k-radio value="system">System</k-radio>
             </k-radio-group>
           </div>
-        </k-tab-panel>
+        </wa-tab-panel>
 
-        <k-tab-panel name="notifications">
+        <wa-tab-panel name="notifications">
           <div class="wa-stack wa-gap-m">
             <k-switch name="emailNotifs" [checked]="true"
               >Email notifications</k-switch
@@ -301,7 +303,7 @@ import { TabPanelComponent } from '@/components/ui/TabPanel/tab-panel.component'
               >Weekly digest</k-switch
             >
           </div>
-        </k-tab-panel>
+        </wa-tab-panel>
       </k-tab-group>
 
       <k-divider />
@@ -325,11 +327,9 @@ export class SettingsFormComponent {
 
 ## Pattern D: Multi-Step Wizard
 
-Step-by-step form with validation per step.
+Step-by-step form with validation per step. A `Stepper` shows where the user is; it is not `clickable`, so the form's own state is the only thing that moves it.
 
-Angular keeps a `ProgressBar` as the step indicator. The React and Vue patterns use `Stepper` + `Step`, but Kigumi's Angular `k-step` renders a host element that `k-stepper` does not recognize as a step yet, so a wrapped stepper would show no steps.
-
-**Components needed:** `npx kigumi add input select option checkbox button progress-bar`
+**Components needed:** `npx kigumi add input select option checkbox button stepper step`
 
 ```typescript
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -337,8 +337,9 @@ import { ButtonComponent } from '@/components/ui/Button/button.component';
 import { CheckboxComponent } from '@/components/ui/Checkbox/checkbox.component';
 import { InputComponent } from '@/components/ui/Input/input.component';
 import { OptionComponent } from '@/components/ui/Option/option.component';
-import { ProgressBarComponent } from '@/components/ui/ProgressBar/progress-bar.component';
 import { SelectComponent } from '@/components/ui/Select/select.component';
+import { StepComponent } from '@/components/ui/Step/step.component';
+import { StepperComponent } from '@/components/ui/Stepper/stepper.component';
 
 @Component({
   selector: 'app-signup-wizard',
@@ -348,8 +349,9 @@ import { SelectComponent } from '@/components/ui/Select/select.component';
     CheckboxComponent,
     InputComponent,
     OptionComponent,
-    ProgressBarComponent,
     SelectComponent,
+    StepComponent,
+    StepperComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
@@ -358,12 +360,11 @@ import { SelectComponent } from '@/components/ui/Select/select.component';
       style="max-width: 500px"
       (submit)="handleSubmit($event)"
     >
-      <k-progress-bar
-        [value]="(step / (steps.length - 1)) * 100"
-        [label]="'Step ' + (step + 1) + ' of ' + steps.length"
-      >
-        {{ steps[step] }}
-      </k-progress-bar>
+      <k-stepper [active]="steps[step]" label="Sign-up progress">
+        @for (name of steps; track name; let i = $index) {
+          <wa-step [name]="name" [completed]="i < step">{{ name }}</wa-step>
+        }
+      </k-stepper>
 
       @if (step === 0) {
         <div class="wa-stack wa-gap-m">

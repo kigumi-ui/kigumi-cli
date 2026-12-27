@@ -25,6 +25,6 @@
  * - checkbox__indeterminate-icon: The checkbox's exported `indeterminate-icon` part.
  * - checkbox__label: The checkbox's exported `label` part.
  */
-:host {
+:host(k-tree-item) {
   display: contents;
 }
