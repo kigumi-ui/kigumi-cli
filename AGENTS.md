@@ -442,7 +442,7 @@ flowchart TD
     end
 
     subgraph Utils["utils/"]
-        registry["registry.ts\n89 ComponentDefinitions\nprops, deps, files, importPath"]
+        registry["registry.ts\n93 ComponentDefinitions\nprops, deps, files, importPath"]
         template["template.ts\nmaterializeTemplate (read + tier swap)"]
         tier["tier.ts\nFree/Pro detection\ndetectTier"]
         config["config.ts\ncosmiconfig loader\nloadConfig, saveConfig, getConfig"]
