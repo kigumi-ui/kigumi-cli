@@ -698,7 +698,8 @@ const CHECK_C_ARMS = [
     tsSource:
       "el.addEventListener('blur', handleBlur);\nel.addEventListener('wa-invalid', handleWaInvalid);",
     jsFile: 'Button.jsx',
-    jsSource: "el.addEventListener('blur', handleBlur);",
+    // React delivers `blur` itself, so only `wa-invalid` is missing.
+    jsSource: '',
     message: '.jsx never listens for events of .tsx: wa-invalid',
   },
 ];

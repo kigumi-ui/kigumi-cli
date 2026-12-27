@@ -45,26 +45,10 @@ function hostProps(props) {
  * @property {string} [custom-error] - Custom validation message; the control is invalid while it is set
  * @property {(event: import('@awesome.me/webawesome/dist/events/invalid.js').WaInvalidEvent) => void} [onInvalid] - Invalid handler
  * @property {function} [onChange] - Called when the user commits a new value
- * @property {function} [onBlur] - Called when the control loses focus
- * @property {function} [onFocus] - Called when the control receives focus
- * @property {function} [onInput] - Called on every change the user makes
  */
 
 export const Checkbox = React.forwardRef(
-  (
-    {
-      children,
-      className,
-      onInvalid,
-      onChange,
-      onBlur,
-      onFocus,
-      onInput,
-      checked,
-      ...props
-    },
-    ref
-  ) => {
+  ({ children, className, onInvalid, onChange, checked, ...props }, ref) => {
     const checkboxRef = React.useRef(null);
 
     React.useImperativeHandle(
@@ -104,35 +88,14 @@ export const Checkbox = React.forwardRef(
         if (onChange) onChange(e);
       };
 
-      const handleBlur = (e) => {
-        if (e.target !== e.currentTarget) return;
-        if (onBlur) onBlur(e);
-      };
-
-      const handleFocus = (e) => {
-        if (e.target !== e.currentTarget) return;
-        if (onFocus) onFocus(e);
-      };
-
-      const handleInput = (e) => {
-        if (e.target !== e.currentTarget) return;
-        if (onInput) onInput(e);
-      };
-
       el.addEventListener('wa-invalid', handleInvalid);
       el.addEventListener('change', handleChange);
-      el.addEventListener('blur', handleBlur);
-      el.addEventListener('focus', handleFocus);
-      el.addEventListener('input', handleInput);
 
       return () => {
         el.removeEventListener('wa-invalid', handleInvalid);
         el.removeEventListener('change', handleChange);
-        el.removeEventListener('blur', handleBlur);
-        el.removeEventListener('focus', handleFocus);
-        el.removeEventListener('input', handleInput);
       };
-    }, [onInvalid, onChange, onBlur, onFocus, onInput]);
+    }, [onInvalid, onChange]);
 
     // React 18 writes `checked` as an attribute, which is only the default:
     // set it on the element as well, so the parent's value always shows. Not

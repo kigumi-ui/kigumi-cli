@@ -45,7 +45,7 @@ function hostProps(props) {
  */
 
 export const DropdownItem = React.forwardRef(
-  ({ children, className, onBlur, onFocus, ...props }, ref) => {
+  ({ children, className, ...props }, ref) => {
     const itemRef = React.useRef(null);
 
     React.useImperativeHandle(
@@ -62,27 +62,7 @@ export const DropdownItem = React.forwardRef(
 
     React.useEffect(() => {
       ensureLoaded();
-      const el = itemRef.current;
-      if (!el) return;
-
-      const handleBlur = (e) => {
-        if (e.target !== e.currentTarget) return;
-        if (onBlur) onBlur(e);
-      };
-
-      const handleFocus = (e) => {
-        if (e.target !== e.currentTarget) return;
-        if (onFocus) onFocus(e);
-      };
-
-      el.addEventListener('blur', handleBlur);
-      el.addEventListener('focus', handleFocus);
-
-      return () => {
-        el.removeEventListener('blur', handleBlur);
-        el.removeEventListener('focus', handleFocus);
-      };
-    }, [onBlur, onFocus]);
+    }, []);
 
     return (
       <wa-dropdown-item

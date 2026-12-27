@@ -109,6 +109,9 @@ it.each(
     );
     for (const event of events) {
       host.dispatchEvent(new Event(event, { bubbles: true }));
+      // What a browser fires next, and what React itself listens for.
+      const after = { focus: 'focusin', blur: 'focusout' }[event];
+      if (after) host.dispatchEvent(new Event(after, { bubbles: true }));
     }
     expect(called).toEqual(events);
   }

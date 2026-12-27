@@ -38,17 +38,7 @@ function restoreProperty(el, name) {
 
 export const Slider = React.forwardRef(
   (
-    {
-      className,
-      onChange,
-      onInvalid,
-      onBlur,
-      onFocus,
-      onInput,
-      valueFormatter,
-      value,
-      ...props
-    },
+    { className, onChange, onInvalid, valueFormatter, value, ...props },
     ref
   ) => {
     const sliderRef = React.useRef(null);
@@ -81,35 +71,14 @@ export const Slider = React.forwardRef(
         onInvalid?.(e);
       };
 
-      const handleBlur = (e) => {
-        if (e.target !== e.currentTarget) return;
-        if (onBlur) onBlur(e);
-      };
-
-      const handleFocus = (e) => {
-        if (e.target !== e.currentTarget) return;
-        if (onFocus) onFocus(e);
-      };
-
-      const handleInput = (e) => {
-        if (e.target !== e.currentTarget) return;
-        if (onInput) onInput(e);
-      };
-
       el.addEventListener('change', handleChange);
       el.addEventListener('wa-invalid', handleInvalid);
-      el.addEventListener('blur', handleBlur);
-      el.addEventListener('focus', handleFocus);
-      el.addEventListener('input', handleInput);
 
       return () => {
         el.removeEventListener('change', handleChange);
         el.removeEventListener('wa-invalid', handleInvalid);
-        el.removeEventListener('blur', handleBlur);
-        el.removeEventListener('focus', handleFocus);
-        el.removeEventListener('input', handleInput);
       };
-    }, [onChange, onInvalid, onBlur, onFocus, onInput]);
+    }, [onChange, onInvalid]);
 
     // `valueFormatter` has no attribute: it is set on the element itself.
     const valueFormatterSet = React.useRef(false);

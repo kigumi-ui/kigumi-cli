@@ -39,10 +39,7 @@ function hostProps(props) {
  */
 
 export const RadioGroup = React.forwardRef(
-  (
-    { children, className, onChange, onInvalid, onInput, value, ...props },
-    ref
-  ) => {
+  ({ children, className, onChange, onInvalid, value, ...props }, ref) => {
     const groupRef = React.useRef(null);
 
     React.useImperativeHandle(
@@ -70,21 +67,14 @@ export const RadioGroup = React.forwardRef(
         onInvalid?.(e);
       };
 
-      const handleInput = (e) => {
-        if (e.target !== e.currentTarget) return;
-        if (onInput) onInput(e);
-      };
-
       el.addEventListener('change', handleChange);
       el.addEventListener('wa-invalid', handleInvalid);
-      el.addEventListener('input', handleInput);
 
       return () => {
         el.removeEventListener('change', handleChange);
         el.removeEventListener('wa-invalid', handleInvalid);
-        el.removeEventListener('input', handleInput);
       };
-    }, [onChange, onInvalid, onInput]);
+    }, [onChange, onInvalid]);
 
     // React 18 writes `value` as an attribute, which is only the default:
     // set it on the element as well, so the parent's value always shows. Not
