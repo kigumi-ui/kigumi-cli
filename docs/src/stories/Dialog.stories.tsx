@@ -120,6 +120,53 @@ export const Default: Story = {
 };
 
 /**
+ * Mounted with `open` already set, as when a dialog is rendered only once it
+ * is needed. It opens, and closing returns focus to the button.
+ */
+export const OpenOnMount: Story = {
+  tags: ['interaction', '!autodocs'],
+  args: { label: 'Mounted open' },
+  render: function Render(args) {
+    const [mounted, setMounted] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setMounted(true)}>Mount dialog</Button>
+        {mounted && (
+          <Dialog {...args} open>
+            Content
+          </Dialog>
+        )}
+      </>
+    );
+  },
+  play: async ({ canvasElement, args }) => {
+    const errors: unknown[] = [];
+    const record = (e: PromiseRejectionEvent) => {
+      e.preventDefault();
+      errors.push(e.reason);
+    };
+    window.addEventListener('unhandledrejection', record);
+    try {
+      const button = canvasElement.querySelector<HTMLElement>('wa-button');
+      button?.focus();
+      button?.click();
+      const inner = () =>
+        document
+          .querySelector('wa-dialog[label="Mounted open"]')
+          ?.shadowRoot?.querySelector('dialog');
+      await waitFor(() => expect(inner()?.open).toBe(true));
+      await waitFor(() => expect(args.onAfterShow).toHaveBeenCalled());
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => expect(inner()?.open).toBe(false));
+      await waitFor(() => expect(document.activeElement).toBe(button));
+    } finally {
+      window.removeEventListener('unhandledrejection', record);
+    }
+    await expect(errors).toEqual([]);
+  },
+};
+
+/**
  * A dropdown inside the dialog. Its `wa-hide` bubbles to the dialog, which
  * stays open: the dialog reports only its own show and hide.
  */

@@ -108,6 +108,7 @@ export const Dialog = forwardRef<DialogRef, DialogProps>(
         show?: () => void;
         requestClose?: () => void;
         open?: boolean;
+        updateComplete?: Promise<boolean>;
       }
     >(null);
 
@@ -135,7 +136,16 @@ export const Dialog = forwardRef<DialogRef, DialogProps>(
 
       const isOpen = el.open ?? false;
       if (open && !isOpen) {
-        el.show?.();
+        // Mounted with `open` set, the element has not rendered its inner
+        // <dialog> yet, so show() would throw (#311). Setting `open` instead
+        // would open it without firing wa-show and wa-after-show.
+        let cancelled = false;
+        void Promise.resolve(el.updateComplete).then(() => {
+          if (!cancelled) el.show?.();
+        });
+        return () => {
+          cancelled = true;
+        };
       } else if (!open && isOpen) {
         el.requestClose?.();
       }
