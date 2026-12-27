@@ -34,7 +34,7 @@ export interface PieChartProps extends Omit<
   /** Extended accessible description for the chart */
   description?: string;
 
-  /** Placement of the dataset legend relative to the chart */
+  /** Side of the chart the legend sits on */
   'legend-position'?: 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end';
 
   /** Disables entrance and update motion effects */

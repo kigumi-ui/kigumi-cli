@@ -17,46 +17,48 @@ const meta = {
     src: { control: 'text', description: 'The video source URL' },
     poster: {
       control: 'text',
-      description: 'The poster image URL shown before playback',
+      description: 'Picture to show until the video starts',
     },
     title: { control: 'text', description: 'The video title' },
     thumbnails: {
       control: 'text',
-      description: 'URL to a WebVTT file for timeline thumbnail previews',
+      description: 'WebVTT file with the preview pictures for the timeline',
     },
     playing: {
       control: 'boolean',
-      description: 'Whether the video is currently playing',
+      description:
+        'True while the video plays; the element sets it, so use play() and pause()',
       table: { defaultValue: { summary: 'false' } },
     },
     muted: {
       control: 'boolean',
-      description: 'Whether the video is muted',
+      description: 'Turns the sound off',
       table: { defaultValue: { summary: 'false' } },
     },
     volume: {
       control: 'number',
-      description: 'The volume level from 0 to 1',
+      description: 'Volume, from 0 (silent) to 1 (full)',
       table: { defaultValue: { summary: '1' } },
     },
     autoplay: {
       control: 'boolean',
-      description: 'Automatically start playback when connected',
+      description: 'Starts the video as soon as it is on the page',
       table: { defaultValue: { summary: 'false' } },
     },
     loop: {
       control: 'boolean',
-      description: 'Restart playback when the video ends',
+      description: 'Starts over at the end',
       table: { defaultValue: { summary: 'false' } },
     },
     'autoplay-muted': {
       control: 'boolean',
-      description: 'Autoplay in a muted state',
+      description:
+        'Mutes the video from the start, as browsers require for autoplay',
       table: { defaultValue: { summary: 'false' } },
     },
     'autoplay-on-visible': {
       control: 'boolean',
-      description: 'Resume playback when scrolled back into view',
+      description: 'Goes on playing when the user scrolls back to it',
       table: { defaultValue: { summary: 'false' } },
     },
     preload: {
@@ -67,7 +69,7 @@ const meta = {
     },
     'icon-library': {
       control: 'text',
-      description: 'The icon library used for built-in control icons',
+      description: "Icon library for the player's buttons",
       table: { defaultValue: { summary: 'system' } },
     },
     onTimeupdate: {
@@ -133,7 +135,7 @@ export const Default: Story = {
   },
 };
 
-/** The full control set adds playback speed and picture-in-picture. */
+/** `full` also has buttons for speed and picture-in-picture. */
 export const FullControls: Story = {
   args: {
     src: SAMPLE_SRC,

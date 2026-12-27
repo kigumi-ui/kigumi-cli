@@ -203,7 +203,7 @@ wa-color-picker -> <ColorPicker>
 **Requires:** Button, Icon, Input, Popup
 
 ## Combobox
-Form Controls | pro | Combines a text input with a listbox for filtering and selecting options
+Form Controls | pro | A select the user can type into to narrow down the options
 wa-combobox -> <Combobox>
 
 **Props:** allow-custom-value(boolean=false), appearance(filled|outlined|filled-outlined=outlined), allow-create(boolean=false), autocapitalize(off|none|on|sentences|words|characters), autocorrect(boolean), disabled(boolean=false), enterkeyhint(enter|done|go|next|previous|search|send), hint(string=''), inputmode(none|text|decimal|numeric|tel|search|email|url), label(string=''), max-options-visible(number=3), multiple(boolean=false), name(string=''), open(boolean=false), pill(boolean=false), placeholder(string=''), placement(top|bottom=bottom), required(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), spellcheck(boolean), with-clear(boolean=false), value(string), custom-error(string), server(boolean=false), loading(boolean=false), filter-debounce(number=250), filter(function, javascript-only), dataSource(function, javascript-only)
@@ -676,7 +676,7 @@ wa-callout -> <Callout>
 **Parts:** icon, message
 
 ## FileInput
-Form Controls | pro | File inputs allow users to select and upload files from their device
+Form Controls | pro | A drop area to choose files from the device for a form
 wa-file-input -> <FileInput>
 
 **Props:** label(string), hint(string), accept(string), capture(user|environment), multiple(boolean=false), disabled(boolean=false), required(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), name(string), custom-error(string)
@@ -867,7 +867,7 @@ wa-video -> <Video>
 **Requires:** Dropdown, DropdownItem, Popover, Slider, Button, Icon
 
 ## VideoPlaylist
-Media | pro | Groups multiple videos into a playlist with next/previous navigation
+Media | pro | Several videos in one player, with a list to choose from
 wa-video-playlist -> <VideoPlaylist>
 
 **Props:** controls(none|standard|full=full), icon-library(string=system)
@@ -878,7 +878,7 @@ wa-video-playlist -> <VideoPlaylist>
 **Requires:** Video, Icon
 
 ## DatePicker
-Form Controls | pro | An inline calendar for selecting a single date or a date range
+Form Controls | pro | A calendar on the page to pick a day or a range from
 wa-date-picker -> <DatePicker>
 
 **Props:** mode(single|range=single), value(string), min(string), max(string), today(string), focused-date(string), view(months|days|years=days), months(1|2=1), page-by(single|months=months), first-day-of-week(auto|sun|mon|tue|wed|thu|fri|sat=auto), with-outside-days(boolean=false), with-week-numbers(boolean=false), weekday-format(narrow|short|long=short), disabled(boolean=false), readonly(boolean=false), disabled-dates(string), disabled-days-of-week(string), disable-past(boolean=false), disable-future(boolean=false), min-range(number=0), max-range(number=0), size(xs|s|m|l|xl=m), locale(string), isDateDisabled(function, javascript-only), dayContent(function, javascript-only)

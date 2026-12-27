@@ -51,40 +51,40 @@ export interface VideoProps extends Omit<
   /** The video source URL */
   src?: string;
 
-  /** The poster image URL shown before playback */
+  /** Picture to show until the video starts */
   poster?: string;
 
   /** The video title */
   title?: string;
 
-  /** URL to a WebVTT file for timeline thumbnail previews */
+  /** WebVTT file with the preview pictures for the timeline */
   thumbnails?: string;
 
-  /** Whether the video is currently playing */
+  /** True while the video plays; the element sets it, so use play() and pause() */
   playing?: boolean;
 
-  /** Whether the video is muted */
+  /** Turns the sound off */
   muted?: boolean;
 
-  /** The volume level from 0 to 1 */
+  /** Volume, from 0 (silent) to 1 (full) */
   volume?: number;
 
-  /** Automatically start playback when connected */
+  /** Starts the video as soon as it is on the page */
   autoplay?: boolean;
 
-  /** Restart playback when the video ends */
+  /** Starts over at the end */
   loop?: boolean;
 
-  /** Autoplay in a muted state */
+  /** Mutes the video from the start, as browsers require for autoplay */
   'autoplay-muted'?: boolean;
 
-  /** Resume playback when scrolled back into view */
+  /** Goes on playing when the user scrolls back to it */
   'autoplay-on-visible'?: boolean;
 
   /** The browser preload strategy */
   preload?: 'auto' | 'metadata' | 'none';
 
-  /** The icon library used for built-in control icons */
+  /** Icon library for the player's buttons */
   'icon-library'?: string;
 
   onTimeupdate?: (event: Event) => void;

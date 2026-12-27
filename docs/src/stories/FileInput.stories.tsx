@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { FileInput } from '@/components/ui';
 
-/** File inputs allow users to select and upload files from their device */
+/** A drop area to choose files from the device for a form */
 const meta = {
   title: 'Components/File Input',
   component: FileInput,

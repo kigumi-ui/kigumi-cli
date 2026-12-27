@@ -50,7 +50,7 @@ function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
 }
 
 /**
- * Combines a text input with a listbox for filtering and selecting options
+ * A select the user can type into to narrow down the options
  *
  * @example
  * ```tsx
@@ -184,7 +184,7 @@ export interface ComboboxProps extends Omit<
   /** Fires while the user types or picks an option. */
   onInput?: (event: InputEvent) => void;
 
-  /** Fires when a different value is chosen. */
+  /** Fires when the user picks an option, also the one already selected. */
   onChange?: (event: Event) => void;
 
   /** Fires when the field gets focus. */
@@ -214,10 +214,10 @@ export interface ComboboxProps extends Omit<
   /** Emitted when a new option is created via allow-create. */
   onCreate?: (event: WaCreateEvent) => void;
 
-  /** Emitted in server mode when options should be loaded for the current query. */
+  /** Server mode: fires when it is time to load options for the typed text. */
   onOptionsRequest?: (event: WaOptionsRequestEvent) => void;
 
-  /** Emitted in server mode when a data source request fails. */
+  /** Server mode: fires when `dataSource` throws or rejects. */
   onOptionsError?: (event: WaOptionsErrorEvent) => void;
 }
 

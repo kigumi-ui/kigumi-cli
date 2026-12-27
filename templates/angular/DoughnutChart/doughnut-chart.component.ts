@@ -47,7 +47,7 @@ export class DoughnutChartComponent implements AfterViewInit {
   @Input() label?: string;
   /** Extended accessible description for the chart */
   @Input() description?: string;
-  /** Placement of the dataset legend relative to the chart */
+  /** Side of the chart the legend sits on */
   @Input() legendPosition?:
     'top' | 'right' | 'bottom' | 'left' | 'start' | 'end';
   /** Disables entrance and update motion effects */

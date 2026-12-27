@@ -64,10 +64,10 @@ export interface ChartProps extends Omit<HTMLAttributes<HTMLElement>, 'dir'> {
   /** Controls which background grid lines are visible */
   grid?: 'x' | 'y' | 'both' | 'none';
 
-  /** Lower bound for the value axis scale */
+  /** Smallest value the value axis shows */
   min?: number;
 
-  /** Upper bound for the value axis scale */
+  /** Largest value the value axis shows */
   max?: number;
 
   /** Turns off entrance and update transitions */

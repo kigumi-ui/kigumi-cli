@@ -59,7 +59,7 @@ export interface DateInputProps extends Omit<
   /** The current value; ISO date or range */
   value?: string;
 
-  /** The selection mode */
+  /** Pick a single day or a range */
   mode?: 'single' | 'range';
 
   /** The input label (use the label slot for HTML) */
@@ -68,34 +68,34 @@ export interface DateInputProps extends Omit<
   /** The hint text (use the hint slot for HTML) */
   hint?: string;
 
-  /** The visual size */
+  /** Size of the control */
   size?: 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** The visual appearance */
   appearance?: 'filled' | 'outlined' | 'filled-outlined';
 
-  /** Draws the input with pill-style rounded edges */
+  /** Fully rounds the ends of the field */
   pill?: boolean;
 
-  /** Makes the input required for form submission */
+  /** The form cannot be submitted without a date */
   required?: boolean;
 
-  /** Makes the input non-editable */
+  /** Shows the date but lets nobody change it */
   readonly?: boolean;
 
   /** Disables the input */
   disabled?: boolean;
 
-  /** Forwarded to the hidden form input for browser autofill */
+  /** Autofill hint for the browser, such as "bday" */
   autocomplete?: string;
 
-  /** Shows a clear button when a value is present */
+  /** Adds a button that empties the field once it has a date */
   'with-clear'?: boolean;
 
-  /** The earliest selectable date */
+  /** First day that can be picked */
   min?: string;
 
-  /** The latest selectable date */
+  /** Last day that can be picked */
   max?: string;
 
   /** Date to treat as today (YYYY-MM-DD) */
@@ -105,47 +105,47 @@ export interface DateInputProps extends Omit<
   'first-day-of-week'?:
     'auto' | 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
 
-  /** Whitespace-separated ISO dates to disable */
+  /** Days to block, as YYYY-MM-DD separated by spaces */
   'disabled-dates'?: string;
 
-  /** Space-separated 3-letter weekday names to disable */
+  /** Weekdays to block, such as "sat sun" */
   'disabled-days-of-week'?: string;
 
-  /** Disable all dates before today */
+  /** Blocks every day before today */
   'disable-past'?: boolean;
 
-  /** Disable all dates after today */
+  /** Blocks every day after today */
   'disable-future'?: boolean;
 
-  /** Minimum range length in days (range mode); 0 disables the check */
+  /** Fewest days a range may span; 0 allows any */
   'min-range'?: number;
 
-  /** Maximum range length in days (range mode); 0 disables the check */
+  /** Most days a range may span; 0 allows any */
   'max-range'?: number;
 
   /** How many months the calendar shows at once */
   months?: '1' | '2';
 
-  /** Whether prev/next pages by the visible range or one month */
+  /** How far the arrows move: all visible months or a single one */
   'page-by'?: 'months' | 'single';
 
-  /** Show leading/trailing adjacent-month days in the popup */
+  /** Fills the calendar grid with days of the months before and after */
   'with-outside-days'?: boolean;
 
-  /** Show ISO week numbers in the popup */
+  /** Adds the ISO week number to each calendar row */
   'with-week-numbers'?: boolean;
 
-  /** The weekday header format in the popup */
+  /** Length of the weekday names in the calendar */
   'weekday-format'?: 'narrow' | 'short' | 'long';
 
   /** Opens or closes the calendar */
   open?: boolean;
 
-  /** The preferred popup placement */
+  /** Side of the field the calendar opens on */
   placement?:
     'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end';
 
-  /** The distance in pixels between the popup and input */
+  /** Gap between field and calendar, in pixels */
   distance?: number;
 
   /** Custom validation message; the control is invalid while it is set */
@@ -195,10 +195,10 @@ export interface DateInputRef {
   /** Takes focus away from the field. */
   blur: () => void;
 
-  /** Opens the popup calendar. */
+  /** Opens the calendar. */
   show: () => void;
 
-  /** Closes the popup calendar. */
+  /** Closes the calendar. */
   hide: () => void;
 
   /** Empties the field and fires onClear, onInput and onChange. */

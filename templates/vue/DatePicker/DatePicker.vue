@@ -25,7 +25,7 @@ function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
 }
 
 /**
- * An inline calendar for selecting a single date or a date range
+ * A calendar on the page to pick a day or a range from
  */
 export interface DatePickerProps {
   mode?: 'single' | 'range';

@@ -1422,8 +1422,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
     name: 'Combobox',
     tagName: 'wa-combobox',
     category: 'Form Controls',
-    description:
-      'Combines a text input with a listbox for filtering and selecting options',
+    description: 'A select the user can type into to narrow down the options',
     dependencies: ['button', 'icon', 'option', 'popup', 'tag'],
     files: {
       react: ['components/Combobox.tsx', 'types/combobox.d.ts'],
@@ -4654,8 +4653,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
     name: 'FileInput',
     tagName: 'wa-file-input',
     category: 'Form Controls',
-    description:
-      'File inputs allow users to select and upload files from their device',
+    description: 'A drop area to choose files from the device for a form',
     dependencies: [],
     files: {
       react: ['components/FileInput.tsx', 'types/file-input.d.ts'],
@@ -5048,7 +5046,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['gradient', 'line', 'solid'],
         default: 'solid',
-        description: 'Visual style of the sparkline',
+        description: 'Look of the line',
       },
       {
         name: 'trend',
@@ -5148,12 +5146,12 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'min',
         type: 'number',
-        description: 'Lower bound for the value axis scale',
+        description: 'Smallest value the value axis shows',
       },
       {
         name: 'max',
         type: 'number',
-        description: 'Upper bound for the value axis scale',
+        description: 'Largest value the value axis shows',
       },
       {
         name: 'without-animation',
@@ -5222,7 +5220,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['top', 'right', 'bottom', 'left', 'start', 'end'],
         default: 'top',
-        description: 'Placement of the dataset legend relative to the chart',
+        description: 'Side of the chart the legend sits on',
       },
       {
         name: 'stacked',
@@ -5248,12 +5246,12 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'min',
         type: 'number',
-        description: 'Floor value for the value axis scale',
+        description: 'Smallest value the value axis shows',
       },
       {
         name: 'max',
         type: 'number',
-        description: 'Ceiling value for the value axis scale',
+        description: 'Largest value the value axis shows',
       },
       {
         name: 'without-animation',
@@ -5315,7 +5313,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['top', 'right', 'bottom', 'left', 'start', 'end'],
         default: 'top',
-        description: 'Placement of the dataset legend relative to the chart',
+        description: 'Side of the chart the legend sits on',
       },
       {
         name: 'stacked',
@@ -5341,12 +5339,12 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'min',
         type: 'number',
-        description: 'Floor value for the value axis scale',
+        description: 'Smallest value the value axis shows',
       },
       {
         name: 'max',
         type: 'number',
-        description: 'Ceiling value for the value axis scale',
+        description: 'Largest value the value axis shows',
       },
       {
         name: 'without-animation',
@@ -5408,7 +5406,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['top', 'right', 'bottom', 'left', 'start', 'end'],
         default: 'top',
-        description: 'Placement of the dataset legend relative to the chart',
+        description: 'Side of the chart the legend sits on',
       },
       {
         name: 'stacked',
@@ -5434,12 +5432,12 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'min',
         type: 'number',
-        description: 'Floor value for the value axis scale',
+        description: 'Smallest value the value axis shows',
       },
       {
         name: 'max',
         type: 'number',
-        description: 'Ceiling value for the value axis scale',
+        description: 'Largest value the value axis shows',
       },
       {
         name: 'without-animation',
@@ -5491,7 +5489,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['top', 'right', 'bottom', 'left', 'start', 'end'],
         default: 'top',
-        description: 'Placement of the dataset legend relative to the chart',
+        description: 'Side of the chart the legend sits on',
       },
       {
         name: 'without-animation',
@@ -5543,7 +5541,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['top', 'right', 'bottom', 'left', 'start', 'end'],
         default: 'top',
-        description: 'Placement of the dataset legend relative to the chart',
+        description: 'Side of the chart the legend sits on',
       },
       {
         name: 'without-animation',
@@ -5595,7 +5593,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['top', 'right', 'bottom', 'left', 'start', 'end'],
         default: 'top',
-        description: 'Placement of the dataset legend relative to the chart',
+        description: 'Side of the chart the legend sits on',
       },
       {
         name: 'without-animation',
@@ -5647,7 +5645,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['top', 'right', 'bottom', 'left', 'start', 'end'],
         default: 'top',
-        description: 'Placement of the dataset legend relative to the chart',
+        description: 'Side of the chart the legend sits on',
       },
       // stacked, grid, min and max never reach a radar chart: WaChart builds
       // it only a radial r scale that reads none of them. Deprecated by #129;
@@ -5743,7 +5741,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['top', 'right', 'bottom', 'left', 'start', 'end'],
         default: 'top',
-        description: 'Placement of the dataset legend relative to the chart',
+        description: 'Side of the chart the legend sits on',
       },
       {
         name: 'stacked',
@@ -5769,12 +5767,12 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'min',
         type: 'number',
-        description: 'Floor value for the value axis scale',
+        description: 'Smallest value the value axis shows',
       },
       {
         name: 'max',
         type: 'number',
-        description: 'Ceiling value for the value axis scale',
+        description: 'Largest value the value axis shows',
       },
       {
         name: 'without-animation',
@@ -6246,55 +6244,57 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'poster',
         type: 'string',
-        description: 'The poster image URL shown before playback',
+        description: 'Picture to show until the video starts',
       },
       { name: 'title', type: 'string', description: 'The video title' },
       {
         name: 'thumbnails',
         type: 'string',
-        description: 'URL to a WebVTT file for timeline thumbnail previews',
+        description: 'WebVTT file with the preview pictures for the timeline',
       },
       {
         name: 'playing',
         type: 'boolean',
         default: 'false',
-        description: 'Whether the video is currently playing',
+        description:
+          'True while the video plays; the element sets it, so use play() and pause()',
       },
       {
         name: 'muted',
         type: 'boolean',
         default: 'false',
-        description: 'Whether the video is muted',
+        description: 'Turns the sound off',
       },
       {
         name: 'volume',
         type: 'number',
         default: '1',
-        description: 'The volume level from 0 to 1',
+        description: 'Volume, from 0 (silent) to 1 (full)',
       },
       {
         name: 'autoplay',
         type: 'boolean',
         default: 'false',
-        description: 'Automatically start playback when connected',
+        description: 'Starts the video as soon as it is on the page',
       },
       {
         name: 'loop',
         type: 'boolean',
         default: 'false',
-        description: 'Restart playback when the video ends',
+        description: 'Starts over at the end',
       },
       {
         name: 'autoplay-muted',
         type: 'boolean',
         default: 'false',
-        description: 'Autoplay in a muted state',
+        description:
+          'Mutes the video from the start, as browsers require for autoplay',
       },
       {
         name: 'autoplay-on-visible',
         type: 'boolean',
         default: 'false',
-        description: 'Resume playback when scrolled back into view',
+        description: 'Goes on playing when the user scrolls back to it',
       },
       {
         name: 'preload',
@@ -6307,7 +6307,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'icon-library',
         type: 'string',
         default: 'system',
-        description: 'The icon library used for built-in control icons',
+        description: "Icon library for the player's buttons",
       },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/video/video.js`,
@@ -6317,8 +6317,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
     name: 'VideoPlaylist',
     tagName: 'wa-video-playlist',
     category: 'Media',
-    description:
-      'Groups multiple videos into a playlist with next/previous navigation',
+    description: 'Several videos in one player, with a list to choose from',
     dependencies: ['video', 'icon'],
     files: {
       react: ['components/VideoPlaylist.tsx', 'types/video-playlist.d.ts'],
@@ -6331,7 +6330,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['none', 'standard', 'full'],
         default: 'full',
-        description: 'The set of controls forwarded to each child video',
+        description: 'Controls every video in the list shows',
       },
       {
         name: 'icon-library',
@@ -6348,8 +6347,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
     name: 'DatePicker',
     tagName: 'wa-date-picker',
     category: 'Form Controls',
-    description:
-      'An inline calendar for selecting a single date or a date range',
+    description: 'A calendar on the page to pick a day or a range from',
     dependencies: ['icon'],
     files: {
       react: ['components/DatePicker.tsx', 'types/date-picker.d.ts'],
@@ -6362,22 +6360,23 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['single', 'range'],
         default: 'single',
-        description: 'The selection mode',
+        description: 'Pick a single day or a range',
       },
       {
         name: 'value',
         type: 'string',
-        description: 'The selected date(s) in ISO format',
+        description:
+          'Chosen day (YYYY-MM-DD), or range (YYYY-MM-DD/YYYY-MM-DD)',
       },
       {
         name: 'min',
         type: 'string',
-        description: 'The earliest selectable date (YYYY-MM-DD)',
+        description: 'First day that can be picked (YYYY-MM-DD)',
       },
       {
         name: 'max',
         type: 'string',
-        description: 'The latest selectable date (YYYY-MM-DD)',
+        description: 'Last day that can be picked (YYYY-MM-DD)',
       },
       {
         name: 'today',
@@ -6387,14 +6386,14 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'focused-date',
         type: 'string',
-        description: 'The currently focused date',
+        description: 'Day the keyboard focus is on (YYYY-MM-DD)',
       },
       {
         name: 'view',
         type: 'string',
         values: ['months', 'days', 'years'],
         default: 'days',
-        description: 'The current calendar view',
+        description: 'Grid on show: days, months or years',
       },
       {
         name: 'months',
@@ -6409,7 +6408,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         values: ['single', 'months'],
         default: 'months',
         description:
-          'Whether prev/next advances by the visible range or one month',
+          'How far the arrows move: all visible months or a single one',
       },
       {
         name: 'first-day-of-week',
@@ -6422,75 +6421,73 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'with-outside-days',
         type: 'boolean',
         default: 'false',
-        description: 'Show leading/trailing days from adjacent months',
+        description: 'Fills the grid with days of the months before and after',
       },
       {
         name: 'with-week-numbers',
         type: 'boolean',
         default: 'false',
-        description: 'Show the ISO week-number column',
+        description: 'Adds the ISO week number to each row',
       },
       {
         name: 'weekday-format',
         type: 'string',
         values: ['narrow', 'short', 'long'],
         default: 'short',
-        description: 'The weekday header format',
+        description: 'Length of the weekday names',
       },
       {
         name: 'disabled',
         type: 'boolean',
         default: 'false',
-        description: 'Disables the entire picker',
+        description: 'Turns the calendar off',
       },
       {
         name: 'readonly',
         type: 'boolean',
         default: 'false',
-        description: 'Displays the value without allowing changes',
+        description: 'Shows the chosen date but lets nobody change it',
       },
       {
         name: 'disabled-dates',
         type: 'string',
-        description: 'Whitespace-separated ISO dates to disable',
+        description: 'Days to block, as YYYY-MM-DD separated by spaces',
       },
       {
         name: 'disabled-days-of-week',
         type: 'string',
-        description: 'Space-separated 3-letter weekday names to disable',
+        description: 'Weekdays to block, such as "sat sun"',
       },
       {
         name: 'disable-past',
         type: 'boolean',
         default: 'false',
-        description: 'Disable all dates before today',
+        description: 'Blocks every day before today',
       },
       {
         name: 'disable-future',
         type: 'boolean',
         default: 'false',
-        description: 'Disable all dates after today',
+        description: 'Blocks every day after today',
       },
       {
         name: 'min-range',
         type: 'number',
         default: '0',
-        description:
-          'Minimum range length in days (range mode); 0 disables the check',
+        description: 'Fewest days a range may span; 0 allows any',
       },
       {
         name: 'max-range',
         type: 'number',
         default: '0',
-        description:
-          'Maximum range length in days (range mode); 0 disables the check',
+        description: 'Most days a range may span; 0 allows any',
       },
       {
         name: 'size',
         type: 'string',
         values: ['xs', 's', 'm', 'l', 'xl'],
         default: 'm',
-        description: 'The visual size',
+        description: 'Size of the control',
       },
       {
         name: 'locale',
@@ -6543,7 +6540,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['single', 'range'],
         default: 'single',
-        description: 'The selection mode',
+        description: 'Pick a single day or a range',
       },
       {
         name: 'label',
@@ -6560,7 +6557,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['xs', 's', 'm', 'l', 'xl'],
         default: 'm',
-        description: 'The visual size',
+        description: 'Size of the control',
       },
       {
         name: 'appearance',
@@ -6573,19 +6570,19 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'pill',
         type: 'boolean',
         default: 'false',
-        description: 'Draws the input with pill-style rounded edges',
+        description: 'Fully rounds the ends of the field',
       },
       {
         name: 'required',
         type: 'boolean',
         default: 'false',
-        description: 'Makes the input required for form submission',
+        description: 'The form cannot be submitted without a date',
       },
       {
         name: 'readonly',
         type: 'boolean',
         default: 'false',
-        description: 'Makes the input non-editable',
+        description: 'Shows the date but lets nobody change it',
       },
       {
         name: 'disabled',
@@ -6596,23 +6593,23 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'autocomplete',
         type: 'string',
-        description: 'Forwarded to the hidden form input for browser autofill',
+        description: 'Autofill hint for the browser, such as "bday"',
       },
       {
         name: 'with-clear',
         type: 'boolean',
         default: 'false',
-        description: 'Shows a clear button when a value is present',
+        description: 'Adds a button that empties the field once it has a date',
       },
       {
         name: 'min',
         type: 'string',
-        description: 'The earliest selectable date',
+        description: 'First day that can be picked',
       },
       {
         name: 'max',
         type: 'string',
-        description: 'The latest selectable date',
+        description: 'Last day that can be picked',
       },
       {
         name: 'today',
@@ -6629,38 +6626,36 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'disabled-dates',
         type: 'string',
-        description: 'Whitespace-separated ISO dates to disable',
+        description: 'Days to block, as YYYY-MM-DD separated by spaces',
       },
       {
         name: 'disabled-days-of-week',
         type: 'string',
-        description: 'Space-separated 3-letter weekday names to disable',
+        description: 'Weekdays to block, such as "sat sun"',
       },
       {
         name: 'disable-past',
         type: 'boolean',
         default: 'false',
-        description: 'Disable all dates before today',
+        description: 'Blocks every day before today',
       },
       {
         name: 'disable-future',
         type: 'boolean',
         default: 'false',
-        description: 'Disable all dates after today',
+        description: 'Blocks every day after today',
       },
       {
         name: 'min-range',
         type: 'number',
         default: '0',
-        description:
-          'Minimum range length in days (range mode); 0 disables the check',
+        description: 'Fewest days a range may span; 0 allows any',
       },
       {
         name: 'max-range',
         type: 'number',
         default: '0',
-        description:
-          'Maximum range length in days (range mode); 0 disables the check',
+        description: 'Most days a range may span; 0 allows any',
       },
       {
         name: 'months',
@@ -6675,26 +6670,27 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         values: ['months', 'single'],
         default: 'months',
         description:
-          'Whether prev/next pages by the visible range or one month',
+          'How far the arrows move: all visible months or a single one',
       },
       {
         name: 'with-outside-days',
         type: 'boolean',
         default: 'false',
-        description: 'Show leading/trailing adjacent-month days in the popup',
+        description:
+          'Fills the calendar grid with days of the months before and after',
       },
       {
         name: 'with-week-numbers',
         type: 'boolean',
         default: 'false',
-        description: 'Show ISO week numbers in the popup',
+        description: 'Adds the ISO week number to each calendar row',
       },
       {
         name: 'weekday-format',
         type: 'string',
         values: ['narrow', 'short', 'long'],
         default: 'short',
-        description: 'The weekday header format in the popup',
+        description: 'Length of the weekday names in the calendar',
       },
       {
         name: 'open',
@@ -6714,13 +6710,13 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'bottom-end',
         ],
         default: 'bottom-start',
-        description: 'The preferred popup placement',
+        description: 'Side of the field the calendar opens on',
       },
       {
         name: 'distance',
         type: 'number',
         default: '0',
-        description: 'The distance in pixels between the popup and input',
+        description: 'Gap between field and calendar, in pixels',
       },
       {
         name: 'custom-error',

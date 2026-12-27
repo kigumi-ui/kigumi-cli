@@ -48,7 +48,7 @@ export interface BarChartProps extends Omit<
   /** Caption displayed beside the vertical axis */
   'y-label'?: string;
 
-  /** Placement of the dataset legend relative to the chart */
+  /** Side of the chart the legend sits on */
   'legend-position'?: 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end';
 
   /** Layers multiple datasets on a single axis */
@@ -60,10 +60,10 @@ export interface BarChartProps extends Omit<
   /** Selects which background grid lines are drawn */
   grid?: 'x' | 'y' | 'both' | 'none';
 
-  /** Floor value for the value axis scale */
+  /** Smallest value the value axis shows */
   min?: number;
 
-  /** Ceiling value for the value axis scale */
+  /** Largest value the value axis shows */
   max?: number;
 
   /** Disables entrance and update motion effects */

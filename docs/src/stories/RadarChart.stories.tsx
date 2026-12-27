@@ -18,7 +18,7 @@ const meta = {
     'legend-position': {
       control: 'select',
       options: ['top', 'right', 'bottom', 'left', 'start', 'end'],
-      description: 'Placement of the dataset legend relative to the chart',
+      description: 'Side of the chart the legend sits on',
       table: { defaultValue: { summary: 'top' } },
     },
     stacked: {

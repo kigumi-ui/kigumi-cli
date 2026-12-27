@@ -22,7 +22,7 @@ function restoreProperty(el, name) {
 }
 
 /**
- * An inline calendar for selecting a single date or a date range
+ * A calendar on the page to pick a day or a range from
  */
 const props = defineProps({
   mode: { type: String, required: false },

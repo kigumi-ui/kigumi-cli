@@ -58,7 +58,7 @@ export class LineChartComponent implements AfterViewInit {
   @Input() xLabel?: string;
   /** Caption displayed beside the vertical axis */
   @Input() yLabel?: string;
-  /** Placement of the dataset legend relative to the chart */
+  /** Side of the chart the legend sits on */
   @Input() legendPosition?:
     'top' | 'right' | 'bottom' | 'left' | 'start' | 'end';
   /** Layers multiple datasets on a single axis */
@@ -67,9 +67,9 @@ export class LineChartComponent implements AfterViewInit {
   @Input() indexAxis?: 'x' | 'y';
   /** Selects which background grid lines are drawn */
   @Input() grid?: 'x' | 'y' | 'both' | 'none';
-  /** Floor value for the value axis scale */
+  /** Smallest value the value axis shows */
   @Input() min?: number;
-  /** Ceiling value for the value axis scale */
+  /** Largest value the value axis shows */
   @Input() max?: number;
   /** Disables entrance and update motion effects */
   @Input() withoutAnimation?: boolean;

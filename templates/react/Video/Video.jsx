@@ -25,25 +25,25 @@ function ensureLoaded() {
  * @typedef {Object} VideoProps
  * @property {string} [controls] - The set of controls to display: none | standard | full
  * @property {string} [src] - The video source URL
- * @property {string} [poster] - The poster image URL shown before playback
+ * @property {string} [poster] - Picture to show until the video starts
  * @property {string} [title] - The video title
- * @property {string} [thumbnails] - URL to a WebVTT file for timeline thumbnail previews
- * @property {boolean} [playing] - Whether the video is currently playing
- * @property {boolean} [muted] - Whether the video is muted
- * @property {number} [volume] - The volume level from 0 to 1
- * @property {boolean} [autoplay] - Automatically start playback when connected
- * @property {boolean} [loop] - Restart playback when the video ends
- * @property {boolean} [autoplay-muted] - Autoplay in a muted state
- * @property {boolean} [autoplay-on-visible] - Resume playback when scrolled back into view
+ * @property {string} [thumbnails] - WebVTT file with the preview pictures for the timeline
+ * @property {boolean} [playing] - True while the video plays; the element sets it, so use play() and pause()
+ * @property {boolean} [muted] - Turns the sound off
+ * @property {number} [volume] - Volume, from 0 (silent) to 1 (full)
+ * @property {boolean} [autoplay] - Starts the video as soon as it is on the page
+ * @property {boolean} [loop] - Starts over at the end
+ * @property {boolean} [autoplay-muted] - Mutes the video from the start, as browsers require for autoplay
+ * @property {boolean} [autoplay-on-visible] - Goes on playing when the user scrolls back to it
  * @property {string} [preload] - The browser preload strategy: auto | metadata | none
- * @property {string} [icon-library] - The icon library used for built-in control icons
- * @property {function} [onTimeupdate] - Event fired when the time changes
+ * @property {string} [icon-library] - Icon library for the player's buttons
+ * @property {function} [onTimeupdate] - Fires as the playback position moves
  * @property {function} [onPlay] - Event fired when playback begins
  * @property {function} [onPause] - Event fired when playback stops
- * @property {function} [onVolumechange] - Event fired when the volume changes
- * @property {function} [onError] - Event fired when an error occurs
+ * @property {function} [onVolumechange] - Fires on a new volume or mute state
+ * @property {function} [onError] - Fires when the video cannot be loaded or played
  * @property {function} [onEnded] - Event fired when playback ends
- * @property {function} [onLoadedmetadata] - Event fired when metadata has been loaded
+ * @property {function} [onLoadedmetadata] - Fires when length and dimensions are known
  */
 
 export const Video = React.forwardRef(

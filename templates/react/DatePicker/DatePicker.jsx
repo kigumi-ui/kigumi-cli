@@ -22,7 +22,7 @@ function restoreProperty(el, name) {
 }
 
 /**
- * An inline calendar for selecting a single date or a date range
+ * A calendar on the page to pick a day or a range from
  *
  * @example
  * ```jsx
@@ -39,35 +39,35 @@ function restoreProperty(el, name) {
  * ```
  *
  * @typedef {Object} DatePickerProps
- * @property {string} [mode] - The selection mode: single | range
- * @property {string} [value] - The selected date(s) in ISO format
- * @property {string} [min] - The earliest selectable date (YYYY-MM-DD)
- * @property {string} [max] - The latest selectable date (YYYY-MM-DD)
+ * @property {string} [mode] - Pick a single day or a range: single | range
+ * @property {string} [value] - Chosen day (YYYY-MM-DD), or range (YYYY-MM-DD/YYYY-MM-DD)
+ * @property {string} [min] - First day that can be picked (YYYY-MM-DD)
+ * @property {string} [max] - Last day that can be picked (YYYY-MM-DD)
  * @property {string} [today] - Date to treat as today (YYYY-MM-DD)
- * @property {string} [focused-date] - The currently focused date
- * @property {string} [view] - The current calendar view: months | days | years
+ * @property {string} [focused-date] - Day the keyboard focus is on (YYYY-MM-DD)
+ * @property {string} [view] - Grid on show: days, months or years: months | days | years
  * @property {string} [months] - How many months to show at once: 1 | 2
- * @property {string} [page-by] - Whether prev/next advances by visible range or one month
+ * @property {string} [page-by] - How far the arrows move: all visible months or a single one
  * @property {string} [first-day-of-week] - Weekday the rows start with
- * @property {boolean} [with-outside-days] - Show leading/trailing days from adjacent months
- * @property {boolean} [with-week-numbers] - Show the ISO week-number column
- * @property {string} [weekday-format] - The weekday header format: narrow | short | long
- * @property {boolean} [disabled] - Disables the entire picker
- * @property {boolean} [readonly] - Displays the value without allowing changes
- * @property {string} [disabled-dates] - Whitespace-separated ISO dates to disable
- * @property {string} [disabled-days-of-week] - Space-separated 3-letter weekday names to disable
- * @property {boolean} [disable-past] - Disable all dates before today
- * @property {boolean} [disable-future] - Disable all dates after today
- * @property {number} [min-range] - Minimum range length in days (range mode)
- * @property {number} [max-range] - Maximum range length in days (range mode)
- * @property {string} [size] - The visual size: xs | s | m | l | xl
+ * @property {boolean} [with-outside-days] - Fills the grid with days of the months before and after
+ * @property {boolean} [with-week-numbers] - Adds the ISO week number to each row
+ * @property {string} [weekday-format] - Length of the weekday names: narrow | short | long
+ * @property {boolean} [disabled] - Turns the calendar off
+ * @property {boolean} [readonly] - Shows the chosen date but lets nobody change it
+ * @property {string} [disabled-dates] - Days to block, as YYYY-MM-DD separated by spaces
+ * @property {string} [disabled-days-of-week] - Weekdays to block, such as "sat sun"
+ * @property {boolean} [disable-past] - Blocks every day before today
+ * @property {boolean} [disable-future] - Blocks every day after today
+ * @property {number} [min-range] - Fewest days a range may span; 0 allows any
+ * @property {number} [max-range] - Most days a range may span; 0 allows any
+ * @property {string} [size] - Size of the control: xs | s | m | l | xl
  * @property {string} [locale] - A BCP-47 locale override
  * @property {function} [isDateDisabled] - Blocks each day it returns true for
  * @property {function} [dayContent] - Returns what a day shows in place of its number: trusted HTML, a Lit template, or null
- * @property {function} [onInput] - Event fired when the value changes during interaction
- * @property {function} [onChange] - Event fired when the user commits a new value
- * @property {function} [onFocusDay] - Event fired when the focused day changes
- * @property {function} [onViewChange] - Event fired when the view changes
+ * @property {function} [onInput] - Fires while the user picks
+ * @property {function} [onChange] - Fires when a date or a whole range is chosen
+ * @property {function} [onFocusDay] - Fires when another day becomes the active one
+ * @property {function} [onViewChange] - Fires on a change to the day, month or year grid
  */
 
 export const DatePicker = React.forwardRef(

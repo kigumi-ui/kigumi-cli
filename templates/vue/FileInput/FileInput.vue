@@ -11,7 +11,7 @@ function ensureLoaded() {
 }
 
 /**
- * File inputs allow users to select and upload files from their device
+ * A drop area to choose files from the device for a form
  */
 export interface FileInputProps {
   label?: string;

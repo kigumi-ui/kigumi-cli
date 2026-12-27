@@ -43,7 +43,7 @@ function visibleOptions(canvas: HTMLElement): string[] {
     .map((option) => option.textContent.trim());
 }
 
-/** Combines a text input with a listbox for filtering and selecting options */
+/** A select the user can type into to narrow down the options */
 const meta = {
   title: 'Components/Combobox',
   component: Combobox,
@@ -199,7 +199,8 @@ const meta = {
     },
     onChange: {
       action: 'change',
-      description: 'Fires when a different value is chosen.',
+      description:
+        'Fires when the user picks an option, also the one already selected.',
       table: { category: 'Events' },
     },
     onFocus: {
@@ -252,12 +253,12 @@ const meta = {
     onOptionsRequest: {
       action: 'options-request',
       description:
-        'Server mode: fires when options should be loaded; `event.detail` has the query and an AbortSignal.',
+        'Server mode: fires when it is time to load options; `event.detail` has the query and an AbortSignal.',
       table: { category: 'Events' },
     },
     onOptionsError: {
       action: 'options-error',
-      description: 'Server mode: fires when a data source request fails.',
+      description: 'Server mode: fires when `dataSource` throws or rejects.',
       table: { category: 'Events' },
     },
   },

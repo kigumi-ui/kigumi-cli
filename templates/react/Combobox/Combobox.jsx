@@ -40,7 +40,7 @@ function restoreProperty(el, name) {
 }
 
 /**
- * Combines a text input with a listbox for filtering and selecting options
+ * A select the user can type into to narrow down the options
  */
 export const Combobox = React.forwardRef(
   (

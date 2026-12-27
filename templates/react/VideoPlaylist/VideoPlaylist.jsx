@@ -9,7 +9,7 @@ function ensureLoaded() {
 }
 
 /**
- * Groups multiple videos into a playlist with next/previous navigation
+ * Several videos in one player, with a list to choose from
  *
  * @example
  * ```jsx
@@ -26,9 +26,9 @@ function ensureLoaded() {
  * ```
  *
  * @typedef {Object} VideoPlaylistProps
- * @property {string} [controls] - Controls forwarded to each child video: none | standard | full
+ * @property {string} [controls] - Controls every video in the list shows: none | standard | full
  * @property {string} [icon-library] - Icon library for the playlist's own icons, such as next and previous
- * @property {function} [onVideoChange] - Event fired when the active video changes
+ * @property {function} [onVideoChange] - Fires when another video is selected
  */
 
 export const VideoPlaylist = React.forwardRef(

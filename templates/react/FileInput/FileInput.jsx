@@ -9,7 +9,7 @@ function ensureLoaded() {
 }
 
 /**
- * File inputs allow users to select and upload files from their device
+ * A drop area to choose files from the device for a form
  *
  * @example
  * ```jsx
@@ -43,8 +43,8 @@ function ensureLoaded() {
  * @property {string} [custom-error] - Custom validation message; the control is invalid while it is set
  * @property {function} [onBlur] - Event fired when input loses focus
  * @property {function} [onFocus] - Event fired when input gains focus
- * @property {function} [onInput] - Event fired when file selection changes
- * @property {function} [onChange] - Event fired when files are added or removed
+ * @property {function} [onInput] - Fires when the user picks, drops or removes a file
+ * @property {function} [onChange] - Fires when the list of files is different
  */
 
 export const FileInput = React.forwardRef(
