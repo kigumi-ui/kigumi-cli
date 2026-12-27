@@ -9,6 +9,21 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, except where the text is the value.
+ */
+const KEEPS_FALSE = /^(aria-|data-|(contenteditable|draggable|spellcheck)$)/i;
+
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || KEEPS_FALSE.test(name)
+    )
+  );
+}
+
+/**
  * Give a property only JavaScript can set back to the element's own default,
  * after the wrapper set it: before the element registers, the wrapper's value
  * is removed; after that, a new instance holds the default.
@@ -198,7 +213,7 @@ export const DatePicker = React.forwardRef(
       <wa-date-picker
         ref={datepickerRef}
         class={clsx('DatePicker', className)}
-        {...props}
+        {...hostProps(props)}
       >
         {children}
       </wa-date-picker>

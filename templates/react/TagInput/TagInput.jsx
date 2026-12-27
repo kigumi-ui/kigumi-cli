@@ -9,6 +9,21 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, except where the text is the value.
+ */
+const KEEPS_FALSE = /^(aria-|data-|(contenteditable|draggable|spellcheck)$)/i;
+
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || KEEPS_FALSE.test(name)
+    )
+  );
+}
+
+/**
  * Write a boolean as the keyword an enumerated attribute expects ("on"/"off",
  * "true"/"false"), or remove the attribute when the prop is unset so the
  * element keeps its own default. Web Awesome reads these by value, not
@@ -60,6 +75,7 @@ export const TagInput = React.forwardRef(
       onInvalid,
       autocorrect,
       spellcheck,
+      value,
       ...props
     },
     ref
@@ -190,11 +206,20 @@ export const TagInput = React.forwardRef(
       });
     }, [autocorrect, spellcheck]);
 
+    // React 18 writes `value` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows. Not
+    // before the element is registered: there it could hide the real property.
+    React.useEffect(() => {
+      const el = taginputRef.current;
+      if (el && 'value' in el && value != null && el.value !== value)
+        el.value = value;
+    }, [value]);
+
     return (
       <wa-tag-input
         ref={taginputRef}
         class={clsx('TagInput', className)}
-        {...props}
+        {...hostProps({ ...props, value })}
       >
         {children}
       </wa-tag-input>

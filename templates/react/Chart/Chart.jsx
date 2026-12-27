@@ -9,6 +9,21 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, except where the text is the value.
+ */
+const KEEPS_FALSE = /^(aria-|data-|(contenteditable|draggable|spellcheck)$)/i;
+
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || KEEPS_FALSE.test(name)
+    )
+  );
+}
+
+/**
  * Renders interactive data visualisations including bars, lines, pies, and more via Chart.js
  *
  * @example
@@ -63,7 +78,11 @@ export const Chart = React.forwardRef(
     }, []);
 
     return (
-      <wa-chart ref={chartRef} class={clsx('Chart', className)} {...props}>
+      <wa-chart
+        ref={chartRef}
+        class={clsx('Chart', className)}
+        {...hostProps(props)}
+      >
         {children}
       </wa-chart>
     );

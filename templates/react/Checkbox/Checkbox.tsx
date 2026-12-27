@@ -4,6 +4,7 @@ import {
   useCallback,
   useImperativeHandle,
   useEffect,
+  version,
   type HTMLAttributes,
 } from 'react';
 import clsx from 'clsx';
@@ -15,6 +16,21 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/checkbox/checkbox.js'));
+}
+
+/**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, except where the text is the value.
+ */
+const KEEPS_FALSE = /^(aria-|data-|(contenteditable|draggable|spellcheck)$)/i;
+
+function hostProps(props: Record<string, unknown>): Record<string, unknown> {
+  if (Number.parseInt(version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || KEEPS_FALSE.test(name)
+    )
+  );
 }
 
 /**
@@ -125,6 +141,7 @@ export const Checkbox = forwardRef<CheckboxRef, CheckboxProps>(
       onFocus,
       onInput,
       onInvalid,
+      checked,
       ...props
     },
     ref
@@ -240,14 +257,21 @@ export const Checkbox = forwardRef<CheckboxRef, CheckboxProps>(
       };
     }, [onChange, onBlur, onFocus, onInput, onInvalid]);
 
+    // React 18 writes `checked` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows. Not
+    // before the element is registered: there it could hide the real property.
+    useEffect(() => {
+      const el = checkboxRef.current as
+        (HTMLElement & { checked: boolean }) | null;
+      if (el && 'checked' in el && checked != null && el.checked !== checked)
+        el.checked = checked;
+    }, [checked]);
+
     return (
       <wa-checkbox
         ref={setCheckboxRef}
         class={clsx('Checkbox', className)}
-        {...({ suppressHydrationWarning: true, ...props } as Record<
-          string,
-          unknown
-        >)}
+        {...hostProps({ suppressHydrationWarning: true, ...props, checked })}
       >
         {children}
       </wa-checkbox>

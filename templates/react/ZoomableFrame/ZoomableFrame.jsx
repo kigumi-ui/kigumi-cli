@@ -8,6 +8,21 @@ function ensureLoaded() {
     import('@awesome.me/webawesome/dist/components/zoomable-frame/zoomable-frame.js'));
 }
 
+/**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, except where the text is the value.
+ */
+const KEEPS_FALSE = /^(aria-|data-|(contenteditable|draggable|spellcheck)$)/i;
+
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || KEEPS_FALSE.test(name)
+    )
+  );
+}
+
 export const ZoomableFrame = React.forwardRef(
   ({ children, className, onLoad, onError, ...props }, ref) => {
     const frameRef = useRef(null);
@@ -57,7 +72,7 @@ export const ZoomableFrame = React.forwardRef(
       <wa-zoomable-frame
         ref={frameRef}
         class={clsx('ZoomableFrame', className)}
-        {...props}
+        {...hostProps(props)}
       >
         {children}
       </wa-zoomable-frame>

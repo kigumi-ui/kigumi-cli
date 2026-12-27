@@ -4,6 +4,7 @@ import {
   useCallback,
   useImperativeHandle,
   useEffect,
+  version,
   type HTMLAttributes,
 } from 'react';
 import clsx from 'clsx';
@@ -19,6 +20,21 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/color-picker/color-picker.js'));
+}
+
+/**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, except where the text is the value.
+ */
+const KEEPS_FALSE = /^(aria-|data-|(contenteditable|draggable|spellcheck)$)/i;
+
+function hostProps(props: Record<string, unknown>): Record<string, unknown> {
+  if (Number.parseInt(version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || KEEPS_FALSE.test(name)
+    )
+  );
 }
 
 /**
@@ -203,6 +219,7 @@ export const ColorPicker = forwardRef<ColorPickerRef, ColorPickerProps>(
       onBlur,
       onFocus,
       onInvalid,
+      value,
       ...props
     },
     ref
@@ -402,14 +419,21 @@ export const ColorPicker = forwardRef<ColorPickerRef, ColorPickerProps>(
       onInvalid,
     ]);
 
+    // React 18 writes `value` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows. Not
+    // before the element is registered: there it could hide the real property.
+    useEffect(() => {
+      const el = colorpickerRef.current as
+        (HTMLElement & { value: string }) | null;
+      if (el && 'value' in el && value != null && el.value !== value)
+        el.value = value;
+    }, [value]);
+
     return (
       <wa-color-picker
         ref={setColorPickerRef}
         class={clsx('ColorPicker', className)}
-        {...({ suppressHydrationWarning: true, ...props } as Record<
-          string,
-          unknown
-        >)}
+        {...hostProps({ suppressHydrationWarning: true, ...props, value })}
       >
         {children}
       </wa-color-picker>

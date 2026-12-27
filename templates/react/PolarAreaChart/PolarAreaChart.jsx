@@ -9,6 +9,21 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, except where the text is the value.
+ */
+const KEEPS_FALSE = /^(aria-|data-|(contenteditable|draggable|spellcheck)$)/i;
+
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || KEEPS_FALSE.test(name)
+    )
+  );
+}
+
+/**
  * Arranges segments of equal angle but varying radius around a central point
  *
  * @example
@@ -54,7 +69,7 @@ export const PolarAreaChart = React.forwardRef(
       <wa-polar-area-chart
         ref={polarAreaChartRef}
         class={clsx('PolarAreaChart', className)}
-        {...props}
+        {...hostProps(props)}
       >
         {children}
       </wa-polar-area-chart>

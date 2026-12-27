@@ -9,6 +9,21 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, except where the text is the value.
+ */
+const KEEPS_FALSE = /^(aria-|data-|(contenteditable|draggable|spellcheck)$)/i;
+
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || KEEPS_FALSE.test(name)
+    )
+  );
+}
+
+/**
  * @typedef {Object} PopupProps
  * @property {boolean} [active] - Activates the positioning logic
  * @property {string} [anchor] - Anchor element ID or reference
@@ -64,7 +79,11 @@ export const Popup = React.forwardRef(
     }, [onReposition]);
 
     return (
-      <wa-popup ref={popupRef} class={clsx('Popup', className)} {...props}>
+      <wa-popup
+        ref={popupRef}
+        class={clsx('Popup', className)}
+        {...hostProps(props)}
+      >
         {children}
       </wa-popup>
     );

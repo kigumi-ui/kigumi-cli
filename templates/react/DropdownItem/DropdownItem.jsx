@@ -9,6 +9,21 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, except where the text is the value.
+ */
+const KEEPS_FALSE = /^(aria-|data-|(contenteditable|draggable|spellcheck)$)/i;
+
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || KEEPS_FALSE.test(name)
+    )
+  );
+}
+
+/**
  * @typedef {Object} DropdownItemRef
  * @property {() => void} openSubmenu
  * @property {() => void} closeSubmenu
@@ -53,7 +68,7 @@ export const DropdownItem = React.forwardRef(
       <wa-dropdown-item
         ref={itemRef}
         class={clsx('DropdownItem', className)}
-        {...props}
+        {...hostProps(props)}
       >
         {children}
       </wa-dropdown-item>
