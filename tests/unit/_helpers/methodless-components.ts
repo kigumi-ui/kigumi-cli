@@ -9,6 +9,7 @@
  * component has public methods is a CEM fact, not a framework one.
  */
 export const METHODLESS_COMPONENTS: readonly string[] = [
+  'ambiance',
   'animated-image',
   'avatar',
   'badge',
@@ -22,8 +23,10 @@ export const METHODLESS_COMPONENTS: readonly string[] = [
   'carousel-item',
   'chart',
   'checkbox-group',
+  'code-highlighter',
   'comparison',
   'copy-button',
+  'counter',
   'dialog',
   'divider',
   'doughnut-chart',

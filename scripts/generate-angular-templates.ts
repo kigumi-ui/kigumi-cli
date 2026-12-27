@@ -48,6 +48,8 @@ import {
   generateCssTemplate,
   handlerArgument,
   javascriptOnlyProps,
+  dateAttributeHelper,
+  dateProps,
   javascriptOnlyPropType,
   keywordExpression,
   OWN_TARGET_GUARD,
@@ -271,6 +273,11 @@ export function generateComponentTS(
   if (javascriptOnly.length > 0) {
     lines.push(...restorePropertyHelper(true).trimEnd().split('\n'));
   }
+  // Props that take a `Date` (Counter's `date`) are written as text.
+  const dates = dateProps(component.props);
+  if (dates.length > 0) {
+    lines.push(...dateAttributeHelper(true).trimEnd().split('\n'));
+  }
   lines.push('');
 
   // Build template string
@@ -289,6 +296,8 @@ export function generateComponentTS(
       value = `${propName} == null ? null : ${keywordExpression(propName, prop.keywords)}`;
     } else if (prop.type === 'boolean') {
       value = `${propName} || null`;
+    } else if (prop.acceptsDate) {
+      value = `dateAttribute(${propName})`;
     }
     boundAttrs.push({ name: prop.name, value });
   }
@@ -422,6 +431,12 @@ export function generateComponentTS(
   }
   lines.push('');
 
+  // The template reads class members only
+  if (dates.length > 0) {
+    lines.push('  protected dateAttribute = dateAttribute;');
+    lines.push('');
+  }
+
   // @Input() for each prop
   for (const prop of component.props) {
     const propName = toCamelCase(prop.name);
@@ -439,6 +454,8 @@ export function generateComponentTS(
       lines.push(`  @Input() ${propName}?: boolean;`);
     } else if (prop.type === 'number') {
       lines.push(`  @Input() ${propName}?: number;`);
+    } else if (prop.acceptsDate) {
+      lines.push(`  @Input() ${propName}?: string | Date;`);
     } else {
       lines.push(`  @Input() ${propName}?: string;`);
     }

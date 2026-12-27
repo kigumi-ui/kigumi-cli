@@ -48,8 +48,11 @@ Build data-heavy UIs: tables, stats, lists, detail views, loading/empty states.
 | Loading placeholder        | `Skeleton`                     | free |
 | Inline chart               | `Sparkline`                    | pro  |
 | Events in order            | `Timeline` + `TimelineItem`    | free |
+| Number that runs up        | `NumberTicker`                 | free |
+| Countdown, time since      | `Counter`                      | free |
+| Code sample                | `CodeHighlighter`              | free |
 
-`Timeline` is experimental: Web Awesome may still change it in a minor release. Example: [Timelines and Steppers Are Components](../kigumi-compose-layout/references/layout-utilities-complete.md#timelines-and-steppers-are-components).
+`Timeline`, `NumberTicker`, `Counter` and `CodeHighlighter` are experimental: Web Awesome may still change them in a minor release. Examples for the last three: [Formatting Components](references/formatting-components.md#numberticker). For `Timeline`: [Timelines and Steppers Are Components](../kigumi-compose-layout/references/layout-utilities-complete.md#timelines-and-steppers-are-components).
 
 ## Decision Tree
 
@@ -66,6 +69,7 @@ User needs data display
 +-- Card-based list? --> List View (C)
 +-- Single item details? --> Detail View (D)
 +-- Events in order (history, activity, changelog)? --> Timeline + TimelineItem
++-- Code to read or copy? --> CodeHighlighter
 +-- No data yet? --> Empty State (E)
 +-- Data loading? --> Loading State (F)
 ```
@@ -92,7 +96,7 @@ User needs data display
 
 **Angular:** If `framework: "angular"` in `kigumi.config.json`, use patterns from `references/data-patterns-angular.md`. Angular uses `class` (same as Vue), `@for` with `track`, component `styles` for table cell styling instead of inline style objects.
 
-- [Formatting Components](references/formatting-components.md) -- FormatNumber, FormatDate, etc.
+- [Formatting Components](references/formatting-components.md) -- FormatNumber, FormatDate, NumberTicker, Counter, CodeHighlighter, etc.
 
 ## Related Skills
 

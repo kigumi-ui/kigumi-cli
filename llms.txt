@@ -789,6 +789,39 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Vue Events:** @wa-content-change
 **CSS Parts:** (none)
 
+### CodeHighlighter
+
+**Experimental:** Web Awesome may still change it in a minor release.
+**Tag:** `wa-code-highlighter` | **Category:** Display | **Tier:** free
+**Install:** `npx kigumi add code-highlighter`
+**React:** `import { CodeHighlighter } from '@/components/ui'`
+**Vue:** `import { CodeHighlighter } from '@/components/ui'`
+
+**Key Props:** code (string), language (string), label (string), wrap (boolean), without-copy (boolean), without-dedent (boolean)
+**Slots:** (default)
+**React Events:** onLoad, onError
+**Vue Events:** @wa-load, @wa-error
+**CSS Parts:** pre, code, copy-button, copy-button__button, copy-button__copy-icon, copy-button__success-icon, copy-button__error-icon, copy-button__feedback
+
+Pass the code in `code`, not between the tags. `html`, `css`, `js`, `ts` and `json` work as they are; register any other language with `registerCodeGrammar(name, grammar)` from `@awesome.me/webawesome/dist/components/code-highlighter/grammars.js`. Ready grammars: `microlighter/grammars/python.js` and others, after `npm install microlighter`.
+
+### Ambiance
+
+**Experimental:** Web Awesome may still change it in a minor release.
+**Tag:** `wa-ambiance` | **Category:** Display | **Tier:** free
+**Install:** `npx kigumi add ambiance`
+**React:** `import { Ambiance } from '@/components/ui'`
+**Vue:** `import { Ambiance } from '@/components/ui'`
+
+**Key Props:** recolor (brand)
+**Slots:** (default): content with an `<img>`; `data-ambiance-source` marks one of several
+**React Events:** onLoad, onError
+**Vue Events:** @wa-load, @wa-error
+**CSS Parts:** (none)
+**CSS Properties:** `--ambiance-1` to `--ambiance-5`, `--ambiance-accent`, `--ambiance-lightest`, `--ambiance-darkest`, each with a text color such as `--ambiance-on-1`
+
+Style the content with these. In JavaScript, read `palette`, `accent`, `lightest` and `darkest` from `event.target` in `onLoad`, not before.
+
 ---
 
 ### Organization
@@ -1003,6 +1036,37 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Slots:** (none)
 **React Events:** (none)
 **CSS Parts:** (none)
+
+### Counter
+
+**Experimental:** Web Awesome may still change it in a minor release.
+**Tag:** `wa-counter` | **Category:** Formatting | **Tier:** free
+**Install:** `npx kigumi add counter`
+**React:** `import { Counter } from '@/components/ui'`
+**Vue:** `import { Counter } from '@/components/ui'`
+
+**Key Props:** date (Date, or ISO text with a time zone), duration (number, milliseconds), direction (down/up), label (string), largest-unit and smallest-unit (years/months/days/hours/minutes/seconds), format (long/short/narrow), without-labels (boolean), delimiter (string), paused (boolean)
+**Slots:** years, months, days, hours, minutes, seconds: your own unit names; finished: shown at zero
+**React Events:** onFinish
+**Vue Events:** @wa-finish
+**CSS Parts:** unit, value, label, delimiter
+**JavaScript-only prop:** valueFormatter (function `(value: number, unit: CounterUnit) => string`): the text for each number
+
+### NumberTicker
+
+**Experimental:** Web Awesome may still change it in a minor release.
+**Tag:** `wa-number-ticker` | **Category:** Formatting | **Tier:** free
+**Install:** `npx kigumi add number-ticker`
+**React:** `import { NumberTicker } from '@/components/ui'`
+**Vue:** `import { NumberTicker } from '@/components/ui'`
+
+**Key Props:** value (number), start-value (number), duration (number, milliseconds), delay (number), easing (string), eager (boolean), type (currency/decimal/percent), currency (string), currency-display (symbol/narrowSymbol/code/name), without-grouping (boolean), minimum-integer-digits, minimum-fraction-digits, maximum-fraction-digits, minimum-significant-digits, maximum-significant-digits (number)
+**Slots:** (none)
+**React Events:** onFinish
+**Vue Events:** @wa-finish
+**CSS Parts:** (none)
+**Methods:** restart()
+**JavaScript-only prop:** valueFormatter (function `(value: number) => string`): the text on show, also for the numbers in between, so round them
 
 ---
 

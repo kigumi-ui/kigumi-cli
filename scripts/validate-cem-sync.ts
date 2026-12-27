@@ -115,12 +115,7 @@ export const INTENTIONALLY_UNWRAPPED: ReadonlySet<string> = new Set([
   // WA 3.11 Pro data grid: 15 events, JS-driven `data`/`columns` API, not a
   // thin attribute wrapper. Scoped effort of its own, not this bump.
   'data-grid',
-  // Web Awesome 3.15 and 3.16 components whose wrappers are still to come
-  // (issue #294).
-  'ambiance',
-  'code-highlighter',
-  'counter',
-  'number-ticker',
+  // Web Awesome 3.16 component whose wrapper is still to come (issue #294).
   'rich-text-editor',
 ]);
 
@@ -610,7 +605,14 @@ export interface DefaultAllowlistEntry {
  */
 export const REGISTRY_DEFAULT_ALLOWLIST: Readonly<
   Record<string, Readonly<Record<string, DefaultAllowlistEntry>>>
-> = {};
+> = {
+  'number-ticker': {
+    easing: {
+      reason:
+        'the CEM names the constant DEFAULT_EASING instead of its value, cubic-bezier(0.16, 1, 0.3, 1)',
+    },
+  },
+};
 
 /**
  * Allowlist keys that already have a registry entry. Those wrappers exist, so

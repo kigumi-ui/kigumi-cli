@@ -19,6 +19,8 @@ import { COMPONENT_METADATA } from '../src/utils/component-metadata.js';
 import { componentMethods } from '../src/utils/registry/deprecated-methods.js';
 import {
   callableWithoutArguments,
+  dateAttributeHelper,
+  dateProps,
   formatCustomTypeImports,
   formatEventTypeImports,
   formatParameters,
@@ -94,7 +96,9 @@ export function generateReactTypescriptTemplate(
       const quotedName = prop.name.includes('-') ? `'${prop.name}'` : prop.name;
       const type = prop.javascriptOnly
         ? javascriptOnlyPropType(`Wa${component.name}`, prop.name)
-        : convertToReactPropType(prop.type, prop.values);
+        : prop.acceptsDate
+          ? 'string | Date'
+          : convertToReactPropType(prop.type, prop.values);
       const optional = prop.required ? '' : '?';
       const comment = propJsdocLines(prop, '  ')
         .map((line) => `\n${line}`)
@@ -292,6 +296,14 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
     )
     .join('');
 
+  // 8d. Props that take a `Date` (Counter's `date`) are written as text.
+  const dates = dateProps(component.props);
+  const datesDestructure = dates.map((p) => `, ${p.name}`).join('');
+  const datesHelper = dates.length > 0 ? dateAttributeHelper(true) : '';
+  const datesSpread = dates
+    .map((p) => `, ${p.name}: dateAttribute(${p.name})`)
+    .join('');
+
   // 9. Component-specific type imports for non-primitive parameter types.
   // Sibling `Wa*` element types (WaCarouselItem) default-import from their
   // own module; other names named-import from this component's importPath.
@@ -320,7 +332,7 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??= import('${component.importPath}'));
 }
-${enumeratedHelper}${javascriptOnlyHelper}
+${enumeratedHelper}${javascriptOnlyHelper}${datesHelper}
 /**
  * ${component.description}
  *
@@ -349,7 +361,7 @@ ${refInterface}
 }
 
 export const ${component.name} = forwardRef<${component.name}Ref, ${component.name}Props>(
-  ({ children, className${eventPropsDestructure}${enumeratedDestructure}${javascriptOnlyDestructure}, ...props }, ref) => {
+  ({ children, className${eventPropsDestructure}${enumeratedDestructure}${javascriptOnlyDestructure}${datesDestructure}, ...props }, ref) => {
     const ${component.name.toLowerCase()}Ref = useRef<Wa${component.name} | null>(null);
     const set${component.name}Ref = useCallback((el: Wa${component.name} | null) => {
       ${component.name.toLowerCase()}Ref.current = el;
@@ -389,7 +401,7 @@ ${removeEventListeners}
       <${component.tagName}
         ref={set${component.name}Ref}
         class={clsx('${component.name}', className)}
-        {...({ suppressHydrationWarning: true, ...props } as Record<string, unknown>)}
+        {...({ suppressHydrationWarning: true, ...props${datesSpread} } as Record<string, unknown>)}
       >
         {children}
       </${component.tagName}>

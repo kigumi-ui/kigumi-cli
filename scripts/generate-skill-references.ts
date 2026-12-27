@@ -273,7 +273,11 @@ function formatCompactProps(props: readonly ComponentProp[]): string {
   if (props.length === 0) return 'none';
   return props
     .map((p) => {
-      const type = p.values ? currentValues(p).join('|') : p.type;
+      const type = p.values
+        ? currentValues(p).join('|')
+        : p.acceptsDate
+          ? 'string|Date'
+          : p.type;
       const def = p.default ? `=${p.default}` : '';
       const req = p.required ? ', required' : '';
       const dep = p.deprecated ? ', deprecated' : '';

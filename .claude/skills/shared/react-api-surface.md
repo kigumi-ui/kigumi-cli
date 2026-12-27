@@ -893,6 +893,42 @@ wa-timeline-item -> <TimelineItem>
 **Parts:** timeline-item, marker, connector, content, opposite
 **CSS:** --marker-size, --icon-marker-size, --connector-gap
 
+## CodeHighlighter
+Display | free | Shows a piece of code in color, with a button that copies it
+wa-code-highlighter -> <CodeHighlighter>
+
+**Props:** code(string=''), language(string=''), label(string=''), without-copy(boolean=false), without-dedent(boolean=false), wrap(boolean=false)
+**Events:** onLoad, onError
+**Slots:** default
+**Parts:** pre, code, copy-button, copy-button__button, copy-button__copy-icon, copy-button__success-icon, copy-button__error-icon, copy-button__feedback
+**CSS:** --comment-color(light-dark(var(--wa-color-gray-40), var(--wa-color-gray-60))), --keyword-color(light-dark(var(--wa-color-purple-40), var(--wa-color-purple-60))), --operator-color(light-dark(var(--wa-color-gray-30), var(--wa-color-gray-80))), --string-color(light-dark(var(--wa-color-green-40), var(--wa-color-green-60))), --constant-color(light-dark(var(--wa-color-orange-40), var(--wa-color-orange-60))), --function-color(light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))), --type-color(light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))), --variable-color(light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))), --property-color(light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))), --tag-color(light-dark(var(--wa-color-purple-40), var(--wa-color-purple-60))), --selector-color(light-dark(var(--wa-color-purple-40), var(--wa-color-purple-60))), --inserted-color(light-dark(var(--wa-color-green-40), var(--wa-color-green-60))), --deleted-color(light-dark(var(--wa-color-red-40), var(--wa-color-red-60)))
+
+## Counter
+Formatting | free | Counts down to a date, or up from one, in units from years to seconds
+wa-counter -> <Counter>
+
+**Props:** date(string|Date), duration(number), direction(down|up=down), label(string=''), largest-unit(years|months|days|hours|minutes|seconds=days), smallest-unit(years|months|days|hours|minutes|seconds=seconds), format(long|short|narrow=long), without-labels(boolean=false), delimiter(string=''), paused(boolean=false), valueFormatter(function, javascript-only)
+**Events:** onFinish
+**Slots:** years, months, days, hours, minutes, seconds, finished
+**Parts:** unit, value, label, delimiter
+
+## NumberTicker
+Formatting | free | Runs a number up or down to its value once it scrolls into view
+wa-number-ticker -> <NumberTicker>
+
+**Props:** value(number=0), start-value(number=0), duration(number=2000), delay(number=0), easing(string=cubic-bezier(0.16, 1, 0.3, 1)), eager(boolean=false), type(currency|decimal|percent=decimal), without-grouping(boolean=false), currency(string=USD), currency-display(symbol|narrowSymbol|code|name=symbol), minimum-integer-digits(number), minimum-fraction-digits(number), maximum-fraction-digits(number), minimum-significant-digits(number), maximum-significant-digits(number), valueFormatter(function, javascript-only)
+**Events:** onFinish
+**Methods:** restart()
+
+## Ambiance
+Display | free | Takes colors from an image inside it and hands them to its content as CSS custom properties
+wa-ambiance -> <Ambiance>
+
+**Props:** recolor(brand)
+**Events:** onLoad, onError
+**Slots:** default
+**CSS:** --ambiance-1(var(--wa-color-neutral-fill-quiet)), --ambiance-2(var(--wa-color-neutral-fill-quiet)), --ambiance-3(var(--wa-color-neutral-fill-quiet)), --ambiance-4(var(--wa-color-neutral-fill-quiet)), --ambiance-5(var(--wa-color-neutral-fill-quiet)), --ambiance-on-1(var(--wa-color-neutral-on-quiet)), --ambiance-on-2(var(--wa-color-neutral-on-quiet)), --ambiance-on-3(var(--wa-color-neutral-on-quiet)), --ambiance-on-4(var(--wa-color-neutral-on-quiet)), --ambiance-on-5(var(--wa-color-neutral-on-quiet)), --ambiance-accent(var(--wa-color-brand-fill-loud)), --ambiance-on-accent(var(--wa-color-brand-on-loud)), --ambiance-lightest(var(--wa-color-neutral-95)), --ambiance-on-lightest(var(--wa-color-neutral-05)), --ambiance-darkest(var(--wa-color-neutral-05)), --ambiance-on-darkest(var(--wa-color-neutral-95))
+
 ## Video
 Media | pro | Displays a video player with customizable controls, captions, and thumbnails
 wa-video -> <Video>

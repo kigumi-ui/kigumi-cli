@@ -1,0 +1,26 @@
+/**
+ * Ambiance Component Styles
+ * Documentation: https://webawesome.com/docs/components/ambiance
+ *
+ * CSS Custom Properties:
+ * - --ambiance-1: The most common color in the image. (default: var(--wa-color-neutral-fill-quiet))
+ * - --ambiance-2: The second most common color in the image. (default: var(--wa-color-neutral-fill-quiet))
+ * - --ambiance-3: The third most common color in the image. (default: var(--wa-color-neutral-fill-quiet))
+ * - --ambiance-4: The fourth most common color in the image. (default: var(--wa-color-neutral-fill-quiet))
+ * - --ambiance-5: The fifth most common color in the image. (default: var(--wa-color-neutral-fill-quiet))
+ * - --ambiance-on-1: Black or white, whichever has more contrast with `--ambiance-1`. (default: var(--wa-color-neutral-on-quiet))
+ * - --ambiance-on-2: Black or white, whichever has more contrast with `--ambiance-2`. (default: var(--wa-color-neutral-on-quiet))
+ * - --ambiance-on-3: Black or white, whichever has more contrast with `--ambiance-3`. (default: var(--wa-color-neutral-on-quiet))
+ * - --ambiance-on-4: Black or white, whichever has more contrast with `--ambiance-4`. (default: var(--wa-color-neutral-on-quiet))
+ * - --ambiance-on-5: Black or white, whichever has more contrast with `--ambiance-5`. (default: var(--wa-color-neutral-on-quiet))
+ * - --ambiance-accent: The most vivid color that covers at least 2% of the image. (default: var(--wa-color-brand-fill-loud))
+ * - --ambiance-on-accent: Black or white, whichever has more contrast with `--ambiance-accent`. (default: var(--wa-color-brand-on-loud))
+ * - --ambiance-lightest: The lightest color that covers at least 1% of the image. (default: var(--wa-color-neutral-95))
+ * - --ambiance-on-lightest: Black or white, whichever has more contrast with `--ambiance-lightest`. (default: var(--wa-color-neutral-05))
+ * - --ambiance-darkest: The darkest color that covers at least 1% of the image. (default: var(--wa-color-neutral-05))
+ * - --ambiance-on-darkest: Black or white, whichever has more contrast with `--ambiance-darkest`. (default: var(--wa-color-neutral-95))
+ *
+ */
+:host {
+  display: contents;
+}

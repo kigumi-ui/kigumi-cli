@@ -334,6 +334,7 @@ const KNOWN_CSS_LESS_COMPONENTS = new Set([
   'intersection-observer',
   'markdown',
   'mutation-observer',
+  'number-ticker',
   'relative-time',
   'resize-observer',
 ]);

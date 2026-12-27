@@ -53,6 +53,12 @@ export interface ComponentProp {
    * no `default` or `values`.
    */
   javascriptOnly?: true;
+  /**
+   * Marks a `string` prop that also takes a `Date` (Counter's `date`).
+   * Templates write a `Date` as its ISO text, so it stays an attribute and a
+   * new but equal `Date` changes nothing on the element.
+   */
+  acceptsDate?: true;
 }
 
 /**
