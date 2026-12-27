@@ -3,6 +3,7 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   ElementRef,
   ViewChild,
+  ChangeDetectorRef,
   AfterViewInit,
   inject,
 } from '@angular/core';
@@ -41,12 +42,16 @@ function ensureLoaded() {
 })
 export class CarouselItemComponent implements AfterViewInit {
   private hostRef = inject(ElementRef<HTMLElement>);
+  private changeDetector = inject(ChangeDetectorRef);
   /** Whether the consumer wrote `<wa-carousel-item>`, so this host is the element. */
   protected isElement =
     this.hostRef.nativeElement.localName === 'wa-carousel-item';
   @ViewChild('element') private innerRef?: ElementRef<WaElement>;
   /** The `wa-carousel-item` element, on either tag. */
   get elementRef(): ElementRef<WaElement> {
+    if (this.isElement) return this.hostRef;
+    // Read before the first change detection: render the element now
+    if (!this.innerRef) this.changeDetector.detectChanges();
     return this.innerRef ?? this.hostRef;
   }
 

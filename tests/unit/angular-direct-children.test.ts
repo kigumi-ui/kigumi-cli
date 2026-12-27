@@ -24,6 +24,7 @@ import {
   createComponent,
   provideZonelessChangeDetection,
   signal,
+  ViewChild,
   ɵresolveComponentResources as resolveComponentResources,
   type ApplicationRef,
   type Type,
@@ -237,6 +238,34 @@ describe('Web Awesome parents recognise Angular children', () => {
 });
 
 describe('the deprecated k-* tag', () => {
+  // The element used to exist from creation on, so a parent could reach it
+  // before the first change detection.
+  it('gives a parent the inner element in ngOnInit', () => {
+    let early: Element | undefined;
+    class ParentClass {
+      tab?: { elementRef: { nativeElement: Element } };
+      ngOnInit() {
+        early = this.tab?.elementRef.nativeElement;
+      }
+    }
+    const [Tab] = templates.filter((t) => t.name.includes('TabComponent'));
+    ViewChild(Tab, { static: true })(ParentClass.prototype, 'tab');
+    const Parent = Component({
+      selector: 'kigumi-early-parent',
+      imports: [Tab],
+      template: '<k-tab [panel]="\'a\'">A</k-tab>',
+    })(ParentClass);
+    const ref = createComponent(Parent, { environmentInjector: app.injector });
+    cleanups.push(() => ref.destroy());
+    ref.changeDetectorRef.detectChanges();
+
+    const inner = ref.location.nativeElement.querySelector('k-tab > wa-tab');
+    expect(early?.localName).toBe('wa-tab');
+    expect(early).toBe(inner);
+    expect(inner.getAttribute('panel')).toBe('a');
+    expect(inner.textContent).toBe('A');
+  });
+
   it('keeps the attributes the consumer wrote on it', async () => {
     const { root } = await render('<k-tab panel="a">A</k-tab>');
     expect(root.querySelector('k-tab')?.getAttribute('panel')).toBe('a');

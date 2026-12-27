@@ -131,7 +131,7 @@ Some Web Awesome parents recognise only their direct children. Angular keeps a c
 </k-tab-group>
 ```
 
-- **Import the component as usual** (`TabComponent`, `TabPanelComponent`). Inputs, outputs and methods are the same as on the old tag. With `CUSTOM_ELEMENTS_SCHEMA` Angular does not report a forgotten import, so check it yourself.
+- **Import the component as usual** (`TabComponent`, `TabPanelComponent`). Inputs, methods and template events are the same as on the old tag. One difference in class code: a native event such as `focus` is a DOM event here, so `item.focus.subscribe()` gets nothing. Use `(focus)` in the template. With `CUSTOM_ELEMENTS_SCHEMA` Angular does not report a forgotten import, so check it yourself.
 - **Nothing in between:** no `<div>` or component of your own around the child. `@for` and `@if` are fine.
 - The old tags (`<k-tab>`, `<k-step>` and so on) still compile but are deprecated. Replace them when you touch the markup.
 

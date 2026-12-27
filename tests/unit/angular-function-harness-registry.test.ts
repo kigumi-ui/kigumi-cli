@@ -87,7 +87,7 @@ const ANGULAR_FORM_CONTROLS: Readonly<Record<string, FormValueProperty>> = {
  * The Templates that also match their `wa-*` tag (ADR 0019). Pinned here, not
  * read from the generator's list, so a component dropped from that list fails.
  */
-const ANGULAR_DIRECT_CHILDREN = new Set([
+const PINNED_DIRECT_CHILDREN = new Set([
   'accordion-item',
   'breadcrumb-item',
   'carousel-item',
@@ -148,7 +148,7 @@ describe('form-control catalogue (fail closed)', () => {
 });
 
 const RUNS = Object.entries(LOCAL_REGISTRY).flatMap(([slug, definition]) => {
-  const tags = ANGULAR_DIRECT_CHILDREN.has(slug)
+  const tags = PINNED_DIRECT_CHILDREN.has(slug)
     ? (['k', 'wa'] as const)
     : (['k'] as const);
   return tags.map((tag) => ({ slug, definition, tag }));
@@ -182,7 +182,7 @@ describe('every Angular Template against CEM metadata', () => {
         Template,
         metadata,
         properties,
-        directChild: ANGULAR_DIRECT_CHILDREN.has(slug),
+        directChild: PINNED_DIRECT_CHILDREN.has(slug),
         tag,
         omittedInputs: ANGULAR_OMITTED_INPUTS[slug] ?? [],
         inheritedOmissions: ANGULAR_INHERITED_OMISSIONS,

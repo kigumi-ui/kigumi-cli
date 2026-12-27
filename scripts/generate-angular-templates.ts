@@ -228,6 +228,7 @@ export function generateComponentTS(
     'CUSTOM_ELEMENTS_SCHEMA',
     'ElementRef',
     ...(hasOldTag ? ['ViewChild'] : []),
+    ...(hasBothTags ? ['ChangeDetectorRef'] : []),
     'AfterViewInit',
     'inject',
   ];
@@ -390,6 +391,7 @@ export function generateComponentTS(
     lines.push('  elementRef = inject<ElementRef<WaElement>>(ElementRef);');
   } else if (hasBothTags) {
     lines.push('  private hostRef = inject(ElementRef<HTMLElement>);');
+    lines.push('  private changeDetector = inject(ChangeDetectorRef);');
     lines.push(
       `  /** Whether the consumer wrote \`<${component.tagName}>\`, so this host is the element. */`
     );
@@ -401,6 +403,11 @@ export function generateComponentTS(
     );
     lines.push(`  /** The \`${component.tagName}\` element, on either tag. */`);
     lines.push('  get elementRef(): ElementRef<WaElement> {');
+    lines.push('    if (this.isElement) return this.hostRef;');
+    lines.push(
+      '    // Read before the first change detection: render the element now'
+    );
+    lines.push('    if (!this.innerRef) this.changeDetector.detectChanges();');
     lines.push('    return this.innerRef ?? this.hostRef;');
     lines.push('  }');
   } else {

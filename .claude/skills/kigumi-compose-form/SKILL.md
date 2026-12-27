@@ -29,7 +29,7 @@ Invoke this skill when the user asks for:
 
 1. Read `kigumi.config.json` for framework (`react`/`vue`), TypeScript, and `componentsDir`.
 2. List installed components: `ls {componentsDir}/`
-3. **Install missing form components BEFORE generating code:** `npx kigumi add input switch textarea select checkbox`. Never use raw `<wa-*>` tags.
+3. **Install missing form components BEFORE generating code:** `npx kigumi add input switch textarea select checkbox`. Never use raw `<wa-*>` tags. One exception, in Angular only: direct children such as `<wa-tab>` ([list](../kigumi-angular/SKILL.md#direct-children-keep-their-wa--tag)).
 
 ## Critical Rule: Native Events
 

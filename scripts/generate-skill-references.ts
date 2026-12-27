@@ -649,7 +649,7 @@ async function detectCVAComponents(): Promise<Set<string>> {
 
 /** The tag to write in an Angular template, and where (ADR 0019). */
 function angularSelector(tagName: string): string {
-  const slug = tagName.replace('wa-', '');
+  const slug = stripWaPrefix(tagName);
   const child = ANGULAR_DIRECT_CHILDREN[slug];
   if (!child) return `k-${slug}`;
   const inParent = `${tagName} inside k-${child.parent}`;
