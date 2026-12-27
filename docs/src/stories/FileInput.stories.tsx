@@ -52,22 +52,22 @@ const meta = {
     },
     onInput: {
       action: 'input',
-      description: 'Emitted when file selection changes.',
+      description: 'Fires when the user picks, drops or removes a file.',
       table: { category: 'Events' },
     },
     onChange: {
       action: 'change',
-      description: 'Emitted when files are added or removed.',
+      description: 'Fires when the list of files is different.',
       table: { category: 'Events' },
     },
     onFocus: {
       action: 'focus',
-      description: 'Emitted when the dropzone gains focus.',
+      description: 'Fires when the drop area gets focus.',
       table: { category: 'Events' },
     },
     onBlur: {
       action: 'blur',
-      description: 'Emitted when the dropzone loses focus.',
+      description: 'Fires when focus leaves the drop area.',
       table: { category: 'Events' },
     },
     onInvalid: {

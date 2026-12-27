@@ -12,7 +12,11 @@ import { CSS_METADATA } from './css-metadata.js';
 import { toKebabCase } from '../src/utils/naming.js';
 import type { ComponentProp } from '../src/utils/registry/types.js';
 import { deprecatedValuesNote } from '../src/utils/registry/deprecated-values.js';
-import type { MethodParameter } from '../src/utils/metadata-types.js';
+import type {
+  CSSCustomProperty,
+  CSSPart,
+  MethodParameter,
+} from '../src/utils/metadata-types.js';
 import type { WrapperMethod } from '../src/utils/registry/deprecated-methods.js';
 
 export const DOM_GLOBALS = new Set([
@@ -235,6 +239,16 @@ export function handlerArgument(eventType: string): string {
 export const OWN_TARGET_GUARD = 'if (e.target !== e.currentTarget) return;';
 
 /**
+ * What follows a CSS part's or custom property's name in the header comment:
+ * its description, or for a Pro component, whose metadata has none, only
+ * whether it is deprecated.
+ */
+function cssNote(member: CSSPart | CSSCustomProperty): string {
+  if (member.description) return `: ${member.description}`;
+  return 'deprecated' in member ? ' (deprecated)' : '';
+}
+
+/**
  * Emit a component's CSS template.
  *
  * The header comment (documentation link, custom properties, CSS parts) is
@@ -267,7 +281,7 @@ export function generateCssTemplate(
     content += ` * CSS Custom Properties:\n`;
     metadata.customProperties.forEach((prop) => {
       const suffix = prop.default ? ` (default: ${prop.default})` : '';
-      content += ` * - ${prop.name}: ${prop.description}${suffix}\n`;
+      content += ` * - ${prop.name}${cssNote(prop)}${suffix}\n`;
     });
   } else {
     content += ` * CSS Custom Properties:\n * (No custom properties defined for this component)\n`;
@@ -278,7 +292,7 @@ export function generateCssTemplate(
   if (metadata?.parts && metadata.parts.length > 0) {
     content += ` * CSS Parts:\n`;
     metadata.parts.forEach((part) => {
-      content += ` * - ${part.name}: ${part.description}\n`;
+      content += ` * - ${part.name}${cssNote(part)}\n`;
     });
   }
 

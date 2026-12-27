@@ -54,20 +54,20 @@ function restoreProperty(el, name) {
  * @property {boolean} [with-clear] - Shows a clear button when a value is present
  * @property {string} [min] - The earliest selectable date
  * @property {string} [max] - The latest selectable date
- * @property {string} [today] - Overrides the date considered "today"
- * @property {string} [first-day-of-week] - The first day of the week in the popup calendar
+ * @property {string} [today] - Date to treat as today (YYYY-MM-DD)
+ * @property {string} [first-day-of-week] - Weekday the calendar rows start with
  * @property {string} [disabled-dates] - Whitespace-separated ISO dates to disable
  * @property {string} [disabled-days-of-week] - Space-separated 3-letter weekday names to disable
  * @property {boolean} [disable-past] - Disable all dates before today
  * @property {boolean} [disable-future] - Disable all dates after today
  * @property {number} [min-range] - Minimum range length in days (range mode)
  * @property {number} [max-range] - Maximum range length in days (range mode)
- * @property {string} [months] - The number of months rendered in the popup calendar: 1 | 2
+ * @property {string} [months] - How many months the calendar shows at once: 1 | 2
  * @property {string} [page-by] - Whether prev/next pages by visible range or one month
  * @property {boolean} [with-outside-days] - Show leading/trailing adjacent-month days in the popup
  * @property {boolean} [with-week-numbers] - Show ISO week numbers in the popup
  * @property {string} [weekday-format] - The weekday header format in the popup
- * @property {boolean} [open] - Whether the popup calendar is open
+ * @property {boolean} [open] - Opens or closes the calendar
  * @property {string} [placement] - The preferred popup placement
  * @property {number} [distance] - The distance in pixels between the popup and input
  * @property {string} [custom-error] - Custom validation message; the control is invalid while it is set

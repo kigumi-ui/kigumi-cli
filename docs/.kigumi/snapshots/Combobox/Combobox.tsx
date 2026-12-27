@@ -93,31 +93,31 @@ export interface ComboboxProps extends Omit<
   /** Shows clear button */
   'with-clear'?: boolean;
 
-  /** Emitted when the control receives input. */
+  /** Fires while the user types or picks an option. */
   onInput?: (event: CustomEvent) => void;
 
-  /** Emitted when the control's value changes. */
+  /** Fires when a different value is chosen. */
   onChange?: (event: CustomEvent) => void;
 
-  /** Emitted when the control gains focus. */
+  /** Fires when the field gets focus. */
   onFocus?: (event: FocusEvent) => void;
 
-  /** Emitted when the control loses focus. */
+  /** Fires when focus leaves the field. */
   onBlur?: (event: FocusEvent) => void;
 
-  /** Emitted when the control's value is cleared. */
+  /** Fires when the clear button empties the field. */
   onClear?: (event: CustomEvent) => void;
 
-  /** Emitted when the combobox's menu opens. */
+  /** Fires when the list starts to open. */
   onShow?: (event: CustomEvent) => void;
 
-  /** Emitted after the combobox's menu opens and all animations are complete. */
+  /** Fires once the list is fully open. */
   onAfterShow?: (event: CustomEvent) => void;
 
-  /** Emitted when the combobox's menu closes. */
+  /** Fires when the list starts to close. */
   onHide?: (event: CustomEvent) => void;
 
-  /** Emitted after the combobox's menu closes and all animations are complete. */
+  /** Fires once the list is fully closed. */
   onAfterHide?: (event: CustomEvent) => void;
 
   /** Emitted when the form control has been checked for validity and its constraints aren't satisfied. */

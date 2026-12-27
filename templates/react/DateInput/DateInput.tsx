@@ -112,10 +112,10 @@ export interface DateInputProps extends Omit<
   /** The latest selectable date */
   max?: string;
 
-  /** Overrides the date considered "today" */
+  /** Date to treat as today (YYYY-MM-DD) */
   today?: string;
 
-  /** The first day of the week in the popup calendar */
+  /** Weekday the calendar rows start with */
   'first-day-of-week'?:
     'auto' | 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
 
@@ -137,7 +137,7 @@ export interface DateInputProps extends Omit<
   /** Maximum range length in days (range mode); 0 disables the check */
   'max-range'?: number;
 
-  /** The number of months rendered in the popup calendar */
+  /** How many months the calendar shows at once */
   months?: '1' | '2';
 
   /** Whether prev/next pages by the visible range or one month */
@@ -152,7 +152,7 @@ export interface DateInputProps extends Omit<
   /** The weekday header format in the popup */
   'weekday-format'?: 'narrow' | 'short' | 'long';
 
-  /** Whether the popup calendar is open */
+  /** Opens or closes the calendar */
   open?: boolean;
 
   /** The preferred popup placement */

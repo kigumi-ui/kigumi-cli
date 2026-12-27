@@ -79,12 +79,12 @@ const meta = {
     max: { control: 'text', description: 'The latest selectable date' },
     today: {
       control: 'text',
-      description: 'Overrides the date considered "today"',
+      description: 'Date to treat as today (YYYY-MM-DD)',
     },
     'first-day-of-week': {
       control: 'select',
       options: ['auto', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
-      description: 'The first day of the week in the popup calendar',
+      description: 'Weekday the calendar rows start with',
       table: { defaultValue: { summary: 'auto' } },
     },
     'disabled-dates': {
@@ -119,7 +119,7 @@ const meta = {
     },
     months: {
       control: 'number',
-      description: 'The number of months rendered in the popup calendar',
+      description: 'How many months the calendar shows at once',
       table: { defaultValue: { summary: '1' } },
     },
     'page-by': {
@@ -146,7 +146,7 @@ const meta = {
     },
     open: {
       control: 'boolean',
-      description: 'Whether the popup calendar is open',
+      description: 'Opens or closes the calendar',
       table: { defaultValue: { summary: 'false' } },
     },
     placement: {
@@ -189,48 +189,50 @@ const meta = {
     onInput: {
       action: 'input',
       description:
-        'Emitted on every segment edit, step, calendar interaction, and clear, even while the value is incomplete.',
+        'Fires on each edit, in the field or the calendar, also before the date is complete.',
       table: { category: 'Events' },
     },
     onChange: {
       action: 'change',
       description:
-        'Emitted on every committed value transition (each completed date edit, calendar selection, or clear), mirroring native `<input type="date">` rather than the commit-on-blur behavior of `<wa-input>`/`<wa-select>`. This matches the sibling `<wa-time-input>`. It does NOT fire while a value is still incomplete.',
+        'Fires as soon as a complete date is entered, picked or removed, without waiting for blur; a partly typed date does not fire it.',
       table: { category: 'Events' },
     },
     onFocus: {
       action: 'focus',
-      description: 'Emitted when the control receives focus.',
+      description: 'Fires when the field gets focus.',
       table: { category: 'Events' },
     },
     onBlur: {
       action: 'blur',
-      description: 'Emitted when the control loses focus.',
+      description: 'Fires when focus leaves the field.',
       table: { category: 'Events' },
     },
     onClear: {
       action: 'clear',
-      description: 'Emitted when the clear button is activated.',
+      description: 'Fires when the clear button empties the field.',
       table: { category: 'Events' },
     },
     onShow: {
       action: 'show',
-      description: 'Emitted when the popup is about to open. Cancelable.',
+      description:
+        'Fires before the calendar opens; prevent the default to keep it closed.',
       table: { category: 'Events' },
     },
     onAfterShow: {
       action: 'after-show',
-      description: 'Emitted after the popup opens and animations complete.',
+      description: 'Fires once the calendar is fully open.',
       table: { category: 'Events' },
     },
     onHide: {
       action: 'hide',
-      description: 'Emitted when the popup is about to close. Cancelable.',
+      description:
+        'Fires before the calendar closes; prevent the default to keep it open.',
       table: { category: 'Events' },
     },
     onAfterHide: {
       action: 'after-hide',
-      description: 'Emitted after the popup closes and animations complete.',
+      description: 'Fires once the calendar is fully closed.',
       table: { category: 'Events' },
     },
     onInvalid: {

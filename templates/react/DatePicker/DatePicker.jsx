@@ -43,12 +43,12 @@ function restoreProperty(el, name) {
  * @property {string} [value] - The selected date(s) in ISO format
  * @property {string} [min] - The earliest selectable date (YYYY-MM-DD)
  * @property {string} [max] - The latest selectable date (YYYY-MM-DD)
- * @property {string} [today] - Overrides the date considered "today"
+ * @property {string} [today] - Date to treat as today (YYYY-MM-DD)
  * @property {string} [focused-date] - The currently focused date
  * @property {string} [view] - The current calendar view: months | days | years
- * @property {string} [months] - The number of months rendered side-by-side: 1 | 2
+ * @property {string} [months] - How many months to show at once: 1 | 2
  * @property {string} [page-by] - Whether prev/next advances by visible range or one month
- * @property {string} [first-day-of-week] - The first day of the week
+ * @property {string} [first-day-of-week] - Weekday the rows start with
  * @property {boolean} [with-outside-days] - Show leading/trailing days from adjacent months
  * @property {boolean} [with-week-numbers] - Show the ISO week-number column
  * @property {string} [weekday-format] - The weekday header format: narrow | short | long

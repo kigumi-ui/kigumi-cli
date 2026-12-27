@@ -32,7 +32,7 @@ const meta = {
     },
     today: {
       control: 'text',
-      description: 'Overrides the date considered "today"',
+      description: 'Date to treat as today (YYYY-MM-DD)',
     },
     'focused-date': {
       control: 'text',
@@ -46,7 +46,7 @@ const meta = {
     },
     months: {
       control: 'number',
-      description: 'The number of months rendered side-by-side',
+      description: 'How many months to show at once',
       table: { defaultValue: { summary: '1' } },
     },
     'page-by': {
@@ -59,7 +59,7 @@ const meta = {
     'first-day-of-week': {
       control: 'select',
       options: ['auto', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
-      description: 'The first day of the week',
+      description: 'Weekday the rows start with',
       table: { defaultValue: { summary: 'auto' } },
     },
     'with-outside-days': {
@@ -142,25 +142,25 @@ const meta = {
     onInput: {
       action: 'input',
       description:
-        'Emitted when the value changes during interaction. In range mode, this fires after the first click of a new range.',
+        'Fires while the user picks, in range mode already on the first day.',
       table: { category: 'Events' },
     },
     onChange: {
       action: 'change',
       description:
-        'Emitted when the user commits a new value. Read the current value from `event.target.value`.',
+        'Fires when a date or a whole range is chosen; `event.target.value` holds it.',
       table: { category: 'Events' },
     },
     onFocusDay: {
       action: 'focus-day',
       description:
-        'Emitted when the focused day changes via keyboard navigation, paging, or pointer hover. `event.detail` is `{ date: Date }`.',
+        'Fires when another day gets the focus or the pointer; `event.detail.date` is that day.',
       table: { category: 'Events' },
     },
     onViewChange: {
       action: 'view-change',
       description:
-        'Emitted when the date picker switches between day, month, and year views. `event.detail` is `{ view, date }`.',
+        'Fires on a change to the day, month or year grid; `event.detail` has the new `view` and its `date`.',
       table: { category: 'Events' },
     },
   },

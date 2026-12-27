@@ -29,21 +29,21 @@ export interface VideoPlaylistProps extends Omit<
   /** The set of controls forwarded to each child video */
   controls?: 'none' | 'standard' | 'full';
 
-  /** The icon library used for placeholder icons */
+  /** Icon library for the playlist's own icons, such as next and previous */
   'icon-library'?: string;
 
-  /** Emitted when the active video changes. */
+  /** Fires when another video is selected. */
   onVideoChange?: (event: WaVideoChangeEvent) => void;
 }
 
 export interface VideoPlaylistRef {
-  /** Plays the next video in the playlist. */
+  /** Moves on to the following video. */
   next: () => void;
 
-  /** Plays the previous video in the playlist. */
+  /** Goes back one video. */
   previous: () => void;
 
-  /** Jumps to the video at the given index. */
+  /** Selects a video by its position in the list. */
   goTo: (index: number) => void;
   /** Reference to the underlying HTML element */
   element: HTMLElement | null;

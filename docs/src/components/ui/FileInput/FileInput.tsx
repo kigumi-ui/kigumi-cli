@@ -67,16 +67,16 @@ export interface FileInputProps extends Omit<
   /** Custom validation message; the control is invalid while it is set */
   'custom-error'?: string;
 
-  /** Emitted when file selection changes. */
+  /** Fires when the user picks, drops or removes a file. */
   onInput?: (event: Event) => void;
 
-  /** Emitted when files are added or removed. */
+  /** Fires when the list of files is different. */
   onChange?: (event: Event) => void;
 
-  /** Emitted when the dropzone gains focus. */
+  /** Fires when the drop area gets focus. */
   onFocus?: (event: FocusEvent) => void;
 
-  /** Emitted when the dropzone loses focus. */
+  /** Fires when focus leaves the drop area. */
   onBlur?: (event: FocusEvent) => void;
 
   /** Emitted when the form control has been checked for validity and its constraints aren't satisfied. */
@@ -84,10 +84,10 @@ export interface FileInputProps extends Omit<
 }
 
 export interface FileInputRef {
-  /** Sets focus on the file input. */
+  /** Moves focus to the drop area. */
   focus: (options: FocusOptions) => void;
 
-  /** Removes focus from the file input. */
+  /** Takes focus away from the drop area. */
   blur: () => void;
   /** Reference to the underlying HTML element */
   element: HTMLElement | null;

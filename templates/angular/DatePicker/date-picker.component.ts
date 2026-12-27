@@ -90,17 +90,17 @@ export class DatePickerComponent
   @Input() min?: string;
   /** The latest selectable date (YYYY-MM-DD) */
   @Input() max?: string;
-  /** Overrides the date considered "today" */
+  /** Date to treat as today (YYYY-MM-DD) */
   @Input() today?: string;
   /** The currently focused date */
   @Input() focusedDate?: string;
   /** The current calendar view */
   @Input() view?: 'months' | 'days' | 'years';
-  /** The number of months rendered side-by-side */
+  /** How many months to show at once */
   @Input() months?: '1' | '2';
   /** Whether prev/next advances by the visible range or one month */
   @Input() pageBy?: 'single' | 'months';
-  /** The first day of the week */
+  /** Weekday the rows start with */
   @Input() firstDayOfWeek?:
     'auto' | 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
   /** Show leading/trailing days from adjacent months */

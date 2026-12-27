@@ -6,13 +6,13 @@
  * (No custom properties defined for this component)
  *
  * CSS Parts:
- * - base: Deprecated. Use the `video-playlist` part instead.
- * - video-playlist: The component's outer wrapper.
- * - playlist: The playlist sidebar container.
- * - playlist-item: An individual playlist item button.
- * - playlist-thumbnail: The thumbnail image within a playlist item.
- * - playlist-title: The title text within a playlist item.
- * - playlist-duration: The duration text within a playlist item.
+ * - base (deprecated)
+ * - video-playlist
+ * - playlist
+ * - playlist-item
+ * - playlist-thumbnail
+ * - playlist-title
+ * - playlist-duration
  */
 .VideoPlaylist {
   /* Add your custom styles here */

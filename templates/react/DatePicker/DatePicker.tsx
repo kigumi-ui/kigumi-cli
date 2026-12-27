@@ -65,7 +65,7 @@ export interface DatePickerProps extends Omit<
   /** The latest selectable date (YYYY-MM-DD) */
   max?: string;
 
-  /** Overrides the date considered "today" */
+  /** Date to treat as today (YYYY-MM-DD) */
   today?: string;
 
   /** The currently focused date */
@@ -74,13 +74,13 @@ export interface DatePickerProps extends Omit<
   /** The current calendar view */
   view?: 'months' | 'days' | 'years';
 
-  /** The number of months rendered side-by-side */
+  /** How many months to show at once */
   months?: '1' | '2';
 
   /** Whether prev/next advances by the visible range or one month */
   'page-by'?: 'single' | 'months';
 
-  /** The first day of the week */
+  /** Weekday the rows start with */
   'first-day-of-week'?:
     'auto' | 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
 

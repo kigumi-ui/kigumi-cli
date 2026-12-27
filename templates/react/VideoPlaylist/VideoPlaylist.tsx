@@ -42,7 +42,7 @@ export interface VideoPlaylistProps extends Omit<
   /** The set of controls forwarded to each child video */
   controls?: 'none' | 'standard' | 'full';
 
-  /** The icon library used for placeholder icons */
+  /** Icon library for the playlist's own icons, such as next and previous */
   'icon-library'?: string;
 
   onVideoChange?: (event: WaVideoChangeEvent) => void;

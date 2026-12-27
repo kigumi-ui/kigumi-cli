@@ -45,7 +45,7 @@ export class VideoPlaylistComponent implements AfterViewInit, OnDestroy {
 
   /** The set of controls forwarded to each child video */
   @Input() controls?: 'none' | 'standard' | 'full';
-  /** The icon library used for placeholder icons */
+  /** Icon library for the playlist's own icons, such as next and previous */
   @Input() iconLibrary?: string;
 
   @Output() videoChange = new EventEmitter<WaVideoChangeEvent>();

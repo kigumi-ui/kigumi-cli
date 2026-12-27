@@ -80,7 +80,8 @@ export interface MethodParameter {
 
 export interface CSSPart {
   name: string;
-  description: string;
+  /** Absent for Pro components, as for events, slots and methods. */
+  description?: string;
   /**
    * Present when the CEM marks the part deprecated. Kigumi's skills and
    * `llms.txt` never teach such a part (`validate:agents`).
@@ -90,7 +91,8 @@ export interface CSSPart {
 
 export interface CSSCustomProperty {
   name: string;
-  description: string;
+  /** Absent for Pro components, as for events, slots and methods. */
+  description?: string;
   default?: string;
 }
 

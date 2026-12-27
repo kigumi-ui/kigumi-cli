@@ -27,7 +27,7 @@ function ensureLoaded() {
  *
  * @typedef {Object} VideoPlaylistProps
  * @property {string} [controls] - Controls forwarded to each child video: none | standard | full
- * @property {string} [icon-library] - The icon library used for placeholder icons
+ * @property {string} [icon-library] - Icon library for the playlist's own icons, such as next and previous
  * @property {function} [onVideoChange] - Event fired when the active video changes
  */
 

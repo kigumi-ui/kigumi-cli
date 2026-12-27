@@ -6337,7 +6337,8 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'icon-library',
         type: 'string',
         default: 'system',
-        description: 'The icon library used for placeholder icons',
+        description:
+          "Icon library for the playlist's own icons, such as next and previous",
       },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/video-playlist/video-playlist.js`,
@@ -6381,7 +6382,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'today',
         type: 'string',
-        description: 'Overrides the date considered "today"',
+        description: 'Date to treat as today (YYYY-MM-DD)',
       },
       {
         name: 'focused-date',
@@ -6400,7 +6401,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'number',
         values: ['1', '2'],
         default: '1',
-        description: 'The number of months rendered side-by-side',
+        description: 'How many months to show at once',
       },
       {
         name: 'page-by',
@@ -6415,7 +6416,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         values: ['auto', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
         default: 'auto',
-        description: 'The first day of the week',
+        description: 'Weekday the rows start with',
       },
       {
         name: 'with-outside-days',
@@ -6616,14 +6617,14 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
       {
         name: 'today',
         type: 'string',
-        description: 'Overrides the date considered "today"',
+        description: 'Date to treat as today (YYYY-MM-DD)',
       },
       {
         name: 'first-day-of-week',
         type: 'string',
         values: ['auto', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
         default: 'auto',
-        description: 'The first day of the week in the popup calendar',
+        description: 'Weekday the calendar rows start with',
       },
       {
         name: 'disabled-dates',
@@ -6666,7 +6667,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'number',
         values: ['1', '2'],
         default: '1',
-        description: 'The number of months rendered in the popup calendar',
+        description: 'How many months the calendar shows at once',
       },
       {
         name: 'page-by',
@@ -6699,7 +6700,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'open',
         type: 'boolean',
         default: 'false',
-        description: 'Whether the popup calendar is open',
+        description: 'Opens or closes the calendar',
       },
       {
         name: 'placement',

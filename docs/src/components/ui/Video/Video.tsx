@@ -71,25 +71,25 @@ export interface VideoProps extends Omit<
   /** The icon library used for built-in control icons */
   'icon-library'?: string;
 
-  /** Emitted when the time changes. */
+  /** Fires as the playback position moves. */
   onTimeupdate?: (event: Event) => void;
 
-  /** Emitted when playback begins. */
+  /** Fires when the video starts to play. */
   onPlay?: (event: Event) => void;
 
-  /** Emitted when playback stops. */
+  /** Fires when the video is paused. */
   onPause?: (event: Event) => void;
 
-  /** Emitted when the volume changes. */
+  /** Fires on a new volume or mute state. */
   onVolumechange?: (event: Event) => void;
 
-  /** Emitted when an error occurs while loading/playing. */
+  /** Fires when the video cannot be loaded or played. */
   onError?: (event: Event) => void;
 
-  /** Emitted when playback ends. */
+  /** Fires when the video reaches its end. */
   onEnded?: (event: Event) => void;
 
-  /** Emitted when metadata has been loaded. */
+  /** Fires when length and dimensions are known. */
   onLoadedmetadata?: (event: Event) => void;
 }
 
@@ -100,19 +100,19 @@ export interface VideoRef {
   /** Pauses playback. */
   pause: () => void;
 
-  /** Toggles between play and pause. */
+  /** Plays a paused video, pauses a playing one. */
   togglePlay: () => void;
 
   /** Toggles the muted state. */
   toggleMute: () => void;
 
-  /** Seeks to a specific time in the video. */
+  /** Jumps to a position, in seconds. */
   seek: (time: number) => void;
 
   /** Sets the volume level. */
   setVolume: (volume: number) => void;
 
-  /** Sets the playback rate (speed). */
+  /** Changes the speed; 1 is normal. */
   setPlaybackRate: (rate: number) => void;
 
   /** Enters fullscreen mode. */
@@ -121,10 +121,10 @@ export interface VideoRef {
   /** Exits fullscreen mode. */
   exitFullscreen: () => void;
 
-  /** Gets the native video element. */
+  /** The `<video>` element inside. */
   getVideoElement: () => void;
 
-  /** Gets the current playback state. */
+  /** Whether it plays, its position and volume. */
   getState: () => void;
   /** Reference to the underlying HTML element */
   element: HTMLElement | null;

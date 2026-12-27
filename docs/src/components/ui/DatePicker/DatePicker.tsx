@@ -51,7 +51,7 @@ export interface DatePickerProps extends Omit<
   /** The latest selectable date (YYYY-MM-DD) */
   max?: string;
 
-  /** Overrides the date considered "today" */
+  /** Date to treat as today (YYYY-MM-DD) */
   today?: string;
 
   /** The currently focused date */
@@ -60,13 +60,13 @@ export interface DatePickerProps extends Omit<
   /** The current calendar view */
   view?: 'months' | 'days' | 'years';
 
-  /** The number of months rendered side-by-side */
+  /** How many months to show at once */
   months?: '1' | '2';
 
   /** Whether prev/next advances by the visible range or one month */
   'page-by'?: 'single' | 'months';
 
-  /** The first day of the week */
+  /** Weekday the rows start with */
   'first-day-of-week'?:
     'auto' | 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
 
@@ -115,30 +115,30 @@ export interface DatePickerProps extends Omit<
   /** Returns what a day shows in place of its number: trusted HTML, a Lit template, or null to keep the number. Screen readers announce only the date */
   dayContent?: WaDatePicker['dayContent'];
 
-  /** Emitted when the value changes during interaction. */
+  /** Fires while the user picks, in range mode already on the first day. */
   onInput?: (event: InputEvent) => void;
 
-  /** Emitted when the user commits a new value. */
+  /** Fires when a date or a whole range is chosen. */
   onChange?: (event: Event) => void;
 
-  /** Emitted when the focused day changes. */
+  /** Fires when another day gets the focus or the pointer. */
   onFocusDay?: (event: WaFocusDayEvent) => void;
 
-  /** Emitted when the calendar view changes. */
+  /** Fires on a change to the day, month or year grid. */
   onViewChange?: (event: WaViewChangeEvent) => void;
 }
 
 export interface DatePickerRef {
-  /** Focuses the calendar at the currently focused day. */
+  /** Moves focus to the active day. */
   focus: (options?: FocusOptions) => void;
 
-  /** Scrolls the view to show the given date and sets the focused day. */
+  /** Shows the month of a date and makes that day the active one. */
   goToDate: (date: string | Date) => void;
 
   /** Equivalent to `goToDate(today)`. */
   goToToday: () => void;
 
-  /** Clears the current selection and emits `input` then `change`. */
+  /** Removes the selection and fires onInput and onChange. */
   clear: () => void;
   /** Reference to the underlying HTML element */
   element: HTMLElement | null;

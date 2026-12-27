@@ -3,35 +3,35 @@
  * Documentation: https://webawesome.com/docs/components/combobox
  *
  * CSS Custom Properties:
- * - --show-duration: The duration of the show animation. (default: var(--wa-transition-fast))
- * - --hide-duration: The duration of the hide animation. (default: var(--wa-transition-fast))
- * - --tag-max-size: When using `multiple`, the max size of tags before their content is truncated. (default: 10ch)
+ * - --show-duration (default: var(--wa-transition-fast))
+ * - --hide-duration (default: var(--wa-transition-fast))
+ * - --tag-max-size (default: 10ch)
  *
  * CSS Parts:
- * - form-control: The form control that wraps the label, input, and hint.
- * - form-control-label: The label.
- * - label: Deprecated. Use the `form-control-label` part instead.
- * - form-control-input: The combobox's wrapper.
- * - hint: The hint's wrapper.
- * - combobox: The container the wraps the start, end, value, clear icon, and expand button.
- * - start: The container that wraps the `start` slot.
- * - end: The container that wraps the `end` slot.
- * - combobox-input: The text input element.
- * - listbox: The listbox container where options are slotted.
- * - tags: The container that houses option tags when `multiselect` is used.
- * - tag: The individual tags that represent each multiselect option.
- * - tag__content: The tag's content part.
- * - tag__remove-button: The tag's remove button.
- * - tag__remove-button__base: Deprecated. Use the `tag__remove-button__button` part instead.
- * - tag__remove-button__button: The tag's remove button's exported `button` part.
- * - clear-button: The clear button.
- * - expand-icon: The container that wraps the expand icon.
- * - spinner: The loading spinner shown in the field while options are loading.
- * - status: The listbox status row shown in place of options. Also carries a state-specific part.
- * - loading: The status row shown while options are loading and none are available yet.
- * - no-results: The status row shown when the query matched nothing.
- * - empty: The status row shown when there are no options and no query has been typed.
- * - error: The status row shown when the last `dataSource` request failed.
+ * - form-control
+ * - form-control-label
+ * - label (deprecated)
+ * - form-control-input
+ * - hint
+ * - combobox
+ * - start
+ * - end
+ * - combobox-input
+ * - listbox
+ * - tags
+ * - tag
+ * - tag__content
+ * - tag__remove-button
+ * - tag__remove-button__base (deprecated)
+ * - tag__remove-button__button
+ * - clear-button
+ * - expand-icon
+ * - spinner
+ * - status
+ * - loading
+ * - no-results
+ * - empty
+ * - error
  */
 .Combobox {
   /* Add your custom styles here */

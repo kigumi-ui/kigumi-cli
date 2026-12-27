@@ -123,9 +123,9 @@ export class DateInputComponent implements AfterViewInit, OnDestroy, OnChanges {
   @Input() min?: string;
   /** The latest selectable date */
   @Input() max?: string;
-  /** Overrides the date considered "today" */
+  /** Date to treat as today (YYYY-MM-DD) */
   @Input() today?: string;
-  /** The first day of the week in the popup calendar */
+  /** Weekday the calendar rows start with */
   @Input() firstDayOfWeek?:
     'auto' | 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
   /** Whitespace-separated ISO dates to disable */
@@ -140,7 +140,7 @@ export class DateInputComponent implements AfterViewInit, OnDestroy, OnChanges {
   @Input() minRange?: number;
   /** Maximum range length in days (range mode); 0 disables the check */
   @Input() maxRange?: number;
-  /** The number of months rendered in the popup calendar */
+  /** How many months the calendar shows at once */
   @Input() months?: '1' | '2';
   /** Whether prev/next pages by the visible range or one month */
   @Input() pageBy?: 'months' | 'single';
@@ -150,7 +150,7 @@ export class DateInputComponent implements AfterViewInit, OnDestroy, OnChanges {
   @Input() withWeekNumbers?: boolean;
   /** The weekday header format in the popup */
   @Input() weekdayFormat?: 'narrow' | 'short' | 'long';
-  /** Whether the popup calendar is open */
+  /** Opens or closes the calendar */
   @Input() open?: boolean;
   /** The preferred popup placement */
   @Input() placement?:

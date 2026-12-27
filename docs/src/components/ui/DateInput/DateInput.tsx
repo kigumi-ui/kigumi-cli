@@ -98,10 +98,10 @@ export interface DateInputProps extends Omit<
   /** The latest selectable date */
   max?: string;
 
-  /** Overrides the date considered "today" */
+  /** Date to treat as today (YYYY-MM-DD) */
   today?: string;
 
-  /** The first day of the week in the popup calendar */
+  /** Weekday the calendar rows start with */
   'first-day-of-week'?:
     'auto' | 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
 
@@ -123,7 +123,7 @@ export interface DateInputProps extends Omit<
   /** Maximum range length in days (range mode); 0 disables the check */
   'max-range'?: number;
 
-  /** The number of months rendered in the popup calendar */
+  /** How many months the calendar shows at once */
   months?: '1' | '2';
 
   /** Whether prev/next pages by the visible range or one month */
@@ -138,7 +138,7 @@ export interface DateInputProps extends Omit<
   /** The weekday header format in the popup */
   'weekday-format'?: 'narrow' | 'short' | 'long';
 
-  /** Whether the popup calendar is open */
+  /** Opens or closes the calendar */
   open?: boolean;
 
   /** The preferred popup placement */
@@ -157,31 +157,31 @@ export interface DateInputProps extends Omit<
   /** Returns what a day in the popup calendar shows in place of its number: trusted HTML, a Lit template, or null to keep the number. Screen readers announce only the date */
   dayContent?: WaDateInput['dayContent'];
 
-  /** Emitted on every segment edit, step, calendar interaction, and clear. */
+  /** Fires on each edit, in the field or the calendar, also before the date is complete. */
   onInput?: (event: InputEvent) => void;
 
-  /** Emitted on every committed value transition. */
+  /** Fires as soon as a complete date is entered, picked or removed. */
   onChange?: (event: Event) => void;
 
-  /** Emitted when the control receives focus. */
+  /** Fires when the field gets focus. */
   onFocus?: (event: FocusEvent) => void;
 
-  /** Emitted when the control loses focus. */
+  /** Fires when focus leaves the field. */
   onBlur?: (event: FocusEvent) => void;
 
-  /** Emitted when the clear button is activated. */
+  /** Fires when the clear button empties the field. */
   onClear?: (event: WaClearEvent) => void;
 
-  /** Emitted when the popup is about to open. Cancelable. */
+  /** Fires before the calendar opens; prevent the default to keep it closed. */
   onShow?: (event: WaShowEvent) => void;
 
-  /** Emitted after the popup opens and animations complete. */
+  /** Fires once the calendar is fully open. */
   onAfterShow?: (event: WaAfterShowEvent) => void;
 
-  /** Emitted when the popup is about to close. Cancelable. */
+  /** Fires before the calendar closes; prevent the default to keep it open. */
   onHide?: (event: WaHideEvent) => void;
 
-  /** Emitted after the popup closes and animations complete. */
+  /** Fires once the calendar is fully closed. */
   onAfterHide?: (event: WaAfterHideEvent) => void;
 
   /** Emitted when the form control's constraints aren't satisfied. */
@@ -189,10 +189,10 @@ export interface DateInputProps extends Omit<
 }
 
 export interface DateInputRef {
-  /** Sets focus on the first empty (else first) segment. */
+  /** Moves focus into the field. */
   focus: (options?: FocusOptions) => void;
 
-  /** Removes focus from the date input. */
+  /** Takes focus away from the field. */
   blur: () => void;
 
   /** Opens the popup calendar. */
@@ -201,7 +201,7 @@ export interface DateInputRef {
   /** Closes the popup calendar. */
   hide: () => void;
 
-  /** Clears the current value and emits `wa-clear`, `input`, and `change`. */
+  /** Empties the field and fires onClear, onInput and onChange. */
   clear: () => void;
 
   /** Sets a custom validation message. */
