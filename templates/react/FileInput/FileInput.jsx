@@ -60,11 +60,21 @@ function hostProps(props) {
  * @property {function} [onFocus] - Event fired when input gains focus
  * @property {function} [onInput] - Fires when the user picks, drops or removes a file
  * @property {function} [onChange] - Fires when the list of files is different
+ * @property {function} [onInvalid] - Called when validation fails
  */
 
 export const FileInput = React.forwardRef(
   (
-    { children, className, onBlur, onFocus, onInput, onChange, ...props },
+    {
+      children,
+      className,
+      onBlur,
+      onFocus,
+      onInput,
+      onChange,
+      onInvalid,
+      ...props
+    },
     ref
   ) => {
     const fileInputRef = React.useRef(null);
@@ -120,18 +130,25 @@ export const FileInput = React.forwardRef(
         if (onChange) onChange(e);
       };
 
+      const handleInvalid = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onInvalid) onInvalid(e);
+      };
+
       el.addEventListener('blur', handleBlur);
       el.addEventListener('focus', handleFocus);
       el.addEventListener('input', handleInput);
       el.addEventListener('change', handleChange);
+      el.addEventListener('wa-invalid', handleInvalid);
 
       return () => {
         el.removeEventListener('blur', handleBlur);
         el.removeEventListener('focus', handleFocus);
         el.removeEventListener('input', handleInput);
         el.removeEventListener('change', handleChange);
+        el.removeEventListener('wa-invalid', handleInvalid);
       };
-    }, [onBlur, onFocus, onInput, onChange]);
+    }, [onBlur, onFocus, onInput, onChange, onInvalid]);
 
     return (
       <wa-file-input

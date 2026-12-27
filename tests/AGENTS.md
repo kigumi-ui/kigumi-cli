@@ -96,7 +96,7 @@ tests/
 │   ├── registry-validate-command.test.ts  # Registry validate command
 │   ├── status.test.ts               # Status command
 │   ├── counter-date.test.ts         # Counter's `date` takes text or a `Date` in every variant; a `Date` reaches the host as ISO text, an invalid one does not throw (#322)
-│   ├── react-18-props.test.ts # Every React Template on a real React 18: `false` leaves the attribute out, and a control follows `value`/`checked` after the user changed it (issue #332)
+│   ├── react-18-props.test.ts # Every React Template on a real React 18: `false` leaves the attribute out, and a control follows `value`/`checked` after the user changed it (issue #332); every `.jsx` calls the handler of every event (issue #333)
 │   ├── rich-text-editor-value.test.ts # A changed `value` reaches the Rich Text Editor element in every React variant, not only its attribute, which React 18 writes and the editor reads as a default (#323)
 │   ├── slider-range-values.test.ts  # Slider `min-value` / `max-value` stay off the host until set, in every React and Vue variant: `wa-slider` resets a range to them by presence (#102)
 │   ├── snapshot.test.ts             # Snapshot CRUD and community install snapshots
@@ -158,7 +158,7 @@ tests/
 │   ├── vue-js-host-defaults.test.ts # Every `.js.vue` mounted with no props writes the same host attributes as its `.vue`: no registry default reaches the host (#152)
 │   ├── vue-templates.test.ts        # Every .vue and .js.vue Template forwards through hostAttributes() and cleans up in onBeforeUnmount
 │   ├── scripts/
-│   │   ├── check-generated-fresh.test.ts       # Pure helpers of the validate:generated-fresh drift guard (CSS comment-strip, rule-block split, at-rule guard, docs-only allowlist, event-subset, Check A's two-way Template tree diff, issue #80), plus Check C's Vue arm (issue #122): the SFC surface reader (including its plain-`<script>` reader) on literal snippets and, for the `<script setup>` half, against the Vue compiler on every committed Template; the variant comparer; and the templates/vue and templates/react walks (one pair per registry component)
+│   │   ├── check-generated-fresh.test.ts       # Pure helpers of the validate:generated-fresh drift guard (CSS comment-strip, rule-block split, at-rule guard, docs-only allowlist, event parity, Check A's two-way Template tree diff, issue #80), plus Check C's Vue arm (issue #122): the SFC surface reader (including its plain-`<script>` reader) on literal snippets and, for the `<script setup>` half, against the Vue compiler on every committed Template; the variant comparer; and the templates/vue and templates/react walks (one pair per registry component)
 │   │   ├── check-tests-baseline.test.ts        # Tests for the tsc baseline gate wrapper
 │   │   ├── generate-angular-templates.test.ts  # Snapshot-pinned Angular wrapper generator (Button + Badge); output linted as a consumer (issue #136)
 │   │   ├── generate-react-templates.test.ts    # Snapshot-pinned React wrapper generator (Button + Badge); output linted as a consumer (issue #136)
@@ -666,7 +666,7 @@ Some command helpers are exported solely for direct unit testing when the surrou
 
 - `generateTypeScriptSource` and `generateCssMetadataSource` in `scripts/parse-custom-elements.ts` — the metadata emitters' output contract, asserted directly by `tests/unit/parse-custom-elements-types.test.ts`. Test-only seam: re-exported at the bottom of that module so a regenerated file that re-declares `ComponentMetadata` (or the CSS types) instead of importing `src/utils/metadata-types.ts` fails without a live CEM (issue #34).
 
-- `extractVueSurface`, `compareVueVariants`, `checkReactJsVariantSubset` and `checkVueJsVariantSubset` in `scripts/check-generated-fresh.ts` — Check C's Vue SFC reader, its per-component comparer, and both arms' walks, asserted directly by `tests/unit/scripts/check-generated-fresh.test.ts`. Re-exported at the bottom of the module so each declaration the reader refuses, and each walk's pair count, can be pinned without running the whole guard (issue #122). The older helpers in that file (`extractReactSurface`, `diffSubset`, the CSS matchers) are still exported inline.
+- `extractVueSurface`, `compareVueVariants`, `checkReactJsVariantParity` and `checkVueJsVariantSubset` in `scripts/check-generated-fresh.ts` — Check C's Vue SFC reader, its per-component comparer, and both arms' walks, asserted directly by `tests/unit/scripts/check-generated-fresh.test.ts`. Re-exported at the bottom of the module so each declaration the reader refuses, and each walk's pair count, can be pinned without running the whole guard (issue #122). The older helpers in that file (`extractReactSurface`, `diffSubset`, the CSS matchers) are still exported inline.
 
 - `formatCompactProps` in `scripts/generate-skill-references.ts` — the prop list the skill API surfaces print, asserted directly by `tests/unit/scripts/generate-skill-references.test.ts`. Re-exported at the bottom of the module; the script only runs `main()` when it is the entry point (`isEntryPoint`), so importing it writes nothing (issue #129).
 

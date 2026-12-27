@@ -62,6 +62,10 @@ export const ColorPicker = React.forwardRef(
       onHide,
       onAfterHide,
       onInvalid,
+      onChange,
+      onInput,
+      onBlur,
+      onFocus,
       value,
       ...props
     },
@@ -112,11 +116,35 @@ export const ColorPicker = React.forwardRef(
         onInvalid?.(e);
       };
 
+      const handleChange = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onChange) onChange(e);
+      };
+
+      const handleInput = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onInput) onInput(e);
+      };
+
+      const handleBlur = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onBlur) onBlur(e);
+      };
+
+      const handleFocus = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onFocus) onFocus(e);
+      };
+
       el.addEventListener('wa-show', handleShow);
       el.addEventListener('wa-after-show', handleAfterShow);
       el.addEventListener('wa-hide', handleHide);
       el.addEventListener('wa-after-hide', handleAfterHide);
       el.addEventListener('wa-invalid', handleInvalid);
+      el.addEventListener('change', handleChange);
+      el.addEventListener('input', handleInput);
+      el.addEventListener('blur', handleBlur);
+      el.addEventListener('focus', handleFocus);
 
       return () => {
         el.removeEventListener('wa-show', handleShow);
@@ -124,8 +152,22 @@ export const ColorPicker = React.forwardRef(
         el.removeEventListener('wa-hide', handleHide);
         el.removeEventListener('wa-after-hide', handleAfterHide);
         el.removeEventListener('wa-invalid', handleInvalid);
+        el.removeEventListener('change', handleChange);
+        el.removeEventListener('input', handleInput);
+        el.removeEventListener('blur', handleBlur);
+        el.removeEventListener('focus', handleFocus);
       };
-    }, [onShow, onAfterShow, onHide, onAfterHide, onInvalid]);
+    }, [
+      onShow,
+      onAfterShow,
+      onHide,
+      onAfterHide,
+      onInvalid,
+      onChange,
+      onInput,
+      onBlur,
+      onFocus,
+    ]);
 
     // React 18 writes `value` as an attribute, which is only the default:
     // set it on the element as well, so the parent's value always shows. Not

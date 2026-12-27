@@ -68,10 +68,11 @@ function hostProps(props) {
  * @property {string} [custom-error] - Custom validation message; the control is invalid while it is set
  * @property {function} [onBlur] - Event fired when button loses focus
  * @property {function} [onFocus] - Event fired when button gains focus
+ * @property {function} [onInvalid] - Called when validation fails
  */
 
 export const Button = React.forwardRef(
-  ({ children, className, onBlur, onFocus, ...props }, ref) => {
+  ({ children, className, onBlur, onFocus, onInvalid, ...props }, ref) => {
     const buttonRef = React.useRef(null);
 
     React.useImperativeHandle(
@@ -123,14 +124,21 @@ export const Button = React.forwardRef(
         if (onFocus) onFocus(e);
       };
 
+      const handleInvalid = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onInvalid) onInvalid(e);
+      };
+
       el.addEventListener('blur', handleBlur);
       el.addEventListener('focus', handleFocus);
+      el.addEventListener('wa-invalid', handleInvalid);
 
       return () => {
         el.removeEventListener('blur', handleBlur);
         el.removeEventListener('focus', handleFocus);
+        el.removeEventListener('wa-invalid', handleInvalid);
       };
-    }, [onBlur, onFocus]);
+    }, [onBlur, onFocus, onInvalid]);
 
     return (
       <wa-button

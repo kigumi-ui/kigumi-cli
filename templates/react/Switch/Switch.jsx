@@ -24,7 +24,20 @@ function hostProps(props) {
 }
 
 export const Switch = React.forwardRef(
-  ({ children, className, onChange, onInvalid, checked, ...props }, ref) => {
+  (
+    {
+      children,
+      className,
+      onChange,
+      onInvalid,
+      onInput,
+      onBlur,
+      onFocus,
+      checked,
+      ...props
+    },
+    ref
+  ) => {
     const switchRef = React.useRef(null);
 
     React.useImperativeHandle(
@@ -54,14 +67,35 @@ export const Switch = React.forwardRef(
         onInvalid?.(e);
       };
 
+      const handleInput = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onInput) onInput(e);
+      };
+
+      const handleBlur = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onBlur) onBlur(e);
+      };
+
+      const handleFocus = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onFocus) onFocus(e);
+      };
+
       el.addEventListener('change', handleChange);
       el.addEventListener('wa-invalid', handleInvalid);
+      el.addEventListener('input', handleInput);
+      el.addEventListener('blur', handleBlur);
+      el.addEventListener('focus', handleFocus);
 
       return () => {
         el.removeEventListener('change', handleChange);
         el.removeEventListener('wa-invalid', handleInvalid);
+        el.removeEventListener('input', handleInput);
+        el.removeEventListener('blur', handleBlur);
+        el.removeEventListener('focus', handleFocus);
       };
-    }, [onChange, onInvalid]);
+    }, [onChange, onInvalid, onInput, onBlur, onFocus]);
 
     // React 18 writes `checked` as an attribute, which is only the default:
     // set it on the element as well, so the parent's value always shows. Not

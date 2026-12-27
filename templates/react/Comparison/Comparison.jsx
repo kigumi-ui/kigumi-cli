@@ -35,14 +35,30 @@ function hostProps(props) {
  * ```
  */
 export const Comparison = React.forwardRef(
-  ({ children, className, ...props }, ref) => {
+  ({ children, className, onChange, ...props }, ref) => {
+    const comparisonRef = React.useRef(null);
+    React.useImperativeHandle(ref, () => comparisonRef.current, []);
+
     React.useEffect(() => {
       ensureLoaded();
-    }, []);
+      const el = comparisonRef.current;
+      if (!el) return;
+
+      const handleChange = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onChange) onChange(e);
+      };
+
+      el.addEventListener('change', handleChange);
+
+      return () => {
+        el.removeEventListener('change', handleChange);
+      };
+    }, [onChange]);
 
     return (
       <wa-comparison
-        ref={ref}
+        ref={comparisonRef}
         class={clsx('Comparison', className)}
         {...hostProps(props)}
       >

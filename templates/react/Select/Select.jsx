@@ -59,6 +59,9 @@ export const Select = React.forwardRef(
       onAfterHide,
       onClear,
       onInvalid,
+      onInput,
+      onFocus,
+      onBlur,
       ...props
     },
     ref
@@ -125,6 +128,21 @@ export const Select = React.forwardRef(
         onInvalid?.(e);
       };
 
+      const handleInput = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onInput) onInput(e);
+      };
+
+      const handleFocus = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onFocus) onFocus(e);
+      };
+
+      const handleBlur = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onBlur) onBlur(e);
+      };
+
       el.addEventListener('change', handleChange);
       el.addEventListener('wa-show', handleShow);
       el.addEventListener('wa-after-show', handleAfterShow);
@@ -132,6 +150,9 @@ export const Select = React.forwardRef(
       el.addEventListener('wa-after-hide', handleAfterHide);
       el.addEventListener('wa-clear', handleClear);
       el.addEventListener('wa-invalid', handleInvalid);
+      el.addEventListener('input', handleInput);
+      el.addEventListener('focus', handleFocus);
+      el.addEventListener('blur', handleBlur);
 
       return () => {
         el.removeEventListener('change', handleChange);
@@ -141,6 +162,9 @@ export const Select = React.forwardRef(
         el.removeEventListener('wa-after-hide', handleAfterHide);
         el.removeEventListener('wa-clear', handleClear);
         el.removeEventListener('wa-invalid', handleInvalid);
+        el.removeEventListener('input', handleInput);
+        el.removeEventListener('focus', handleFocus);
+        el.removeEventListener('blur', handleBlur);
       };
     }, [
       onChange,
@@ -150,6 +174,9 @@ export const Select = React.forwardRef(
       onAfterHide,
       onClear,
       onInvalid,
+      onInput,
+      onFocus,
+      onBlur,
     ]);
 
     return (

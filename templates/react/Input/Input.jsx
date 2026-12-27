@@ -101,6 +101,7 @@ function setEnumeratedAttribute(el, name, value, keywords) {
  * @property {function} [onInput] - Event fired when value changes
  * @property {function} [onChange] - Event fired when value is committed
  * @property {function} [onClear] - Event fired when clear button is activated
+ * @property {function} [onInvalid] - Called when validation fails
  */
 
 export const Input = React.forwardRef(
@@ -114,6 +115,8 @@ export const Input = React.forwardRef(
       onChange,
       autocorrect,
       spellcheck,
+      onClear,
+      onInvalid,
       value,
       ...props
     },
@@ -185,18 +188,32 @@ export const Input = React.forwardRef(
         if (onChange) onChange(e);
       };
 
+      const handleClear = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onClear) onClear(e);
+      };
+
+      const handleInvalid = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onInvalid) onInvalid(e);
+      };
+
       el.addEventListener('blur', handleBlur);
       el.addEventListener('focus', handleFocus);
       el.addEventListener('input', handleInput);
       el.addEventListener('change', handleChange);
+      el.addEventListener('wa-clear', handleClear);
+      el.addEventListener('wa-invalid', handleInvalid);
 
       return () => {
         el.removeEventListener('blur', handleBlur);
         el.removeEventListener('focus', handleFocus);
         el.removeEventListener('input', handleInput);
         el.removeEventListener('change', handleChange);
+        el.removeEventListener('wa-clear', handleClear);
+        el.removeEventListener('wa-invalid', handleInvalid);
       };
-    }, [onBlur, onFocus, onInput, onChange]);
+    }, [onBlur, onFocus, onInput, onChange, onClear, onInvalid]);
 
     React.useEffect(() => {
       const el = inputRef.current;
