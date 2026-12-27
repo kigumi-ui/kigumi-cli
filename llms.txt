@@ -70,7 +70,7 @@ Pro-only components: Chart, BarChart, LineChart, BubbleChart, DoughnutChart, Pie
 4. Overlay components (Dialog, Drawer, Dropdown) emit custom `wa-*` events (wa-show, wa-hide). Handlers receive the Web Awesome event class (`WaShowEvent`, `WaHideEvent`), which extends `Event`, not `CustomEvent`. Leave inline handler parameters unannotated; never annotate `CustomEvent`, which does not type-check.
 5. Open and close Dialog and Drawer through `open`, never a method: their `show()` and `requestClose()` are private. Setting `open` to `false` still fires the cancelable `wa-hide`.
 6. Never use `!important` in CSS. Use CSS cascade layers (base < theme) for specificity.
-7. Angular tags start with `k-` (`<k-button>`). One exception: a child that its parent recognises only directly keeps its Web Awesome tag, with its Kigumi component imported: `<wa-accordion-item>`, `<wa-breadcrumb-item>`, `<wa-carousel-item>`, `<wa-dropdown-item>`, `<wa-step>`, `<wa-tab>`, `<wa-tab-panel>`, `<wa-toast-item>`, `<wa-tree-item>`, and `<wa-video>` inside `<k-video-playlist>`.
+7. Angular tags start with `k-` (`<k-button>`). One exception: a child that its parent recognises only directly keeps its Web Awesome tag, with its Kigumi component imported: `<wa-accordion-item>`, `<wa-breadcrumb-item>`, `<wa-carousel-item>`, `<wa-dropdown-item>`, `<wa-step>`, `<wa-tab>`, `<wa-tab-panel>`, `<wa-timeline-item>`, `<wa-toast-item>`, `<wa-tree-item>`, and `<wa-video>` inside `<k-video-playlist>`.
 8. Always provide the `label` prop on Dialog, Drawer, Input, Select, Textarea for accessibility.
 
 ## Available Skills
@@ -843,6 +843,34 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Vue Events:** (none)
 **CSS Parts:** accordion-item, heading, button, label, icon, panel, content
 
+### Timeline
+
+**Experimental:** Web Awesome may still change it in a minor release.
+**Tag:** `wa-timeline` | **Category:** Organization | **Tier:** free
+**Install:** `npx kigumi add timeline timeline-item`
+**React:** `import { Timeline } from '@/components/ui'`
+**Vue:** `import { Timeline } from '@/components/ui'`
+
+**Key Props:** orientation (horizontal/vertical/auto), marker-placement (start/end/alternate), marker-alignment (start/center), label (string)
+**Slots:** (default)
+**React Events:** (none)
+**Vue Events:** (none)
+**CSS Parts:** timeline
+
+### TimelineItem
+
+**Experimental:** Web Awesome may still change it in a minor release.
+**Tag:** `wa-timeline-item` | **Category:** Organization | **Tier:** free
+**Install:** `npx kigumi add timeline-item`
+**React:** `import { TimelineItem } from '@/components/ui'`
+**Vue:** `import { TimelineItem } from '@/components/ui'`
+
+**Key Props:** variant (neutral/brand/success/warning/danger)
+**Slots:** (default), opposite, icon
+**React Events:** (none)
+**Vue Events:** (none)
+**CSS Parts:** timeline-item, marker, connector, content, opposite
+
 ---
 
 ### Layout
@@ -1069,6 +1097,38 @@ All components available in the Kigumi registry, grouped by category. Each entry
 ---
 
 ### Media
+
+### Lightbox
+
+**Experimental:** Web Awesome may still change it in a minor release.
+**Tag:** `wa-lightbox` | **Category:** Media | **Tier:** free
+**Install:** `npx kigumi add lightbox lightbox-item`
+**React:** `import { Lightbox } from '@/components/ui'`
+**Vue:** `import { Lightbox } from '@/components/ui'`
+
+**Key Props:** open (boolean), index (number, from 0), label (string), loop (boolean), with-thumbnails (boolean), without-navigation (boolean), without-counter (boolean), without-zoom (boolean)
+**Slots:** (default), actions, close-icon, previous-icon, next-icon, zoom-in-icon, zoom-out-icon
+**React Events:** onShow, onAfterShow, onHide, onAfterHide, onItemChange
+**Vue Events:** @wa-show, @wa-after-show, @wa-hide, @wa-after-hide, @wa-item-change (`v-model:open` works too)
+**CSS Parts:** dialog, backdrop, scroll-container, slide, image, video, toolbar, counter, zoom-button, close-button, navigation-button, navigation-button-previous, navigation-button-next, caption, thumbnails, thumbnail, thumbnail-active
+**Methods:** next(), previous(), zoomIn(), zoomOut(). Open and close through `open`, or give a button inside `data-lightbox="close"`
+
+A click on an item opens the viewer without your code. When `open` is state, set it in `onShow` as well as in `onHide`.
+
+### LightboxItem
+
+**Experimental:** Web Awesome may still change it in a minor release.
+**Tag:** `wa-lightbox-item` | **Category:** Media | **Tier:** free
+**Install:** `npx kigumi add lightbox-item`
+**React:** `import { LightboxItem } from '@/components/ui'`
+**Vue:** `import { LightboxItem } from '@/components/ui'`
+
+**Key Props:** type (image/video), src (string), srcset (string), sizes (string), alt (string), caption (string), thumbnail (string), width (number), height (number)
+**Slots:** (default): the thumbnail, usually an `<img>` with `alt`; play-icon
+**React Events:** (none)
+**Vue Events:** (none)
+**CSS Parts:** trigger, play-button
+**Methods:** focus()
 
 ### Video
 

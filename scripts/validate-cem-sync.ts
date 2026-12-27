@@ -115,17 +115,13 @@ export const INTENTIONALLY_UNWRAPPED: ReadonlySet<string> = new Set([
   // WA 3.11 Pro data grid: 15 events, JS-driven `data`/`columns` API, not a
   // thin attribute wrapper. Scoped effort of its own, not this bump.
   'data-grid',
-  // The nine components Web Awesome 3.15 and 3.16 added. Their wrappers are a
-  // release of their own, specified in issue #294.
+  // Web Awesome 3.15 and 3.16 components whose wrappers are still to come
+  // (issue #294).
   'ambiance',
   'code-highlighter',
   'counter',
-  'lightbox',
-  'lightbox-item',
   'number-ticker',
   'rich-text-editor',
-  'timeline',
-  'timeline-item',
 ]);
 
 /**
@@ -286,6 +282,13 @@ export const COMPONENT_ATTRIBUTE_ALLOWLIST: Readonly<
       kind: 'intentional',
       reason:
         'ARIA role Web Awesome manages internally for the stepper list pattern',
+    },
+  },
+  'timeline-item': {
+    role: {
+      kind: 'intentional',
+      reason:
+        'ARIA role Web Awesome manages internally for the timeline list pattern',
     },
   },
   tab: {

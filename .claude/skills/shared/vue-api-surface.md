@@ -854,6 +854,46 @@ wa-known-date -> <KnownDate>
 **Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** form-control, form-control-label, form-control-input, hint, known-date, fieldset, legend, fields, field, field-day, field-month, field-year, field-label, field-input
 
+## Lightbox
+Media | free | Shows the images and videos of a gallery one at a time, full screen, with captions and zoom
+wa-lightbox -> <Lightbox>
+
+**Props:** open(boolean=false), index(number=0), label(string=''), loop(boolean=false), with-thumbnails(boolean=false), without-navigation(boolean=false), without-counter(boolean=false), without-zoom(boolean=false)
+**Events:** @wa-show, @wa-after-show, @wa-hide, @wa-after-hide, @wa-item-change
+**Slots:** default, actions, close-icon, previous-icon, next-icon, zoom-in-icon, zoom-out-icon
+**Methods:** next(), previous(), zoomIn(), zoomOut()
+**Parts:** dialog, backdrop, scroll-container, slide, image, video, toolbar, counter, zoom-button, close-button, navigation-button, navigation-button-previous, navigation-button-next, caption, thumbnails, thumbnail, thumbnail-active
+**CSS:** --backdrop-color(var(--wa-color-overlay-media)), --backdrop-filter(blur(1rem)), --media-border-radius(0px), --controls-color(var(--wa-color-neutral-95)), --controls-background(rgb(0 0 0 / 0.5)), --show-duration(var(--wa-transition-slow)), --hide-duration(var(--wa-transition-slow)), --spacing(clamp(var(--wa-space-m), 3vw, var(--wa-space-2xl))), --slide-gap(var(--wa-space-xl)), --thumbnail-size(3.5rem)
+**Requires:** LightboxItem
+
+## LightboxItem
+Media | free | One image or video of a lightbox, wrapped around the thumbnail that opens it
+wa-lightbox-item -> <LightboxItem>
+
+**Props:** type(image|video=image), src(string=''), srcset(string=''), sizes(string=''), alt(string=''), caption(string=''), thumbnail(string=''), width(number), height(number)
+**Slots:** default, play-icon
+**Methods:** focus()
+**Parts:** trigger, play-button
+
+## Timeline
+Organization | free | Lists events in the order they happened, along a line
+wa-timeline -> <Timeline>
+
+**Props:** orientation(horizontal|vertical|auto=vertical), marker-placement(start|end|alternate=start), marker-alignment(start|center=start), label(string='')
+**Slots:** default
+**Parts:** timeline
+**CSS:** --gap(var(--wa-space-l)), --marker-size(1em), --icon-marker-size(2em), --connector-color(var(--wa-color-neutral-fill-normal)), --connector-width(var(--wa-border-width-m)), --connector-gap(0.35em)
+**Requires:** TimelineItem
+
+## TimelineItem
+Organization | free | One event of a timeline, with a marker, its content and an optional opposite side
+wa-timeline-item -> <TimelineItem>
+
+**Props:** variant(neutral|brand|success|warning|danger=neutral)
+**Slots:** default, opposite, icon
+**Parts:** timeline-item, marker, connector, content, opposite
+**CSS:** --marker-size, --icon-marker-size, --connector-gap
+
 ## Video
 Media | pro | Displays a video player with customizable controls, captions, and thumbnails
 wa-video -> <Video>

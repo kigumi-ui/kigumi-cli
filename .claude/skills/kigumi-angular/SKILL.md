@@ -120,6 +120,7 @@ Some Web Awesome parents recognise only their direct children. Angular keeps a c
 | `<k-dropdown>`       | `<wa-dropdown-item>`, submenu items included       |
 | `<k-stepper>`        | `<wa-step>`                                        |
 | `<k-tab-group>`      | `<wa-tab>`, `<wa-tab-panel>`                       |
+| `<k-timeline>`       | `<wa-timeline-item>`, which has no `k-*` tag       |
 | `<k-toast>`          | `<wa-toast-item>`                                  |
 | `<k-tree>`           | `<wa-tree-item>`, nested items included            |
 | `<k-video-playlist>` | `<wa-video>`. A video on its own stays `<k-video>` |
@@ -360,7 +361,7 @@ Before outputting the converted component, verify:
 
 ## Component API Reference
 
-For the complete list of all 89 components with their Inputs, Outputs, Slots, Methods, and CSS Parts:
+For the complete list of all 93 components with their Inputs, Outputs, Slots, Methods, and CSS Parts:
 
 [Angular API Surface](../shared/angular-api-surface.md)
 

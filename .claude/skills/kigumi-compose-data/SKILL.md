@@ -47,6 +47,9 @@ Build data-heavy UIs: tables, stats, lists, detail views, loading/empty states.
 | Page navigation            | `Pagination`                   | free |
 | Loading placeholder        | `Skeleton`                     | free |
 | Inline chart               | `Sparkline`                    | pro  |
+| Events in order            | `Timeline` + `TimelineItem`    | free |
+
+`Timeline` is experimental: Web Awesome may still change it in a minor release. Example: [Timelines and Steppers Are Components](../kigumi-compose-layout/references/layout-utilities-complete.md#timelines-and-steppers-are-components).
 
 ## Decision Tree
 
@@ -62,6 +65,7 @@ User needs data display
 |   +-- Simple read-only? --> Data Table (B)
 +-- Card-based list? --> List View (C)
 +-- Single item details? --> Detail View (D)
++-- Events in order (history, activity, changelog)? --> Timeline + TimelineItem
 +-- No data yet? --> Empty State (E)
 +-- Data loading? --> Loading State (F)
 ```

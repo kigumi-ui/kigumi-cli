@@ -80,8 +80,11 @@ export interface AngularTemplateProbe {
     'tagName' | 'attributes' | 'events' | 'methods'
   > &
     Partial<Pick<ComponentMetadata, 'fields'>>;
-  /** Whether the Template also matches its `wa-*` tag (ADR 0019). */
-  directChild?: boolean;
+  /**
+   * Whether the Template matches its `wa-*` tag (ADR 0019): beside its `k-*`
+   * tag, or as its only tag.
+   */
+  directChild?: 'both-tags' | 'wa-tag-only';
   /** Which tag the consumer writes: `k` (the default) or, for a direct child, `wa`. */
   tag?: 'k' | 'wa';
   /**
@@ -196,9 +199,11 @@ async function proveCompiled(
   const { tagName } = probe.metadata;
   const onElement = probe.tag === 'wa';
   const oldTag = `k-${stripWaPrefix(tagName)}`;
-  const selector = probe.directChild
-    ? `${oldTag},${tagName}:not([data-kigumi])`
-    : oldTag;
+  const selector = {
+    'both-tags': `${oldTag},${tagName}:not([data-kigumi])`,
+    'wa-tag-only': tagName,
+    none: oldTag,
+  }[probe.directChild ?? 'none'];
   if (mirror.selector !== selector) {
     violations.push(`selector is ${mirror.selector}, not ${selector}`);
   }

@@ -71,6 +71,7 @@ const OPEN_MODEL_COMPONENTS = new Set([
   'drawer',
   'details',
   'dropdown',
+  'lightbox',
   'popover',
   'tooltip',
 ]);

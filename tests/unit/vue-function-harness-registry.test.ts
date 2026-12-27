@@ -155,6 +155,7 @@ describe('v-model:open ignores a descendant show/hide', () => {
     'dialog',
     'drawer',
     'dropdown',
+    'lightbox',
     'popover',
     'tooltip',
   ];

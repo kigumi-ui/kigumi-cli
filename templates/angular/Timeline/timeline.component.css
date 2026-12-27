@@ -1,0 +1,18 @@
+/**
+ * Timeline Component Styles
+ * Documentation: https://webawesome.com/docs/components/timeline
+ *
+ * CSS Custom Properties:
+ * - --gap: The space between items. Connectors are sized from this value, so set it here instead of setting `gap` on the `timeline` part. Use a length such as `0px`, not a bare `0`, to remove it. (default: var(--wa-space-l))
+ * - --marker-size: The size of a marker with no icon. Usually set here so every item matches. (default: 1em)
+ * - --icon-marker-size: The size of a marker whose item has content in its icon slot, such as an icon or avatar. Usually set here so every item matches. (default: 2em)
+ * - --connector-color: The color of the connector line. (default: var(--wa-color-neutral-fill-normal))
+ * - --connector-width: The thickness of the connector line, in either orientation. (default: var(--wa-border-width-m))
+ * - --connector-gap: The gap between a marker's edge and the connector line. Use a length such as `0px`, not a bare `0`, to remove it. (default: 0.35em)
+ *
+ * CSS Parts:
+ * - timeline: The ordered list that lays out the items.
+ */
+:host {
+  display: contents;
+}

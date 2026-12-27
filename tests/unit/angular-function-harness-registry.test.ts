@@ -39,6 +39,7 @@ import { toKebabCase } from '../../src/utils/naming.js';
 import {
   FORM_CONTROL_FACETS,
   proveAngularTemplate,
+  type AngularTemplateProbe,
   type FormValueProperty,
 } from './angular-function-harness.js';
 import {
@@ -100,6 +101,9 @@ const PINNED_DIRECT_CHILDREN = new Set([
   'video',
 ]);
 
+/** The Templates that match only their `wa-*` tag: they never had a `k-*` one. */
+const PINNED_WA_TAG_ONLY = new Set(['timeline-item']);
+
 describeRegistryCoverage();
 
 describe('omitted-input pin (fail closed)', () => {
@@ -147,15 +151,30 @@ describe('form-control catalogue (fail closed)', () => {
   });
 });
 
-const RUNS = Object.entries(LOCAL_REGISTRY).flatMap(([slug, definition]) => {
-  const tags = PINNED_DIRECT_CHILDREN.has(slug)
-    ? (['k', 'wa'] as const)
-    : (['k'] as const);
-  return tags.map((tag) => ({ slug, definition, tag }));
-});
+type Run = Pick<AngularTemplateProbe, 'directChild'> & {
+  tag: 'k' | 'wa';
+};
+
+/** Which tags a Template is proven on. */
+function runsFor(slug: string): Run[] {
+  if (PINNED_WA_TAG_ONLY.has(slug)) {
+    return [{ tag: 'wa', directChild: 'wa-tag-only' }];
+  }
+  if (PINNED_DIRECT_CHILDREN.has(slug)) {
+    return [
+      { tag: 'k', directChild: 'both-tags' },
+      { tag: 'wa', directChild: 'both-tags' },
+    ];
+  }
+  return [{ tag: 'k' }];
+}
+
+const RUNS = Object.entries(LOCAL_REGISTRY).flatMap(([slug, definition]) =>
+  runsFor(slug).map((run) => ({ slug, definition, ...run }))
+);
 
 describe('every Angular Template against CEM metadata', () => {
-  for (const { slug, definition, tag } of RUNS) {
+  for (const { slug, definition, tag, directChild } of RUNS) {
     it(`${definition.name} (${tag}-${slug}) matches its CEM contract`, async () => {
       expect(
         COMPONENT_METADATA[slug],
@@ -182,7 +201,7 @@ describe('every Angular Template against CEM metadata', () => {
         Template,
         metadata,
         properties,
-        directChild: PINNED_DIRECT_CHILDREN.has(slug),
+        directChild,
         tag,
         omittedInputs: ANGULAR_OMITTED_INPUTS[slug] ?? [],
         inheritedOmissions: ANGULAR_INHERITED_OMISSIONS,

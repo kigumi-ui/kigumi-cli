@@ -58,5 +58,7 @@ export const METHODLESS_COMPONENTS: readonly string[] = [
   'tab-group',
   'tab-panel',
   'tag',
+  'timeline',
+  'timeline-item',
   'tree',
 ];

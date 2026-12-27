@@ -56,6 +56,8 @@ const NAMES = [
   'Tab',
   'TabGroup',
   'TabPanel',
+  'Timeline',
+  'TimelineItem',
   'Tree',
   'TreeItem',
 ];
@@ -178,6 +180,11 @@ const LOOKUPS = [
     parent: 'tab-group',
     method: 'getAllPanels',
     child: '<wa-tab-panel [name]="id">{{ id }}</wa-tab-panel>',
+  },
+  {
+    parent: 'timeline',
+    method: 'getAllItems',
+    child: '<wa-timeline-item>{{ id }}</wa-timeline-item>',
   },
 ];
 

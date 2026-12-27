@@ -87,3 +87,7 @@ export * from './PieChart/PieChart';
 export * from './PolarAreaChart/PolarAreaChart';
 export * from './RadarChart/RadarChart';
 export * from './ScatterChart/ScatterChart';
+export * from './Lightbox/Lightbox';
+export * from './LightboxItem/LightboxItem';
+export * from './Timeline/Timeline';
+export * from './TimelineItem/TimelineItem';

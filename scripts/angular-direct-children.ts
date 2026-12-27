@@ -35,6 +35,7 @@ export const ANGULAR_DIRECT_CHILDREN: Readonly<
   step: { parent: 'stepper', oldTag: 'deprecated' },
   tab: { parent: 'tab-group', oldTag: 'deprecated' },
   'tab-panel': { parent: 'tab-group', oldTag: 'deprecated' },
+  'timeline-item': { parent: 'timeline', oldTag: 'none' },
   'toast-item': { parent: 'toast', oldTag: 'deprecated' },
   'tree-item': { parent: 'tree', oldTag: 'deprecated' },
   video: { parent: 'video-playlist', oldTag: 'standalone' },

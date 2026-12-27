@@ -1,0 +1,53 @@
+import React from 'react';
+import clsx from 'clsx';
+import './TimelineItem.css';
+
+let loadPromise = null;
+function ensureLoaded() {
+  return (loadPromise ??=
+    import('@awesome.me/webawesome/dist/components/timeline-item/timeline-item.js'));
+}
+
+/**
+ * One event of a timeline, with a marker, its content and an optional opposite side
+ *
+ * @example
+ * ```jsx
+ * <TimelineItem variant="success">
+ *   <Icon slot="icon" name="check" />
+ *   <span slot="opposite">Monday</span>
+ *   Delivered
+ * </TimelineItem>
+ * ```
+ */
+export const TimelineItem = React.forwardRef(
+  ({ children, className, ...props }, ref) => {
+    const timelineItemRef = React.useRef(null);
+
+    React.useImperativeHandle(
+      ref,
+      () => ({
+        get element() {
+          return timelineItemRef.current;
+        },
+      }),
+      []
+    );
+
+    React.useEffect(() => {
+      ensureLoaded();
+    }, []);
+
+    return (
+      <wa-timeline-item
+        ref={timelineItemRef}
+        class={clsx('TimelineItem', className)}
+        {...props}
+      >
+        {children}
+      </wa-timeline-item>
+    );
+  }
+);
+
+TimelineItem.displayName = 'TimelineItem';

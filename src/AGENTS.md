@@ -118,7 +118,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
     importPath: '@awesome.me/webawesome/dist/components/button/button.js',
     tier: 'free',
   },
-  // ... 89 components
+  // ... 93 components
 };
 ```
 

@@ -2,17 +2,18 @@
 name: kigumi-compose-overlay
 description: >
   Build overlay interactions including confirmation dialogs, form dialogs,
-  side panels, dropdown menus, tooltips, popovers, and toast notifications.
+  side panels, dropdown menus, tooltips, popovers, toast notifications, and
+  lightbox galleries.
   Use when the user asks to create a modal, dialog, drawer, dropdown menu,
-  context menu, popover, tooltip, notification toast, or any UI that appears
-  above the main content.
+  context menu, popover, tooltip, notification toast, image gallery or
+  lightbox, or any UI that appears above the main content.
 user-invocable: true
 allowed-tools: Read, Glob, Bash
 ---
 
 # Compose Overlay Interactions
 
-Build production-ready overlay UIs: Dialog, Drawer, Dropdown, Tooltip, Popover, Toast.
+Build production-ready overlay UIs: Dialog, Drawer, Dropdown, Tooltip, Popover, Toast, Lightbox.
 
 ## When to Use
 
@@ -23,6 +24,7 @@ Build production-ready overlay UIs: Dialog, Drawer, Dropdown, Tooltip, Popover, 
 - **Tooltip** (icon hint, keyboard shortcut)
 - **Popover** (filter panel, settings)
 - **Toast notification** (success, error, warning)
+- **Lightbox** (image and video gallery, full screen)
 
 ## Prerequisites
 
@@ -70,6 +72,7 @@ An `onHide` that cancels the close with `event.preventDefault()` must not also s
 | Brief hint on hover          | **Tooltip**                     | `npx kigumi add tooltip`                |
 | Interactive floating content | **Popover**                     | `npx kigumi add popover`                |
 | Transient notification       | **Toast**                       | `npx kigumi add toast`                  |
+| Images or videos full screen | **Lightbox** + **LightboxItem** | `npx kigumi add lightbox lightbox-item` |
 
 ## Decision Tree
 
@@ -83,7 +86,29 @@ User needs overlay
 +-- Brief non-interactive hint? --> Tooltip (E)
 +-- Interactive floating content? --> Popover (F)
 +-- Transient status feedback? --> Toast (G)
++-- Gallery of images or videos? --> Lightbox (below)
 ```
+
+## Lightbox
+
+Experimental: Web Awesome may still change it in a minor release. Each item wraps its thumbnail, and a click on it opens the viewer without any code of yours:
+
+```tsx
+<Lightbox label="Harbour photos" with-thumbnails>
+  <LightboxItem src="/dawn.jpg" caption="Dawn">
+    <img src="/dawn-small.jpg" alt="Boats at dawn" />
+  </LightboxItem>
+  <LightboxItem type="video" src="/tour.mp4" caption="Tour">
+    <img src="/tour-poster.jpg" alt="Play the harbour tour" />
+  </LightboxItem>
+</Lightbox>
+```
+
+- **From code:** `open` and `index` (from 0) as state, plus the methods `next()`, `previous()`, `zoomIn()` and `zoomOut()` on the ref. Because a thumbnail opens the viewer too, set `open` in `onShow` as well as in `onHide`. Vue: `v-model:open`. Angular: `[open]`, `(show)`, `(hide)`.
+- **Item changes:** `onItemChange` (Vue `@wa-item-change`, Angular `(itemChange)`), with `e.detail.index` and `e.detail.item`.
+- **Buttons and icons:** a `Button` in slot `actions` joins the toolbar. The page behind an open viewer cannot be clicked, so your own controls belong there. Slots `close-icon`, `previous-icon`, `next-icon`, `zoom-in-icon` and `zoom-out-icon` replace the icons.
+- **Your own content** instead of an image: a `<template>` inside the item. Angular takes it as written. React and Vue put a template's children where the browser does not look for them, so pass HTML: `<template dangerouslySetInnerHTML={{ __html: html }} />` in React, `<component :is="'template'" v-html="html" />` in Vue. Never build that HTML from user input.
+- **Angular:** the items are `<k-lightbox-item>`, as usual.
 
 ## Framework Adaptation
 

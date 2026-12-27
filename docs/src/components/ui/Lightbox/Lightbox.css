@@ -1,0 +1,38 @@
+/**
+ * Lightbox Component Styles
+ * Documentation: https://webawesome.com/docs/components/lightbox
+ *
+ * CSS Custom Properties:
+ * - --backdrop-color: The color of the backdrop. (default: var(--wa-color-overlay-media))
+ * - --backdrop-filter: A filter to apply to the backdrop behind the lightbox. (default: blur(1rem))
+ * - --media-border-radius: The border radius of the media in each slide. (default: 0px)
+ * - --controls-color: The text and icon color used for the controls, counter, and caption. (default: var(--wa-color-neutral-95))
+ * - --controls-background: The background of the controls when the media is behind them. (default: rgb(0 0 0 / 0.5))
+ * - --show-duration: The animation duration when showing the lightbox. (default: var(--wa-transition-slow))
+ * - --hide-duration: The animation duration when hiding the lightbox. (default: var(--wa-transition-slow))
+ * - --spacing: The space around the media, the caption, and the lightbox's controls. Grows with the viewport by default. (default: clamp(var(--wa-space-m), 3vw, var(--wa-space-2xl)))
+ * - --slide-gap: The space between slides. (default: var(--wa-space-xl))
+ * - --thumbnail-size: The size of each thumbnail in the strip. (default: 3.5rem)
+ *
+ * CSS Parts:
+ * - dialog: The lightbox's internal `<dialog>` element.
+ * - backdrop: The backdrop behind the media.
+ * - scroll-container: The scroll container that holds the slides.
+ * - slide: A slide.
+ * - image: The full-size image in a slide.
+ * - video: The video in a slide.
+ * - toolbar: The toolbar at the top of the lightbox.
+ * - counter: The "3 of 12" counter.
+ * - zoom-button: The button that zooms the current image in and out.
+ * - close-button: The close button.
+ * - navigation-button: The previous and next buttons.
+ * - navigation-button-previous: Applied to the previous button.
+ * - navigation-button-next: Applied to the next button.
+ * - caption: The current item's caption.
+ * - thumbnails: The thumbnail strip.
+ * - thumbnail: A thumbnail in the strip.
+ * - thumbnail-active: Applied to the current item's thumbnail.
+ */
+.Lightbox {
+  /* Add your custom styles here */
+}
