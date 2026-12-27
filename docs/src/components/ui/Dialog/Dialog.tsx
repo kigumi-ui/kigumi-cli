@@ -138,7 +138,7 @@ export const Dialog = forwardRef<DialogRef, DialogProps>(
       if (open && !isOpen) {
         // Mounted with `open` set, the element has not rendered its inner
         // <dialog> yet, so show() would throw (#311). Setting `open` instead
-        // would open it without returning focus to the trigger on close.
+        // would open it without firing wa-show and wa-after-show.
         let cancelled = false;
         void Promise.resolve(el.updateComplete).then(() => {
           if (!cancelled) el.show?.();
