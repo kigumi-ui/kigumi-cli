@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-27
+
+### Added
+
+- **Angular**: Tabs, Accordion, Carousel, Stepper, Breadcrumb, Dropdown, Toast, nested Tree Items and Video Playlist now recognise their children. Write the child with its Web Awesome tag, for example `<wa-tab panel="a">` inside `<k-tab-group>`, and import `TabComponent` as before. This applies to Accordion Item, Breadcrumb Item, Carousel Item, Dropdown Item, Step, Tab, Tab Panel, Toast Item and Tree Item, and to Video inside a Video Playlist. On the new tag a native event such as `focus` reaches `(focus)` in a template, but not `item.focus.subscribe()` in a class. Run `kigumi update` to get the new components.
+- **Code Highlighter**: Shows code in color, with a copy button. HTML, CSS, JavaScript, TypeScript and JSON work as they are; register any other language with `registerCodeGrammar()` from the Web Awesome package. Run `kigumi add code-highlighter`. Experimental in Web Awesome: a minor release may still change it.
+- **Counter**: Shows the time left until a date, or the time since one, and tells your code when a countdown is over. `date` takes a `Date` or text, and `valueFormatter` a function for your own numbers. Run `kigumi add counter`. Experimental in Web Awesome: a minor release may still change it.
+- **Number Ticker**: Runs a number to its value once it scrolls into view, as a plain number, money or a percentage, or through your own `valueFormatter`. `restart()` plays it again. Run `kigumi add number-ticker`. Experimental in Web Awesome: a minor release may still change it.
+- **Ambiance**: Reads the colors of an image, so everything around the image can match it through CSS custom properties. Run `kigumi add ambiance`. Experimental in Web Awesome: a minor release may still change it.
+- **Data Grid (Pro)**: A table for many rows, with sorting, filters, search, selection, pages, groups, tree rows, detail panels and CSV export. Sorting, filters, selection, page, open rows and column order go in as props and come out as events. `dataSource` loads one page at a time from your server. Cells show text, DOM nodes or Lit templates. Run `kigumi add data-grid`.
+- **Lightbox, Lightbox Item**: Shows the images and videos of a gallery full screen, with captions, thumbnails and zoom. A click on a thumbnail opens it; `open`, `index`, `next()`, `previous()`, `zoomIn()` and `zoomOut()` do it from code, and Vue has `v-model:open`. Slots take your own icons and toolbar buttons. Run `kigumi add lightbox lightbox-item`. Experimental in Web Awesome: a minor release may still change it.
+- **Timeline, Timeline Item**: Lists events along a horizontal or vertical line, with variants, icons and content on the opposite side. In Angular, write the items as `<wa-timeline-item>` inside `<k-timeline>`. Run `kigumi add timeline timeline-item`. Experimental in Web Awesome: a minor release may still change it.
+- **Rich Text Editor (Pro)**: A form field with formatting, links, images, tables, embeds and mentions, as HTML or Markdown. It binds with `v-model`, `ngModel`, reactive forms or a controlled `value`, and `required` works as in other fields. `imageProvider` sends images to your server, `embedProvider` decides what may be embedded, and `suggestions` adds mentions. Run `kigumi add rich-text-editor`. Experimental in Web Awesome: a minor release may still change it.
+
+### Fixed
+
+- **React, Angular**: Methods give back what the element returns, for example the new item from Toast's `create()` or the state from Video's `getState()`. Before, the result was lost. Run `kigumi update` to get it for Random Content, Textarea, Toast, Tree Item and Video.
+- **init**: A React or Vue project created with Vite 6 or 7 builds again after `kigumi init`. The `@/` alias in `vite.config` is now `'/src'`, which needs neither Node imports nor `@types/node`. A config that sets its own `root` still gets an absolute path. If you set the root elsewhere, such as `vite build web`, point the alias at your `src` folder yourself.
+
+### Deprecated
+
+- **Angular**: The old child tags `<k-accordion-item>`, `<k-breadcrumb-item>`, `<k-carousel-item>`, `<k-dropdown-item>`, `<k-step>`, `<k-tab>`, `<k-tab-panel>`, `<k-toast-item>` and `<k-tree-item>` work as before and are removed in the next major. `<k-video>` stays for a video on its own.
+
 ## [1.4.0] - 2026-12-27
 
 ### Added
