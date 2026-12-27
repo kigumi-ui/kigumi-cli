@@ -33,7 +33,7 @@ function dateAttribute(date: string | Date | undefined): string | undefined {
 }
 
 /**
- * Counts down to a date, or up from one, in units from years to seconds
+ * Shows the time left until a date, or the time since one, in units from years to seconds
  */
 export interface CounterProps {
   date?: string | Date;

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { registerCodeGrammar } from '@awesome.me/webawesome-pro/dist/components/code-highlighter/grammars.js';
-import { fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { CodeHighlighter } from '@/components/ui';
 
 /**
@@ -90,7 +90,16 @@ const SETTINGS = `{
 
 /** JavaScript with a copy button in the corner. */
 export const Default: Story = {
+  tags: ['interaction'],
   args: { code: SCRIPT, language: 'js' },
+  play: async ({ canvasElement }) => {
+    const host = canvasElement.querySelector('wa-code-highlighter');
+    if (!host) throw new Error('wa-code-highlighter not found');
+    await waitFor(() => expect(host.matches(':state(highlighted)')).toBe(true));
+    await expect(host.shadowRoot?.querySelector('code')?.textContent).toBe(
+      SCRIPT
+    );
+  },
 };
 
 /**
@@ -126,7 +135,8 @@ registerCodeGrammar('env', {
 /**
  * Any other language has to be registered first, with `registerCodeGrammar()`
  * from the Web Awesome package. It takes a name and a TextMate grammar, either
- * your own or a ready one from the `microlighter` package.
+ * your own or a ready one from the `microlighter` package. In a Pro project the
+ * import starts with `@awesome.me/webawesome-pro`.
  *
  * ```ts
  * import { registerCodeGrammar } from '@awesome.me/webawesome/dist/components/code-highlighter/grammars.js';
@@ -148,9 +158,15 @@ registerCodeGrammar('env', {
  * ```
  */
 export const RegisterLanguage: Story = {
+  tags: ['interaction'],
   args: {
     language: 'env',
     code: '# Shown in the page header\nSHOP_NAME=Bakery\nOPENING_HOUR=9',
+  },
+  play: async ({ canvasElement }) => {
+    const host = canvasElement.querySelector('wa-code-highlighter');
+    if (!host) throw new Error('wa-code-highlighter not found');
+    await waitFor(() => expect(host.matches(':state(highlighted)')).toBe(true));
   },
 };
 

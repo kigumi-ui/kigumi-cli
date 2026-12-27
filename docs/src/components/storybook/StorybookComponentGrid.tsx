@@ -631,8 +631,7 @@ const componentsByCategory: Record<string, ComponentEntry[]> = {
   Utilities: [
     {
       name: 'Ambiance',
-      description:
-        'Hands the colors of an image to its content as CSS custom properties.',
+      description: 'Matches the content around an image to its colors.',
       kind: 'Components/Ambiance',
       imageUrl: ambianceImage,
     },
@@ -651,7 +650,7 @@ const componentsByCategory: Record<string, ComponentEntry[]> = {
     },
     {
       name: 'Counter',
-      description: 'Counts down to a date, or up from one.',
+      description: 'Shows the time left until a date, or the time since one.',
       kind: 'Components/Counter',
       imageUrl: counterImage,
     },

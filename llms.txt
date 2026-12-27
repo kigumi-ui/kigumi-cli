@@ -803,7 +803,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Vue Events:** @wa-load, @wa-error
 **CSS Parts:** pre, code, copy-button, copy-button__button, copy-button__copy-icon, copy-button__success-icon, copy-button__error-icon, copy-button__feedback
 
-Pass the code in `code`, not between the tags. `html`, `css`, `js`, `ts` and `json` work as they are; register any other language with `registerCodeGrammar(name, grammar)` from `@awesome.me/webawesome/dist/components/code-highlighter/grammars.js`. Ready grammars: `microlighter/grammars/python.js` and others, after `npm install microlighter`.
+Pass the code in `code`, not between the tags. `html`, `css`, `js`, `ts` and `json` work as they are; register any other language with `registerCodeGrammar(name, grammar)` from `@awesome.me/webawesome/dist/components/code-highlighter/grammars.js` (`@awesome.me/webawesome-pro/...` in a Pro project). Ready grammars: `microlighter/grammars/python.js` and others, after `npm install microlighter`.
 
 ### Ambiance
 

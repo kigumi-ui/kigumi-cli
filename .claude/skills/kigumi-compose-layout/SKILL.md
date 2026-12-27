@@ -104,7 +104,7 @@ Apply `.wa-dark` to any container to auto-invert all `--wa-color-*` tokens. Work
 
 ## Colors from an Image
 
-`Ambiance` (free, `npx kigumi add ambiance`) reads the colors of an image inside it, for a player, product card or profile header that matches its picture. Experimental: Web Awesome may still change it in a minor release.
+`Ambiance` (free, `npx kigumi add ambiance`) reads the colors of an image inside it and offers them to everything around that image. Experimental: Web Awesome may still change it in a minor release.
 
 ```tsx
 <Ambiance>

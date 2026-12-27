@@ -84,7 +84,7 @@ Runs a number to its value once it scrolls into view. For a number that should j
 
 **Key Props:** `date` (a `Date` or ISO text with a time zone, such as `2030-01-01T00:00:00Z`), `duration` (milliseconds, without a date), `direction` (down|up), `largest-unit` / `smallest-unit` (years|months|days|hours|minutes|seconds), `format` (long|short|narrow), `paused`, `valueFormatter` (a function `(value, unit) => string`, JavaScript only)
 
-- **At zero:** content in slot `finished` takes the place of the numbers. Your code hears of it through React `onFinish`, Vue `@wa-finish`, Angular `(finish)`, but not when the date was over before the page opened.
+- **At zero:** content in slot `finished` takes the place of the numbers. Your code hears of it through React `onFinish`, Vue `@wa-finish`, Angular `(finish)`, but only when it was counting before: a date already over when the counter appears, or set later to a past one, stays silent.
 - **Your own unit names:** slots `years` to `seconds`, such as `<span slot="days">sleeps</span>`.
 
 ## CodeHighlighter

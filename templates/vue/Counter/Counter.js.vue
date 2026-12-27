@@ -31,7 +31,7 @@ function dateAttribute(date) {
 }
 
 /**
- * Counts down to a date, or up from one, in units from years to seconds
+ * Shows the time left until a date, or the time since one, in units from years to seconds
  */
 const props = defineProps({
   date: { type: [String, Date], required: false },

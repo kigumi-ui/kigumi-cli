@@ -905,7 +905,7 @@ wa-code-highlighter -> <CodeHighlighter>
 **CSS:** --comment-color(light-dark(var(--wa-color-gray-40), var(--wa-color-gray-60))), --keyword-color(light-dark(var(--wa-color-purple-40), var(--wa-color-purple-60))), --operator-color(light-dark(var(--wa-color-gray-30), var(--wa-color-gray-80))), --string-color(light-dark(var(--wa-color-green-40), var(--wa-color-green-60))), --constant-color(light-dark(var(--wa-color-orange-40), var(--wa-color-orange-60))), --function-color(light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))), --type-color(light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))), --variable-color(light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))), --property-color(light-dark(var(--wa-color-blue-40), var(--wa-color-blue-60))), --tag-color(light-dark(var(--wa-color-purple-40), var(--wa-color-purple-60))), --selector-color(light-dark(var(--wa-color-purple-40), var(--wa-color-purple-60))), --inserted-color(light-dark(var(--wa-color-green-40), var(--wa-color-green-60))), --deleted-color(light-dark(var(--wa-color-red-40), var(--wa-color-red-60)))
 
 ## Counter
-Formatting | free | Counts down to a date, or up from one, in units from years to seconds
+Formatting | free | Shows the time left until a date, or the time since one, in units from years to seconds
 wa-counter -> <Counter>
 
 **Props:** date(string|Date), duration(number), direction(down|up=down), label(string=''), largest-unit(years|months|days|hours|minutes|seconds=days), smallest-unit(years|months|days|hours|minutes|seconds=seconds), format(long|short|narrow=long), without-labels(boolean=false), delimiter(string=''), paused(boolean=false), valueFormatter(function, javascript-only)
@@ -922,7 +922,7 @@ wa-number-ticker -> <NumberTicker>
 **Methods:** restart()
 
 ## Ambiance
-Display | free | Takes colors from an image inside it and hands them to its content as CSS custom properties
+Display | free | Reads the colors of an image inside it, so everything around the image can match it
 wa-ambiance -> <Ambiance>
 
 **Props:** recolor(brand)

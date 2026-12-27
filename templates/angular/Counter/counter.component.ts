@@ -44,7 +44,7 @@ function dateAttribute(date: string | Date | undefined): string | undefined {
 }
 
 /**
- * Counts down to a date, or up from one, in units from years to seconds
+ * Shows the time left until a date, or the time since one, in units from years to seconds
  *
  * @see https://webawesome.com/docs/components/counter
  */
@@ -79,13 +79,13 @@ export class CounterComponent implements AfterViewInit, OnDestroy, OnChanges {
 
   /** Moment to count to or from, as a Date or as text; write text in ISO 8601 with a time zone. Without it, duration applies */
   @Input() date?: string | Date;
-  /** Length of a countdown without a date, in milliseconds; it starts with the page and starts over when the value changes */
+  /** Length of a countdown without a date, in milliseconds; it starts when the counter appears and starts over when the value changes */
   @Input() duration?: number;
   /** Counts down to the date, or up from it */
   @Input() direction?: 'down' | 'up';
   /** Accessible name, such as what the countdown is for */
   @Input() label?: string;
-  /** Biggest unit on show; anything above it is added to it, so 2 days read as 48 hours */
+  /** Biggest unit on show; longer times count on in it, such as 36 hours with hours */
   @Input() largestUnit?:
     'years' | 'months' | 'days' | 'hours' | 'minutes' | 'seconds';
   /** Smallest unit on show; anything below it is left out */

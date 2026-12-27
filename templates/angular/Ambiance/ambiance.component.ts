@@ -21,7 +21,7 @@ function ensureLoaded() {
 }
 
 /**
- * Takes colors from an image inside it and hands them to its content as CSS custom properties
+ * Reads the colors of an image inside it, so everything around the image can match it
  *
  * @see https://webawesome.com/docs/components/ambiance
  */

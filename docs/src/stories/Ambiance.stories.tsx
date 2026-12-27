@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type WaAmbiance from '@awesome.me/webawesome-pro/dist/components/ambiance/ambiance.js';
 import { useState } from 'react';
-import { fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { Ambiance, Button } from '@/components/ui';
 
 /**
- * Takes colors from an image inside it and hands them to its content as CSS
- * custom properties. An image from another domain needs `crossOrigin` and a
+ * Reads the colors of an image inside it, so everything around the image can
+ * match it through CSS custom properties. An image from another domain needs `crossOrigin` and a
  * server that allows it.
  *
  * **Experimental:** Web Awesome may still change this component in a minor
@@ -109,6 +109,7 @@ export const Recolor: Story = {
  * Without it, the first image counts.
  */
 export const ChooseTheImage: Story = {
+  tags: ['interaction'],
   render: (args) => (
     <Ambiance {...args}>
       <div
@@ -128,6 +129,17 @@ export const ChooseTheImage: Story = {
       </div>
     </Ambiance>
   ),
+  // The images are local, so this needs no network.
+  play: async ({ canvasElement }) => {
+    const host = canvasElement.querySelector('wa-ambiance');
+    if (!host) throw new Error('wa-ambiance not found');
+    await waitFor(() => expect(host.matches(':state(loaded)')).toBe(true));
+    // Sand from the second slide, not green from the first.
+    const [red, green] = (host.palette[0]?.color ?? '')
+      .match(/[0-9a-f]{2}/gi)!
+      .map((hex) => parseInt(hex, 16));
+    await expect(red).toBeGreaterThan(green);
+  },
 };
 
 /**

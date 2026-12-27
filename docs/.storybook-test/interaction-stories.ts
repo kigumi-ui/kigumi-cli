@@ -18,11 +18,13 @@
 export const INTERACTION_STORIES = [
   'Accordion',
   'AccordionItem',
+  'Ambiance',
   'Animation',
   'Button',
   'ButtonGroup',
   'Carousel',
   'Checkbox',
+  'CodeHighlighter',
   'ColorPicker',
   'Combobox',
   'CopyButton',

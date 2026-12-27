@@ -5,7 +5,7 @@ import { Button, Callout, Counter } from '@/components/ui';
 import { installEventProbe } from '@/test-utils/play-helpers';
 
 /**
- * Counts down to a date, or up from one, in units from years to seconds.
+ * Shows the time left until a date, or the time since one, in units from years to seconds.
  *
  * **Experimental:** Web Awesome may still change this component in a minor
  * release.
@@ -24,7 +24,7 @@ const meta = {
     duration: {
       control: 'number',
       description:
-        'Length of a countdown without a date, in milliseconds; it starts with the page and starts over when the value changes',
+        'Length of a countdown without a date, in milliseconds; it starts when the counter appears and starts over when the value changes',
     },
     direction: {
       control: 'select',
@@ -40,7 +40,7 @@ const meta = {
       control: 'select',
       options: ['years', 'months', 'days', 'hours', 'minutes', 'seconds'],
       description:
-        'Biggest unit on show; anything above it is added to it, so 2 days read as 48 hours',
+        'Biggest unit on show; longer times count on in it, such as 36 hours with hours',
       table: { defaultValue: { summary: 'days' } },
     },
     'smallest-unit': {
@@ -81,7 +81,7 @@ const meta = {
     onFinish: {
       action: 'finish',
       description:
-        'Fires when a running countdown gets to zero, but not for a date that was over from the start.',
+        'Fires when a countdown that was running gets to zero; a date that is already over stays silent.',
       table: { category: 'Events' },
     },
   },

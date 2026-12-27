@@ -6493,7 +6493,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
     tagName: 'wa-counter',
     category: 'Formatting',
     description:
-      'Counts down to a date, or up from one, in units from years to seconds',
+      'Shows the time left until a date, or the time since one, in units from years to seconds',
     dependencies: [],
     files: {
       react: ['components/Counter.tsx', 'types/counter.d.ts'],
@@ -6512,7 +6512,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         name: 'duration',
         type: 'number',
         description:
-          'Length of a countdown without a date, in milliseconds; it starts with the page and starts over when the value changes',
+          'Length of a countdown without a date, in milliseconds; it starts when the counter appears and starts over when the value changes',
       },
       {
         name: 'direction',
@@ -6533,7 +6533,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         values: ['years', 'months', 'days', 'hours', 'minutes', 'seconds'],
         default: 'days',
         description:
-          'Biggest unit on show; anything above it is added to it, so 2 days read as 48 hours',
+          'Biggest unit on show; longer times count on in it, such as 36 hours with hours',
       },
       {
         name: 'smallest-unit',
@@ -6701,7 +6701,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
     tagName: 'wa-ambiance',
     category: 'Display',
     description:
-      'Takes colors from an image inside it and hands them to its content as CSS custom properties',
+      'Reads the colors of an image inside it, so everything around the image can match it',
     dependencies: [],
     files: {
       react: ['components/Ambiance.tsx', 'types/ambiance.d.ts'],
