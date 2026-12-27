@@ -79,7 +79,7 @@ These elements are identical across React, Vue, and Angular. Copy verbatim from 
 
 | Concept           | React                                      | Vue                                        | Angular                                                                                                                    |
 | ----------------- | ------------------------------------------ | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| Atomic Kigumi tag | `<Button>`                                 | `<Button>`                                 | `<k-button>` (k-prefix!)                                                                                                   |
+| Atomic Kigumi tag | `<Button>`                                 | `<Button>`                                 | `<k-button>` (k-prefix!); direct children such as `Tab` or `Step` keep the Web Awesome tag: `<wa-tab>`                     |
 | Imports           | `import { Button } from '@/components/ui'` | `import { Button } from '@/components/ui'` | `import { ButtonComponent } from '@/components/ui/Button/button.component'` + `imports: [ButtonComponent]` in `@Component` |
 | File naming       | `LoginExample.tsx`                         | `LoginExample.vue`                         | `login-example.component.ts` (kebab-case + `.component.ts`)                                                                |
 

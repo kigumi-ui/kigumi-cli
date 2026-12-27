@@ -31,7 +31,7 @@ Build data-heavy UIs: tables, stats, lists, detail views, loading/empty states.
 4. **Use Badge** for status indicators with semantic variants (success, warning, danger).
 5. **All tables must be accessible:** include `<caption>` (use `className="wa-visually-hidden"` in React / `class="wa-visually-hidden"` in Vue/Angular for visually hidden), `scope="col"` on every `<th>`, and `aria-sort` on sortable columns.
 6. **All tables must be responsive:** wrap in `<div style={{ overflowX: 'auto' }}>` (React) / `<div style="overflow-x: auto">` (Vue/Angular) with `minWidth` on the table.
-7. **Install data components BEFORE generating code:** `npx kigumi add badge format-number skeleton`. Never use raw `<wa-*>` tags.
+7. **Install data components BEFORE generating code:** `npx kigumi add badge format-number skeleton`. Never use raw `<wa-*>` tags. One exception, in Angular only: direct children such as `<wa-tab>` ([list](../kigumi-angular/SKILL.md#direct-children-keep-their-wa--tag)).
 8. **Vue slots:** Use `slot="header"` attribute on child elements, NOT `<template #header>`.
 
 ## Component Selection

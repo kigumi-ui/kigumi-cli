@@ -13,7 +13,10 @@
  *
  * - The Template compiles. A compile error is reported, not thrown, so one
  *   broken Template names itself instead of aborting the loop.
- * - The selector is `k-` plus the CEM tag without `wa-`.
+ * - The selector is `k-` plus the CEM tag without `wa-`. A direct child
+ *   (ADR 0019) also matches the CEM tag itself; `tag: 'wa'` proves the same
+ *   contract there, through a consumer's compiled template, plus that the
+ *   element the consumer wrote is the only one rendered.
  * - Every CEM attribute is a declared `@Input()` unless the probe pins it as
  *   omitted, and every pinned attribute really is omitted. Angular has no
  *   rest spread, so an attribute that is not an input cannot reach the host
@@ -42,6 +45,7 @@ import {
   type Binding,
   type ComponentMirror,
   type Type,
+  ViewChild,
 } from '@angular/core';
 import {
   FormControl,
@@ -76,6 +80,10 @@ export interface AngularTemplateProbe {
     'tagName' | 'attributes' | 'events' | 'methods'
   > &
     Partial<Pick<ComponentMetadata, 'fields'>>;
+  /** Whether the Template also matches its `wa-*` tag (ADR 0019). */
+  directChild?: boolean;
+  /** Which tag the consumer writes: `k` (the default) or, for a direct child, `wa`. */
+  tag?: 'k' | 'wa';
   /**
    * The registry's JavaScript-only props, each of which must be a declared
    * `@Input()` of the same name.
@@ -185,7 +193,12 @@ async function proveCompiled(
 ): Promise<AngularTemplateProof> {
   const violations: string[] = [];
 
-  const selector = `k-${stripWaPrefix(probe.metadata.tagName)}`;
+  const { tagName } = probe.metadata;
+  const onElement = probe.tag === 'wa';
+  const oldTag = `k-${stripWaPrefix(tagName)}`;
+  const selector = probe.directChild
+    ? `${oldTag},${tagName}:not([data-kigumi])`
+    : oldTag;
   if (mirror.selector !== selector) {
     violations.push(`selector is ${mirror.selector}, not ${selector}`);
   }
@@ -236,6 +249,14 @@ async function proveCompiled(
   const adapter: TemplateAdapter = {
     callbackName: (eventName) => toAngularOutputName(eventName, taken),
     handleName: 'component instance',
+    // Angular calls `(focus)` on the element for the DOM event itself.
+    domEvents: new Set(
+      onElement
+        ? probe.metadata.events
+            .map((event) => event.name)
+            .filter((name) => toAngularOutputName(name, taken) === name)
+        : []
+    ),
   };
   for (const event of probe.metadata.events) {
     const output = adapter.callbackName(event.name);
@@ -262,6 +283,12 @@ async function proveCompiled(
     // would stay there, and nothing would read it.
     className: null,
     mount: (input) => {
+      if (onElement) {
+        return mountOnElement(app, probe.Template, tagName, input, {
+          inputFor,
+          outputs,
+        });
+      }
       // Angular fixes a component's bindings when it is created, so every
       // JavaScript-only prop is bound up front and reads the latest input:
       // an absent one is `undefined`, which a consumer's unbound input is
@@ -288,7 +315,9 @@ async function proveCompiled(
   });
   violations.push(...shared.violations);
   violations.push(
-    ...styleForwarding(app, probe.Template, mirror, probe.metadata.tagName)
+    ...(onElement
+      ? elementIsHost(app, probe.Template, tagName)
+      : styleForwarding(app, probe.Template, oldTag, tagName))
   );
 
   let formControl = 0;
@@ -364,6 +393,95 @@ function mountAngular(
   };
 }
 
+let elementHosts = 0;
+
+/**
+ * Write the `wa-*` tag in a consumer's own template, with the probe's inputs
+ * and handlers bound there. `createComponent` cannot stand in for this: only
+ * a compiled `(focus)` listens to both the DOM event and the `@Output()`.
+ */
+function mountOnElement(
+  app: ApplicationRef,
+  Template: Type<unknown>,
+  tagName: string,
+  input: Pick<MountInput<null>, 'attributes' | 'handlers'>,
+  bound: { inputFor: Map<string, string>; outputs: Set<string> },
+  markup = ''
+): MountedTemplate<null> {
+  const inputs = Object.keys(input.attributes).flatMap((name) => {
+    const target = bound.inputFor.get(name);
+    return target ? [`[${target}]="attributes['${name}']"`] : [];
+  });
+  const handlers = Object.keys(input.handlers)
+    .filter((name) => bound.outputs.has(name))
+    .map((name) => `(${name})="handlers['${name}']($event)"`);
+  class ConsumerClass {
+    attributes = input.attributes;
+    handlers = input.handlers;
+    child?: Record<string, unknown>;
+  }
+  ViewChild(Template, { static: true })(ConsumerClass.prototype, 'child');
+  const Consumer = Component({
+    selector: `kigumi-element-probe-${++elementHosts}`,
+    imports: [Template],
+    template: `<${[tagName, markup, ...inputs, ...handlers].join(' ')}>content</${tagName}>`,
+  })(ConsumerClass);
+  const mounted = mountAngular(app, Consumer);
+  return {
+    ...mounted,
+    refHandle: {
+      get current() {
+        const consumer = mounted.refHandle?.current;
+        return (consumer?.child ?? null) as Record<string, unknown> | null;
+      },
+    },
+  };
+}
+
+/**
+ * On the `wa-*` tag the consumer's element is the component's host: no second
+ * one is rendered, the content sits directly in it, and `style` stays.
+ */
+function elementIsHost(
+  app: ApplicationRef,
+  Template: Type<unknown>,
+  tagName: string
+): string[] {
+  const { container, unmount, refHandle } = mountOnElement(
+    app,
+    Template,
+    tagName,
+    { attributes: {}, handlers: {} },
+    { inputFor: new Map(), outputs: new Set() },
+    `style="${PROBE_STYLE}"`
+  );
+  try {
+    const violations: string[] = [];
+    const element = container.firstElementChild?.firstElementChild;
+    if (element?.localName !== tagName) {
+      violations.push(`${tagName} is not a direct child of its parent`);
+    }
+    if (container.querySelectorAll(tagName).length !== 1) {
+      violations.push(`${tagName} was rendered more than once`);
+    }
+    if (element?.childElementCount !== 0 || element.textContent !== 'content') {
+      violations.push(`the content is not directly inside ${tagName}`);
+    }
+    // Angular writes a static style through the CSSOM, which reformats it.
+    if (!(element as HTMLElement | null)?.style.outline.includes('solid')) {
+      violations.push(`style did not stay on ${tagName}`);
+    }
+    const ref = refHandle?.current?.elementRef as
+      { nativeElement: unknown } | undefined;
+    if (!element || ref?.nativeElement !== element) {
+      violations.push(`elementRef is not the ${tagName} the consumer wrote`);
+    }
+    return violations;
+  } finally {
+    unmount();
+  }
+}
+
 /**
  * The Angular styling seam: `style` on the consumer's `k-*` element moves
  * onto the host, and leaves the `k-*` element, which renders with
@@ -372,7 +490,7 @@ function mountAngular(
 function styleForwarding(
   app: ApplicationRef,
   Template: Type<unknown>,
-  mirror: ComponentMirror<unknown>,
+  oldTag: string,
   tagName: string
 ): string[] {
   const { container, unmount } = mountAngular(app, Template, {
@@ -389,12 +507,10 @@ function styleForwarding(
 
     const violations: string[] = [];
     if (host.getAttribute('style') !== PROBE_STYLE) {
-      violations.push(
-        `style on ${mirror.selector} was not forwarded to ${tagName}`
-      );
+      violations.push(`style on ${oldTag} was not forwarded to ${tagName}`);
     }
     if (element.hasAttribute('style')) {
-      violations.push(`style stayed on ${mirror.selector}`);
+      violations.push(`style stayed on ${oldTag}`);
     }
     return violations;
   } finally {

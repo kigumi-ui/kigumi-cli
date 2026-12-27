@@ -5,7 +5,8 @@
  * against the committed `.component.ts` Templates: host tag, CEM attributes,
  * CEM listeners with cleanup, dispatch reaching the `@Output()`, public CEM
  * methods on the component instance. On top, the Angular invariants: the
- * Template compiles, its selector is `k-` plus the tag, `style` on the `k-*`
+ * Template compiles, its selector is `k-` plus the tag (a direct child also
+ * matches the `wa-*` tag, and runs once per tag, ADR 0019), `style` on the `k-*`
  * element reaches the host, and every form control implements
  * ControlValueAccessor through a real `[formControl]`.
  *
@@ -82,6 +83,23 @@ const ANGULAR_FORM_CONTROLS: Readonly<Record<string, FormValueProperty>> = {
   textarea: 'value',
 };
 
+/**
+ * The Templates that also match their `wa-*` tag (ADR 0019). Pinned here, not
+ * read from the generator's list, so a component dropped from that list fails.
+ */
+const PINNED_DIRECT_CHILDREN = new Set([
+  'accordion-item',
+  'breadcrumb-item',
+  'carousel-item',
+  'dropdown-item',
+  'step',
+  'tab',
+  'tab-panel',
+  'toast-item',
+  'tree-item',
+  'video',
+]);
+
 describeRegistryCoverage();
 
 describe('omitted-input pin (fail closed)', () => {
@@ -129,9 +147,16 @@ describe('form-control catalogue (fail closed)', () => {
   });
 });
 
+const RUNS = Object.entries(LOCAL_REGISTRY).flatMap(([slug, definition]) => {
+  const tags = PINNED_DIRECT_CHILDREN.has(slug)
+    ? (['k', 'wa'] as const)
+    : (['k'] as const);
+  return tags.map((tag) => ({ slug, definition, tag }));
+});
+
 describe('every Angular Template against CEM metadata', () => {
-  for (const [slug, definition] of Object.entries(LOCAL_REGISTRY)) {
-    it(`${definition.name} (${slug}) matches its CEM contract`, async () => {
+  for (const { slug, definition, tag } of RUNS) {
+    it(`${definition.name} (${tag}-${slug}) matches its CEM contract`, async () => {
       expect(
         COMPONENT_METADATA[slug],
         `no COMPONENT_METADATA entry for registry component "${slug}"`
@@ -157,6 +182,8 @@ describe('every Angular Template against CEM metadata', () => {
         Template,
         metadata,
         properties,
+        directChild: PINNED_DIRECT_CHILDREN.has(slug),
+        tag,
         omittedInputs: ANGULAR_OMITTED_INPUTS[slug] ?? [],
         inheritedOmissions: ANGULAR_INHERITED_OMISSIONS,
         formControl: ANGULAR_FORM_CONTROLS[slug],

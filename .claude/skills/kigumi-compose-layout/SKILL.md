@@ -27,7 +27,7 @@ Build page-level layouts using Kigumi components and Web Awesome CSS layout util
 
 1. Read `kigumi.config.json` for framework, tier, and `componentsDir`.
 2. Check installed components via `ls {componentsDir}/`.
-3. **Install missing components BEFORE generating code:** `npx kigumi add <component>`. Never use raw `<wa-*>` tags directly.
+3. **Install missing components BEFORE generating code:** `npx kigumi add <component>`. Never use raw `<wa-*>` tags directly. One exception, in Angular only: direct children such as `<wa-tab>` ([list](../kigumi-angular/SKILL.md#direct-children-keep-their-wa--tag)).
 4. Check whether `Page` is installed (it is in both tiers): if it is, prefer `<Page>` for app shells and dashboards over manual `.wa-flank` layouts; if not, use the archetypes below.
 
 ## Critical Rules

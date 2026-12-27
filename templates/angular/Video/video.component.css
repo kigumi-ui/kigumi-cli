@@ -26,6 +26,6 @@
  * - timeline-indicator
  * - timeline-thumb
  */
-:host {
+:host(k-video) {
   display: contents;
 }

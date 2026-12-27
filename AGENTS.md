@@ -69,6 +69,7 @@ node dist/index.js add button --force
 | `scripts/check-generated-fresh.ts` | `validate:generated-fresh` drift guard. B: docs-wrapper CSS rules (comment-normalized) match templates; C: `.jsx`/`.js.vue` stay within `.tsx`/`.vue`; D: starter-fixture CSS rules match templates. A (regenerate metadata/templates/skill-refs/Pro typecheck shim in a tmp copy + diff; the copy's generator output is cleared first and the Template trees are compared both ways, so a committed Template no generator writes is drift as much as one that differs, issue #80) requires a CEM covering every registry component; a partial one is refused and an unverified run is never reported as a pass (issue #43). Runs in CI's own `freshness` job |
 | `scripts/check-mock-budget.ts` | `check:mocks`: counts `vi.mock` occurrences in `tests/unit/` against a total budget (50) and a per-file budget. Enforced in CI via `MOCK_BUDGET_ENFORCE=1`; advisory locally |
 | `scripts/generate-angular-templates.ts` | Generate Angular component templates from registry + metadata |
+| `scripts/angular-direct-children.ts` | `ANGULAR_DIRECT_CHILDREN`: the components whose Angular Template also matches the `wa-*` tag, with the parent and what the `k-*` tag still means (`deprecated`, `standalone`, `none`). Committed by hand, read by the Angular and skill-reference generators (ADR 0019) |
 | `scripts/generate-react-templates.ts` | Generate React component templates from registry + metadata |
 | `scripts/generate-vue-templates.ts` | Generate Vue SFC templates from registry + metadata |
 | `scripts/generator-utils.ts` | Shared helpers (`DOM_GLOBALS`, `extractCustomTypeImports`, `formatEventTypeImports`, `handlerArgument`, `OWN_TARGET_GUARD` (every listener ignores a descendant's bubbled event, #213), `generateCssTemplate`, rule-11 keyword emitters, `propJsdocLines`) used by all three generators. `generateCssTemplate(name, { selector, body })` emits every component CSS template: the header comment is identical across frameworks, and only the selector block differs (Angular `:host { display: contents }`, React/Vue `.ComponentName`), see issue #30 |
@@ -250,7 +251,7 @@ Always include in `schemas` array for standalone components that use `wa-*` elem
 
 ### 9. Angular: `k-` Selector Prefix
 
-All Kigumi Angular components use `k-` prefix (e.g., `<k-button>`, `<k-dialog>`).
+All Kigumi Angular components use `k-` prefix (e.g., `<k-button>`, `<k-dialog>`). The one exception is a direct child, a component its Web Awesome parent recognises only without a tag in between: write `<wa-tab>` inside `<k-tab-group>`, with `TabComponent` imported. `scripts/angular-direct-children.ts` lists them; their `k-*` tags still work and are deprecated, except `<k-video>` for a video on its own (ADR 0019).
 
 ### 10. Angular: Event Collision Suffixes
 

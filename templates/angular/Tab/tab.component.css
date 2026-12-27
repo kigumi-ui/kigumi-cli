@@ -9,6 +9,6 @@
  * - base: Deprecated. Use the `tab` part instead.
  * - tab: The component's outer wrapper.
  */
-:host {
+:host(k-tab) {
   display: contents;
 }

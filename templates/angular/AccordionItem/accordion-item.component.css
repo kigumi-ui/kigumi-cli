@@ -18,6 +18,6 @@
  * - panel: The panel that contains the item's content.
  * - content: The content slot inside the panel.
  */
-:host {
+:host(k-accordion-item) {
   display: contents;
 }

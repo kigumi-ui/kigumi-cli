@@ -225,16 +225,16 @@ import type { WaSelectEvent } from '@awesome.me/webawesome/dist/events/select.js
         <k-icon slot="start" name="ellipsis-vertical" />
         Actions
       </k-button>
-      <k-dropdown-item value="edit">
+      <wa-dropdown-item value="edit">
         <k-icon slot="icon" name="pen" />Edit
-      </k-dropdown-item>
-      <k-dropdown-item value="duplicate">
+      </wa-dropdown-item>
+      <wa-dropdown-item value="duplicate">
         <k-icon slot="icon" name="copy" />Duplicate
-      </k-dropdown-item>
+      </wa-dropdown-item>
       <k-divider />
-      <k-dropdown-item value="delete" variant="danger">
+      <wa-dropdown-item value="delete" variant="danger">
         <k-icon slot="icon" name="trash" />Delete
-      </k-dropdown-item>
+      </wa-dropdown-item>
     </k-dropdown>
   `,
 })

@@ -70,7 +70,8 @@ Pro-only components: Chart, BarChart, LineChart, BubbleChart, DoughnutChart, Pie
 4. Overlay components (Dialog, Drawer, Dropdown) emit custom `wa-*` events (wa-show, wa-hide). Handlers receive the Web Awesome event class (`WaShowEvent`, `WaHideEvent`), which extends `Event`, not `CustomEvent`. Leave inline handler parameters unannotated; never annotate `CustomEvent`, which does not type-check.
 5. Open and close Dialog and Drawer through `open`, never a method: their `show()` and `requestClose()` are private. Setting `open` to `false` still fires the cancelable `wa-hide`.
 6. Never use `!important` in CSS. Use CSS cascade layers (base < theme) for specificity.
-7. Always provide the `label` prop on Dialog, Drawer, Input, Select, Textarea for accessibility.
+7. Angular tags start with `k-` (`<k-button>`). One exception: a child that its parent recognises only directly keeps its Web Awesome tag, with its Kigumi component imported: `<wa-accordion-item>`, `<wa-breadcrumb-item>`, `<wa-carousel-item>`, `<wa-dropdown-item>`, `<wa-step>`, `<wa-tab>`, `<wa-tab-panel>`, `<wa-toast-item>`, `<wa-tree-item>`, and `<wa-video>` inside `<k-video-playlist>`.
+8. Always provide the `label` prop on Dialog, Drawer, Input, Select, Textarea for accessibility.
 
 ## Available Skills
 

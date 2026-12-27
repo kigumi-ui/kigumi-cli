@@ -228,10 +228,10 @@ Vue templates follow a similar pattern. Reference the Vue template generator at 
 
 Create directory: `templates/angular/{ComponentName}/`, TypeScript only:
 
-- **Component** (`{kebab-name}.component.ts`): standalone, selector `k-{kebab-name}`, `CUSTOM_ELEMENTS_SCHEMA`, `@Input()` per prop, `@Output()` per event. Form controls implement `ControlValueAccessor`.
+- **Component** (`{kebab-name}.component.ts`): standalone, selector `k-{kebab-name}` (a direct child also matches its `wa-*` tag), `CUSTOM_ELEMENTS_SCHEMA`, `@Input()` per prop, `@Output()` per event. Form controls implement `ControlValueAccessor`.
 - **CSS file** (`{kebab-name}.component.css`): `:host { display: contents }`
 
-`AGENTS.md` rules 8 to 11 cover selectors, event name collisions and form controls. The `k-*` host sits between a parent and its child: a Web Awesome parent that looks for `wa-*` among its direct or slotted children finds none (issue #146). Check how a new parent component finds its items before calling the Angular pair done.
+`AGENTS.md` rules 8 to 11 cover selectors, event name collisions and form controls. The `k-*` host sits between a parent and its child: a Web Awesome parent that looks for `wa-*` among its direct or slotted children finds none. Check how a new parent component finds its items. If it needs direct children, add the child to `scripts/angular-direct-children.ts` (ADR 0019), with `oldTag: 'none'` for a new component, and to the pinned list in `tests/unit/angular-function-harness-registry.test.ts`.
 
 ## Step 7: Validate Templates
 

@@ -11,6 +11,6 @@
  * - end: The container that wraps the `end` slot.
  * - separator: The container that wraps the separator.
  */
-:host {
+:host(k-breadcrumb-item) {
   display: contents;
 }

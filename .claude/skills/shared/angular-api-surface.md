@@ -11,6 +11,7 @@
 | HTML | Angular |
 |------|--------|
 | `<wa-button>` | `<k-button>` |
+| `<wa-tab>` in a `<wa-tab-group>` | `<wa-tab>`, with `TabComponent` imported (a direct child keeps its `wa-*` tag; its selector below says so) |
 | `class="..."` | `class="..."` (no change) |
 | `variant="primary"` | `[variant]="'brand'"` |
 | `disabled` | `[disabled]="true"` |
@@ -124,7 +125,7 @@ wa-breadcrumb -> <Breadcrumb> (selector: k-breadcrumb)
 
 ## BreadcrumbItem
 Navigation | free | Breadcrumb Items are used inside breadcrumbs to represent different links
-wa-breadcrumb-item -> <BreadcrumbItem> (selector: k-breadcrumb-item)
+wa-breadcrumb-item -> <BreadcrumbItem> (selector: wa-breadcrumb-item inside k-breadcrumb; k-breadcrumb-item is deprecated)
 
 **Props:** href(string), target(_blank|_parent|_self|_top), rel(string=noreferrer noopener)
 **Slots:** default, start, end, separator
@@ -163,7 +164,7 @@ wa-carousel -> <Carousel> (selector: k-carousel)
 
 ## CarouselItem
 Display | free | Represents an individual slide within a carousel component
-wa-carousel-item -> <CarouselItem> (selector: k-carousel-item)
+wa-carousel-item -> <CarouselItem> (selector: wa-carousel-item inside k-carousel; k-carousel-item is deprecated)
 
 **Props:** none
 **Slots:** default
@@ -297,7 +298,7 @@ wa-dropdown -> <Dropdown> (selector: k-dropdown)
 
 ## DropdownItem
 Overlays | free | Dropdown items are used inside dropdowns to represent individual menu items
-wa-dropdown-item -> <DropdownItem> (selector: k-dropdown-item)
+wa-dropdown-item -> <DropdownItem> (selector: wa-dropdown-item inside k-dropdown; k-dropdown-item is deprecated)
 
 **Props:** type(normal|checkbox=normal), checked(boolean=false), value(string), disabled(boolean=false), loading(boolean=false, deprecated), variant(default|danger=default), href(string), target(_blank|_parent|_self|_top), rel(string), download(string)
 **Outputs:** (blur), (focus)
@@ -562,7 +563,7 @@ wa-tab-group -> <TabGroup> (selector: k-tab-group)
 
 ## Tab
 Navigation | free | Tabs are used inside tab groups to represent selectable tabs
-wa-tab -> <Tab> (selector: k-tab)
+wa-tab -> <Tab> (selector: wa-tab inside k-tab-group; k-tab is deprecated)
 
 **Props:** panel(string), disabled(boolean=false)
 **Slots:** default
@@ -571,7 +572,7 @@ wa-tab -> <Tab> (selector: k-tab)
 
 ## TabPanel
 Navigation | free | Tab panels are used inside tab groups to display content for each tab
-wa-tab-panel -> <TabPanel> (selector: k-tab-panel)
+wa-tab-panel -> <TabPanel> (selector: wa-tab-panel inside k-tab-group; k-tab-panel is deprecated)
 
 **Props:** name(string=''), active(boolean=false)
 **Slots:** default
@@ -592,7 +593,7 @@ wa-stepper -> <Stepper> (selector: k-stepper)
 
 ## Step
 Navigation | free | Steps are the individual stages of a stepper, each with a label and a status
-wa-step -> <Step> (selector: k-step)
+wa-step -> <Step> (selector: wa-step inside k-stepper; k-step is deprecated)
 
 **Props:** name(string=''), completed(boolean=false), loading(boolean=false), disabled(boolean=false), variant(neutral|brand|success|warning|danger=brand), attention(none|pulse|bounce=none), active(boolean=false)
 **Slots:** default, description, icon
@@ -658,7 +659,7 @@ wa-tree -> <Tree> (selector: k-tree)
 
 ## TreeItem
 Navigation | free | Tree items are used inside trees to represent hierarchical items
-wa-tree-item -> <TreeItem> (selector: k-tree-item)
+wa-tree-item -> <TreeItem> (selector: wa-tree-item inside k-tree; k-tree-item is deprecated)
 
 **Props:** expanded(boolean=false), selected(boolean=false), disabled(boolean=false), lazy(boolean=false)
 **Outputs:** (expand), (afterExpand), (collapse), (afterCollapse), (lazyChange), (lazyLoad)
@@ -817,7 +818,7 @@ wa-toast -> <Toast> (selector: k-toast)
 
 ## ToastItem
 Feedback | free | A single notification banner that can be stacked inside a Toast container
-wa-toast-item -> <ToastItem> (selector: k-toast-item)
+wa-toast-item -> <ToastItem> (selector: wa-toast-item inside k-toast; k-toast-item is deprecated)
 
 **Props:** variant(brand|success|warning|danger|neutral=neutral), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), duration(number=5000)
 **Outputs:** (show), (afterShow), (hideEvent), (afterHide)
@@ -838,7 +839,7 @@ wa-accordion -> <Accordion> (selector: k-accordion)
 
 ## AccordionItem
 Organization | free | Accordion items are the individual disclosure panels placed inside an accordion
-wa-accordion-item -> <AccordionItem> (selector: k-accordion-item)
+wa-accordion-item -> <AccordionItem> (selector: wa-accordion-item inside k-accordion; k-accordion-item is deprecated)
 
 **Props:** label(string=''), expanded(boolean=false), disabled(boolean=false)
 **Slots:** default, label, icon
@@ -871,7 +872,7 @@ wa-known-date -> <KnownDate> (selector: k-known-date)
 
 ## Video
 Media | pro | Displays a video player with customizable controls, captions, and thumbnails
-wa-video -> <Video> (selector: k-video)
+wa-video -> <Video> (selector: k-video, or wa-video inside k-video-playlist)
 
 **Props:** controls(none|standard|full=standard), src(string), poster(string), title(string), thumbnails(string), playing(boolean=false), muted(boolean=false), volume(number=1), autoplay(boolean=false), loop(boolean=false), autoplay-muted(boolean=false), autoplay-on-visible(boolean=false), preload(auto|metadata|none=metadata), icon-library(string=system)
 **Outputs:** (timeupdate), (playEvent), (pauseEvent), (volumechange), (error), (ended), (loadedmetadata)

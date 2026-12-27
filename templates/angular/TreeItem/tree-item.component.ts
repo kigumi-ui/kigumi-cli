@@ -3,6 +3,7 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   ElementRef,
   ViewChild,
+  ChangeDetectorRef,
   AfterViewInit,
   inject,
   Input,
@@ -10,6 +11,7 @@ import {
   EventEmitter,
   OnDestroy,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import type WaElement from '@awesome.me/webawesome/dist/components/tree-item/tree-item.js';
 import type { WaAfterCollapseEvent } from '@awesome.me/webawesome/dist/events/after-collapse.js';
 import type { WaAfterExpandEvent } from '@awesome.me/webawesome/dist/events/after-expand.js';
@@ -28,27 +30,52 @@ function ensureLoaded() {
  * Tree items are used inside trees to represent hierarchical items
  *
  * @see https://webawesome.com/docs/components/tree-item
+ *
+ * @remarks Inside `<k-tree>`, write `<wa-tree-item>` with this component imported. The `<k-tree-item>` tag is deprecated, because its parent does not recognise it, and is removed in the next major.
  */
 @Component({
-  selector: 'k-tree-item',
+  selector: 'k-tree-item, wa-tree-item:not([data-kigumi])',
   standalone: true,
+  imports: [NgTemplateOutlet],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  host: {
+    '[attr.expanded]': "hostAttribute('expanded', expanded || null)",
+    '[attr.selected]': "hostAttribute('selected', selected || null)",
+    '[attr.disabled]': "hostAttribute('disabled', disabled || null)",
+    '[attr.lazy]': "hostAttribute('lazy', lazy || null)",
+  },
   template: `
-    <wa-tree-item
-      #element
-      [attr.expanded]="expanded || null"
-      [attr.selected]="selected || null"
-      [attr.disabled]="disabled || null"
-      [attr.lazy]="lazy || null"
-    >
-      <ng-content />
-    </wa-tree-item>
+    <ng-template #content><ng-content /></ng-template>
+    @if (isElement) {
+      <ng-container [ngTemplateOutlet]="content" />
+    } @else {
+      <wa-tree-item
+        #element
+        data-kigumi
+        [attr.expanded]="expanded || null"
+        [attr.selected]="selected || null"
+        [attr.disabled]="disabled || null"
+        [attr.lazy]="lazy || null"
+      >
+        <ng-container [ngTemplateOutlet]="content" />
+      </wa-tree-item>
+    }
   `,
   styleUrl: './tree-item.component.css',
 })
 export class TreeItemComponent implements AfterViewInit, OnDestroy {
-  @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
+  private changeDetector = inject(ChangeDetectorRef);
+  /** Whether the consumer wrote `<wa-tree-item>`, so this host is the element. */
+  protected isElement = this.hostRef.nativeElement.localName === 'wa-tree-item';
+  @ViewChild('element') private innerRef?: ElementRef<WaElement>;
+  /** The `wa-tree-item` element, on either tag. */
+  get elementRef(): ElementRef<WaElement> {
+    if (this.isElement) return this.hostRef;
+    // Read before the first change detection: render the element now
+    if (!this.innerRef) this.changeDetector.detectChanges();
+    return this.innerRef ?? this.hostRef;
+  }
 
   /** Expands the item */
   @Input() expanded?: boolean;
@@ -68,20 +95,29 @@ export class TreeItemComponent implements AfterViewInit, OnDestroy {
 
   private cleanups: (() => void)[] = [];
 
+  /** On `<k-tree-item>`, what the consumer wrote there stays as it is. */
+  protected hostAttribute(name: string, value: unknown): unknown {
+    return this.isElement
+      ? value
+      : this.hostRef.nativeElement.getAttribute(name);
+  }
+
   ngAfterViewInit(): void {
     ensureLoaded();
     const el = this.elementRef.nativeElement;
 
-    // Forward host attributes to inner wa-* element
-    const host = this.hostRef.nativeElement;
-    const hostStyle = host.getAttribute('style');
-    if (hostStyle) {
-      el.setAttribute('style', hostStyle);
-      host.removeAttribute('style');
-    }
-    // When slotted, override display:contents so ::slotted() margins apply
-    if (host.hasAttribute('slot')) {
-      host.style.display = 'inline';
+    if (!this.isElement) {
+      // Forward host attributes to inner wa-* element
+      const host = this.hostRef.nativeElement;
+      const hostStyle = host.getAttribute('style');
+      if (hostStyle) {
+        el.setAttribute('style', hostStyle);
+        host.removeAttribute('style');
+      }
+      // When slotted, override display:contents so ::slotted() margins apply
+      if (host.hasAttribute('slot')) {
+        host.style.display = 'inline';
+      }
     }
 
     const handleExpand = (e: Event) => {

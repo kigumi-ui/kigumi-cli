@@ -15,6 +15,8 @@
  * - Event @Output names strip wa- prefix (wa-show -> show, wa-after-hide -> afterHide)
  * - :host { display: contents } makes the wrapper DOM-transparent
  * - Selector prefix: k- (e.g., k-button, k-input)
+ * - A direct child (angular-direct-children.ts, ADR 0019) also matches its
+ *   wa-* tag, and is then the element itself: nothing is rendered around it
  */
 
 import fs from 'fs-extra';
@@ -54,6 +56,10 @@ import {
   methodJsdocLines,
   propJsdocLines,
 } from './generator-utils.js';
+import {
+  ANGULAR_DIRECT_CHILDREN,
+  type AngularDirectChild,
+} from './angular-direct-children.js';
 import { isEntryPoint } from './is-entry-point.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -146,14 +152,34 @@ function getMethods(
   );
 }
 
+/** How a direct child's class JSDoc tells a consumer which tag to write. */
+function directChildRemark(
+  { parent, oldTag }: AngularDirectChild,
+  tagName: string,
+  kebabName: string
+): string {
+  const usage = `Inside \`<k-${parent}>\`, write \`<${tagName}>\` with this component imported.`;
+  if (oldTag === 'none') return usage;
+  return oldTag === 'standalone'
+    ? `${usage} \`<k-${kebabName}>\` is for one on its own.`
+    : `${usage} The \`<k-${kebabName}>\` tag is deprecated, because its parent does not recognise it, and is removed in the next major.`;
+}
+
 /**
  * Generate the Angular component TypeScript template
  */
 export function generateComponentTS(
   component: ComponentDefinition,
-  componentKey: string
+  componentKey: string,
+  directChild: AngularDirectChild | undefined = ANGULAR_DIRECT_CHILDREN[
+    componentKey
+  ]
 ): string {
   const kebabName = toKebabCase(component.name);
+  // Which tags the component matches: `k-*` with the element inside it, the
+  // `wa-*` element itself, or both.
+  const hasOldTag = directChild?.oldTag !== 'none';
+  const hasBothTags = directChild !== undefined && hasOldTag;
   const methods = getMethods(component, componentKey);
 
   // @Output names may not collide with method or @Input names
@@ -190,12 +216,19 @@ export function generateComponentTS(
   const needsOnChanges =
     classWrittenProps.length > 0 || javascriptOnly.length > 0;
 
+  if (directChild && (needsCVA || needsOnChanges)) {
+    throw new Error(
+      `${component.name}: a direct child with a form value, an "on*" prop or a JavaScript-only prop is not supported; its element does not exist yet when Angular sets those`
+    );
+  }
+
   // Build imports
   const coreImports = [
     'Component',
     'CUSTOM_ELEMENTS_SCHEMA',
     'ElementRef',
-    'ViewChild',
+    ...(hasOldTag ? ['ViewChild'] : []),
+    ...(hasBothTags ? ['ChangeDetectorRef'] : []),
     'AfterViewInit',
     'inject',
   ];
@@ -211,6 +244,10 @@ export function generateComponentTS(
   const lines: string[] = [];
 
   lines.push(`import { ${coreImports.join(', ')} } from '@angular/core';`);
+
+  if (hasBothTags) {
+    lines.push(`import { NgTemplateOutlet } from '@angular/common';`);
+  }
 
   if (needsCVA) {
     lines.push(
@@ -238,24 +275,26 @@ export function generateComponentTS(
 
   // Build template string
   const templateAttrs: string[] = ['#element'];
+  if (hasBothTags) templateAttrs.push('data-kigumi');
 
   // Pass props as attributes
+  const boundAttrs: { name: string; value: string }[] = [];
   for (const prop of component.props) {
     if (classWrittenProps.includes(prop) || prop.javascriptOnly) continue;
-    const attrName = prop.name;
     const propName = toCamelCase(prop.name);
+    let value = propName;
     if (prop.keywords) {
       // An enumerated attribute: `false` is written as its keyword, not
       // dropped, and only an unset input leaves the element's default.
-      templateAttrs.push(
-        `[attr.${attrName}]="${propName} == null ? null : ${keywordExpression(propName, prop.keywords)}"`
-      );
+      value = `${propName} == null ? null : ${keywordExpression(propName, prop.keywords)}`;
     } else if (prop.type === 'boolean') {
-      templateAttrs.push(`[attr.${attrName}]="${propName} || null"`);
-    } else {
-      templateAttrs.push(`[attr.${attrName}]="${propName}"`);
+      value = `${propName} || null`;
     }
+    boundAttrs.push({ name: prop.name, value });
   }
+  templateAttrs.push(
+    ...boundAttrs.map(({ name, value }) => `[attr.${name}]="${value}"`)
+  );
 
   const templateAttrStr = templateAttrs.map((a) => `\n        ${a}`).join('');
 
@@ -269,15 +308,57 @@ export function generateComponentTS(
     lines.push(' *');
     lines.push(` * @remarks ${apiNote}`);
   }
+  if (directChild) {
+    lines.push(' *');
+    lines.push(
+      ` * @remarks ${directChildRemark(directChild, component.tagName, kebabName)}`
+    );
+  }
   lines.push(' */');
   lines.push('@Component({');
-  lines.push(`  selector: 'k-${kebabName}',`);
+  if (!directChild) {
+    lines.push(`  selector: 'k-${kebabName}',`);
+  } else if (hasBothTags) {
+    // The component's own template holds the tag it matches, so the selector
+    // leaves out that inner element.
+    lines.push(
+      `  selector: 'k-${kebabName}, ${component.tagName}:not([data-kigumi])',`
+    );
+  } else {
+    lines.push(`  selector: '${component.tagName}',`);
+  }
   lines.push('  standalone: true,');
+  if (hasBothTags) lines.push('  imports: [NgTemplateOutlet],');
   lines.push('  schemas: [CUSTOM_ELEMENTS_SCHEMA],');
+  if (directChild && boundAttrs.length > 0) {
+    lines.push('  host: {');
+    for (const { name, value } of boundAttrs) {
+      const expression = hasBothTags
+        ? `hostAttribute('${name}', ${value})`
+        : value;
+      lines.push(`    '[attr.${name}]': "${expression}",`);
+    }
+    lines.push('  },');
+  }
   lines.push(`  template: \``);
-  lines.push(`    <${component.tagName}${templateAttrStr}>`);
-  lines.push('      <ng-content />');
-  lines.push(`    </${component.tagName}>`);
+  if (hasBothTags) {
+    // One <ng-content>, rendered through an outlet: Angular fills only the
+    // last of several.
+    lines.push('    <ng-template #content><ng-content /></ng-template>');
+    lines.push('    @if (isElement) {');
+    lines.push('      <ng-container [ngTemplateOutlet]="content" />');
+    lines.push('    } @else {');
+    lines.push(`    <${component.tagName}${templateAttrStr}>`);
+    lines.push('      <ng-container [ngTemplateOutlet]="content" />');
+    lines.push(`    </${component.tagName}>`);
+    lines.push('    }');
+  } else if (hasOldTag) {
+    lines.push(`    <${component.tagName}${templateAttrStr}>`);
+    lines.push('      <ng-content />');
+    lines.push(`    </${component.tagName}>`);
+  } else {
+    lines.push('    <ng-content />');
+  }
   lines.push('  `,');
   lines.push(`  styleUrl: './${kebabName}.component.css',`);
 
@@ -306,14 +387,39 @@ export function generateComponentTS(
   const implementsStr = ` implements ${interfaces.join(', ')}`;
 
   lines.push(`export class ${component.name}Component${implementsStr} {`);
-  // `static: true` resolves the host at creation rather than after the first
-  // view check. `[formControl]` calls writeValue / setDisabledState before
-  // that check, so a non-static query dropped a reactive form's initial value
-  // and disabled state (issue #77). `#element` is never conditional.
-  lines.push(
-    "  @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;"
-  );
-  lines.push('  private hostRef = inject(ElementRef<HTMLElement>);');
+  if (!hasOldTag) {
+    lines.push('  elementRef = inject<ElementRef<WaElement>>(ElementRef);');
+  } else if (hasBothTags) {
+    lines.push('  private hostRef = inject(ElementRef<HTMLElement>);');
+    lines.push('  private changeDetector = inject(ChangeDetectorRef);');
+    lines.push(
+      `  /** Whether the consumer wrote \`<${component.tagName}>\`, so this host is the element. */`
+    );
+    lines.push(
+      `  protected isElement = this.hostRef.nativeElement.localName === '${component.tagName}';`
+    );
+    lines.push(
+      "  @ViewChild('element') private innerRef?: ElementRef<WaElement>;"
+    );
+    lines.push(`  /** The \`${component.tagName}\` element, on either tag. */`);
+    lines.push('  get elementRef(): ElementRef<WaElement> {');
+    lines.push('    if (this.isElement) return this.hostRef;');
+    lines.push(
+      '    // Read before the first change detection: render the element now'
+    );
+    lines.push('    if (!this.innerRef) this.changeDetector.detectChanges();');
+    lines.push('    return this.innerRef ?? this.hostRef;');
+    lines.push('  }');
+  } else {
+    // `static: true` resolves the host at creation rather than after the first
+    // view check. `[formControl]` calls writeValue / setDisabledState before
+    // that check, so a non-static query dropped a reactive form's initial value
+    // and disabled state (issue #77). `#element` is never conditional.
+    lines.push(
+      "  @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;"
+    );
+    lines.push('  private hostRef = inject(ElementRef<HTMLElement>);');
+  }
   lines.push('');
 
   // @Input() for each prop
@@ -402,30 +508,51 @@ export function generateComponentTS(
     lines.push('  }');
   }
 
-  // ngAfterViewInit -- always present for host attribute forwarding
+  if (hasBothTags && boundAttrs.length > 0) {
+    lines.push('');
+    lines.push(
+      `  /** On \`<k-${kebabName}>\`, what the consumer wrote there stays as it is. */`
+    );
+    lines.push(
+      '  protected hostAttribute(name: string, value: unknown): unknown {'
+    );
+    lines.push(
+      '    return this.isElement ? value : this.hostRef.nativeElement.getAttribute(name);'
+    );
+    lines.push('  }');
+  }
+
+  // ngAfterViewInit -- always present: it loads the element and, on a k-* tag,
+  // forwards host attributes
   lines.push('');
   lines.push('  ngAfterViewInit(): void {');
   lines.push('    ensureLoaded();');
-  lines.push('    const el = this.elementRef.nativeElement;');
-  lines.push('');
-  lines.push('    // Forward host attributes to inner wa-* element');
-  lines.push('    const host = this.hostRef.nativeElement;');
-  lines.push("    const hostStyle = host.getAttribute('style');");
-  lines.push('    if (hostStyle) {');
-  lines.push("      el.setAttribute('style', hostStyle);");
-  lines.push("      host.removeAttribute('style');");
-  lines.push('    }');
-  lines.push(
-    '    // When slotted, override display:contents so ::slotted() margins apply'
-  );
-  lines.push("    if (host.hasAttribute('slot')) {");
-  lines.push("      host.style.display = 'inline';");
-  lines.push('    }');
+  if (hasOldTag || events.length > 0) {
+    lines.push('    const el = this.elementRef.nativeElement;');
+    lines.push('');
+  }
+  if (hasBothTags) lines.push('    if (!this.isElement) {');
+  if (hasOldTag) {
+    lines.push('    // Forward host attributes to inner wa-* element');
+    lines.push('    const host = this.hostRef.nativeElement;');
+    lines.push("    const hostStyle = host.getAttribute('style');");
+    lines.push('    if (hostStyle) {');
+    lines.push("      el.setAttribute('style', hostStyle);");
+    lines.push("      host.removeAttribute('style');");
+    lines.push('    }');
+    lines.push(
+      '    // When slotted, override display:contents so ::slotted() margins apply'
+    );
+    lines.push("    if (host.hasAttribute('slot')) {");
+    lines.push("      host.style.display = 'inline';");
+    lines.push('    }');
+  }
+  if (hasBothTags) lines.push('    }');
 
   if (events.length > 0 || needsCVA) {
     lines.push('');
 
-    for (const event of events) {
+    const listen = (event: EventInfo) => {
       const handlerName = `handle${toPascalCase(event.outputName)}`;
       lines.push(
         `    const ${handlerName} = (e: Event) => { ${OWN_TARGET_GUARD} this.${event.outputName}.emit(${handlerArgument(event.eventType)}); };`
@@ -434,6 +561,20 @@ export function generateComponentTS(
       lines.push(
         `    this.cleanups.push(() => el.removeEventListener('${event.name}', ${handlerName}));`
       );
+    };
+    // On the wa-* tag Angular calls a `(focus)` handler for the DOM event
+    // itself, so emitting an output of the same name would call it twice.
+    const domNamed = directChild
+      ? events.filter((e) => e.outputName === e.name)
+      : [];
+    events.filter((e) => !domNamed.includes(e)).forEach(listen);
+    if (hasBothTags && domNamed.length > 0) {
+      lines.push(
+        `    // On <${component.tagName}> Angular already calls these handlers for the DOM event`
+      );
+      lines.push('    if (!this.isElement) {');
+      domNamed.forEach(listen);
+      lines.push('    }');
     }
 
     // CVA: listen for value changes on the event the component emits when a
@@ -551,10 +692,20 @@ export function generateComponentTS(
  */
 export function generateCSS(
   component: ComponentDefinition,
-  _componentKey: string
+  componentKey: string,
+  directChild: AngularDirectChild | undefined = ANGULAR_DIRECT_CHILDREN[
+    componentKey
+  ]
 ): string {
+  // On its wa-* tag a direct child's host is the element, which needs its box.
+  if (directChild?.oldTag === 'none') {
+    return generateCssTemplate(component.name, {
+      selector: ':host',
+      body: '  /* Add your custom styles here */',
+    });
+  }
   return generateCssTemplate(component.name, {
-    selector: ':host',
+    selector: directChild ? `:host(k-${toKebabCase(component.name)})` : ':host',
     body: '  display: contents;',
   });
 }

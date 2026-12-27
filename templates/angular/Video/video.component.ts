@@ -3,6 +3,7 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   ElementRef,
   ViewChild,
+  ChangeDetectorRef,
   AfterViewInit,
   inject,
   Input,
@@ -10,6 +11,7 @@ import {
   EventEmitter,
   OnDestroy,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import type WaElement from '@awesome.me/webawesome/dist/components/video/video.js';
 
 let loadPromise: Promise<unknown> | null = null;
@@ -22,37 +24,74 @@ function ensureLoaded() {
  * Displays a video player with customizable controls, captions, and thumbnails
  *
  * @see https://webawesome.com/docs/components/video
+ *
+ * @remarks Inside `<k-video-playlist>`, write `<wa-video>` with this component imported. `<k-video>` is for one on its own.
  */
 @Component({
-  selector: 'k-video',
+  selector: 'k-video, wa-video:not([data-kigumi])',
   standalone: true,
+  imports: [NgTemplateOutlet],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  host: {
+    '[attr.controls]': "hostAttribute('controls', controls)",
+    '[attr.src]': "hostAttribute('src', src)",
+    '[attr.poster]': "hostAttribute('poster', poster)",
+    '[attr.title]': "hostAttribute('title', title)",
+    '[attr.thumbnails]': "hostAttribute('thumbnails', thumbnails)",
+    '[attr.playing]': "hostAttribute('playing', playing || null)",
+    '[attr.muted]': "hostAttribute('muted', muted || null)",
+    '[attr.volume]': "hostAttribute('volume', volume)",
+    '[attr.autoplay]': "hostAttribute('autoplay', autoplay || null)",
+    '[attr.loop]': "hostAttribute('loop', loop || null)",
+    '[attr.autoplay-muted]':
+      "hostAttribute('autoplay-muted', autoplayMuted || null)",
+    '[attr.autoplay-on-visible]':
+      "hostAttribute('autoplay-on-visible', autoplayOnVisible || null)",
+    '[attr.preload]': "hostAttribute('preload', preload)",
+    '[attr.icon-library]': "hostAttribute('icon-library', iconLibrary)",
+  },
   template: `
-    <wa-video
-      #element
-      [attr.controls]="controls"
-      [attr.src]="src"
-      [attr.poster]="poster"
-      [attr.title]="title"
-      [attr.thumbnails]="thumbnails"
-      [attr.playing]="playing || null"
-      [attr.muted]="muted || null"
-      [attr.volume]="volume"
-      [attr.autoplay]="autoplay || null"
-      [attr.loop]="loop || null"
-      [attr.autoplay-muted]="autoplayMuted || null"
-      [attr.autoplay-on-visible]="autoplayOnVisible || null"
-      [attr.preload]="preload"
-      [attr.icon-library]="iconLibrary"
-    >
-      <ng-content />
-    </wa-video>
+    <ng-template #content><ng-content /></ng-template>
+    @if (isElement) {
+      <ng-container [ngTemplateOutlet]="content" />
+    } @else {
+      <wa-video
+        #element
+        data-kigumi
+        [attr.controls]="controls"
+        [attr.src]="src"
+        [attr.poster]="poster"
+        [attr.title]="title"
+        [attr.thumbnails]="thumbnails"
+        [attr.playing]="playing || null"
+        [attr.muted]="muted || null"
+        [attr.volume]="volume"
+        [attr.autoplay]="autoplay || null"
+        [attr.loop]="loop || null"
+        [attr.autoplay-muted]="autoplayMuted || null"
+        [attr.autoplay-on-visible]="autoplayOnVisible || null"
+        [attr.preload]="preload"
+        [attr.icon-library]="iconLibrary"
+      >
+        <ng-container [ngTemplateOutlet]="content" />
+      </wa-video>
+    }
   `,
   styleUrl: './video.component.css',
 })
 export class VideoComponent implements AfterViewInit, OnDestroy {
-  @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
+  private changeDetector = inject(ChangeDetectorRef);
+  /** Whether the consumer wrote `<wa-video>`, so this host is the element. */
+  protected isElement = this.hostRef.nativeElement.localName === 'wa-video';
+  @ViewChild('element') private innerRef?: ElementRef<WaElement>;
+  /** The `wa-video` element, on either tag. */
+  get elementRef(): ElementRef<WaElement> {
+    if (this.isElement) return this.hostRef;
+    // Read before the first change detection: render the element now
+    if (!this.innerRef) this.changeDetector.detectChanges();
+    return this.innerRef ?? this.hostRef;
+  }
 
   /** The set of controls to display */
   @Input() controls?: 'none' | 'standard' | 'full';
@@ -93,30 +132,31 @@ export class VideoComponent implements AfterViewInit, OnDestroy {
 
   private cleanups: (() => void)[] = [];
 
+  /** On `<k-video>`, what the consumer wrote there stays as it is. */
+  protected hostAttribute(name: string, value: unknown): unknown {
+    return this.isElement
+      ? value
+      : this.hostRef.nativeElement.getAttribute(name);
+  }
+
   ngAfterViewInit(): void {
     ensureLoaded();
     const el = this.elementRef.nativeElement;
 
-    // Forward host attributes to inner wa-* element
-    const host = this.hostRef.nativeElement;
-    const hostStyle = host.getAttribute('style');
-    if (hostStyle) {
-      el.setAttribute('style', hostStyle);
-      host.removeAttribute('style');
-    }
-    // When slotted, override display:contents so ::slotted() margins apply
-    if (host.hasAttribute('slot')) {
-      host.style.display = 'inline';
+    if (!this.isElement) {
+      // Forward host attributes to inner wa-* element
+      const host = this.hostRef.nativeElement;
+      const hostStyle = host.getAttribute('style');
+      if (hostStyle) {
+        el.setAttribute('style', hostStyle);
+        host.removeAttribute('style');
+      }
+      // When slotted, override display:contents so ::slotted() margins apply
+      if (host.hasAttribute('slot')) {
+        host.style.display = 'inline';
+      }
     }
 
-    const handleTimeupdate = (e: Event) => {
-      if (e.target !== e.currentTarget) return;
-      this.timeupdate.emit(e);
-    };
-    el.addEventListener('timeupdate', handleTimeupdate);
-    this.cleanups.push(() =>
-      el.removeEventListener('timeupdate', handleTimeupdate)
-    );
     const handlePlayEvent = (e: Event) => {
       if (e.target !== e.currentTarget) return;
       this.playEvent.emit(e);
@@ -129,34 +169,45 @@ export class VideoComponent implements AfterViewInit, OnDestroy {
     };
     el.addEventListener('pause', handlePauseEvent);
     this.cleanups.push(() => el.removeEventListener('pause', handlePauseEvent));
-    const handleVolumechange = (e: Event) => {
-      if (e.target !== e.currentTarget) return;
-      this.volumechange.emit(e);
-    };
-    el.addEventListener('volumechange', handleVolumechange);
-    this.cleanups.push(() =>
-      el.removeEventListener('volumechange', handleVolumechange)
-    );
-    const handleError = (e: Event) => {
-      if (e.target !== e.currentTarget) return;
-      this.error.emit(e);
-    };
-    el.addEventListener('error', handleError);
-    this.cleanups.push(() => el.removeEventListener('error', handleError));
-    const handleEnded = (e: Event) => {
-      if (e.target !== e.currentTarget) return;
-      this.ended.emit(e);
-    };
-    el.addEventListener('ended', handleEnded);
-    this.cleanups.push(() => el.removeEventListener('ended', handleEnded));
-    const handleLoadedmetadata = (e: Event) => {
-      if (e.target !== e.currentTarget) return;
-      this.loadedmetadata.emit(e);
-    };
-    el.addEventListener('loadedmetadata', handleLoadedmetadata);
-    this.cleanups.push(() =>
-      el.removeEventListener('loadedmetadata', handleLoadedmetadata)
-    );
+    // On <wa-video> Angular already calls these handlers for the DOM event
+    if (!this.isElement) {
+      const handleTimeupdate = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        this.timeupdate.emit(e);
+      };
+      el.addEventListener('timeupdate', handleTimeupdate);
+      this.cleanups.push(() =>
+        el.removeEventListener('timeupdate', handleTimeupdate)
+      );
+      const handleVolumechange = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        this.volumechange.emit(e);
+      };
+      el.addEventListener('volumechange', handleVolumechange);
+      this.cleanups.push(() =>
+        el.removeEventListener('volumechange', handleVolumechange)
+      );
+      const handleError = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        this.error.emit(e);
+      };
+      el.addEventListener('error', handleError);
+      this.cleanups.push(() => el.removeEventListener('error', handleError));
+      const handleEnded = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        this.ended.emit(e);
+      };
+      el.addEventListener('ended', handleEnded);
+      this.cleanups.push(() => el.removeEventListener('ended', handleEnded));
+      const handleLoadedmetadata = (e: Event) => {
+        if (e.target !== e.currentTarget) return;
+        this.loadedmetadata.emit(e);
+      };
+      el.addEventListener('loadedmetadata', handleLoadedmetadata);
+      this.cleanups.push(() =>
+        el.removeEventListener('loadedmetadata', handleLoadedmetadata)
+      );
+    }
   }
 
   ngOnDestroy(): void {

@@ -6,6 +6,6 @@
  * - --aspect-ratio: The slide's aspect ratio. Inherited from the carousel by default.
  *
  */
-:host {
+:host(k-carousel-item) {
   display: contents;
 }
