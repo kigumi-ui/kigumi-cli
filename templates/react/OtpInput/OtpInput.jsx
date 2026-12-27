@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * OTP inputs collect one-time passcodes, PINs, and other fixed-length codes, one character per segment
  *
  * @example
@@ -40,6 +53,7 @@ export const OtpInput = React.forwardRef(
       onComplete,
       onClear,
       onInvalid,
+      value,
       ...props
     },
     ref
@@ -173,11 +187,20 @@ export const OtpInput = React.forwardRef(
       };
     }, [onInput, onChange, onFocus, onBlur, onComplete, onClear, onInvalid]);
 
+    // React 18 writes `value` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows. Not
+    // before the element is registered: there it could hide the real property.
+    React.useEffect(() => {
+      const el = otpinputRef.current;
+      if (el && 'value' in el && value !== undefined && el.value !== value)
+        el.value = value;
+    }, [value]);
+
     return (
       <wa-otp-input
         ref={otpinputRef}
         class={clsx('OtpInput', className)}
-        {...props}
+        {...hostProps({ ...props, value })}
       >
         {children}
       </wa-otp-input>

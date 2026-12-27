@@ -4,6 +4,7 @@ import {
   useCallback,
   useImperativeHandle,
   useEffect,
+  version,
   type HTMLAttributes,
 } from 'react';
 import clsx from 'clsx';
@@ -18,6 +19,19 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/toast-item/toast-item.js'));
+}
+
+/**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props: Record<string, unknown>): Record<string, unknown> {
+  if (Number.parseInt(version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
 }
 
 /**
@@ -145,10 +159,7 @@ export const ToastItem = forwardRef<ToastItemRef, ToastItemProps>(
       <wa-toast-item
         ref={setToastItemRef}
         class={clsx('ToastItem', className)}
-        {...({ suppressHydrationWarning: true, ...props } as Record<
-          string,
-          unknown
-        >)}
+        {...hostProps({ suppressHydrationWarning: true, ...props })}
       >
         {children}
       </wa-toast-item>

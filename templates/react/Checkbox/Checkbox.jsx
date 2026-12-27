@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Checkboxes allow the user to toggle an option on or off
  *
  * @example
@@ -32,7 +45,7 @@ function ensureLoaded() {
  */
 
 export const Checkbox = React.forwardRef(
-  ({ children, className, onInvalid, ...props }, ref) => {
+  ({ children, className, onInvalid, checked, ...props }, ref) => {
     const checkboxRef = React.useRef(null);
 
     React.useImperativeHandle(
@@ -74,11 +87,25 @@ export const Checkbox = React.forwardRef(
       };
     }, [onInvalid]);
 
+    // React 18 writes `checked` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows. Not
+    // before the element is registered: there it could hide the real property.
+    React.useEffect(() => {
+      const el = checkboxRef.current;
+      if (
+        el &&
+        'checked' in el &&
+        checked !== undefined &&
+        el.checked !== checked
+      )
+        el.checked = checked;
+    }, [checked]);
+
     return (
       <wa-checkbox
         ref={checkboxRef}
         class={clsx('Checkbox', className)}
-        {...props}
+        {...hostProps({ ...props, checked })}
       >
         {children}
       </wa-checkbox>

@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`generateReactTypescriptTemplate > emits the Badge wrapper (no events, no methods branch) 1`] = `
-"import { forwardRef, useRef, useCallback, useImperativeHandle, useEffect, type HTMLAttributes } from 'react';
+"import { forwardRef, useRef, useCallback, useImperativeHandle, useEffect, version, type HTMLAttributes } from 'react';
 import clsx from 'clsx';
 import type WaBadge from '@awesome.me/webawesome/dist/components/badge/badge.js';
 import './Badge.css';
@@ -9,6 +9,19 @@ import './Badge.css';
 let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??= import('@awesome.me/webawesome/dist/components/badge/badge.js'));
+}
+
+/**
+ * React 18 writes \`false\` as the text "false", which turns \`disabled\` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props: Record<string, unknown>): Record<string, unknown> {
+  if (Number.parseInt(version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
 }
 
 /**
@@ -69,7 +82,7 @@ export const Badge = forwardRef<BadgeRef, BadgeProps>(
       <wa-badge
         ref={setBadgeRef}
         class={clsx('Badge', className)}
-        {...({ suppressHydrationWarning: true, ...props } as Record<string, unknown>)}
+        {...hostProps({ suppressHydrationWarning: true, ...props })}
       >
         {children}
       </wa-badge>
@@ -82,7 +95,7 @@ Badge.displayName = 'Badge';
 `;
 
 exports[`generateReactTypescriptTemplate > emits the Button wrapper 1`] = `
-"import { forwardRef, useRef, useCallback, useImperativeHandle, useEffect, type HTMLAttributes } from 'react';
+"import { forwardRef, useRef, useCallback, useImperativeHandle, useEffect, version, type HTMLAttributes } from 'react';
 import clsx from 'clsx';
 import type WaButton from '@awesome.me/webawesome/dist/components/button/button.js';
 import type { WaInvalidEvent } from '@awesome.me/webawesome/dist/events/invalid.js';
@@ -91,6 +104,19 @@ import './Button.css';
 let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??= import('@awesome.me/webawesome/dist/components/button/button.js'));
+}
+
+/**
+ * React 18 writes \`false\` as the text "false", which turns \`disabled\` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props: Record<string, unknown>): Record<string, unknown> {
+  if (Number.parseInt(version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
 }
 
 /**
@@ -270,7 +296,7 @@ export const Button = forwardRef<ButtonRef, ButtonProps>(
       <wa-button
         ref={setButtonRef}
         class={clsx('Button', className)}
-        {...({ suppressHydrationWarning: true, ...props } as Record<string, unknown>)}
+        {...hostProps({ suppressHydrationWarning: true, ...props })}
       >
         {children}
       </wa-button>

@@ -96,6 +96,7 @@ tests/
 │   ├── registry-validate-command.test.ts  # Registry validate command
 │   ├── status.test.ts               # Status command
 │   ├── counter-date.test.ts         # Counter's `date` takes text or a `Date` in every variant; a `Date` reaches the host as ISO text, an invalid one does not throw (#322)
+│   ├── react-18-props.test.ts # Every React Template on a real React 18: `false` leaves the attribute out, and a control follows `value`/`checked` after the user changed it (issue #332)
 │   ├── rich-text-editor-value.test.ts # A changed `value` reaches the Rich Text Editor element in every React variant, not only its attribute, which React 18 writes and the editor reads as a default (#323)
 │   ├── slider-range-values.test.ts  # Slider `min-value` / `max-value` stay off the host until set, in every React and Vue variant: `wa-slider` resets a range to them by presence (#102)
 │   ├── snapshot.test.ts             # Snapshot CRUD and community install snapshots

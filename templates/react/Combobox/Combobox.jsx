@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Write a boolean as the keyword an enumerated attribute expects ("on"/"off",
  * "true"/"false"), or remove the attribute when the prop is unset so the
  * element keeps its own default. Web Awesome reads these by value, not
@@ -232,7 +245,7 @@ export const Combobox = React.forwardRef(
       <wa-combobox
         ref={comboboxRef}
         class={clsx('Combobox', className)}
-        {...props}
+        {...hostProps(props)}
       >
         {children}
       </wa-combobox>

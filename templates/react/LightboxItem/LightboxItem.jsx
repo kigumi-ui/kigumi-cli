@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * One image or video of a lightbox, wrapped around the thumbnail that opens it
  *
  * @example
@@ -41,7 +54,7 @@ export const LightboxItem = React.forwardRef(
       <wa-lightbox-item
         ref={lightboxItemRef}
         class={clsx('LightboxItem', className)}
-        {...props}
+        {...hostProps(props)}
       >
         {children}
       </wa-lightbox-item>

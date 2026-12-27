@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * @typedef {Object} ScrollerProps
  * @property {string} [orientation] - Scroll direction: horizontal | vertical
  * @property {boolean} [with-scroll-indicator] - Deprecated: The scroll shadows show by default; set without-shadow to hide them. Removed in the next major.
@@ -23,7 +36,11 @@ export const Scroller = React.forwardRef(
     }, []);
 
     return (
-      <wa-scroller ref={ref} class={clsx('Scroller', className)} {...props}>
+      <wa-scroller
+        ref={ref}
+        class={clsx('Scroller', className)}
+        {...hostProps(props)}
+      >
         {children}
       </wa-scroller>
     );

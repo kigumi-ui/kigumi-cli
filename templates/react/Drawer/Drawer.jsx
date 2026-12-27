@@ -10,6 +10,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Drawers slide in from a container edge to expose additional options
  *
  * @example
@@ -125,7 +138,11 @@ export const Drawer = React.forwardRef(
     }, [onShow, onAfterShow, onHide, onAfterHide]);
 
     return createPortal(
-      <wa-drawer ref={drawerRef} class={clsx('Drawer', className)} {...props}>
+      <wa-drawer
+        ref={drawerRef}
+        class={clsx('Drawer', className)}
+        {...hostProps(props)}
+      >
         {children}
       </wa-drawer>,
       document.body

@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Badges are used to draw attention and display statuses or counts
  *
  * @example
@@ -51,7 +64,11 @@ export const Badge = React.forwardRef(
     }, []);
 
     return (
-      <wa-badge ref={ref} class={clsx('Badge', className)} {...props}>
+      <wa-badge
+        ref={ref}
+        class={clsx('Badge', className)}
+        {...hostProps(props)}
+      >
         {children}
       </wa-badge>
     );

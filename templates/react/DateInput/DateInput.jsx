@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Give a property only JavaScript can set back to the element's own default,
  * after the wrapper set it: before the element registers, the wrapper's value
  * is removed; after that, a new instance holds the default.
@@ -102,6 +115,7 @@ export const DateInput = React.forwardRef(
       onInvalid,
       isDateDisabled,
       dayContent,
+      value,
       ...props
     },
     ref
@@ -302,11 +316,20 @@ export const DateInput = React.forwardRef(
       }
     }, [dayContent]);
 
+    // React 18 writes `value` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows. Not
+    // before the element is registered: there it could hide the real property.
+    React.useEffect(() => {
+      const el = dateinputRef.current;
+      if (el && 'value' in el && value !== undefined && el.value !== value)
+        el.value = value;
+    }, [value]);
+
     return (
       <wa-date-input
         ref={dateinputRef}
         class={clsx('DateInput', className)}
-        {...props}
+        {...hostProps({ ...props, value })}
       >
         {children}
       </wa-date-input>

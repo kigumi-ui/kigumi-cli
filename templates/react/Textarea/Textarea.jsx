@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Write a boolean as the keyword an enumerated attribute expects ("on"/"off",
  * "true"/"false"), or remove the attribute when the prop is unset so the
  * element keeps its own default. Web Awesome reads these by value, not
@@ -37,6 +50,7 @@ export const Textarea = React.forwardRef(
       onBlur,
       autocorrect,
       spellcheck,
+      value,
       ...props
     },
     ref
@@ -119,11 +133,20 @@ export const Textarea = React.forwardRef(
       });
     }, [autocorrect, spellcheck]);
 
+    // React 18 writes `value` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows. Not
+    // before the element is registered: there it could hide the real property.
+    useEffect(() => {
+      const el = textareaRef.current;
+      if (el && 'value' in el && value !== undefined && el.value !== value)
+        el.value = value;
+    }, [value]);
+
     return (
       <wa-textarea
         ref={textareaRef}
         class={clsx('Textarea', className)}
-        {...props}
+        {...hostProps({ ...props, value })}
       />
     );
   }

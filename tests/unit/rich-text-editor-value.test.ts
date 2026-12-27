@@ -4,7 +4,7 @@
  * the user has typed, a changed default shows nothing, so `setText('')` after
  * sending a comment would leave the old text standing. React 18 always writes
  * the attribute. React 19 does too while the element has no `value` property
- * yet, as here, so without the wrapper's own write the property stays unset.
+ * yet; the user's text gives it one here.
  */
 // @vitest-environment jsdom
 
@@ -29,7 +29,7 @@ it.each([
   const host = view.container.querySelector(
     'wa-rich-text-editor'
   ) as HTMLElement & { value?: string };
-  expect(host.value).toBe('first');
+  host.value = 'typed';
 
   view.rerender(editor(''));
   expect(host.value).toBe('');

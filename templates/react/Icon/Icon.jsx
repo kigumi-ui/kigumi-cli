@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Icons are symbols that can be used to represent various options within an application
  *
  * @example
@@ -83,7 +96,11 @@ export const Icon = React.forwardRef(
     }, [onLoad, onError]);
 
     return (
-      <wa-icon ref={elementRef} class={clsx('Icon', className)} {...props} />
+      <wa-icon
+        ref={elementRef}
+        class={clsx('Icon', className)}
+        {...hostProps(props)}
+      />
     );
   }
 );

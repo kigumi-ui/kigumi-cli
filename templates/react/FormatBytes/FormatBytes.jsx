@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * @typedef {Object} FormatBytesProps
  * @property {number} value - The number to format in bytes
  * @property {'byte' | 'bit'} [unit] - The type of unit to display
@@ -25,7 +38,7 @@ export const FormatBytes = React.forwardRef(({ className, ...props }, ref) => {
     <wa-format-bytes
       ref={ref}
       class={clsx('FormatBytes', className)}
-      {...props}
+      {...hostProps(props)}
     />
   );
 });

@@ -48,11 +48,48 @@ const PROJECT_ROOT = path.join(__dirname, '..');
 const TEMPLATES_DIR = path.join(PROJECT_ROOT, 'templates', 'react');
 
 /**
- * Components whose `value` is also set on the element. React 18 writes it as
- * the attribute, which for them is only the default: once the user has typed,
- * a new `value` from the parent would change nothing (issue #323).
+ * Props that are also set on the element. React 18 writes them as the
+ * attribute, which for these components is only the default: once the user
+ * has changed the control, a new value from the parent would change nothing
+ * (issues #323, #332). In the CEM the attribute's `fieldName` is
+ * `defaultValue` or `defaultChecked`.
  */
-const VALUE_ON_ELEMENT = new Set(['rich-text-editor']);
+const SET_ON_ELEMENT: Record<string, 'value' | 'checked'> = {
+  checkbox: 'checked',
+  'color-picker': 'value',
+  'date-input': 'value',
+  input: 'value',
+  'known-date': 'value',
+  'number-input': 'value',
+  'otp-input': 'value',
+  'radio-group': 'value',
+  'rich-text-editor': 'value',
+  slider: 'value',
+  switch: 'checked',
+  'tag-input': 'value',
+  textarea: 'value',
+  'time-input': 'value',
+};
+
+/**
+ * Leaves out the props React 18 would switch on by writing `false` as text
+ * (`disabled="false"`). The rule is React 19's own, for every prop, so a
+ * native one like `hidden` is covered too; React 19 gets the props untouched.
+ */
+const HOST_PROPS_HELPER = `
+/**
+ * React 18 writes \`false\` as the text "false", which turns \`disabled\` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props: Record<string, unknown>): Record<string, unknown> {
+  if (Number.parseInt(version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+`;
 
 /**
  * Internal handler variable name, derived from the raw event name.
@@ -336,18 +373,20 @@ ${p.onceReady ? '      });\n' : ''}    }, [${p.property}]);
     .map((p) => `, ${p.name}: dateAttribute(${p.name})`)
     .join('');
 
-  // 8e. A controlled `value`, see VALUE_ON_ELEMENT.
-  const setsValue = VALUE_ON_ELEMENT.has(componentKey);
-  const valueDestructure = setsValue ? ', value' : '';
-  const valueSpread = setsValue ? ', value' : '';
-  const valueEffect = setsValue
+  // 8e. A controlled `value` or `checked`, see SET_ON_ELEMENT.
+  const controlled = component.props.find(
+    (p) => p.name === SET_ON_ELEMENT[componentKey]
+  );
+  const controlledName = controlled ? `, ${controlled.name}` : '';
+  const controlledEffect = controlled
     ? `
-    // React 18 writes \`value\` as an attribute, which is only the default:
-    // set it on the element as well, so the parent's value always shows.
+    // React 18 writes \`${controlled.name}\` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows. Not
+    // before the element is registered: there it could hide the real property.
     useEffect(() => {
-      const el = ${refName}.current as (HTMLElement & { value: string }) | null;
-      if (el && value !== undefined && el.value !== value) el.value = value;
-    }, [value]);
+      const el = ${refName}.current as (HTMLElement & { ${controlled.name}: ${convertToReactPropType(controlled.type)} }) | null;
+      if (el && '${controlled.name}' in el && ${controlled.name} !== undefined && el.${controlled.name} !== ${controlled.name}) el.${controlled.name} = ${controlled.name};
+    }, [${controlled.name}]);
 `
     : '';
 
@@ -381,8 +420,8 @@ ${p.onceReady ? '      });\n' : ''}    }, [${p.property}]);
       ? source
           .replaceAll('    useEffect(', '    useEarlyEffect(')
           .replace(
-            'useEffect, type HTMLAttributes',
-            'useEffect, useLayoutEffect, type HTMLAttributes'
+            'useEffect, version, type HTMLAttributes',
+            'useEffect, useLayoutEffect, version, type HTMLAttributes'
           )
           .replace(
             '\nlet loadPromise',
@@ -399,7 +438,7 @@ let loadPromise`
       : source;
 
   // Template
-  return earlyEffects(`import { forwardRef, useRef, useCallback, useImperativeHandle, useEffect, type HTMLAttributes } from 'react';
+  return earlyEffects(`import { forwardRef, useRef, useCallback, useImperativeHandle, useEffect, version, type HTMLAttributes } from 'react';
 import clsx from 'clsx';
 import type Wa${component.name} from '@awesome.me/webawesome/dist/components/${kebabName}/${kebabName}.js';
 ${typeImport}import './${component.name}.css';
@@ -408,7 +447,7 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??= import('${component.importPath}'));
 }
-${enumeratedHelper}${asPropertiesHelper}${datesHelper}
+${HOST_PROPS_HELPER}${enumeratedHelper}${asPropertiesHelper}${datesHelper}
 /**
  * ${component.description}
  *
@@ -437,7 +476,7 @@ ${refInterface}
 }
 
 export const ${component.name} = forwardRef<${component.name}Ref, ${component.name}Props>(
-  ({ children, className${eventPropsDestructure}${enumeratedDestructure}${asPropertiesDestructure}${datesDestructure}${valueDestructure}, ...props }, ref) => {
+  ({ children, className${eventPropsDestructure}${enumeratedDestructure}${asPropertiesDestructure}${datesDestructure}${controlledName}, ...props }, ref) => {
     const ${component.name.toLowerCase()}Ref = useRef<Wa${component.name} | null>(null);
     const set${component.name}Ref = useCallback((el: Wa${component.name} | null) => {
       ${component.name.toLowerCase()}Ref.current = el;
@@ -472,12 +511,12 @@ ${removeEventListeners}
       ensureLoaded();
     }, []);
 `
-}${valueEffect}${enumeratedEffect}${asPropertiesEffects}
+}${controlledEffect}${enumeratedEffect}${asPropertiesEffects}
     return (
       <${component.tagName}
         ref={set${component.name}Ref}
         class={clsx('${component.name}', className)}
-        {...({ suppressHydrationWarning: true, ...props${datesSpread}${valueSpread} } as Record<string, unknown>)}
+        {...hostProps({ suppressHydrationWarning: true, ...props${datesSpread}${controlledName} })}
       >
         {children}
       </${component.tagName}>

@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Divides a circle into wedges that represent each category's share of the whole
  *
  * @example
@@ -54,7 +67,7 @@ export const PieChart = React.forwardRef(
       <wa-pie-chart
         ref={pieChartRef}
         class={clsx('PieChart', className)}
-        {...props}
+        {...hostProps(props)}
       >
         {children}
       </wa-pie-chart>

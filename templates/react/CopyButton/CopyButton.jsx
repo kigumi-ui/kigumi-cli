@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Copies text data to the clipboard when clicked
  *
  * @example
@@ -50,7 +63,7 @@ export const CopyButton = React.forwardRef(
       <wa-copy-button
         ref={elementRef}
         class={clsx('CopyButton', className)}
-        {...props}
+        {...hostProps(props)}
       >
         {children}
       </wa-copy-button>

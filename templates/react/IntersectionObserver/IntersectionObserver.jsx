@@ -8,6 +8,19 @@ function ensureLoaded() {
     import('@awesome.me/webawesome/dist/components/intersection-observer/intersection-observer.js'));
 }
 
+/**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
 export const IntersectionObserver = React.forwardRef(
   ({ children, className, onIntersect, ...props }, ref) => {
     const observerRef = React.useRef(null);
@@ -36,7 +49,7 @@ export const IntersectionObserver = React.forwardRef(
           else if (ref) ref.current = node;
         }}
         class={clsx('IntersectionObserver', className)}
-        {...props}
+        {...hostProps(props)}
       >
         {children}
       </wa-intersection-observer>

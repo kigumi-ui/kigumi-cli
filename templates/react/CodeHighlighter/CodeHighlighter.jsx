@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Shows a piece of code in color, with a button that copies it
  *
  * @example
@@ -57,7 +70,7 @@ export const CodeHighlighter = React.forwardRef(
       <wa-code-highlighter
         ref={codeHighlighterRef}
         class={clsx('CodeHighlighter', className)}
-        {...props}
+        {...hostProps(props)}
       >
         {children}
       </wa-code-highlighter>

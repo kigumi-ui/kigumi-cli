@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Generates QR codes for encoding text, URLs, or data
  *
  * @typedef {Object} QrCodeProps
@@ -29,7 +42,13 @@ export const QrCode = React.forwardRef(({ className, ...props }, ref) => {
     ensureLoaded();
   }, []);
 
-  return <wa-qr-code ref={ref} class={clsx('QrCode', className)} {...props} />;
+  return (
+    <wa-qr-code
+      ref={ref}
+      class={clsx('QrCode', className)}
+      {...hostProps(props)}
+    />
+  );
 });
 
 QrCode.displayName = 'QrCode';

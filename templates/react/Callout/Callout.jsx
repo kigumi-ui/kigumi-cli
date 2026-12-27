@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * @typedef {Object} CalloutProps
  * @property {'accent' | 'filled' | 'outlined' | 'plain' | 'filled-outlined'} [appearance] - The callout's visual appearance
  * @property {'small'|'medium'|'large'|'xs'|'s'|'m'|'l'|'xl'} [size] - The callout's size. Deprecated values, removed in the next major: 'small' (use 's'), 'medium' (use 'm'), 'large' (use 'l').
@@ -24,7 +37,11 @@ export const Callout = React.forwardRef(
     }, []);
 
     return (
-      <wa-callout ref={ref} class={clsx('Callout', className)} {...props}>
+      <wa-callout
+        ref={ref}
+        class={clsx('Callout', className)}
+        {...hostProps(props)}
+      >
         {children}
       </wa-callout>
     );

@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Compare visual differences between similar content with a sliding panel
  *
  * @example
@@ -26,7 +39,11 @@ export const Comparison = React.forwardRef(
     }, []);
 
     return (
-      <wa-comparison ref={ref} class={clsx('Comparison', className)} {...props}>
+      <wa-comparison
+        ref={ref}
+        class={clsx('Comparison', className)}
+        {...hostProps(props)}
+      >
         {children}
       </wa-comparison>
     );

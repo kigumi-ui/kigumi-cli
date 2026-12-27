@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Sparklines are small inline data visualizations for showing trends
  *
  * CSS Custom Properties:
@@ -59,7 +72,7 @@ export const Sparkline = React.forwardRef(
       <wa-sparkline
         ref={sparklineRef}
         class={clsx('Sparkline', className)}
-        {...props}
+        {...hostProps(props)}
       >
         {children}
       </wa-sparkline>

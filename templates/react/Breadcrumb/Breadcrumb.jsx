@@ -9,6 +9,19 @@ function ensureLoaded() {
 }
 
 /**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props) {
+  if (Number.parseInt(React.version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
+}
+
+/**
  * Breadcrumbs provide a group of links so users can easily navigate a website hierarchy
  *
  * @example
@@ -47,7 +60,11 @@ export const Breadcrumb = React.forwardRef(
     }, []);
 
     return (
-      <wa-breadcrumb ref={ref} class={clsx('Breadcrumb', className)} {...props}>
+      <wa-breadcrumb
+        ref={ref}
+        class={clsx('Breadcrumb', className)}
+        {...hostProps(props)}
+      >
         {children}
       </wa-breadcrumb>
     );

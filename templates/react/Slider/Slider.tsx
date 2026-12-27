@@ -4,6 +4,7 @@ import {
   useCallback,
   useImperativeHandle,
   useEffect,
+  version,
   type HTMLAttributes,
 } from 'react';
 import clsx from 'clsx';
@@ -15,6 +16,19 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/slider/slider.js'));
+}
+
+/**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props: Record<string, unknown>): Record<string, unknown> {
+  if (Number.parseInt(version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
 }
 
 /**
@@ -180,6 +194,7 @@ export const Slider = forwardRef<SliderRef, SliderProps>(
       onInput,
       onInvalid,
       valueFormatter,
+      value,
       ...props
     },
     ref
@@ -303,6 +318,15 @@ export const Slider = forwardRef<SliderRef, SliderProps>(
       };
     }, [onChange, onBlur, onFocus, onInput, onInvalid]);
 
+    // React 18 writes `value` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows. Not
+    // before the element is registered: there it could hide the real property.
+    useEffect(() => {
+      const el = sliderRef.current as (HTMLElement & { value: number }) | null;
+      if (el && 'value' in el && value !== undefined && el.value !== value)
+        el.value = value;
+    }, [value]);
+
     const valueFormatterSet = useRef(false);
     useEffect(() => {
       const el = sliderRef.current;
@@ -320,10 +344,7 @@ export const Slider = forwardRef<SliderRef, SliderProps>(
       <wa-slider
         ref={setSliderRef}
         class={clsx('Slider', className)}
-        {...({ suppressHydrationWarning: true, ...props } as Record<
-          string,
-          unknown
-        >)}
+        {...hostProps({ suppressHydrationWarning: true, ...props, value })}
       >
         {children}
       </wa-slider>

@@ -4,6 +4,7 @@ import {
   useCallback,
   useImperativeHandle,
   useEffect,
+  version,
   type HTMLAttributes,
 } from 'react';
 import clsx from 'clsx';
@@ -15,6 +16,19 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/radio-group/radio-group.js'));
+}
+
+/**
+ * React 18 writes `false` as the text "false", which turns `disabled` and
+ * the like on. Leave it out, as React 19 does.
+ */
+function hostProps(props: Record<string, unknown>): Record<string, unknown> {
+  if (Number.parseInt(version, 10) >= 19) return props;
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+    )
+  );
 }
 
 /**
@@ -115,7 +129,10 @@ when validity is reported. Pass an empty string to clear it. */
 }
 
 export const RadioGroup = forwardRef<RadioGroupRef, RadioGroupProps>(
-  ({ children, className, onInput, onChange, onInvalid, ...props }, ref) => {
+  (
+    { children, className, onInput, onChange, onInvalid, value, ...props },
+    ref
+  ) => {
     const radiogroupRef = useRef<WaRadioGroup | null>(null);
     const setRadioGroupRef = useCallback((el: WaRadioGroup | null) => {
       radiogroupRef.current = el;
@@ -197,14 +214,21 @@ export const RadioGroup = forwardRef<RadioGroupRef, RadioGroupProps>(
       };
     }, [onInput, onChange, onInvalid]);
 
+    // React 18 writes `value` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows. Not
+    // before the element is registered: there it could hide the real property.
+    useEffect(() => {
+      const el = radiogroupRef.current as
+        (HTMLElement & { value: string }) | null;
+      if (el && 'value' in el && value !== undefined && el.value !== value)
+        el.value = value;
+    }, [value]);
+
     return (
       <wa-radio-group
         ref={setRadioGroupRef}
         class={clsx('RadioGroup', className)}
-        {...({ suppressHydrationWarning: true, ...props } as Record<
-          string,
-          unknown
-        >)}
+        {...hostProps({ suppressHydrationWarning: true, ...props, value })}
       >
         {children}
       </wa-radio-group>
