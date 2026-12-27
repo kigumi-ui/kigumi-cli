@@ -256,10 +256,16 @@ export class TextareaComponent
       this.elementRef.nativeElement as unknown as { select: () => void }
     ).select();
   }
-  scrollPosition(position?: { top?: number; left?: number }): void {
-    (
+  scrollPosition(position?: {
+    top?: number;
+    left?: number;
+  }): { top: number; left: number } | undefined {
+    return (
       this.elementRef.nativeElement as unknown as {
-        scrollPosition: (position?: { top?: number; left?: number }) => void;
+        scrollPosition: (position?: {
+          top?: number;
+          left?: number;
+        }) => { top: number; left: number } | undefined;
       }
     ).scrollPosition(position);
   }
