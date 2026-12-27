@@ -1113,7 +1113,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **CSS Parts:** dialog, backdrop, scroll-container, slide, image, video, toolbar, counter, zoom-button, close-button, navigation-button, navigation-button-previous, navigation-button-next, caption, thumbnails, thumbnail, thumbnail-active
 **Methods:** next(), previous(), zoomIn(), zoomOut(). Open and close through `open`, or give a button inside `data-lightbox="close"`
 
-A click on an item opens the viewer without your code. When `open` is state, set it in `onShow` as well as in `onHide`.
+A click on an item opens the viewer without your code. When `open` is state, set it in `onShow` as well as in `onHide`. When `index` is state, set it to `e.detail.index` in `onItemChange`.
 
 ### LightboxItem
 

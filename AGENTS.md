@@ -834,7 +834,7 @@ START: Change affects tier detection or packages
   - These items show the component to users. Passing them says nothing about whether the Template is correct; the harnesses and consumer tsc above do. `pnpm validate:story-lanes` and `pnpm validate:agents` check the lane registration and the counts; nothing else here is validated
   - `docs/src/components/ui/{ComponentName}/` wrapper + export in `docs/src/components/ui/index.ts`
   - `docs/src/stories/{ComponentName}.stories.tsx` with argTypes, a `ChromaticOnly` story, and (if the component emits events) an `interaction`-tagged `Default` story with a `play` function
-  - Interaction-test lane registration: add the story file to BOTH `docs/.storybook-test/main.ts` (`stories`) and `docs/vitest.storybook.config.ts` (`server.warmup.clientFiles`)
+  - Interaction-test lane registration: add the story's name to `INTERACTION_STORIES` in `docs/.storybook-test/interaction-stories.ts`, which both lane configs read
   - Components overview grid: entry in `componentsByCategory` in `docs/src/components/storybook/StorybookComponentGrid.tsx` + 920×600 dark-theme PNG in `docs/src/assets/components/`
   - Relevant `kigumi-compose-*` skill selection tables (e.g. form controls → `kigumi-compose-form/SKILL.md` + `references/form-component-cheatsheet.md`)
   - Component counts in `templates/AGENTS.md` and `.claude/skills/kigumi-angular/SKILL.md`

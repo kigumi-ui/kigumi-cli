@@ -199,11 +199,12 @@ async function proveCompiled(
   const { tagName } = probe.metadata;
   const onElement = probe.tag === 'wa';
   const oldTag = `k-${stripWaPrefix(tagName)}`;
-  const selector = {
-    'both-tags': `${oldTag},${tagName}:not([data-kigumi])`,
-    'wa-tag-only': tagName,
-    none: oldTag,
-  }[probe.directChild ?? 'none'];
+  let selector = oldTag;
+  if (probe.directChild === 'both-tags') {
+    selector = `${oldTag},${tagName}:not([data-kigumi])`;
+  } else if (probe.directChild === 'wa-tag-only') {
+    selector = tagName;
+  }
   if (mirror.selector !== selector) {
     violations.push(`selector is ${mirror.selector}, not ${selector}`);
   }

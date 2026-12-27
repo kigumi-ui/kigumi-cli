@@ -77,7 +77,7 @@ export const Variants: Story = {
   render: () => <Timeline label="Variants">{variantItems}</Timeline>,
 };
 
-/** An avatar fills the marker. */
+/** Who did it, as an avatar in place of an icon. */
 export const WithAvatar: Story = {
   render: () => (
     <Timeline label="Activity">

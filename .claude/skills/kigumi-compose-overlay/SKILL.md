@@ -105,7 +105,7 @@ Experimental: Web Awesome may still change it in a minor release. Each item wrap
 ```
 
 - **From code:** `open` and `index` (from 0) as state, plus the methods `next()`, `previous()`, `zoomIn()` and `zoomOut()` on the ref. Because a thumbnail opens the viewer too, set `open` in `onShow` as well as in `onHide`. Vue: `v-model:open`. Angular: `[open]`, `(show)`, `(hide)`.
-- **Item changes:** `onItemChange` (Vue `@wa-item-change`, Angular `(itemChange)`), with `e.detail.index` and `e.detail.item`.
+- **Item changes:** `onItemChange` (Vue `@wa-item-change`, Angular `(itemChange)`), with `e.detail.index` and `e.detail.item`. When `index` is state, write `e.detail.index` back to it here: otherwise reopening at the same `index` shows the item the user last swiped to.
 - **Buttons and icons:** a `Button` in slot `actions` joins the toolbar. The page behind an open viewer cannot be clicked, so your own controls belong there. Slots `close-icon`, `previous-icon`, `next-icon`, `zoom-in-icon` and `zoom-out-icon` replace the icons.
 - **Your own content** instead of an image: a `<template>` inside the item. Angular takes it as written. React and Vue put a template's children where the browser does not look for them, so pass HTML: `<template dangerouslySetInnerHTML={{ __html: html }} />` in React, `<component :is="'template'" v-html="html" />` in Vue. Never build that HTML from user input.
 - **Angular:** the items are `<k-lightbox-item>`, as usual.
