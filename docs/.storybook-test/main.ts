@@ -19,6 +19,8 @@ import { interactionStoryPaths } from './interaction-stories';
 //      imported manually in vitest.setup.ts).
 const config: StorybookConfig = {
   stories: interactionStoryPaths('../src/stories/'),
+  // The local images under /fixtures, which Ambiance reads its colors from.
+  staticDirs: ['../storybook/public'],
   core: {
     disableTelemetry: true,
   },

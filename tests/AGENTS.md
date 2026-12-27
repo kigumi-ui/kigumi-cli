@@ -95,6 +95,7 @@ tests/
 │   ├── registry-router.test.ts            # Registry router structural + wiring
 │   ├── registry-validate-command.test.ts  # Registry validate command
 │   ├── status.test.ts               # Status command
+│   ├── counter-date.test.ts         # Counter's `date` takes text or a `Date` in every variant; a `Date` reaches the host as ISO text, an invalid one does not throw (#322)
 │   ├── slider-range-values.test.ts  # Slider `min-value` / `max-value` stay off the host until set, in every React and Vue variant: `wa-slider` resets a range to them by presence (#102)
 │   ├── snapshot.test.ts             # Snapshot CRUD and community install snapshots
 │   ├── status-json.test.ts          # Status --json output

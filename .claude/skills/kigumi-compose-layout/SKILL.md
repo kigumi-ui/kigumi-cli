@@ -102,6 +102,31 @@ Build page-level layouts using Kigumi components and Web Awesome CSS layout util
 
 Apply `.wa-dark` to any container to auto-invert all `--wa-color-*` tokens. Works on `<section>`, `<div>`, or even individual Kigumi components. See [Layout Utilities](references/layout-utilities-complete.md#dark-sections-with-wa-dark) for examples.
 
+## Colors from an Image
+
+`Ambiance` (free, `npx kigumi add ambiance`) reads the colors of an image inside it and offers them to everything around that image. Experimental: Web Awesome may still change it in a minor release.
+
+```tsx
+<Ambiance>
+  <div className="album">
+    <img src="/cover.jpg" alt="Album cover" />
+    River Songs
+  </div>
+</Ambiance>
+```
+
+```css
+.album {
+  background: var(--ambiance-1);
+  color: var(--ambiance-on-1);
+}
+```
+
+- **Properties:** `--ambiance-1` to `--ambiance-5` (most common first), `--ambiance-accent`, `--ambiance-lightest`, `--ambiance-darkest`. Each has an `on` partner for text on top, such as `--ambiance-on-accent`. Style elements inside `Ambiance`.
+- **`recolor="brand"`** gives brand buttons, links and focus rings inside the accent color.
+- **Which image:** the first one, or the one with `data-ambiance-source`. From another domain it needs `crossOrigin="anonymous"` (`crossorigin` in Vue and Angular) and a server that allows it; otherwise React `onError`, Vue `@wa-error`, Angular `(error)` fires.
+- **In JavaScript:** `palette`, `accent`, `lightest` and `darkest` are on the element and empty until the image is read, so read them in React `onLoad`, Vue `@wa-load` or Angular `(load)`: `(event.target as WaAmbiance).palette`, with `import type WaAmbiance from '@awesome.me/webawesome/dist/components/ambiance/ambiance.js'`.
+
 ## Archetype Selection
 
 ```

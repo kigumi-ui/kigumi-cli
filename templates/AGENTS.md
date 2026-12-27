@@ -308,7 +308,7 @@ export interface DialogProps extends Omit<HTMLAttributes<HTMLElement>, 'onLoad' 
 
 ### 7. No `'use client'` in React Templates
 
-React templates stay framework-agnostic: do **not** put `'use client';` at the top of any `.tsx` / `.jsx` file. The directive is injected at generation time by `src/utils/template.ts#generateComponent` when `isNextProject(cwd)` returns true. This keeps a single set of 93 React templates working for Vite-React, Next App Router, and Next Pages Router without duplicating the tree.
+React templates stay framework-agnostic: do **not** put `'use client';` at the top of any `.tsx` / `.jsx` file. The directive is injected at generation time by `src/utils/template.ts#generateComponent` when `isNextProject(cwd)` returns true. This keeps a single set of 97 React templates working for Vite-React, Next App Router, and Next Pages Router without duplicating the tree.
 
 ### 8. `suppressHydrationWarning` on the `<wa-*>` Host
 
@@ -401,6 +401,10 @@ Some settings have no attribute: Web Awesome reads them only as a property, like
 The wrapper writes the property even before the element registers: it lands as an own property, which Lit takes over on upgrade. `restoreProperty()`, emitted by `restorePropertyHelper()` in `scripts/generator-utils.ts` into each Template that needs it, removes that own property, or, once registered, assigns the default a new instance holds. An unset prop never touches the element, so a consumer who sets the property through the ref keeps it. The function harnesses prove all of this for every `javascriptOnly` prop (`proveProperties()` in `tests/unit/template-function-harness.ts`), and an interaction story for each of them (`ValueFormatter`, `Filter`, `DataSource`, `Holidays`, `CustomKeyframes`) checks it in a browser against the real element.
 
 The wrapper passes on whatever it gets, so a prop whose element acts on every new value (`dataSource` loads again, `keyframes` restarts) says in its description to keep the value stable between renders.
+
+### 15. A prop that takes a `Date` is written as text (issue #322)
+
+A registry prop marked `acceptsDate: true` (Counter's `date`) is typed `string | Date` and stays an attribute. Each Template carries `dateAttribute()`, emitted by `dateAttributeHelper()` in `scripts/generator-utils.ts`, which writes a `Date` as ISO text. A property would hand the element a new object on every render of `date={new Date(...)}`, and Counter starts a paused count over whenever its date changes. `tests/unit/counter-date.test.ts` holds every variant to it.
 
 ---
 

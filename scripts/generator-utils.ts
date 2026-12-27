@@ -432,6 +432,33 @@ export function javascriptOnlyPropType(
   return `${elementType}['${propName}']`;
 }
 
+/** The registry props that take a `Date` beside text (Counter's `date`). */
+export function dateProps(props: readonly ComponentProp[]): ComponentProp[] {
+  return props.filter((prop) => prop.acceptsDate);
+}
+
+/**
+ * The module-level helper every Template with an `acceptsDate` prop carries.
+ * The element accepts a `Date` property as well, but a `Date` a consumer
+ * builds while rendering is a new object each time, and Counter starts a
+ * paused count over whenever its date changes. Equal text changes nothing.
+ */
+export function dateAttributeHelper(typed: boolean): string {
+  const signature = typed
+    ? 'function dateAttribute(date: string | Date | undefined): string | undefined'
+    : 'function dateAttribute(date)';
+  return `
+/**
+ * Write a date as text: a new \`Date\` for the same moment then leaves the
+ * element alone. An invalid one stays readable rather than throwing.
+ */
+${signature} {
+  if (!(date instanceof Date)) return date;
+  return Number.isNaN(date.getTime()) ? String(date) : date.toISOString();
+}
+`;
+}
+
 /**
  * The module-level helper every Template with a JavaScript-only prop carries,
  * in TypeScript or JavaScript. A wrapper calls it only after it set the

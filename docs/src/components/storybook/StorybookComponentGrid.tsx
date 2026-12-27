@@ -91,6 +91,10 @@ import lightboxImage from '@/assets/components/lightbox.png';
 import lightboxItemImage from '@/assets/components/lightbox-item.png';
 import timelineImage from '@/assets/components/timeline.png';
 import timelineItemImage from '@/assets/components/timeline-item.png';
+import codeHighlighterImage from '@/assets/components/code-highlighter.png';
+import counterImage from '@/assets/components/counter.png';
+import numberTickerImage from '@/assets/components/number-ticker.png';
+import ambianceImage from '@/assets/components/ambiance.png';
 import './StorybookComponentGrid.css';
 
 type ComponentEntry = {
@@ -626,11 +630,29 @@ const componentsByCategory: Record<string, ComponentEntry[]> = {
   ],
   Utilities: [
     {
+      name: 'Ambiance',
+      description: 'Matches the content around an image to its colors.',
+      kind: 'Components/Ambiance',
+      imageUrl: ambianceImage,
+    },
+    {
       name: 'Animation',
       description:
         'Plays named keyframe animations from the Web Animations API.',
       kind: 'Components/Animation',
       imageUrl: animationImage,
+    },
+    {
+      name: 'Code Highlighter',
+      description: 'Shows code in color, with a copy button.',
+      kind: 'Components/Code Highlighter',
+      imageUrl: codeHighlighterImage,
+    },
+    {
+      name: 'Counter',
+      description: 'Shows the time left until a date, or the time since one.',
+      kind: 'Components/Counter',
+      imageUrl: counterImage,
     },
     {
       name: 'Format Bytes',
@@ -670,6 +692,12 @@ const componentsByCategory: Record<string, ComponentEntry[]> = {
       description: 'Declarative wrapper around the MutationObserver API.',
       kind: 'Components/Mutation Observer',
       imageUrl: mutationObserverImage,
+    },
+    {
+      name: 'Number Ticker',
+      description: 'Runs a number to its value once it scrolls into view.',
+      kind: 'Components/Number Ticker',
+      imageUrl: numberTickerImage,
     },
     {
       name: 'Popover',

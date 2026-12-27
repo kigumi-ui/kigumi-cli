@@ -31,6 +31,8 @@ import {
   formatParameters,
   handlerArgument,
   javascriptOnlyProps,
+  dateAttributeHelper,
+  dateProps,
   javascriptOnlyPropType,
   OWN_TARGET_GUARD,
   enumeratedProps,
@@ -356,13 +358,16 @@ function assembleVueSFC(
         let type = prop.javascriptOnly
           ? javascriptOnlyPropType(`Wa${component.name}`, prop.name)
           : prop.type;
+        if (prop.acceptsDate) type = 'string | Date';
         if (prop.values && prop.values.length > 0) {
           type = prop.values.map((v) => `'${v}'`).join(' | ');
         }
         const optional = prop.required ? '' : '?';
         return `${tag}  ${quotedName}${optional}: ${type};`;
       }
-      const type = convertToVuePropType(prop.type);
+      const type = prop.acceptsDate
+        ? '[String, Date]'
+        : convertToVuePropType(prop.type);
       const required = prop.required ? 'true' : 'false';
       // No registry default reaches the runtime props: `hostAttributes()`
       // forwards every value that is not `undefined` or `false`, so a default
@@ -458,6 +463,16 @@ watch(
   .join('\n')}
 `
       : '';
+
+  // Props that take a `Date` (Counter's `date`) are written as text.
+  const dates = dateProps(filteredProps);
+  const datesHelper = dates.length > 0 ? dateAttributeHelper(typed) : '';
+  const datesAssignment = dates
+    .map(
+      (p) =>
+        `\n  if (props.${p.name} !== undefined) result.${p.name} = dateAttribute(props.${p.name});`
+    )
+    .join('');
 
   // Build imports
   const vueImports: string[] = ['ref', 'onMounted', 'useAttrs'];
@@ -664,7 +679,7 @@ const JAVASCRIPT_ONLY = new Set([${javascriptOnly.map((p) => `'${p.name}'`).join
   for (const [key, value] of Object.entries(${typed ? 'props as Record<string, unknown>' : 'props'})) {${javascriptOnlySkip}${enumeratedBranch}
     if (value === undefined || value === false) continue;
     result[key.replace(/[A-Z]/g, (c) => \`-\${c.toLowerCase()}\`)] = value;
-  }`
+  }${datesAssignment}`
     : '';
 
   // The host-attribute builder: identical logic, annotated in the TS variant.
@@ -714,7 +729,7 @@ let loadPromise${typed ? ': Promise<unknown> | null' : ''} = null;
 function ensureLoaded() {
   return (loadPromise ??= import('${component.importPath}'));
 }
-${javascriptOnlyHelper}
+${javascriptOnlyHelper}${datesHelper}
 ${buildJsdocBlock(componentKey, component.description)}
 ${propsBlock}defineOptions({ inheritAttrs: false });
 

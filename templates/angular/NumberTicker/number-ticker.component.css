@@ -1,0 +1,11 @@
+/**
+ * NumberTicker Component Styles
+ * Documentation: https://webawesome.com/docs/components/number-ticker
+ *
+ * CSS Custom Properties:
+ * (No custom properties defined for this component)
+ *
+ */
+:host {
+  display: contents;
+}

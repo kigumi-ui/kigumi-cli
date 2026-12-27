@@ -6431,6 +6431,295 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/timeline-item/timeline-item.js`,
     tier: 'free',
   },
+  'code-highlighter': {
+    name: 'CodeHighlighter',
+    tagName: 'wa-code-highlighter',
+    category: 'Display',
+    description: 'Shows a piece of code in color, with a button that copies it',
+    dependencies: [],
+    files: {
+      react: ['components/CodeHighlighter.tsx', 'types/code-highlighter.d.ts'],
+      vue: ['components/CodeHighlighter.vue'],
+      angular: ['components/CodeHighlighter/code-highlighter.component.ts'],
+    },
+    props: [
+      {
+        name: 'code',
+        type: 'string',
+        default: "''",
+        description:
+          'Code to show, exactly as given; wins over code written between the tags and needs no escaping',
+      },
+      {
+        name: 'language',
+        type: 'string',
+        default: "''",
+        description:
+          'Language to color the code in, such as html, css, js, ts or json; any other has to be registered first. Plain text when empty',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        description:
+          'Accessible name of the code block; a translated word for code when left out',
+      },
+      {
+        name: 'without-copy',
+        type: 'boolean',
+        default: 'false',
+        description: 'Leaves out the copy button',
+      },
+      {
+        name: 'without-dedent',
+        type: 'boolean',
+        default: 'false',
+        description:
+          'Keeps the indentation of code written between the tags; code from the code prop is never changed',
+      },
+      {
+        name: 'wrap',
+        type: 'boolean',
+        default: 'false',
+        description:
+          'Breaks long lines rather than letting the block scroll sideways',
+      },
+    ],
+    importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/code-highlighter/code-highlighter.js`,
+    tier: 'free',
+  },
+  counter: {
+    name: 'Counter',
+    tagName: 'wa-counter',
+    category: 'Formatting',
+    description:
+      'Shows the time left until a date, or the time since one, in units from years to seconds',
+    dependencies: [],
+    files: {
+      react: ['components/Counter.tsx', 'types/counter.d.ts'],
+      vue: ['components/Counter.vue'],
+      angular: ['components/Counter/counter.component.ts'],
+    },
+    props: [
+      {
+        name: 'date',
+        type: 'string',
+        acceptsDate: true,
+        description:
+          'Moment to count to or from, as a Date or as text; write text in ISO 8601 with a time zone. Without it, duration applies',
+      },
+      {
+        name: 'duration',
+        type: 'number',
+        description:
+          'Length of a countdown without a date, in milliseconds; it starts when the counter appears and starts over when the value changes',
+      },
+      {
+        name: 'direction',
+        type: 'string',
+        values: ['down', 'up'],
+        default: 'down',
+        description: 'Counts down to the date, or up from it',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        description: 'Accessible name, such as what the countdown is for',
+      },
+      {
+        name: 'largest-unit',
+        type: 'string',
+        values: ['years', 'months', 'days', 'hours', 'minutes', 'seconds'],
+        default: 'days',
+        description:
+          'Biggest unit on show; longer times count on in it, such as 36 hours with hours',
+      },
+      {
+        name: 'smallest-unit',
+        type: 'string',
+        values: ['years', 'months', 'days', 'hours', 'minutes', 'seconds'],
+        default: 'seconds',
+        description: 'Smallest unit on show; anything below it is left out',
+      },
+      {
+        name: 'format',
+        type: 'string',
+        values: ['long', 'short', 'narrow'],
+        default: 'long',
+        description: 'Length of the unit names',
+      },
+      {
+        name: 'without-labels',
+        type: 'boolean',
+        default: 'false',
+        description: 'Shows the numbers without their unit names',
+      },
+      {
+        name: 'delimiter',
+        type: 'string',
+        default: "''",
+        description: 'Text between two units, such as a colon',
+      },
+      {
+        name: 'paused',
+        type: 'boolean',
+        default: 'false',
+        description:
+          'Holds the count; it goes on from the same reading when turned off',
+      },
+      {
+        name: 'valueFormatter',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Turns the number of a unit into the text on show, given the number and its unit; without it, numbers have two digits. Screen readers announce the plain number',
+      },
+    ],
+    importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/counter/counter.js`,
+    tier: 'free',
+  },
+  'number-ticker': {
+    name: 'NumberTicker',
+    tagName: 'wa-number-ticker',
+    category: 'Formatting',
+    description:
+      'Runs a number up or down to its value once it scrolls into view',
+    dependencies: [],
+    files: {
+      react: ['components/NumberTicker.tsx', 'types/number-ticker.d.ts'],
+      vue: ['components/NumberTicker.vue'],
+      angular: ['components/NumberTicker/number-ticker.component.ts'],
+    },
+    props: [
+      {
+        name: 'value',
+        type: 'number',
+        default: '0',
+        description:
+          'Number to arrive at; a later change runs from the number on show to the new one',
+      },
+      {
+        name: 'start-value',
+        type: 'number',
+        default: '0',
+        description: 'Number the first run and restart() begin with',
+      },
+      {
+        name: 'duration',
+        type: 'number',
+        default: '2000',
+        description:
+          'Longest time a run takes, in milliseconds; 0 shows the value at once',
+      },
+      {
+        name: 'delay',
+        type: 'number',
+        default: '0',
+        description:
+          'Milliseconds to wait before a run that begins at start-value',
+      },
+      {
+        name: 'easing',
+        type: 'string',
+        default: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        description: 'Pace of the run, as a CSS easing function',
+      },
+      {
+        name: 'eager',
+        type: 'boolean',
+        default: 'false',
+        description: 'Runs straight away, also while out of view',
+      },
+      {
+        name: 'type',
+        type: 'string',
+        values: ['currency', 'decimal', 'percent'],
+        default: 'decimal',
+        description:
+          'Shows the number as a plain number, an amount of money or a percentage (0.5 is 50%)',
+      },
+      {
+        name: 'without-grouping',
+        type: 'boolean',
+        default: 'false',
+        description: 'Leaves out thousands separators',
+      },
+      {
+        name: 'currency',
+        type: 'string',
+        default: 'USD',
+        description: 'ISO 4217 code of the currency, such as EUR',
+      },
+      {
+        name: 'currency-display',
+        type: 'string',
+        values: ['symbol', 'narrowSymbol', 'code', 'name'],
+        default: 'symbol',
+        description: 'Writes the currency as a symbol, a code or a name',
+      },
+      {
+        name: 'minimum-integer-digits',
+        type: 'number',
+        description: 'Fewest digits before the decimal point, from 1 to 21',
+      },
+      {
+        name: 'minimum-fraction-digits',
+        type: 'number',
+        description:
+          'Fewest digits after the decimal point, from 0 to 100; also the most when maximum-fraction-digits is unset',
+      },
+      {
+        name: 'maximum-fraction-digits',
+        type: 'number',
+        description:
+          'Most digits after the decimal point, from 0 to 100; also the fewest when minimum-fraction-digits is unset',
+      },
+      {
+        name: 'minimum-significant-digits',
+        type: 'number',
+        description: 'Fewest significant digits, from 1 to 21',
+      },
+      {
+        name: 'maximum-significant-digits',
+        type: 'number',
+        description: 'Most significant digits, from 1 to 21',
+      },
+      {
+        name: 'valueFormatter',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Turns the number into the text on show, also while it runs, so round it; type, currency and the digit props no longer apply',
+      },
+    ],
+    importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/number-ticker/number-ticker.js`,
+    tier: 'free',
+  },
+  ambiance: {
+    name: 'Ambiance',
+    tagName: 'wa-ambiance',
+    category: 'Display',
+    description:
+      'Reads the colors of an image inside it, so everything around the image can match it',
+    dependencies: [],
+    files: {
+      react: ['components/Ambiance.tsx', 'types/ambiance.d.ts'],
+      vue: ['components/Ambiance.vue'],
+      angular: ['components/Ambiance/ambiance.component.ts'],
+    },
+    props: [
+      {
+        name: 'recolor',
+        type: 'string',
+        values: ['brand'],
+        description:
+          "Set to brand to give brand components, links and focus rings inside the image's accent color",
+      },
+    ],
+    importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/ambiance/ambiance.js`,
+    tier: 'free',
+  },
   video: {
     name: 'Video',
     tagName: 'wa-video',
