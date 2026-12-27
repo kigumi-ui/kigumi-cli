@@ -55,6 +55,9 @@ import {
   keywordExpression,
   OWN_TARGET_GUARD,
   restorePropertyHelper,
+  hasStartStatement,
+  onceReadyStatement,
+  whenReadyHelper,
   writeFormatted,
   methodJsdocLines,
   propJsdocLines,
@@ -274,6 +277,9 @@ export function generateComponentTS(
   lines.push(`}`);
   if (asProperties.length > 0) {
     lines.push(...restorePropertyHelper(true).trimEnd().split('\n'));
+  }
+  if (asProperties.some((prop) => prop.onceReady)) {
+    lines.push(...whenReadyHelper(true).trimEnd().split('\n'));
   }
   // Props that take a `Date` (Counter's `date`) are written as text.
   const dates = dateProps(component.props);
@@ -509,7 +515,7 @@ export function generateComponentTS(
     }
     if (asProperties.length > 0) {
       lines.push(
-        component.props.some((prop) => prop.acceptsList)
+        component.props.some((prop) => prop.alsoAccepts)
           ? '    // Set as properties: no attribute carries every value.'
           : '    // Only JavaScript can set these: no attribute carries them.'
       );
@@ -518,6 +524,21 @@ export function generateComponentTS(
       const propName = toCamelCase(prop.name);
       lines.push(`    const ${propName}Change = changes['${propName}'];`);
       lines.push(`    if (${propName}Change) {`);
+      if (prop.onceReady) {
+        const value = `this.${propName}`;
+        const later = onceReadyStatement(prop, value, false, true);
+        lines.push(
+          `      whenReady(el, '${prop.onceReady}', () => {`,
+          `        if (${value} !== undefined) {`,
+          hasStartStatement(prop)
+            ? `          if (${propName}Change.firstChange) { ${onceReadyStatement(prop, value, true, true)} } else { ${later} }`
+            : `          ${later}`,
+          `        } else if (!${propName}Change.firstChange) restoreProperty(el, '${propName}');`,
+          '      });',
+          '    }'
+        );
+        continue;
+      }
       lines.push(
         `      if (this.${propName} !== undefined) el.${propName} = this.${propName};`
       );

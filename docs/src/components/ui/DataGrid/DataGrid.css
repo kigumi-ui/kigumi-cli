@@ -1,0 +1,71 @@
+/**
+ * DataGrid Component Styles
+ * Documentation: https://webawesome.com/docs/components/data-grid
+ *
+ * CSS Custom Properties:
+ * - --accent-color (default: var(--wa-color-brand-fill-loud))
+ * - --background-color (default: var(--wa-color-surface-default))
+ * - --text-color (default: var(--wa-color-text-normal))
+ * - --border-color (default: var(--wa-color-surface-border))
+ * - --border-width (default: var(--wa-border-width-s))
+ * - --border-radius (default: var(--wa-border-radius-m))
+ * - --max-height (default: 30rem)
+ * - --row-height (default: 3.5rem)
+ * - --header-row-height (default: var(--row-height))
+ * - --cell-padding (default: var(--wa-space-m))
+ * - --header-background (default: var(--wa-color-surface-lowered))
+ * - --header-text-color (default: var(--wa-color-text-normal))
+ * - --row-hover-background (default: var(--wa-color-neutral-fill-normal))
+ * - --stripe-background (default: var(--wa-color-neutral-fill-quiet))
+ * - --selected-background (default: var(--wa-color-brand-fill-quiet))
+ * - --focus-ring (default: var(--wa-focus-ring))
+ * - --transition-duration (default: var(--wa-transition-normal))
+ * - --indent-size (default: 1.25em)
+ *
+ * CSS Parts:
+ * - data-grid
+ * - toolbar
+ * - search
+ * - select-all-checkbox
+ * - columns-menu
+ * - table
+ * - header
+ * - header-cell
+ * - sort-indicator
+ * - sort-number
+ * - resize-handle
+ * - column-menu
+ * - column-menu-button
+ * - filter-button
+ * - filter-panel
+ * - pin-indicator
+ * - drag-ghost
+ * - body
+ * - empty
+ * - no-results
+ * - row
+ * - cell
+ * - expand-button
+ * - row-detail
+ * - loading-overlay
+ * - live-region
+ * - group-row
+ * - group-value
+ * - group-count
+ * - footer-row
+ * - footer-cell
+ * - footer
+ * - pager
+ * - pager-button
+ * - page
+ * - page-current
+ * - ellipsis
+ * - first-button
+ * - previous-button
+ * - next-button
+ * - last-button
+ * - page-size
+ */
+.DataGrid {
+  /* Add your custom styles here */
+}

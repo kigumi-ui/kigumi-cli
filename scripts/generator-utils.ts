@@ -68,6 +68,7 @@ export const DOM_GLOBALS = new Set([
   'Promise',
   'Error',
   'RegExp',
+  'Record',
   'Symbol',
   'Number',
   'String',
@@ -189,8 +190,10 @@ export async function writeFormatted(
   filePath: string,
   content: string
 ): Promise<void> {
-  const formatted = await formatWithPrettier(filePath, content);
-  await fs.writeFile(filePath, formatted);
+  // Prettier settles a long function type with a union result only on its
+  // second pass (Data Grid's `getColumnFacets`), and format:check would object.
+  const once = await formatWithPrettier(filePath, content);
+  await fs.writeFile(filePath, await formatWithPrettier(filePath, once));
 }
 
 /**
@@ -421,14 +424,14 @@ export function methodJsdocLines(
 
 /** Whether a Template sets this prop as a property, see `propertyProps`. */
 export function isSetAsProperty(prop: ComponentProp): boolean {
-  return Boolean(prop.javascriptOnly || prop.acceptsList);
+  return Boolean(prop.javascriptOnly || prop.alsoAccepts);
 }
 
 /**
  * The registry props a Template sets as JavaScript properties: the ones Web
  * Awesome reads no other way (Slider's `valueFormatter`), and the ones that
- * also take a list, which no attribute can carry (Rich Text Editor's
- * `text-colors`). Templates keep them out of the attribute path, see
+ * also take a list or a function, which no attribute can carry (Rich Text
+ * Editor's `text-colors`). Templates keep them out of the attribute path, see
  * `restorePropertyHelper`. `property` is the name on the element, which is
  * also the identifier a Template uses.
  */
@@ -450,6 +453,89 @@ export function propertyPropType(
   propName: string
 ): string {
   return `${elementType}['${toCamelCase(propName)}']`;
+}
+
+/**
+ * The module-level helpers every Template with a `onceReady` prop carries.
+ *
+ * `registered` has to come before the element's first render. An element that
+ * exists already takes the value at once. For one still loading, the platform
+ * resolves `whenDefined()` before it upgrades the elements, so the first
+ * continuation runs ahead of Lit's first update; one more `then` would be late.
+ */
+export function whenReadyHelper(typed: boolean): string {
+  const signature = typed
+    ? "function whenReady(el: HTMLElement, moment: 'registered' | 'rendered', apply: () => void): () => void"
+    : 'function whenReady(el, moment, apply)';
+  const rendered = typed
+    ? '(el as { updateComplete?: Promise<unknown> }).updateComplete'
+    : 'el.updateComplete';
+  const differs = typed
+    ? 'function differs(a: unknown, b: unknown): boolean'
+    : 'function differs(a, b)';
+  return `
+/**
+ * Run \`apply\` once the element is registered, or has rendered as well: it
+ * loses or misreads some settings that are there earlier. Returns a function
+ * that calls it off.
+ */
+${signature} {
+  if (moment === 'registered' && customElements.get(el.localName)) {
+    apply();
+    return () => {};
+  }
+  let wanted = true;
+  void customElements.whenDefined(el.localName).then(async () => {
+    if (moment === 'rendered') await ${rendered};
+    if (wanted) apply();
+  });
+  return () => {
+    wanted = false;
+  };
+}
+
+/**
+ * Whether two lists hold different entries. Handing the element back the state
+ * it just reported would make it ask the server again.
+ */
+${differs} {
+  return JSON.stringify(a) !== JSON.stringify(b);
+}
+`;
+}
+
+/** Props whose first value takes another way in, see `onceReadyStatement`. */
+export function hasStartStatement(prop: { property: string }): boolean {
+  return prop.property === 'filters' || prop.property === 'data';
+}
+
+/**
+ * The statement that sets a `onceReady` prop. `start` is the first value a
+ * wrapper sets.
+ *
+ * - Filters set through their accessor send the grid back to its first page,
+ *   which is right for a change but loses a start `page`. `setState()`, the
+ *   grid's own way to restore a view, keeps it.
+ * - An empty first `data` list is what the grid starts with, and setting it
+ *   would cut a start `page` back to 0 before the rows arrive.
+ */
+export function onceReadyStatement(
+  prop: ComponentProp & { property: string },
+  value: string,
+  start: boolean,
+  typed: boolean
+): string {
+  const { property } = prop;
+  if (property === 'filters' && start) {
+    const page = typed ? '(el as unknown as { page: number }).page' : 'el.page';
+    return `el.setState?.({ version: 1, filters: ${value}, page: ${page} });`;
+  }
+  if (property === 'data' && start) {
+    return `if (${value}.length > 0) el.data = ${value};`;
+  }
+  return prop.onceReady === 'registered'
+    ? `if (differs(el.${property}, ${value})) el.${property} = ${value};`
+    : `el.${property} = ${value};`;
 }
 
 /** The registry props that take a `Date` beside text (Counter's `date`). */

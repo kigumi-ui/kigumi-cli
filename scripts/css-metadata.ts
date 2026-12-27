@@ -1245,6 +1245,211 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     customProperties: [],
     docsUrl: 'https://webawesome.com/docs/components/counter',
   },
+  'data-grid': {
+    parts: [
+      {
+        name: 'data-grid',
+      },
+      {
+        name: 'toolbar',
+      },
+      {
+        name: 'search',
+      },
+      {
+        name: 'select-all-checkbox',
+      },
+      {
+        name: 'columns-menu',
+      },
+      {
+        name: 'table',
+      },
+      {
+        name: 'header',
+      },
+      {
+        name: 'header-cell',
+      },
+      {
+        name: 'sort-indicator',
+      },
+      {
+        name: 'sort-number',
+      },
+      {
+        name: 'resize-handle',
+      },
+      {
+        name: 'column-menu',
+      },
+      {
+        name: 'column-menu-button',
+      },
+      {
+        name: 'filter-button',
+      },
+      {
+        name: 'filter-panel',
+      },
+      {
+        name: 'pin-indicator',
+      },
+      {
+        name: 'drag-ghost',
+      },
+      {
+        name: 'body',
+      },
+      {
+        name: 'empty',
+      },
+      {
+        name: 'no-results',
+      },
+      {
+        name: 'row',
+      },
+      {
+        name: 'cell',
+      },
+      {
+        name: 'expand-button',
+      },
+      {
+        name: 'row-detail',
+      },
+      {
+        name: 'loading-overlay',
+      },
+      {
+        name: 'live-region',
+      },
+      {
+        name: 'group-row',
+      },
+      {
+        name: 'group-value',
+      },
+      {
+        name: 'group-count',
+      },
+      {
+        name: 'footer-row',
+      },
+      {
+        name: 'footer-cell',
+      },
+      {
+        name: 'footer',
+      },
+      {
+        name: 'pager',
+      },
+      {
+        name: 'pager-button',
+      },
+      {
+        name: 'page',
+      },
+      {
+        name: 'page-current',
+      },
+      {
+        name: 'ellipsis',
+      },
+      {
+        name: 'first-button',
+      },
+      {
+        name: 'previous-button',
+      },
+      {
+        name: 'next-button',
+      },
+      {
+        name: 'last-button',
+      },
+      {
+        name: 'page-size',
+      },
+    ],
+    customProperties: [
+      {
+        name: '--accent-color',
+        default: 'var(--wa-color-brand-fill-loud)',
+      },
+      {
+        name: '--background-color',
+        default: 'var(--wa-color-surface-default)',
+      },
+      {
+        name: '--text-color',
+        default: 'var(--wa-color-text-normal)',
+      },
+      {
+        name: '--border-color',
+        default: 'var(--wa-color-surface-border)',
+      },
+      {
+        name: '--border-width',
+        default: 'var(--wa-border-width-s)',
+      },
+      {
+        name: '--border-radius',
+        default: 'var(--wa-border-radius-m)',
+      },
+      {
+        name: '--max-height',
+        default: '30rem',
+      },
+      {
+        name: '--row-height',
+        default: '3.5rem',
+      },
+      {
+        name: '--header-row-height',
+        default: 'var(--row-height)',
+      },
+      {
+        name: '--cell-padding',
+        default: 'var(--wa-space-m)',
+      },
+      {
+        name: '--header-background',
+        default: 'var(--wa-color-surface-lowered)',
+      },
+      {
+        name: '--header-text-color',
+        default: 'var(--wa-color-text-normal)',
+      },
+      {
+        name: '--row-hover-background',
+        default: 'var(--wa-color-neutral-fill-normal)',
+      },
+      {
+        name: '--stripe-background',
+        default: 'var(--wa-color-neutral-fill-quiet)',
+      },
+      {
+        name: '--selected-background',
+        default: 'var(--wa-color-brand-fill-quiet)',
+      },
+      {
+        name: '--focus-ring',
+        default: 'var(--wa-focus-ring)',
+      },
+      {
+        name: '--transition-duration',
+        default: 'var(--wa-transition-normal)',
+      },
+      {
+        name: '--indent-size',
+        default: '1.25em',
+      },
+    ],
+    docsUrl: 'https://webawesome.com/docs/components/data-grid',
+  },
   'date-input': {
     parts: [
       {

@@ -144,14 +144,18 @@ function buildFields(
 ): string[] {
   return propertyProps(LOCAL_REGISTRY[comp].props).map((prop) => {
     const field = cls.getProperty(prop.property);
-    const type = field?.getTypeNode()?.getText();
-    if (!field || !type) {
+    // An accessor pair: the getter names the type (Data Grid's `sort`).
+    const type = (
+      field?.getTypeNode() ??
+      cls.getGetAccessor(prop.property)?.getReturnTypeNode()
+    )?.getText();
+    if (!type) {
       throw new Error(
         `${classNameFor(comp)} declares no typed field "${prop.name}", which the registry surfaces`
       );
     }
     declareTypesIn(type, cls.getSourceFile(), types);
-    return `    ${prop.property}${field.hasQuestionToken() ? '?' : ''}: ${type};`;
+    return `    ${prop.property}${field?.hasQuestionToken() ? '?' : ''}: ${type};`;
   });
 }
 

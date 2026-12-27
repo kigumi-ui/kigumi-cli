@@ -43,6 +43,7 @@ import { describeRegistryCoverage } from './_helpers/registry-coverage.js';
 import { VUE_MODEL_ATTRIBUTE } from './_helpers/vue-model-attributes.js';
 import {
   javascriptOnlyPropNames,
+  ONCE_READY,
   writtenAsAttributes,
 } from './_helpers/javascript-only-props.js';
 
@@ -125,6 +126,7 @@ describe('every Vue Template against CEM metadata', () => {
         metadata,
         attributes,
         properties,
+        onceReady: ONCE_READY[slug],
         className: 'probe-class',
         emits: Template.emits,
         mount: mountVueTemplate(Template, (attributes) =>

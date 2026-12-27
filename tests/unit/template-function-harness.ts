@@ -90,6 +90,11 @@ export interface TemplateProbe<
    */
   properties?: readonly string[];
   /**
+   * The `properties` a wrapper may set only once the element is ready: the
+   * element loses or misreads an earlier value, so none may be there before.
+   */
+  onceReady?: readonly string[];
+  /**
    * The consumer's class, which must land on the host class. React
    * (`className`) and Vue (`class`) forward it. `null` means the adapter has
    * no class seam to prove, and the check does not run: an Angular
@@ -554,7 +559,8 @@ const ELEMENT_DEFAULT = (): string => 'element default';
  */
 function probeElement(
   tagName: string,
-  properties: readonly string[]
+  properties: readonly string[],
+  onceReady: readonly string[]
 ): CustomElementConstructor {
   const existing = customElements.get(tagName);
   if (existing) return existing;
@@ -563,10 +569,18 @@ function probeElement(
     constructor() {
       super();
       for (const name of properties) {
+        // The real element does not take these over.
+        if (onceReady.includes(name)) continue;
         if (!Object.prototype.hasOwnProperty.call(this, name)) continue;
         const value = (this as unknown as Record<string, unknown>)[name];
         Reflect.deleteProperty(this, name);
         (this as unknown as Record<string, unknown>)[name] = value;
+      }
+    }
+    /** Data Grid's way to restore a view, which its wrapper starts with. */
+    setState(state: Record<string, unknown>) {
+      for (const name of properties) {
+        if (name in state) Object.assign(this, { [name]: state[name] });
       }
     }
   }
@@ -590,11 +604,16 @@ function probeElement(
 }
 
 /**
- * Each JavaScript-only prop must arrive on the host as a property, follow a
- * change, and give the element its own default back when it goes, both
- * before and after the element registers, and an unset prop must leave the
- * host alone. Web Awesome is never loaded here, so the host starts
- * unregistered, as it does in an app until the dynamic import resolves.
+ * Each prop set as a property must arrive on the host as one, follow a
+ * change, and give the element its own default back when it goes, both before
+ * and after the element registers, and an unset prop must leave the host
+ * alone. Web Awesome is never loaded here, so the host starts unregistered,
+ * as it does in an app until the dynamic import resolves.
+ *
+ * A tag registers once per test file, so the steps before that run for all
+ * props in one mount; the steps on a registered element run one by one. A
+ * `onceReady` prop must not be on the host before the element registers, and
+ * must be there once it is ready.
  *
  * A prop counts as proved only when every step held.
  */
@@ -603,123 +622,184 @@ async function proveProperties<ClassName extends string | null>(
   proved: ProofCoverage
 ): Promise<string[]> {
   const names = probe.properties ?? [];
+  const onceReady = probe.onceReady ?? [];
   if (names.length === 0) return [];
-  const violations: string[] = [];
+  const failures: [name: string, message: string][] = [];
   const declared = new Set([
     ...(probe.metadata.fields ?? []).map((f) => f.name),
     ...(probe.metadata.attributes ?? []).map((a) => a.name),
   ]);
   const tagName = probe.metadata.tagName;
 
-  for (const name of names) {
-    const property = toCamelCase(name);
-    const failed: string[] = [];
-    if (!declared.has(name)) {
-      failed.push(
-        `property ${name} is not declared by Web Awesome on ${tagName}`
-      );
+  const first = ['first'];
+  const second = ['second'];
+  const input = (value?: unknown, only = names): MountInput<ClassName> => ({
+    attributes: {},
+    className: probe.className,
+    handlers: {},
+    properties:
+      value === undefined
+        ? {}
+        : Object.fromEntries(only.map((name) => [name, value])),
+  });
+  const read = (host: Element, name: string): unknown =>
+    (host as unknown as Record<string, unknown>)[toCamelCase(name)];
+  const owns = (host: Element, name: string): boolean =>
+    Object.prototype.hasOwnProperty.call(host, toCamelCase(name));
+  // Flushes a wrapper that waits for the element to be ready.
+  const settle = async (): Promise<void> => {
+    if (onceReady.length > 0) await yieldOneMacrotask();
+  };
+  const expectEach = (
+    only: readonly string[],
+    holds: (name: string) => boolean,
+    message: (name: string) => string
+  ): void => {
+    for (const name of only) {
+      if (!holds(name)) failures.push([name, message(name)]);
     }
-    const first = (): string => 'first';
-    const second = (): string => 'second';
-    const input = (
-      properties: Record<string, unknown>
-    ): MountInput<ClassName> => ({
-      attributes: {},
-      className: probe.className,
-      handlers: {},
-      properties,
-    });
-    const read = (host: Element): unknown =>
-      (host as unknown as Record<string, unknown>)[property];
-    const owns = (host: Element): boolean =>
-      Object.prototype.hasOwnProperty.call(host, property);
+  };
 
-    const unset = (): void => {
-      const mounted = probe.mount(input({}));
+  expectEach(
+    names,
+    (name) => declared.has(name),
+    (name) => `property ${name} is not declared by Web Awesome on ${tagName}`
+  );
+
+  const unset = async (): Promise<void> => {
+    const mounted = probe.mount(input());
+    await settle();
+    const host = mounted.container.querySelector(tagName);
+    expectEach(
+      names,
+      (name) =>
+        host !== null &&
+        (customElements.get(tagName)
+          ? read(host, name) === ELEMENT_DEFAULT
+          : !owns(host, name)),
+      (name) => `an unset ${name} was written to the host`
+    );
+    mounted.unmount();
+  };
+
+  /** Mount with `only` set, and hand the steps a host they can update. */
+  const withHost = async (
+    only: readonly string[],
+    steps: (
+      host: Element,
+      update: (value?: unknown) => Promise<void>
+    ) => Promise<void>
+  ): Promise<void> => {
+    const mounted = probe.mount(input(first, [...only]));
+    try {
+      await settle();
       const host = mounted.container.querySelector(tagName);
-      const untouched = customElements.get(tagName)
-        ? host !== null && read(host) === ELEMENT_DEFAULT
-        : host !== null && !owns(host);
-      if (!untouched) failed.push(`an unset ${name} was written to the host`);
-      mounted.unmount();
-    };
-
-    const steps = async (registerAfterMount: boolean): Promise<void> => {
-      const when = registerAfterMount
-        ? 'before the element registered'
-        : 'on a registered element';
-      const mounted = probe.mount(input({ [name]: first }));
-      try {
-        const host = mounted.container.querySelector(tagName);
-        if (!host) {
-          failed.push(missingHost(probe));
-          return;
+      const { update } = mounted;
+      if (!host || !update) {
+        for (const name of only) {
+          failures.push([
+            name,
+            host
+              ? `the probe cannot update its input, so a change to ${name} is unproven`
+              : missingHost(probe),
+          ]);
         }
-        if (read(host) !== first) {
-          failed.push(`${name} was not set on the host ${when}`);
-        }
-        for (const attribute of new Set([name, toKebabCase(name)])) {
-          if (host.hasAttribute(attribute)) {
-            failed.push(`${name} was written as the attribute ${attribute}`);
-          }
-        }
-        if (!mounted.update) {
-          failed.push(
-            `the probe cannot update its input, so a change to ${name} is unproven`
-          );
-          return;
-        }
-        if (registerAfterMount) {
-          // Change and take away while unregistered, then set it again and
-          // let the element register under it.
-          await mounted.update(input({ [name]: second }));
-          if (read(host) !== second) {
-            failed.push(`a changed ${name} did not reach the host ${when}`);
-          }
-          await mounted.update(input({}));
-          if (owns(host)) {
-            failed.push(
-              `taking ${name} away did not give the element its own default back ${when}`
-            );
-          }
-          await mounted.update(input({ [name]: first }));
-          probeElement(tagName, names.map(toCamelCase));
-          // A detached container is not upgraded by `define` itself.
-          customElements.upgrade(host);
-          if (read(host) !== first) {
-            failed.push(`${name} was lost when the element registered`);
-          }
-        }
-        const after = registerAfterMount
-          ? 'after the element registered'
-          : when;
-        await mounted.update(input({ [name]: second }));
-        if (read(host) !== second) {
-          failed.push(`a changed ${name} did not reach the host ${after}`);
-        }
-        await mounted.update(input({}));
-        if (read(host) !== ELEMENT_DEFAULT) {
-          failed.push(
-            `taking ${name} away did not give the element its own default back ${after}`
-          );
-        }
-      } finally {
-        mounted.unmount();
+        return;
       }
-    };
-
-    // Unregistered first, as in an app before the dynamic import resolves;
-    // a second proof of the same tag in one file finds it registered.
-    if (!customElements.get(tagName)) {
-      unset();
-      await steps(true);
+      expectEach(
+        only,
+        (name) =>
+          !host.hasAttribute(name) && !host.hasAttribute(toKebabCase(name)),
+        (name) => `${name} was written as an attribute`
+      );
+      await steps(host, async (value) => {
+        await update(input(value, [...only]));
+        await settle();
+      });
+    } finally {
+      mounted.unmount();
     }
-    unset();
-    await steps(false);
+  };
 
-    if (failed.length === 0) proved.properties += 1;
-    violations.push(...failed);
+  // Unregistered first, as in an app before the dynamic import resolves;
+  // a second proof of the same tag in one file finds it registered.
+  if (!customElements.get(tagName)) {
+    await unset();
+    const reactive = names.filter((name) => !onceReady.includes(name));
+    await withHost(names, async (host, update) => {
+      const when = 'before the element registered';
+      const onceReadyUntouched = (): void =>
+        expectEach(
+          onceReady,
+          (name) => !owns(host, name),
+          (name) =>
+            `${name} was set on the host ${when}, where the element loses or misreads it`
+        );
+      onceReadyUntouched();
+      expectEach(
+        reactive,
+        (name) => read(host, name) === first,
+        (name) => `${name} was not set on the host ${when}`
+      );
+      await update(second);
+      expectEach(
+        reactive,
+        (name) => read(host, name) === second,
+        (name) => `a changed ${name} did not reach the host ${when}`
+      );
+      await update();
+      expectEach(
+        reactive,
+        (name) => !owns(host, name),
+        (name) =>
+          `taking ${name} away did not give the element its own default back ${when}`
+      );
+      // The value the element registers under is not the one it mounted with,
+      // so a wrapper that remembers its first value fails.
+      await update(first);
+      await update(second);
+      onceReadyUntouched();
+      probeElement(tagName, names.map(toCamelCase), onceReady);
+      // A detached container is not upgraded by `define` itself.
+      customElements.upgrade(host);
+      await settle();
+      expectEach(
+        names,
+        (name) => read(host, name) === second,
+        (name) => `${name} was lost when the element registered`
+      );
+      await update(first);
+      expectEach(
+        names,
+        (name) => read(host, name) === first,
+        (name) =>
+          `a changed ${name} did not reach the host after the element registered`
+      );
+    });
   }
 
-  return violations;
+  await unset();
+  for (const name of names) {
+    await withHost([name], async (host, update) => {
+      const when = 'on a registered element';
+      const expectValue = (value: unknown, message: string): void =>
+        expectEach(
+          [name],
+          () => read(host, name) === value,
+          () => message
+        );
+      expectValue(first, `${name} was not set on the host ${when}`);
+      await update(second);
+      expectValue(second, `a changed ${name} did not reach the host ${when}`);
+      await update();
+      expectValue(
+        ELEMENT_DEFAULT,
+        `taking ${name} away did not give the element its own default back ${when}`
+      );
+    });
+  }
+
+  const failed = new Set(failures.map(([name]) => name));
+  proved.properties += names.filter((name) => !failed.has(name)).length;
+  return failures.map(([, message]) => message);
 }

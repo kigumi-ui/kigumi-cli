@@ -84,10 +84,15 @@ const ALLOWED_PROP_TYPES = ['string', 'boolean', 'number'] as const;
 type AllowedPropType = (typeof ALLOWED_PROP_TYPES)[number];
 
 /**
- * The kinds a `javascriptOnly` prop may name. An attribute carries a string,
- * boolean or number; a property only JavaScript can set carries the rest.
+ * The kinds a `javascriptOnly` prop may name. Most carry what no attribute
+ * can; Data Grid's `searchTerm` is text that has no attribute.
  */
-const JAVASCRIPT_ONLY_PROP_TYPES = ['function', 'object', 'array'] as const;
+const JAVASCRIPT_ONLY_PROP_TYPES = [
+  'function',
+  'object',
+  'array',
+  'string',
+] as const;
 type JavascriptOnlyPropType = (typeof JAVASCRIPT_ONLY_PROP_TYPES)[number];
 
 /**

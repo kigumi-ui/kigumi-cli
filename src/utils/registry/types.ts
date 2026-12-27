@@ -61,12 +61,27 @@ export interface ComponentProp {
   acceptsDate?: true;
   /**
    * Marks a `string` prop that also takes a list (Rich Text Editor's
-   * `text-colors`), which no attribute can carry. Templates set it on the
-   * element as a property, text included, the way they set a
-   * `javascriptOnly` prop, and take its exact type from the Web Awesome
-   * package. It keeps its attribute name and takes no `default` or `values`.
+   * `text-colors`) or a function (Data Grid's `child-rows`), which no
+   * attribute can carry. Templates set it on the element as a property, text
+   * included, the way they set a `javascriptOnly` prop, and take its exact
+   * type from the Web Awesome package. It keeps its attribute name and takes
+   * no `default` or `values`.
    */
-  acceptsList?: true;
+  alsoAccepts?: 'list' | 'function';
+  /**
+   * When a Template may set a `javascriptOnly` prop the element loses or
+   * misreads if it is there too early. Data Grid's `sort` and four more sit
+   * behind plain accessors instead of reactive properties: Lit does not take
+   * over a value set before the element registers, which would stay on the
+   * element as an own property and hide the accessor for good.
+   *
+   * - `registered`: as soon as the element exists, before its first render, so
+   *   a grid in server mode asks once, with the sorting and filters.
+   * - `rendered`: after the first render. Rows (`data`) that are there earlier
+   *   get the row height of `size="m"` whatever the size, and overlap in a
+   *   larger grid; `selectedKeys` needs the rows.
+   */
+  onceReady?: 'registered' | 'rendered';
 }
 
 /**

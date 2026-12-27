@@ -397,6 +397,21 @@ async function proOnlyKeys(
 const NO_RESULT = new Set(['void', 'Promise<void>']);
 
 /**
+ * Types a component's module uses without exporting them, by what they stand
+ * for, so a wrapper can name a result (`getVisibleRows(): Row[]`).
+ */
+const UNEXPORTED_TYPES: Readonly<Record<string, string>> = {
+  Row: 'Record<string, unknown>',
+};
+
+/**
+ * Web Awesome's own property watchers (Data Grid's `handlePageChange()`). They
+ * carry a description but are no API: calling one repeats a step the element
+ * takes itself.
+ */
+export const PROPERTY_WATCHER = /^handle[A-Z]/;
+
+/**
  * Component and CSS metadata for every component a manifest declares: the
  * parser without its I/O.
  *
@@ -478,13 +493,15 @@ export function buildMetadata(
             member.privacy !== 'private' &&
             !member.static &&
             member.description &&
-            member.name
+            member.name &&
+            !PROPERTY_WATCHER.test(member.name)
         )
         .map((method) => {
           const params = methodParameters(method.parameters ?? []);
           const returns = method.return?.type?.text
             ?.replace(/\s+/g, ' ')
-            .trim();
+            .trim()
+            .replace(/\b[A-Z]\w*\b/g, (name) => UNEXPORTED_TYPES[name] ?? name);
 
           return {
             name: method.name!,

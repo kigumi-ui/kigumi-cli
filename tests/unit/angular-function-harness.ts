@@ -92,6 +92,8 @@ export interface AngularTemplateProbe {
    * `@Input()` of the same name.
    */
   properties?: readonly string[];
+  /** The `properties` set only once the element is ready, as in the shared contract. */
+  onceReady?: readonly string[];
   /**
    * The kebab-cased CEM attributes this Template has no `@Input()` for,
    * exactly: an unlisted attribute without an input is a violation, and so
@@ -287,6 +289,7 @@ async function proveCompiled(
       probed.filter((attribute) => !properties.includes(attribute.name))
     ),
     properties,
+    onceReady: probe.onceReady,
     // No class seam to prove yet (#125): a class set on the `k-*` element
     // would stay there, and nothing would read it.
     className: null,

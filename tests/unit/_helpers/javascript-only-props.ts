@@ -12,13 +12,14 @@ export function javascriptOnlyPropNames(
   definition: Pick<ComponentDefinition, 'props'>
 ): string[] {
   return definition.props
-    .filter((prop) => prop.javascriptOnly || prop.acceptsList)
+    .filter((prop) => prop.javascriptOnly || prop.alsoAccepts)
     .map((prop) => prop.name);
 }
 
 /**
  * The CEM attributes a Template writes as attributes: all but the ones whose
- * prop also takes a list (`acceptsList`), which are proved as properties.
+ * prop also takes a list or a function (`alsoAccepts`), which are proved as
+ * properties.
  */
 export function writtenAsAttributes(
   attributes: ComponentMetadata['attributes'],
@@ -26,3 +27,20 @@ export function writtenAsAttributes(
 ): ComponentMetadata['attributes'] {
   return attributes.filter((attribute) => !properties.includes(attribute.name));
 }
+
+/**
+ * The props a wrapper may set only once the element is ready (issue #330):
+ * the element loses or misreads an earlier value. Pinned, not read from the
+ * registry: a prop that loses its `onceReady` mark would otherwise be proved
+ * the wrong way and pass.
+ */
+export const ONCE_READY: Readonly<Record<string, readonly string[]>> = {
+  'data-grid': [
+    'data',
+    'sort',
+    'filters',
+    'selectedKeys',
+    'expandedKeys',
+    'columnOrder',
+  ],
+};

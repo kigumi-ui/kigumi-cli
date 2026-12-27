@@ -16,6 +16,7 @@ import type WaBarChart from '@awesome.me/webawesome/dist/components/bar-chart/ba
 import type WaBubbleChart from '@awesome.me/webawesome/dist/components/bubble-chart/bubble-chart.js';
 import type WaChart from '@awesome.me/webawesome/dist/components/chart/chart.js';
 import type WaCombobox from '@awesome.me/webawesome/dist/components/combobox/combobox.js';
+import type WaDataGrid from '@awesome.me/webawesome/dist/components/data-grid/data-grid.js';
 import type WaDateInput from '@awesome.me/webawesome/dist/components/date-input/date-input.js';
 import type WaDatePicker from '@awesome.me/webawesome/dist/components/date-picker/date-picker.js';
 import type WaDoughnutChart from '@awesome.me/webawesome/dist/components/doughnut-chart/doughnut-chart.js';
@@ -372,6 +373,155 @@ export type WaComboboxProps = {
   "onwa-options-request"?: (e: Event) => void;
   
   "onwa-options-error"?: (e: Event) => void;
+};
+
+export type WaDataGridProps = {
+  "row-key"?: WaDataGrid["rowKey"];
+  
+  rowKey?: WaDataGrid["rowKey"];
+  
+  selectable?: WaDataGrid["selectable"];
+  
+  paginate?: WaDataGrid["paginate"];
+  
+  "page-size"?: WaDataGrid["pageSize"];
+  
+  pageSize?: WaDataGrid["pageSize"];
+  
+  page?: WaDataGrid["page"];
+  
+  "without-sort-removal"?: WaDataGrid["withoutSortRemoval"];
+  
+  withoutSortRemoval?: WaDataGrid["withoutSortRemoval"];
+  
+  "sort-desc-first"?: WaDataGrid["sortDescFirst"];
+  
+  sortDescFirst?: WaDataGrid["sortDescFirst"];
+  
+  "max-multi-sort"?: WaDataGrid["maxMultiSort"];
+  
+  maxMultiSort?: WaDataGrid["maxMultiSort"];
+  
+  "with-search"?: WaDataGrid["withSearch"];
+  
+  withSearch?: WaDataGrid["withSearch"];
+  
+  resizable?: WaDataGrid["resizable"];
+  
+  reorderable?: WaDataGrid["reorderable"];
+  
+  pinnable?: WaDataGrid["pinnable"];
+  
+  "with-column-menu"?: WaDataGrid["withColumnMenu"];
+  
+  withColumnMenu?: WaDataGrid["withColumnMenu"];
+  
+  "with-columns-menu"?: WaDataGrid["withColumnsMenu"];
+  
+  withColumnsMenu?: WaDataGrid["withColumnsMenu"];
+  
+  striped?: WaDataGrid["striped"];
+  
+  "child-rows"?: WaDataGrid["childRows"];
+  
+  childRows?: WaDataGrid["childRows"];
+  
+  "filter-from-leaf-rows"?: WaDataGrid["filterFromLeafRows"];
+  
+  filterFromLeafRows?: WaDataGrid["filterFromLeafRows"];
+  
+  "group-by"?: WaDataGrid["groupBy"];
+  
+  groupBy?: WaDataGrid["groupBy"];
+  
+  server?: WaDataGrid["server"];
+  
+  "filter-debounce"?: WaDataGrid["filterDebounce"];
+  
+  filterDebounce?: WaDataGrid["filterDebounce"];
+  
+  total?: WaDataGrid["total"];
+  
+  loading?: WaDataGrid["loading"];
+  
+  label?: WaDataGrid["label"];
+  
+  appearance?: WaDataGrid["appearance"];
+  
+  size?: WaDataGrid["size"];
+  
+  dir?: WaDataGrid["dir"];
+  
+  lang?: WaDataGrid["lang"];
+  
+  "did-ssr"?: WaDataGrid["didSSR"];
+  
+  didSSR?: WaDataGrid["didSSR"];
+  
+  data?: WaDataGrid["data"];
+  
+  columns?: WaDataGrid["columns"];
+  
+  selectableRows?: WaDataGrid["selectableRows"];
+  
+  pageSizeOptions?: WaDataGrid["pageSizeOptions"];
+  
+  searchTerm?: WaDataGrid["searchTerm"];
+  
+  rowDetail?: WaDataGrid["rowDetail"];
+  
+  rowClass?: WaDataGrid["rowClass"];
+  
+  dataSource?: WaDataGrid["dataSource"];
+  
+  searchFn?: WaDataGrid["searchFn"];
+  
+  sort?: WaDataGrid["sort"];
+  
+  columnOrder?: WaDataGrid["columnOrder"];
+  
+  selectedKeys?: WaDataGrid["selectedKeys"];
+  
+  selectedRows?: WaDataGrid["selectedRows"];
+  
+  expandedKeys?: WaDataGrid["expandedKeys"];
+  
+  filters?: WaDataGrid["filters"];
+  
+  initialReflectedProperties?: WaDataGrid["initialReflectedProperties"];
+  
+  internals?: WaDataGrid["internals"];
+
+  
+  onrequest?: (e: WaDataRequestEvent) => void;
+  
+  "onwa-sort-change"?: (e: Event) => void;
+  
+  "onwa-row-select"?: (e: Event) => void;
+  
+  "onwa-page-change"?: (e: Event) => void;
+  
+  "onwa-filter-change"?: (e: Event) => void;
+  
+  "onwa-row-expand"?: (e: Event) => void;
+  
+  "onwa-row-collapse"?: (e: Event) => void;
+  
+  "onwa-data-request"?: (e: Event) => void;
+  
+  "onwa-data-error"?: (e: Event) => void;
+  
+  "onwa-column-move"?: (e: Event) => void;
+  
+  "onwa-column-resize"?: (e: Event) => void;
+  
+  "onwa-column-visibility-change"?: (e: Event) => void;
+  
+  "onwa-column-pin"?: (e: Event) => void;
+  
+  "onwa-cell-click"?: (e: Event) => void;
+  
+  "onwa-cell-contextmenu"?: (e: Event) => void;
 };
 
 export type WaDateInputProps = {
@@ -1365,6 +1515,7 @@ interface WaProIntrinsicElements {
   >;
   'wa-chart': Partial<WaChartProps & BaseProps<WaChart> & BaseEvents>;
   'wa-combobox': Partial<WaComboboxProps & BaseProps<WaCombobox> & BaseEvents>;
+  'wa-data-grid': Partial<WaDataGridProps & BaseProps<WaDataGrid> & BaseEvents>;
   'wa-date-input': Partial<
     WaDateInputProps & BaseProps<WaDateInput> & BaseEvents
   >;

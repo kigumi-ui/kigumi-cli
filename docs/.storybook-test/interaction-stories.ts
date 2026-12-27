@@ -29,6 +29,7 @@ export const INTERACTION_STORIES = [
   'Combobox',
   'CopyButton',
   'Counter',
+  'DataGrid',
   'DateInput',
   'DatePicker',
   'Details',

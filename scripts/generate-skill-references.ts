@@ -14,6 +14,7 @@
  * - .claude/skills/shared/angular-api-surface.md
  */
 
+import { PROPERTY_WATCHER } from './parse-custom-elements.js';
 import { mkdir, writeFile, readFile } from 'fs/promises';
 import { existsSync } from 'fs';
 import { join } from 'path';
@@ -136,8 +137,6 @@ function isPublicMethod(member: CEMember): boolean {
     'formResetCallback',
     'formDisabledCallback',
     'formStateRestoreCallback',
-    'handleDisabledChange',
-    'handleOpenChange',
     'setValue',
     'getForm',
     'checkValidity',
@@ -149,6 +148,7 @@ function isPublicMethod(member: CEMember): boolean {
     'resetValidity',
   ]);
   if (internalMethods.has(member.name)) return false;
+  if (PROPERTY_WATCHER.test(member.name)) return false;
   return true;
 }
 
@@ -277,8 +277,8 @@ function formatCompactProps(props: readonly ComponentProp[]): string {
         ? currentValues(p).join('|')
         : p.acceptsDate
           ? 'string|Date'
-          : p.acceptsList
-            ? 'string|array'
+          : p.alsoAccepts
+            ? `string|${p.alsoAccepts === 'list' ? 'array' : 'function'}`
             : p.type;
       const def = p.default ? `=${p.default}` : '';
       const req = p.required ? ', required' : '';

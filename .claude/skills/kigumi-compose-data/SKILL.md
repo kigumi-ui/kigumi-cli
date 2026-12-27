@@ -25,7 +25,7 @@ Build data-heavy UIs: tables, stats, lists, detail views, loading/empty states.
 
 ## Critical Rules
 
-1. **No `<wa-table>` exists.** Use native HTML `<table>` with WA CSS variables for styling. Web Awesome Pro ships `wa-data-grid`; Kigumi does not wrap it yet — do not emit raw `<wa-data-grid>` tags. Use `Pagination` for page navigation.
+1. **Many rows, or sorting, filters and selection? `DataGrid` in a Pro project** ([how](references/data-grid.md)). In a Free project, and for a few rows to read, use a native HTML `<table>` with WA CSS variables and `Pagination`. No `<wa-table>` exists.
 2. **Use formatting components** for data values: FormatNumber, FormatDate, FormatBytes, RelativeTime.
 3. **Use Skeleton** for loading states that match the expected layout shape.
 4. **Use Badge** for status indicators with semantic variants (success, warning, danger).
@@ -47,6 +47,7 @@ Build data-heavy UIs: tables, stats, lists, detail views, loading/empty states.
 | Page navigation            | `Pagination`                   | free |
 | Loading placeholder        | `Skeleton`                     | free |
 | Inline chart               | `Sparkline`                    | pro  |
+| Table that sorts, filters  | `DataGrid`                     | pro  |
 | Events in order            | `Timeline` + `TimelineItem`    | free |
 | Number that runs up        | `NumberTicker`                 | free |
 | Countdown, time since      | `Counter`                      | free |
@@ -61,6 +62,7 @@ User needs data display
 |
 +-- Overview metrics? --> Stats Dashboard (A)
 +-- Tabular data?
+|   +-- Pro project, and more than a few rows to read? --> DataGrid
 |   +-- Needs sorting? --> Sortable Table (B2)
 |   +-- Needs pagination? --> Paginated Table (B3)
 |   +-- Needs search/filter? --> Filtered Table (B4)
@@ -91,6 +93,7 @@ User needs data display
 ## References
 
 - [React API Surface](../shared/react-api-surface.md) / [Vue API Surface](../shared/vue-api-surface.md) / [Angular API Surface](../shared/angular-api-surface.md) -- component props, events, slots, CSS parts
+- [Data Grid](references/data-grid.md) -- `DataGrid` (Pro) in React, Vue and Angular: columns, state, server data, badges in cells
 - [Data Display Patterns](references/data-display-patterns.md) -- 9 patterns with React + Vue
 - [Data Patterns Angular](references/data-patterns-angular.md) -- 7 patterns as Angular standalone components (Stats, Table, Sortable, List, Detail, Empty, Loading)
 

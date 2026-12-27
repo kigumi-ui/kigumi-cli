@@ -30,6 +30,7 @@ import { EVENTLESS_COMPONENTS } from './_helpers/eventless-components.js';
 import { describeRegistryCoverage } from './_helpers/registry-coverage.js';
 import {
   javascriptOnlyPropNames,
+  ONCE_READY,
   writtenAsAttributes,
 } from './_helpers/javascript-only-props.js';
 
@@ -76,6 +77,7 @@ describe('every React Template against CEM metadata', () => {
         metadata,
         attributes,
         properties,
+        onceReady: ONCE_READY[slug],
         className: 'probe-class',
         mount: (input) => {
           const refHandle: { current: Record<string, unknown> | null } = {

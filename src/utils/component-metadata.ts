@@ -4180,15 +4180,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
         ],
       },
       {
-        name: 'handlePageChange',
-      },
-      {
-        name: 'handleSearchTermChange',
-      },
-      {
-        name: 'handleColumnsChange',
-      },
-      {
         name: 'expandRow',
         parameters: [
           {
@@ -4214,11 +4205,11 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'getVisibleRows',
-        returns: 'Row[]',
+        returns: 'Record<string, unknown>[]',
       },
       {
         name: 'getProcessedRows',
-        returns: 'Row[]',
+        returns: 'Record<string, unknown>[]',
       },
       {
         name: 'getColumnFacets',
