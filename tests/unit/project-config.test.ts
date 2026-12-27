@@ -311,6 +311,7 @@ declare module '@vitejs/plugin-react' { export default function react(): unknown
       `import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+// Paths are relative to the project root, not to src
 export default defineConfig({
   plugins: [react()],
 })`

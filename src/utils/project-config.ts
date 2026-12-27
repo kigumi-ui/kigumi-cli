@@ -45,6 +45,12 @@ interface TSConfig {
   [key: string]: unknown;
 }
 
+/** Whether a vite.config sets a `root` property. Comments do not count. */
+function setsRoot(content: string): boolean {
+  const code = content.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+  return /[{,]\s*['"]?root['"]?\s*[:,}]/.test(code);
+}
+
 /**
  * The alias target for a config that sets its own `root`: an absolute path
  * from the config file's directory, plus the Node imports it needs.
@@ -155,7 +161,7 @@ export async function configureVitePathAliases(
   }
 
   let aliasTarget = "'/src'";
-  if (/\broot\s*[:,]/.test(content)) {
+  if (setsRoot(content)) {
     ({ content, aliasTarget } = await addNodeAliasTarget(cwd, content));
   }
 
