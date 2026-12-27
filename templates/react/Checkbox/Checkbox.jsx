@@ -44,10 +44,11 @@ function hostProps(props) {
  * @property {string} [title] - Native tooltip text, shown on hover
  * @property {string} [custom-error] - Custom validation message; the control is invalid while it is set
  * @property {(event: import('@awesome.me/webawesome/dist/events/invalid.js').WaInvalidEvent) => void} [onInvalid] - Invalid handler
+ * @property {function} [onChange] - Called when the user commits a new value
  */
 
 export const Checkbox = React.forwardRef(
-  ({ children, className, onInvalid, checked, ...props }, ref) => {
+  ({ children, className, onInvalid, onChange, checked, ...props }, ref) => {
     const checkboxRef = React.useRef(null);
 
     React.useImperativeHandle(
@@ -82,12 +83,19 @@ export const Checkbox = React.forwardRef(
         if (onInvalid) onInvalid(e);
       };
 
+      const handleChange = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onChange) onChange(e);
+      };
+
       el.addEventListener('wa-invalid', handleInvalid);
+      el.addEventListener('change', handleChange);
 
       return () => {
         el.removeEventListener('wa-invalid', handleInvalid);
+        el.removeEventListener('change', handleChange);
       };
-    }, [onInvalid]);
+    }, [onInvalid, onChange]);
 
     // React 18 writes `checked` as an attribute, which is only the default:
     // set it on the element as well, so the parent's value always shows. Not

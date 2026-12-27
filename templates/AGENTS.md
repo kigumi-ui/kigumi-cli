@@ -217,7 +217,7 @@ import React from 'react';
 const { forwardRef, useRef, useEffect } = React;
 ```
 
-**`.jsx` prop docs:** `pnpm generate:templates` does not write the `.jsx`, so a new registry prop has to be added to it by hand. Where a `.jsx` documents its props, as a `<Name>Props` `@typedef` or as an `@param {Object} props` list, that list names every registry prop. `tests/unit/template-registry-props.test.ts` pins which files use which form (`JSX_PROPS_TYPEDEFS`, `JSX_PROPS_PARAMS`) and fails on a missing prop (issue #102).
+**`.jsx` prop docs:** `pnpm generate:templates` does not write the `.jsx`, so a new registry prop has to be added to it by hand. Where a `.jsx` documents its props, as a `<Name>Props` `@typedef` or as an `@param {Object} props` list, that list names every registry prop. `tests/unit/template-registry-props.test.ts` pins which files use which form (`JSX_PROPS_TYPEDEFS`, `JSX_PROPS_PARAMS`) and fails on a missing prop (issue #102). A new event needs its listener and handler prop in the `.jsx` too: without them the prop is silently never called, and Check C of `validate:generated-fresh` fails (issue #333). `blur`, `focus` and `input` need none, since React delivers those itself.
 
 ### 3. Event Naming Convention
 

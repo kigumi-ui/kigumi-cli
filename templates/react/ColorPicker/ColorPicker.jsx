@@ -62,6 +62,7 @@ export const ColorPicker = React.forwardRef(
       onHide,
       onAfterHide,
       onInvalid,
+      onChange,
       value,
       ...props
     },
@@ -112,11 +113,17 @@ export const ColorPicker = React.forwardRef(
         onInvalid?.(e);
       };
 
+      const handleChange = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onChange) onChange(e);
+      };
+
       el.addEventListener('wa-show', handleShow);
       el.addEventListener('wa-after-show', handleAfterShow);
       el.addEventListener('wa-hide', handleHide);
       el.addEventListener('wa-after-hide', handleAfterHide);
       el.addEventListener('wa-invalid', handleInvalid);
+      el.addEventListener('change', handleChange);
 
       return () => {
         el.removeEventListener('wa-show', handleShow);
@@ -124,8 +131,9 @@ export const ColorPicker = React.forwardRef(
         el.removeEventListener('wa-hide', handleHide);
         el.removeEventListener('wa-after-hide', handleAfterHide);
         el.removeEventListener('wa-invalid', handleInvalid);
+        el.removeEventListener('change', handleChange);
       };
-    }, [onShow, onAfterShow, onHide, onAfterHide, onInvalid]);
+    }, [onShow, onAfterShow, onHide, onAfterHide, onInvalid, onChange]);
 
     // React 18 writes `value` as an attribute, which is only the default:
     // set it on the element as well, so the parent's value always shows. Not

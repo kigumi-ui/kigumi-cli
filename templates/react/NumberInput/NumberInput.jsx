@@ -72,6 +72,8 @@ function hostProps(props) {
  * @property {function} [onFocus] - Event fired when input gains focus
  * @property {function} [onInput] - Event fired when value changes
  * @property {function} [onChange] - Event fired when value is committed
+ * @property {function} [onBeforeinput] - Called before the value changes; preventDefault() stops the change
+ * @property {function} [onInvalid] - Called when validation fails
  */
 
 export const NumberInput = React.forwardRef(
@@ -83,6 +85,8 @@ export const NumberInput = React.forwardRef(
       onFocus,
       onInput,
       onChange,
+      onBeforeinput,
+      onInvalid,
       value,
       ...props
     },
@@ -157,18 +161,32 @@ export const NumberInput = React.forwardRef(
         if (onChange) onChange(e);
       };
 
+      const handleBeforeinput = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onBeforeinput) onBeforeinput(e);
+      };
+
+      const handleInvalid = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onInvalid) onInvalid(e);
+      };
+
       el.addEventListener('blur', handleBlur);
       el.addEventListener('focus', handleFocus);
       el.addEventListener('input', handleInput);
       el.addEventListener('change', handleChange);
+      el.addEventListener('beforeinput', handleBeforeinput);
+      el.addEventListener('wa-invalid', handleInvalid);
 
       return () => {
         el.removeEventListener('blur', handleBlur);
         el.removeEventListener('focus', handleFocus);
         el.removeEventListener('input', handleInput);
         el.removeEventListener('change', handleChange);
+        el.removeEventListener('beforeinput', handleBeforeinput);
+        el.removeEventListener('wa-invalid', handleInvalid);
       };
-    }, [onBlur, onFocus, onInput, onChange]);
+    }, [onBlur, onFocus, onInput, onChange, onBeforeinput, onInvalid]);
 
     // React 18 writes `value` as an attribute, which is only the default:
     // set it on the element as well, so the parent's value always shows. Not

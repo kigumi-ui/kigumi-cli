@@ -24,7 +24,7 @@ function hostProps(props) {
 }
 
 export const Rating = React.forwardRef(
-  ({ className, onChange, onHover, ...props }, ref) => {
+  ({ className, onChange, onHover, onInvalid, ...props }, ref) => {
     const ratingRef = React.useRef(null);
 
     React.useImperativeHandle(
@@ -53,14 +53,21 @@ export const Rating = React.forwardRef(
         onHover?.(e);
       };
 
+      const handleInvalid = (e) => {
+        if (e.target !== e.currentTarget) return;
+        if (onInvalid) onInvalid(e);
+      };
+
       el.addEventListener('change', handleChange);
       el.addEventListener('wa-hover', handleHover);
+      el.addEventListener('wa-invalid', handleInvalid);
 
       return () => {
         el.removeEventListener('change', handleChange);
         el.removeEventListener('wa-hover', handleHover);
+        el.removeEventListener('wa-invalid', handleInvalid);
       };
-    }, [onChange, onHover]);
+    }, [onChange, onHover, onInvalid]);
 
     return (
       <wa-rating

@@ -22,13 +22,13 @@
  *     comments. Genuine docs-only `::part` overrides (e.g. Page's
  *     `navigation-toggle`) are permitted via a small allowlist.
  *
- *   C (JS-variant parity, subset): `.jsx` files are hand-maintained and
- *     intentionally wire *fewer* events/props than their `.tsx` siblings
- *     (14/78 components). We enforce that the `.jsx` surface is a SUBSET of the
- *     `.tsx` surface — the `.jsx` may do less, but must never reference an
- *     event/prop/method the `.tsx` doesn't have (a real typo/drift).
- *     The Vue arm holds every `.js.vue` to the same rule against its `.vue`:
- *     its `defineEmits` names, host listeners and props (issue #122). Both
+ *   C (JS-variant parity): `.jsx` files are hand-maintained. Each must listen
+ *     for every event its `.tsx` sibling does, or the handler prop is never
+ *     called (issue #333), except the events React delivers by itself; and for
+ *     none the `.tsx` lacks, which is a typo. Props and ref methods are not
+ *     compared.
+ *     The Vue arm holds every `.js.vue` to a subset of its `.vue`: its
+ *     `defineEmits` names, host listeners and props (issue #122). Both
  *     variants come from one generator, so a finding means a dialect branch
  *     in the generator or a hand edit. A declaration the reader cannot
  *     enumerate is a finding. Either arm comparing no component directory is
@@ -188,15 +188,12 @@ export interface ReactSurface {
 /**
  * Extract the observable surface of a React wrapper source.
  *
- * Scope is deliberately limited to `addEventListener('x', ...)` event names —
- * the one signal that extracts reliably across all 78 hand-written wrappers and
- * for which the `.jsx ⊆ .tsx` subset invariant provably holds. The forwarded
- * `onX` props and `useImperativeHandle` method names were considered but
- * dropped: the `.tsx` and `.jsx` variants legitimately expose *different*
+ * Scope is deliberately limited to `addEventListener('x', ...)` event names,
+ * which both variants share (see `REACT_DELIVERS` for the exception). The
+ * forwarded `onX` props and `useImperativeHandle` method names were considered
+ * but dropped: the `.tsx` and `.jsx` variants legitimately expose *different*
  * imperative APIs (e.g. Dialog.tsx exposes an `element` getter while Dialog.jsx
- * exposes `show`/`hide`/`requestClose`), so a subset rule there yields false
- * positives. Events are forwarded one-to-one in both variants, so a `.jsx`
- * event missing from the `.tsx` is a genuine typo/drift.
+ * exposes `show`/`hide`/`requestClose`), so a rule there yields false positives.
  */
 export function extractReactSurface(src: string): ReactSurface {
   const events = new Set<string>();
@@ -614,7 +611,7 @@ async function checkDocsWrapperCss(): Promise<Finding[]> {
   return findings;
 }
 
-// ── Check C: JS-variant subset parity ────────────────────────────────────────
+// ── Check C: JS-variant parity ───────────────────────────────────────────────
 
 /**
  * Check C for one component's two Vue Templates: every event the `.js.vue`
@@ -697,19 +694,26 @@ async function readVariantPairs(
  * pairs it compared, so the caller can tell "nothing drifted" from "nothing
  * was compared" (ADR 0003).
  */
-interface VariantSubsetResult {
+interface VariantCheckResult {
   findings: Finding[];
   /** Pairs compared: one per component directory holding both variants. */
   pairs: number;
 }
 
 /**
- * Check C across a React templates directory: every event a `.jsx` wires
- * must also be wired by its `.tsx`.
+ * The events React 18 and 19 both deliver to a custom element's `onX` prop, so
+ * a `.jsx` that passes the prop on needs no listener. Not `change`: React 18
+ * ignores it there.
  */
-async function checkReactJsVariantSubset(
+const REACT_DELIVERS = new Set(['blur', 'focus', 'input']);
+
+/**
+ * Check C across a React templates directory: a `.jsx` must listen for the
+ * events its `.tsx` does, `REACT_DELIVERS` aside, and for no other.
+ */
+async function checkReactJsVariantParity(
   templatesDir: string
-): Promise<VariantSubsetResult> {
+): Promise<VariantCheckResult> {
   const findings: Finding[] = [];
   const pairs = await readVariantPairs(templatesDir, '.tsx', '.jsx');
   for (const { name, tsSource, jsSource } of pairs) {
@@ -724,6 +728,17 @@ async function checkReactJsVariantSubset(
         message: `.jsx wires events absent from .tsx: ${eventViolations.join(', ')}`,
       });
     }
+
+    const forgotten = diffSubset(tsx.events, jsx.events).filter(
+      (event) => !REACT_DELIVERS.has(event)
+    );
+    if (forgotten.length) {
+      findings.push({
+        check: 'C',
+        component: name,
+        message: `.jsx never listens for events of .tsx: ${forgotten.join(', ')}`,
+      });
+    }
   }
   return { findings, pairs: pairs.length };
 }
@@ -734,7 +749,7 @@ async function checkReactJsVariantSubset(
  */
 async function checkVueJsVariantSubset(
   templatesDir: string
-): Promise<VariantSubsetResult> {
+): Promise<VariantCheckResult> {
   const pairs = await readVariantPairs(templatesDir, '.vue', '.js.vue');
   return {
     findings: pairs.flatMap(({ name, tsSource, jsSource }) =>
@@ -744,12 +759,12 @@ async function checkVueJsVariantSubset(
   };
 }
 
-async function checkJsVariantSubset(): Promise<Finding[]> {
+async function checkJsVariants(): Promise<Finding[]> {
   const arms = [
     {
       dir: 'templates/react',
       variants: '.tsx and .jsx',
-      check: checkReactJsVariantSubset,
+      check: checkReactJsVariantParity,
     },
     {
       dir: 'templates/vue',
@@ -1092,7 +1107,7 @@ export async function runGuard(): Promise<GuardResult> {
 
   // B + C + D + E first: pure file comparisons, no CEM needed, fast.
   findings.push(...(await checkDocsWrapperCss()));
-  findings.push(...(await checkJsVariantSubset()));
+  findings.push(...(await checkJsVariants()));
   findings.push(...(await checkStarterFixtures()));
   findings.push(...(await checkLlmsTxtVersions()));
 
@@ -1153,7 +1168,7 @@ if (invokedDirectly) {
 export {
   extractVueSurface,
   compareVueVariants,
-  checkReactJsVariantSubset,
+  checkReactJsVariantParity,
   checkVueJsVariantSubset,
 };
-export type { VueSurface, VariantSubsetResult };
+export type { VueSurface, VariantCheckResult };

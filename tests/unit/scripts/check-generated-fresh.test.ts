@@ -15,7 +15,7 @@ import {
   extractVueSurface,
   compareVueVariants,
   checkVueJsVariantSubset,
-  checkReactJsVariantSubset,
+  checkReactJsVariantParity,
   diffTemplateTrees,
   isGeneratedTemplateFile,
 } from '../../../scripts/check-generated-fresh.js';
@@ -682,13 +682,25 @@ const CHECK_C_ARMS = [
   {
     arm: 'React',
     dir: 'react',
-    check: checkReactJsVariantSubset,
+    check: checkReactJsVariantParity,
     tsFile: 'Button.tsx',
     tsSource: "el.addEventListener('blur', handleBlur);",
     jsFile: 'Button.jsx',
     jsSource:
       "el.addEventListener('blur', handleBlur);\nel.addEventListener('wa-ghost', handleGhost);",
     message: '.jsx wires events absent from .tsx: wa-ghost',
+  },
+  {
+    arm: 'React, forgotten event',
+    dir: 'react',
+    check: checkReactJsVariantParity,
+    tsFile: 'Button.tsx',
+    tsSource:
+      "el.addEventListener('blur', handleBlur);\nel.addEventListener('wa-invalid', handleWaInvalid);",
+    jsFile: 'Button.jsx',
+    // React delivers `blur` itself, so only `wa-invalid` is missing.
+    jsSource: '',
+    message: '.jsx never listens for events of .tsx: wa-invalid',
   },
 ];
 

@@ -6,11 +6,16 @@
  *   counts as on, so `<Button disabled={false}>` was disabled for good;
  * - `value` and `checked` are only defaults as attributes, so once the user
  *   had changed a control, a new value from the parent showed nothing.
+ *
+ * It also attaches no listener for a handler it does not know, so a `.jsx`
+ * Template that forgets one never calls it (issue #333).
  */
 // @vitest-environment jsdom
 
 import { createRequire } from 'node:module';
 import { afterEach, expect, it, vi } from 'vitest';
+import { COMPONENT_METADATA } from '../../src/utils/component-metadata.js';
+import { toReactEventName } from '../../src/utils/naming.js';
 import { LOCAL_REGISTRY } from '../../src/utils/registry.js';
 
 vi.mock('react', () => vi.importActual('react-18'));
@@ -78,6 +83,37 @@ it.each(VARIANTS)(
     expect(host.hasAttribute('disabled')).toBe(true);
     render(off);
     expect(host.hasAttribute('disabled')).toBe(false);
+  }
+);
+
+it.each(
+  Object.values(LOCAL_REGISTRY).flatMap(({ name, tagName }) => {
+    const component = Object.values(COMPONENT_METADATA).find(
+      (metadata) => metadata.tagName === tagName
+    )!;
+    const events = component.events.map((event) => event.name);
+    return events.length > 0 ? [{ name, tagName, events }] : [];
+  })
+)(
+  '$name .jsx calls the handler of every event once',
+  async ({ name, tagName, events }) => {
+    const render = await mount(name, 'jsx', tagName);
+    const called: string[] = [];
+    const host = render(
+      Object.fromEntries(
+        events.map((event) => [
+          toReactEventName(event),
+          () => called.push(event),
+        ])
+      )
+    );
+    for (const event of events) {
+      host.dispatchEvent(new Event(event, { bubbles: true }));
+      // What a browser fires next, and what React itself listens for.
+      const after = { focus: 'focusin', blur: 'focusout' }[event];
+      if (after) host.dispatchEvent(new Event(after, { bubbles: true }));
+    }
+    expect(called).toEqual(events);
   }
 );
 
