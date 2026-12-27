@@ -10,6 +10,8 @@
  * CSS Parts:
  * - base: Deprecated. Use the `video-wrapper` part instead.
  * - video-wrapper: The component's outer wrapper.
+ * - body: The wrapper around the player and, on mobile, the controls bar below it.
+ * - player: The video frame that holds the video element, overlays, and desktop controls.
  * - video: The video element.
  * - controls: The controls container.
  * - controls-overlay: The overlay wrapping timeline and controls bar.

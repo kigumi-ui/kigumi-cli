@@ -13,6 +13,7 @@ import { toKebabCase } from '../src/utils/naming.js';
 import type { ComponentProp } from '../src/utils/registry/types.js';
 import { deprecatedValuesNote } from '../src/utils/registry/deprecated-values.js';
 import type { MethodParameter } from '../src/utils/metadata-types.js';
+import type { WrapperMethod } from '../src/utils/registry/deprecated-methods.js';
 
 export const DOM_GLOBALS = new Set([
   // Element / event types
@@ -379,6 +380,19 @@ export function propJsdocLines(
     ]),
     `${indent} */`,
   ];
+}
+
+/**
+ * The JSDoc lines a Template writes above one method: its description where
+ * the Template documents methods (React), and the `@deprecated` tag of a
+ * method the registry keeps in `deprecatedMethods`.
+ */
+export function methodJsdocLines(
+  method: Pick<WrapperMethod, 'description' | 'deprecated'>,
+  indent: string,
+  options: { describe?: boolean } = {}
+): string[] {
+  return propJsdocLines(method, indent, options);
 }
 
 /**

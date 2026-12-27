@@ -17,6 +17,7 @@ const props = defineProps({
   'navigation-placement': { type: String, required: false },
   'nav-open': { type: Boolean, required: false },
   view: { type: String, required: false },
+  'disable-sticky': { type: String, required: false },
   nonce: { type: String, required: false },
 });
 
@@ -56,11 +57,12 @@ onMounted(() => {
 });
 
 defineExpose({
-  visiblePixelsInViewport: (element) =>
-    elementRef.value?.visiblePixelsInViewport?.(element),
   showNavigation: () => elementRef.value?.showNavigation?.(),
   hideNavigation: () => elementRef.value?.hideNavigation?.(),
   toggleNavigation: () => elementRef.value?.toggleNavigation?.(),
+  /** @deprecated Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major. */
+  visiblePixelsInViewport: (element) =>
+    elementRef.value?.visiblePixelsInViewport?.(element),
   element: elementRef,
 });
 </script>

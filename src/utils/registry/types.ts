@@ -4,6 +4,8 @@
  * Shared type definitions for component metadata and registry structure.
  */
 
+import type { MethodParameter } from '../metadata-types.js';
+
 export interface ComponentProp {
   name: string;
   type: string;
@@ -53,6 +55,20 @@ export interface ComponentProp {
   javascriptOnly?: true;
 }
 
+/**
+ * A public method Web Awesome no longer documents but whose element still
+ * has it. The component metadata drops it with the manifest, so the registry
+ * keeps it until Kigumi's next major: a method a consumer calls today must
+ * not disappear in a minor release. Every generator, the Pro typecheck shim
+ * and the function harnesses read it through `componentMethods()`.
+ */
+export interface DeprecatedMethod {
+  name: string;
+  parameters?: MethodParameter[];
+  /** The message a consumer sees: what to do instead, and when it goes. */
+  deprecated: string;
+}
+
 export interface ComponentDefinition {
   name: string;
   tagName: string;
@@ -65,6 +81,7 @@ export interface ComponentDefinition {
     angular?: string[];
   };
   props: ComponentProp[];
+  deprecatedMethods?: readonly DeprecatedMethod[];
   importPath: string;
   tier: 'free' | 'pro';
 }

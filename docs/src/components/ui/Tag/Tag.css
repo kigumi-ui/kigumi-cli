@@ -9,7 +9,8 @@
  * - base: Deprecated. Style the host element instead.
  * - content: The tag's content.
  * - remove-button: The tag's remove button, a `<wa-button>`.
- * - remove-button__base: The remove button's exported `base` part.
+ * - remove-button__base: Deprecated. Use the `remove-button__button` part instead.
+ * - remove-button__button: The remove button's exported `button` part.
  */
 .Tag {
   /* Add your custom styles here */

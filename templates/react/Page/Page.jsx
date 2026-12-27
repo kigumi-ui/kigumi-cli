@@ -51,6 +51,7 @@ function ensureLoaded() {
  * @property {string} [mobile-breakpoint] - Viewport width threshold for navigation collapse; accepts numbers (px) or CSS lengths
  * @property {string} [navigation-placement] - Navigation drawer position on mobile: start | end
  * @property {boolean} [nav-open] - Mobile navigation drawer open state
+ * @property {string} [disable-sticky] - Regions that scroll with the page instead of sticking, separated by spaces: banner, header, subheader, menu, aside
  * @property {string} [nonce] - CSP nonce for the injected media-query style tag; falls back to window.litNonce
  */
 
@@ -59,7 +60,7 @@ function ensureLoaded() {
  * @property {() => void} hideNavigation - Hides the mobile navigation drawer
  * @property {() => void} showNavigation - Shows the mobile navigation drawer
  * @property {() => void} toggleNavigation - Toggles the mobile navigation drawer
- * @property {(element: HTMLElement | null) => number | void} visiblePixelsInViewport - Calculates visible area
+ * @property {(element: HTMLElement | null) => number | void} visiblePixelsInViewport - Deprecated: Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major.
  * @property {HTMLElement | null} element - The underlying HTML element
  */
 
@@ -97,6 +98,7 @@ export const Page = React.forwardRef(
             pageRef.current.toggleNavigation();
           }
         },
+        /** @deprecated Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major. */
         visiblePixelsInViewport: (element) => {
           if (
             pageRef.current &&

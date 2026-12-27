@@ -22,9 +22,10 @@
  * - thumb-min: The min value thumb in a range slider.
  * - thumb-max: The max value thumb in a range slider.
  * - tooltip: The tooltip, a `<wa-tooltip>` element.
+ * - tooltip__base: Deprecated. Use the `tooltip__tooltip` part instead.
  * - tooltip__tooltip: The tooltip's `tooltip` part.
  * - tooltip__body: The tooltip's `body` part.
- * - tooltip__arrow: The tooltip's `arrow` part.
+ * - tooltip__arrow: The tooltip's popup's `arrow` part.
  */
 .Slider {
   /* Add your custom styles here */

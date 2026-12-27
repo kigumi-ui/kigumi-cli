@@ -21,6 +21,8 @@
  * 3. The same for deprecated values (`deprecatedValues`, issue #153): every
  *    Template, `.jsx`, docs wrapper and skill API surface names exactly the
  *    registry's, and no story control offers one.
+ * 4. The same for deprecated methods (`deprecatedMethods`): every Template,
+ *    `.jsx`, docs wrapper and skill API surface.
  */
 
 import { readFileSync } from 'node:fs';
@@ -34,6 +36,7 @@ import {
   generateVueJavascriptTemplate,
   generateVueTypescriptTemplate,
 } from '../../scripts/generate-vue-templates.js';
+import { COMPONENT_METADATA } from '../../src/utils/component-metadata.js';
 import { LOCAL_REGISTRY } from '../../src/utils/registry.js';
 import type { ComponentDefinition } from '../../src/utils/registry.js';
 import { toCamelCase, toKebabCase } from '../../src/utils/naming.js';
@@ -42,6 +45,7 @@ import {
   readJsxTypedefDeprecations,
   readPropComments,
   readPropDeprecations,
+  readSkillSurfaceDeprecatedMethods,
   readSkillSurfaceProps,
   readStoryDeprecations,
   readStoryOptions,
@@ -331,12 +335,13 @@ describe('every surface states exactly the registry deprecations', () => {
           }
         }
         for (const [name, message] of declared) {
-          const isProp = component.props.some(
-            (prop) => surface.propName(prop.name) === name
-          );
-          if (!isProp && message !== null) {
+          const isMember =
+            component.props.some(
+              (prop) => surface.propName(prop.name) === name
+            ) || component.deprecatedMethods?.some((m) => m.name === name);
+          if (!isMember && message !== null) {
             mismatches.push(
-              `${key}: ${file} deprecates ${name}, which is no registry prop`
+              `${key}: ${file} deprecates ${name}, which is no registry prop or deprecated method`
             );
           }
         }
@@ -519,6 +524,79 @@ describe('every surface states exactly the registry deprecated values', () => {
       }
       expect(mismatches).toEqual([]);
       expect(compared).toBeGreaterThan(100);
+    });
+  }
+});
+
+/**
+ * Where each wrapper exposes its methods, and how many deprecated ones it
+ * states in all. The hand-written `.jsx` files and docs wrappers never
+ * exposed every method, so their totals are pinned lower: a method removed
+ * from one of them before the next major changes the number.
+ */
+const METHOD_SURFACES = [
+  { ...SURFACES[0], stated: 39 },
+  {
+    label: 'React .jsx',
+    file: SURFACES[1].file,
+    read: (source: string) => readPropDeprecations(source, 'tsx'),
+    stated: 11,
+  },
+  { ...SURFACES[2], stated: 39 },
+  { ...SURFACES[3], stated: 39 },
+  { ...SURFACES[4], stated: 39 },
+  { ...SURFACES[5], stated: 10 },
+];
+
+describe('every surface states exactly the registry deprecated methods', () => {
+  for (const surface of METHOD_SURFACES) {
+    it(`${surface.label}: a deprecated method says so with the registry message, and a current one does not`, () => {
+      const mismatches: string[] = [];
+      let stated = 0;
+      for (const component of Object.values(LOCAL_REGISTRY)) {
+        const file = surface.file(component);
+        const declared = surface.read(
+          readFileSync(path.join(ROOT, file), 'utf8')
+        );
+        const deprecated = new Map(
+          component.deprecatedMethods?.map((m) => [m.name, m.deprecated])
+        );
+        const current =
+          COMPONENT_METADATA[component.tagName.replace('wa-', '')].methods;
+        for (const name of [
+          ...deprecated.keys(),
+          ...current.map((m) => m.name),
+        ]) {
+          if (!declared.has(name)) continue;
+          const expected = deprecated.get(name) ?? null;
+          if (declared.get(name) !== expected) {
+            mismatches.push(
+              `${component.name}.${name}(): registry ${JSON.stringify(expected)}, ${file} ${JSON.stringify(declared.get(name))}`
+            );
+          } else if (expected !== null) stated++;
+        }
+      }
+      expect(mismatches).toEqual([]);
+      expect(stated).toBe(surface.stated);
+    });
+  }
+
+  for (const framework of ['react', 'vue', 'angular'] as const) {
+    it(`${framework} skill API surface: lists exactly the registry deprecated methods`, () => {
+      const file = `.claude/skills/shared/${framework}-api-surface.md`;
+      const listed = readSkillSurfaceDeprecatedMethods(
+        readFileSync(path.join(ROOT, file), 'utf8')
+      );
+      const expected = new Map(
+        Object.values(LOCAL_REGISTRY)
+          .filter((c) => c.deprecatedMethods)
+          .map((c) => [
+            c.name,
+            new Map(c.deprecatedMethods?.map((m) => [m.name, m.deprecated])),
+          ])
+      );
+      expect(expected.size).toBe(20);
+      expect(listed).toEqual(expected);
     });
   }
 });

@@ -23,6 +23,8 @@
  * - file-name: The file name text.
  * - file-size: The file size text.
  * - remove-button: The remove button for each file.
+ * - remove-button__base: Deprecated. Use the `remove-button__button` part instead.
+ * - remove-button__button: The remove button's exported `button` part.
  */
 :host {
   display: contents;

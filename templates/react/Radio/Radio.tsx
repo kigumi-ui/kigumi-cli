@@ -28,10 +28,6 @@ function ensureLoaded() {
  * <Radio
  *   onBlur={(e) => console.log(e)} />
  *
- * // With ref methods
- * const ref = useRef<RadioRef>(null);
- * <button onClick={() => ref.current?.resetValidity()}>Call Method</button>
- * <Radio ref={ref} />
  * ```
  */
 export interface RadioProps extends Omit<
@@ -68,19 +64,17 @@ export interface RadioProps extends Omit<
 }
 
 export interface RadioRef {
-  /** Do not use this when creating a "Validator". This is intended for end users of components.
-We track manually defined custom errors so we don't clear them on accident in our validators. */
+  /** Sets a custom validation message. While the message is set, the form control is invalid and the message is shown
+when validity is reported. Pass an empty string to clear it. */
   setCustomValidity: (message: string) => void;
 
-  /** Called when the browser is trying to restore element’s state to state in which case reason is "restore", or when
-the browser is trying to fulfill autofill on behalf of user in which case reason is "autocomplete". In the case of
-"restore", state is a string, File, or FormData object previously set as the second argument to setFormValue. */
+  /** @deprecated The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major. */
   formStateRestoreCallback: (
     state: string | File | FormData | null,
     reason: 'autocomplete' | 'restore'
   ) => void;
 
-  /** Reset validity is a way of removing manual custom errors and native validation. */
+  /** @deprecated Call setCustomValidity('') instead, which does the same. Removed in the next major. */
   resetValidity: () => void;
   /** Reference to the underlying HTML element */
   element: WaRadio | null;

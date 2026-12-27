@@ -48,7 +48,7 @@ function ensureLoaded() {
  * @param {function} [props.onInvalid] - Emitted when the form control has been checked for validity and its constraints aren't satisfied.
  * @param {string} [props.className] - Additional CSS classes
  * @param {React.ReactNode} [props.children] - Slotted content
- * @param {React.Ref} ref - Ref with methods: focus(options), blur(), formStateRestoreCallback(state), setCustomValidity(message), resetValidity()
+ * @param {React.Ref} ref - Ref with methods: focus(options), blur(), setCustomValidity(message); deprecated: formStateRestoreCallback(state), resetValidity()
  */
 export const KnownDate = React.forwardRef(
   (
@@ -88,6 +88,7 @@ export const KnownDate = React.forwardRef(
             knowndateRef.current.blur();
           }
         },
+        /** @deprecated The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major. */
         formStateRestoreCallback: (state) => {
           if (
             knowndateRef.current &&
@@ -104,6 +105,7 @@ export const KnownDate = React.forwardRef(
             knowndateRef.current.setCustomValidity(message);
           }
         },
+        /** @deprecated Call setCustomValidity('') instead, which does the same. Removed in the next major. */
         resetValidity: () => {
           if (
             knowndateRef.current &&

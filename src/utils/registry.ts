@@ -20,10 +20,12 @@
 
 import { WEB_AWESOME_FREE_PACKAGE } from '../constants.js';
 import { toKebabCase } from './naming.js';
+import type { MethodParameter } from './metadata-types.js';
 import type {
   ComponentProp,
   ComponentDefinition,
   ComponentRegistry,
+  DeprecatedMethod,
 } from './registry/types.js';
 
 export type { ComponentProp, ComponentDefinition, ComponentRegistry };
@@ -34,6 +36,41 @@ export type { ComponentProp, ComponentDefinition, ComponentRegistry };
  * until Kigumi's next major.
  */
 const LONG_SIZES = { small: 's', medium: 'm', large: 'l' } as const;
+
+const RESTORED_VALUE: MethodParameter = {
+  name: 'state',
+  type: 'string | File | FormData | null',
+};
+const RESTORE_MESSAGE =
+  "The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.";
+const RESET_VALIDITY: DeprecatedMethod = {
+  name: 'resetValidity',
+  deprecated:
+    "Call setCustomValidity('') instead, which does the same. Removed in the next major.",
+};
+
+/** Methods every form control still has but Web Awesome does not document. */
+const FORM_CONTROL_METHODS: readonly DeprecatedMethod[] = [
+  {
+    name: 'formStateRestoreCallback',
+    parameters: [
+      RESTORED_VALUE,
+      { name: 'reason', type: "'autocomplete' | 'restore'" },
+    ],
+    deprecated: RESTORE_MESSAGE,
+  },
+  RESET_VALIDITY,
+];
+
+/** The same on the date and time controls, whose callback takes no reason. */
+const DATE_CONTROL_METHODS: readonly DeprecatedMethod[] = [
+  {
+    name: 'formStateRestoreCallback',
+    parameters: [RESTORED_VALUE],
+    deprecated: RESTORE_MESSAGE,
+  },
+  RESET_VALIDITY,
+];
 
 /**
  * Local registry - single source of truth for component definitions
@@ -187,6 +224,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/button/button.js`,
     tier: 'free',
   },
@@ -448,6 +486,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/input/input.js`,
     tier: 'free',
   },
@@ -1175,6 +1214,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/checkbox/checkbox.js`,
     tier: 'free',
   },
@@ -1367,6 +1407,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/color-picker/color-picker.js`,
     tier: 'free',
   },
@@ -1556,6 +1597,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Milliseconds of typing pause before options are requested in server mode',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/combobox/combobox.js`,
     tier: 'pro',
   },
@@ -1631,10 +1673,24 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         description: 'Current viewport classification relative to breakpoint',
       },
       {
+        name: 'disable-sticky',
+        type: 'string',
+        description:
+          'Regions that scroll with the page instead of sticking, separated by spaces: banner, header, subheader, menu, aside',
+      },
+      {
         name: 'nonce',
         type: 'string',
         description:
           'CSP nonce for the injected media-query style tag; falls back to window.litNonce',
+      },
+    ],
+    deprecatedMethods: [
+      {
+        name: 'visiblePixelsInViewport',
+        parameters: [{ name: 'element', type: 'HTMLElement | null' }],
+        deprecated:
+          'Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major.',
       },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/page/page.js`,
@@ -2250,6 +2306,13 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'boolean',
         default: 'false',
         description: 'Allows included scripts to be executed',
+      },
+      {
+        name: 'without-fragment',
+        type: 'boolean',
+        default: 'false',
+        description:
+          'Loads the complete file even when src ends in a #hash; a src that is only a #hash is unaffected',
       },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/include/include.js`,
@@ -2893,6 +2956,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/radio-group/radio-group.js`,
     tier: 'free',
   },
@@ -2945,6 +3009,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/radio/radio.js`,
     tier: 'free',
   },
@@ -3087,6 +3152,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/rating/rating.js`,
     tier: 'free',
   },
@@ -3316,6 +3382,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/select/select.js`,
     tier: 'free',
   },
@@ -3533,6 +3600,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Turns a value into the text the tooltip shows and screen readers announce, such as "20 °C" for 20; without it, the value appears as a locale-formatted number',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/slider/slider.js`,
     tier: 'free',
   },
@@ -3676,6 +3744,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/switch/switch.js`,
     tier: 'free',
   },
@@ -4105,6 +4174,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/tag-input/tag-input.js`,
     tier: 'free',
   },
@@ -4273,6 +4343,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/textarea/textarea.js`,
     tier: 'free',
   },
@@ -4635,6 +4706,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/file-input/file-input.js`,
     tier: 'pro',
   },
@@ -4778,6 +4850,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/number-input/number-input.js`,
     tier: 'free',
   },
@@ -4920,6 +4993,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: FORM_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/otp-input/otp-input.js`,
     tier: 'free',
   },
@@ -6006,6 +6080,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: DATE_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/time-input/time-input.js`,
     tier: 'free',
   },
@@ -6115,6 +6190,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: DATE_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/known-date/known-date.js`,
     tier: 'free',
   },
@@ -6617,6 +6693,7 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
           'Custom validation message; the control is invalid while it is set',
       },
     ],
+    deprecatedMethods: DATE_CONTROL_METHODS,
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/date-input/date-input.js`,
     tier: 'pro',
   },

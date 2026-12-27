@@ -22,7 +22,8 @@
  * - tag: The individual tags that represent each multiselect option.
  * - tag__content: The tag's content part.
  * - tag__remove-button: The tag's remove button.
- * - tag__remove-button__base: The tag's remove button base part.
+ * - tag__remove-button__base: Deprecated. Use the `tag__remove-button__button` part instead.
+ * - tag__remove-button__button: The tag's remove button's exported `button` part.
  * - clear-button: The clear button.
  * - expand-icon: The container that wraps the expand icon.
  */

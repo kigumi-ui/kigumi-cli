@@ -6,7 +6,8 @@
  * - --padding: The tab panel's padding.
  *
  * CSS Parts:
- * - base: Deprecated. Style the host element instead.
+ * - base: Deprecated. Use the `tab-panel` part instead.
+ * - tab-panel: The component's outer wrapper.
  */
 .TabPanel {
   /* Add your custom styles here */

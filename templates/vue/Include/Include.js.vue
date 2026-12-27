@@ -15,6 +15,7 @@ const props = defineProps({
   src: { type: String, required: false },
   mode: { type: String, required: false },
   'allow-scripts': { type: Boolean, required: false },
+  'without-fragment': { type: Boolean, required: false },
 });
 
 defineOptions({ inheritAttrs: false });

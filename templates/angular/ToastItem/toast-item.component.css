@@ -15,7 +15,8 @@
  * - content: The message content container.
  * - close-button: The close button element.
  * - progress-ring: The progress ring component.
- * - progress-ring__base: The progress ring's exported base part.
+ * - progress-ring__base: Deprecated. Use the `progress-ring__progress-ring` part instead.
+ * - progress-ring__progress-ring: The progress ring's exported `progress-ring` part.
  * - progress-ring__label: The progress ring's exported label part.
  * - progress-ring__track: The progress ring's exported track part.
  * - progress-ring__indicator: The progress ring's exported indicator part.

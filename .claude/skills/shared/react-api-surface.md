@@ -28,6 +28,7 @@ wa-button -> <Button>
 **Events:** onBlur, onFocus, onInvalid
 **Slots:** default, start, end
 **Methods:** click(), focus(), blur()
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** button, start, label, end, caret, spinner
 
 ## ButtonGroup
@@ -36,6 +37,7 @@ wa-button-group -> <ButtonGroup>
 
 **Props:** label(string=''), orientation(horizontal|vertical=horizontal)
 **Slots:** default
+**Parts:** button-group
 **Requires:** Button
 
 ## Input
@@ -46,6 +48,7 @@ wa-input -> <Input>
 **Events:** onInput, onChange, onBlur, onFocus, onClear, onInvalid
 **Slots:** label, start, end, clear-icon, show-password-icon, hide-password-icon, hint
 **Methods:** focus(), blur(), select(), setSelectionRange(), setRangeText(), showPicker(), stepUp(), stepDown()
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** form-control-label, hint, input-wrapper, input, start, clear-button, password-toggle-button, end
 
 ## Card
@@ -64,8 +67,8 @@ wa-dialog -> <Dialog>
 **Props:** open(boolean=false), label(string='', required), without-header(boolean=false), light-dismiss(boolean=false)
 **Events:** onShow, onAfterShow, onHide, onAfterHide
 **Slots:** default, label, header-actions, footer
-**Parts:** dialog, header, header-actions, title, close-button, close-button__base, body, footer
-**CSS:** --spacing, --width, --backdrop-filter(none), --show-duration(var(--wa-transition-normal)), --hide-duration(var(--wa-transition-normal))
+**Parts:** dialog, header, header-actions, title, close-button, close-button__button, body, footer
+**CSS:** --spacing, --width, --backdrop-color(var(--wa-color-overlay-modal)), --backdrop-filter(none), --show-duration(var(--wa-transition-normal)), --hide-duration(var(--wa-transition-normal))
 
 ## AnimatedImage
 Display | free | A component for displaying animated GIFs and WEBPs that play and pause on interaction
@@ -171,6 +174,7 @@ wa-checkbox -> <Checkbox>
 **Events:** onChange, onBlur, onFocus, onInput, onInvalid
 **Slots:** default, hint
 **Methods:** click(), focus(), blur()
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** checkbox, control, checked-icon, indeterminate-icon, label, hint
 **CSS:** --checked-icon-color, --checked-icon-scale
 **Requires:** Icon
@@ -182,7 +186,7 @@ wa-checkbox-group -> <CheckboxGroup>
 **Props:** label(string=''), hint(string=''), orientation(horizontal|vertical=vertical), size(xs|s|m|l|xl, deprecated values small->s|medium->m|large->l), required(boolean=false), with-label(boolean=false), with-hint(boolean=false)
 **Slots:** default, label, hint
 **Parts:** form-control, form-control-label, form-control-input, hint
-**CSS:** --gap(0.5em)
+**CSS:** --gap(0.75em)
 
 ## ColorPicker
 Form Controls | free | Color pickers allow the user to select a color
@@ -192,7 +196,8 @@ wa-color-picker -> <ColorPicker>
 **Events:** onChange, onInput, onShow, onAfterShow, onHide, onAfterHide, onBlur, onFocus, onInvalid
 **Slots:** label, hint
 **Methods:** getHexString(), focus(), blur(), getFormattedValue(), show(), hide()
-**Parts:** color-picker, trigger, trigger-container, form-control, form-control-label, form-control-input, hint, swatches, swatch, grid, grid-handle, slider, slider-handle, hue-slider, hue-slider-handle, opacity-slider, opacity-slider-handle, preview, input, eyedropper-button, eyedropper-button__base, eyedropper-button__start, eyedropper-button__label, eyedropper-button__end, eyedropper-button__caret, format-button, format-button__base, format-button__start, format-button__label, format-button__end, format-button__caret
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
+**Parts:** color-picker, trigger, trigger-container, form-control, form-control-label, form-control-input, hint, swatches, swatch, grid, grid-handle, slider, slider-handle, hue-slider, hue-slider-handle, opacity-slider, opacity-slider-handle, preview, input, eyedropper-button, eyedropper-button__button, eyedropper-button__start, eyedropper-button__label, eyedropper-button__end, eyedropper-button__caret, format-button, format-button__button, format-button__start, format-button__label, format-button__end, format-button__caret
 **CSS:** --grid-width, --grid-height, --grid-handle-size, --slider-height, --slider-handle-size
 **Requires:** Button, Icon, Input, Popup
 
@@ -204,7 +209,8 @@ wa-combobox -> <Combobox>
 **Events:** onInput, onChange, onFocus, onBlur, onClear, onShow, onAfterShow, onHide, onAfterHide, onCreate, onInvalid, onOptionsRequest, onOptionsError
 **Slots:** default, label, start, end, clear-icon, expand-icon, hint, loading, no-results, empty, error
 **Methods:** reload(), show(), hide(), focus(), blur()
-**Parts:** form-control, form-control-label, form-control-input, hint, combobox, start, end, combobox-input, listbox, tags, tag, tag__content, tag__remove-button, tag__remove-button__base, clear-button, expand-icon, spinner, status, loading, no-results, empty, error
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
+**Parts:** form-control, form-control-label, form-control-input, hint, combobox, start, end, combobox-input, listbox, tags, tag, tag__content, tag__remove-button, tag__remove-button__button, clear-button, expand-icon, spinner, status, loading, no-results, empty, error
 **CSS:** --show-duration(var(--wa-transition-fast)), --hide-duration(var(--wa-transition-fast)), --tag-max-size(10ch)
 **Requires:** Button, Icon, Option, Popup, Tag
 
@@ -223,9 +229,10 @@ wa-comparison -> <Comparison>
 Layout | free | Pages offer an easy way to scaffold entire page layouts using minimal markup
 wa-page -> <Page>
 
-**Props:** disable-navigation-toggle(boolean=false), mobile-breakpoint(string=768px), navigation-placement(start|end=start), nav-open(boolean=false), view(mobile|desktop=desktop), nonce(string)
+**Props:** disable-navigation-toggle(boolean=false), mobile-breakpoint(string=768px), navigation-placement(start|end=start), nav-open(boolean=false), view(mobile|desktop=desktop), disable-sticky(string), nonce(string)
 **Slots:** default, banner, header, subheader, menu, navigation-header, navigation, navigation-footer, navigation-toggle, navigation-toggle-icon, main-header, main-footer, aside, skip-to-content, footer
-**Methods:** visiblePixelsInViewport(), showNavigation(), hideNavigation(), toggleNavigation()
+**Methods:** showNavigation(), hideNavigation(), toggleNavigation()
+**Deprecated methods, never write in new code:** visiblePixelsInViewport() (Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major.)
 **Parts:** page, banner, header, subheader, body, menu, navigation, navigation-desktop, navigation-header, navigation-footer, navigation-toggle, navigation-toggle-icon, drawer, main, main-header, main-content, main-footer, aside, skip-to-content, footer
 **CSS:** --menu-width(auto), --main-width(1fr), --aside-width(auto), --banner-height(0px), --header-height(0px), --subheader-height(0px)
 
@@ -236,7 +243,7 @@ wa-copy-button -> <CopyButton>
 **Props:** value(string=''), from(string=''), disabled(boolean=false), copy-label(string=''), success-label(string=''), error-label(string=''), feedback-duration(number=1000), tooltip(full|copy|none=full), tooltip-placement(top|right|bottom|left=top)
 **Events:** onCopy, onError
 **Slots:** default, copy-icon, success-icon, error-icon
-**Parts:** button, copy-icon, success-icon, error-icon, feedback
+**Parts:** button, copy-icon, success-icon, error-icon, feedback, copy-button
 **Requires:** Icon, Tooltip
 
 ## Details
@@ -267,8 +274,8 @@ wa-drawer -> <Drawer>
 **Props:** open(boolean=false), label(string=''), placement(top|end|bottom|start=end), light-dismiss(boolean=false), without-header(boolean=false)
 **Events:** onShow, onAfterShow, onHide, onAfterHide
 **Slots:** default, label, header-actions, footer
-**Parts:** dialog, header, header-actions, title, close-button, close-button__base, body, footer
-**CSS:** --spacing, --size, --backdrop-filter(none), --show-duration(var(--wa-transition-normal)), --hide-duration(var(--wa-transition-normal))
+**Parts:** dialog, header, header-actions, title, close-button, close-button__button, body, footer
+**CSS:** --spacing, --size, --backdrop-color(var(--wa-color-overlay-modal)), --backdrop-filter(none), --show-duration(var(--wa-transition-normal)), --hide-duration(var(--wa-transition-normal))
 **Requires:** Icon
 
 ## Dropdown
@@ -315,7 +322,7 @@ wa-format-number -> <FormatNumber>
 Utilities | free | Includes give you the power to embed external HTML files into the page
 wa-include -> <Include>
 
-**Props:** src(string), mode(cors|no-cors|same-origin=cors), allow-scripts(boolean=false)
+**Props:** src(string), mode(cors|no-cors|same-origin=cors), allow-scripts(boolean=false), without-fragment(boolean=false)
 **Events:** onLoad, onIncludeError
 
 ## IntersectionObserver
@@ -405,6 +412,7 @@ wa-radio-group -> <RadioGroup>
 **Events:** onInput, onChange, onInvalid
 **Slots:** default, label, hint
 **Methods:** focus()
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** form-control, form-control-label, form-control-input, hint
 **Requires:** ButtonGroup
 
@@ -415,6 +423,7 @@ wa-radio -> <Radio>
 **Props:** value(string), disabled(boolean=false), size(xs|s|m|l|xl, deprecated values small->s|medium->m|large->l), appearance(default|button=default), name(string), custom-error(string)
 **Events:** onBlur, onFocus
 **Slots:** default
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** control, checked-icon, label
 **CSS:** --checked-icon-color, --checked-icon-scale
 **Requires:** Icon
@@ -435,6 +444,7 @@ wa-rating -> <Rating>
 
 **Props:** label(string=''), value(number=0), default-value(number=0), max(number=5), precision(number=1), readonly(boolean=false), disabled(boolean=false), name(string), required(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), custom-error(string)
 **Events:** onChange, onHover, onInvalid
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** rating
 **CSS:** --symbol-color, --symbol-color-active, --symbol-spacing
 **Requires:** Icon
@@ -462,7 +472,8 @@ wa-select -> <Select>
 **Events:** onInput, onChange, onFocus, onBlur, onClear, onShow, onAfterShow, onHide, onAfterHide, onInvalid
 **Slots:** default, label, start, end, clear-icon, expand-icon, hint
 **Methods:** show(), hide(), focus(), blur()
-**Parts:** form-control, form-control-label, form-control-input, hint, combobox, start, end, display-input, listbox, tags, tag, tag__content, tag__remove-button, tag__remove-button__base, clear-button, expand-icon
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
+**Parts:** form-control, form-control-label, form-control-input, hint, combobox, start, end, display-input, listbox, tags, tag, tag__content, tag__remove-button, tag__remove-button__button, clear-button, expand-icon
 **CSS:** --show-duration(var(--wa-transition-fast)), --hide-duration(var(--wa-transition-fast)), --tag-max-size(10ch)
 **Requires:** Icon, Option, Popup, Tag
 
@@ -492,6 +503,7 @@ wa-slider -> <Slider>
 **Events:** onChange, onBlur, onFocus, onInput, onInvalid
 **Slots:** label, hint, reference
 **Methods:** focus(), blur(), stepDown(), stepUp()
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** label, hint, slider, track, indicator, markers, marker, references, thumb, thumb-min, thumb-max, tooltip, tooltip__tooltip, tooltip__body, tooltip__arrow
 **CSS:** --track-size(0.75em), --marker-width(0.1875em), --marker-height(0.1875em), --thumb-width(1.25em), --thumb-height(1.25em)
 
@@ -522,6 +534,7 @@ wa-switch -> <Switch>
 **Events:** onChange, onInput, onBlur, onFocus, onInvalid
 **Slots:** default, hint
 **Methods:** click(), focus(), blur()
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** switch, control, thumb, label, hint
 **CSS:** --width, --height, --thumb-size
 
@@ -532,7 +545,7 @@ wa-tab-group -> <TabGroup>
 **Props:** placement(top|bottom|start|end=top), activation(auto|manual=auto), without-scroll-controls(boolean=false), active(string)
 **Events:** onTabShow, onTabHide
 **Slots:** default, nav
-**Parts:** tab-group, nav, tabs, body, scroll-button, scroll-button-start, scroll-button-end, scroll-button__base
+**Parts:** tab-group, nav, tabs, body, scroll-button, scroll-button-start, scroll-button-end, scroll-button__button
 **CSS:** --indicator-color, --track-color, --track-width
 **Requires:** Icon
 
@@ -551,6 +564,7 @@ wa-tab-panel -> <TabPanel>
 
 **Props:** name(string=''), active(boolean=false)
 **Slots:** default
+**Parts:** tab-panel
 **CSS:** --padding
 
 ## Stepper
@@ -581,7 +595,7 @@ wa-tag -> <Tag>
 **Props:** appearance(accent|filled|outlined|filled-outlined=filled-outlined), pill(boolean=false), size(xs|s|m|l|xl=m, deprecated values small->s|medium->m|large->l), variant(brand|neutral|success|warning|danger=neutral), with-remove(boolean=false)
 **Events:** onRemove
 **Slots:** default
-**Parts:** content, remove-button, remove-button__base
+**Parts:** content, remove-button, remove-button__button
 **Requires:** Icon
 
 ## TagInput
@@ -592,7 +606,8 @@ wa-tag-input -> <TagInput>
 **Events:** onInput, onChange, onBlur, onFocus, onCreate, onClear, onInvalid
 **Slots:** label, start, end, clear-icon, hint
 **Methods:** focus(), blur()
-**Parts:** form-control-label, tag-input, start, tags, tag, tag__content, tag__remove-button, tag__remove-button__base, input, clear-button, end, hint
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
+**Parts:** form-control-label, tag-input, start, tags, tag, tag__content, tag__remove-button, tag__remove-button__button, input, clear-button, end, hint
 **Requires:** Icon, Tag
 
 ## Textarea
@@ -603,6 +618,7 @@ wa-textarea -> <Textarea>
 **Events:** onBlur, onChange, onFocus, onInput, onInvalid
 **Slots:** label, hint
 **Methods:** focus(), blur(), select(), scrollPosition(), setSelectionRange(), setRangeText()
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** form-control-label, hint, textarea, textarea-wrapper, textarea-adjuster, count
 
 ## Tooltip
@@ -613,7 +629,7 @@ wa-tooltip -> <Tooltip>
 **Events:** onShow, onAfterShow, onHide, onAfterHide
 **Slots:** default
 **Methods:** show(), hide()
-**Parts:** tooltip, base__popup, base__arrow, body
+**Parts:** tooltip, tooltip__popup, tooltip__arrow, body
 **CSS:** --max-width
 **Requires:** Popup
 
@@ -635,7 +651,7 @@ wa-tree-item -> <TreeItem>
 **Events:** onExpand, onAfterExpand, onCollapse, onAfterCollapse, onLazyChange, onLazyLoad
 **Slots:** default, expand-icon, collapse-icon
 **Methods:** getChildrenItems()
-**Parts:** tree-item, item, indentation, expand-button, spinner, spinner__base, label, children, checkbox, checkbox__base, checkbox__control, checkbox__checked-icon, checkbox__indeterminate-icon, checkbox__label
+**Parts:** tree-item, item, indentation, expand-button, spinner, spinner__spinner, label, children, checkbox, checkbox__checkbox, checkbox__control, checkbox__checked-icon, checkbox__indeterminate-icon, checkbox__label
 **CSS:** --show-duration(var(--wa-transition-normal)), --hide-duration(var(--wa-transition-normal))
 **Requires:** Icon, Checkbox, Spinner
 
@@ -666,7 +682,8 @@ wa-file-input -> <FileInput>
 **Events:** onInput, onChange, onFocus, onBlur, onInvalid
 **Slots:** label, hint, dropzone
 **Methods:** focus(), blur()
-**Parts:** form-control-label, hint, file-input, dropzone, dropzone-icon, dropzone-text, file-list, file, file-thumbnail, file-image, file-icon, file-details, file-name, file-size, remove-button
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
+**Parts:** form-control-label, hint, file-input, dropzone, dropzone-icon, dropzone-text, file-list, file, file-thumbnail, file-image, file-icon, file-details, file-name, file-size, remove-button, remove-button__button
 
 ## NumberInput
 Form Controls | free | Number inputs allow users to enter numeric values with optional step controls
@@ -676,6 +693,7 @@ wa-number-input -> <NumberInput>
 **Events:** onInput, onChange, onBlur, onFocus, onBeforeinput, onInvalid
 **Slots:** label, start, end, increment-icon, decrement-icon, hint
 **Methods:** focus(), blur(), select(), stepUp(), stepDown()
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** form-control-label, hint, number-input, input, start, end, stepper, stepper-increment, stepper-decrement
 
 ## OtpInput
@@ -686,6 +704,7 @@ wa-otp-input -> <OtpInput>
 **Events:** onInput, onChange, onFocus, onBlur, onComplete, onClear, onInvalid
 **Slots:** label, hint
 **Methods:** clear(), focus(), blur(), select()
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** label, hint, segments, segment, segment-literal
 **CSS:** --segment-size(2.5em), --segment-gap(var(--wa-space-xs)), --segment-border-radius(var(--wa-form-control-border-radius)), --mask-char('•')
 
@@ -788,7 +807,7 @@ wa-toast-item -> <ToastItem>
 **Events:** onShow, onAfterShow, onHide, onAfterHide
 **Slots:** default, icon
 **Methods:** hide()
-**Parts:** toast-item, accent, icon, content, close-button, progress-ring, progress-ring__base, progress-ring__label, progress-ring__track, progress-ring__indicator, close-icon, close-icon__svg
+**Parts:** toast-item, accent, icon, content, close-button, progress-ring, progress-ring__progress-ring, progress-ring__label, progress-ring__track, progress-ring__indicator, close-icon, close-icon__svg
 **CSS:** --accent-width, --padding, --show-duration(var(--wa-transition-normal)), --hide-duration(var(--wa-transition-normal))
 
 ## Accordion
@@ -819,6 +838,7 @@ wa-time-input -> <TimeInput>
 **Events:** onInput, onChange, onFocus, onBlur, onClear, onShow, onAfterShow, onHide, onAfterHide, onInvalid
 **Slots:** label, hint, start, end, clear-icon, expand-icon, footer
 **Methods:** focus(), blur(), show(), hide()
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** form-control, form-control-label, form-control-input, hint, time-input, input-wrapper, start, end, input, segment, segment-literal, clear-button, expand-button, expand-icon, popup, columns, column, column-item, column-item-selected, now-button
 **CSS:** --show-duration(var(--wa-transition-fast)), --hide-duration(var(--wa-transition-fast)), --column-item-height(2.25em), --column-width(3em)
 
@@ -830,6 +850,7 @@ wa-known-date -> <KnownDate>
 **Events:** onInput, onChange, onBlur, onFocus, onInvalid
 **Slots:** label, hint
 **Methods:** focus(), blur()
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
 **Parts:** form-control, form-control-label, form-control-input, hint, known-date, fieldset, legend, fields, field, field-day, field-month, field-year, field-label, field-input
 
 ## Video
@@ -840,7 +861,7 @@ wa-video -> <Video>
 **Events:** onTimeupdate, onPlay, onPause, onVolumechange, onError, onEnded, onLoadedmetadata
 **Slots:** default, controls-start, controls-after-play, poster-icon, play-icon, pause-icon, volume-icon, mute-icon, fullscreen-icon, exit-fullscreen-icon
 **Methods:** play(), pause(), togglePlay(), toggleMute(), seek(), setVolume(), setPlaybackRate(), requestFullscreen(), exitFullscreen(), getVideoElement(), getState()
-**Parts:** video-wrapper, video, controls, controls-overlay, timeline, thumbnail, poster-overlay, poster-play-button, video-title-overlay, caption-overlay, caption, timeline-track, timeline-indicator, timeline-thumb
+**Parts:** video-wrapper, body, player, video, controls, controls-overlay, timeline, thumbnail, poster-overlay, poster-play-button, video-title-overlay, caption-overlay, caption, timeline-track, timeline-indicator, timeline-thumb
 **CSS:** --controls-color(white), --controls-background(var(--wa-color-surface-default)), --poster-play-button-background(var(--wa-color-surface-default))
 **Requires:** Dropdown, DropdownItem, Popover, Slider, Button, Icon
 
@@ -861,7 +882,7 @@ wa-date-picker -> <DatePicker>
 
 **Props:** mode(single|range=single), value(string), min(string), max(string), today(string), focused-date(string), view(months|days|years=days), months(1|2=1), page-by(single|months=months), first-day-of-week(auto|sun|mon|tue|wed|thu|fri|sat=auto), with-outside-days(boolean=false), with-week-numbers(boolean=false), weekday-format(narrow|short|long=short), disabled(boolean=false), readonly(boolean=false), disabled-dates(string), disabled-days-of-week(string), disable-past(boolean=false), disable-future(boolean=false), min-range(number=0), max-range(number=0), size(xs|s|m|l|xl=m), locale(string)
 **Events:** onInput, onChange, onFocusDay, onViewChange
-**Slots:** previous-icon, next-icon, header, footer
+**Slots:** previous-icon, next-icon, header, footer, day-YYYY-MM-DD
 **Methods:** focus(), goToDate(), goToToday(), clear()
 **Parts:** date-picker, header, title, nav, previous, next, months, month, month-label, weekdays, weekday, weeknumbers, weeknumber, grid, day, day-today, day-outside, day-weekend, day-disabled, day-selected, day-range-start, day-range-end, day-range-inner, day-range-preview, day-label, day-placeholder, view-grid, view-row, view-cell, view-item, view-item-today, view-item-selected, view-item-disabled, footer
 **Requires:** Icon
@@ -874,7 +895,8 @@ wa-date-input -> <DateInput>
 **Events:** onInput, onChange, onFocus, onBlur, onClear, onShow, onAfterShow, onHide, onAfterHide, onInvalid
 **Slots:** label, hint, start, end, clear-icon, expand-icon, footer, previous-icon, next-icon, day-YYYY-MM-DD
 **Methods:** focus(), blur(), show(), hide(), clear()
-**Parts:** form-control, form-control-label, form-control-input, hint, date-input, input-wrapper, start, end, input, segment, segment-literal, range-separator, clear-button, expand-button, expand-icon, popup, date-picker
+**Deprecated methods, never write in new code:** formStateRestoreCallback() (The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major.); resetValidity() (Call setCustomValidity('') instead, which does the same. Removed in the next major.)
+**Parts:** form-control, form-control-label, form-control-input, hint, date-input, input-wrapper, start, end, input, segment, segment-literal, range-separator, clear-button, expand-button, expand-icon, popup, date-picker, date-picker__date-picker, date-picker__header, date-picker__title, date-picker__previous, date-picker__next, date-picker__months, date-picker__month, date-picker__month-label, date-picker__weekdays, date-picker__weekday, date-picker__weeknumbers, date-picker__weeknumber, date-picker__grid, date-picker__day, date-picker__day-today, date-picker__day-outside, date-picker__day-weekend, date-picker__day-disabled, date-picker__day-selected, date-picker__day-range-start, date-picker__day-range-end, date-picker__day-range-inner, date-picker__day-range-preview, date-picker__day-label, date-picker__day-placeholder, date-picker__view-grid, date-picker__view-row, date-picker__view-cell, date-picker__view-item, date-picker__view-item-today, date-picker__view-item-selected, date-picker__view-item-disabled, date-picker__footer
 **CSS:** --show-duration(var(--wa-transition-fast)), --hide-duration(var(--wa-transition-fast))
 **Requires:** DatePicker, Icon, Popup
 

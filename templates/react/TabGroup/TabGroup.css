@@ -16,7 +16,8 @@
  * - scroll-button: The previous/next scroll buttons that show when tabs are scrollable, a `<wa-button>`.
  * - scroll-button-start: The starting scroll button.
  * - scroll-button-end: The ending scroll button.
- * - scroll-button__base: The scroll button's exported `base` part.
+ * - scroll-button__base: Deprecated. Use the `scroll-button__button` part instead.
+ * - scroll-button__button: The scroll button's exported `button` part.
  */
 .TabGroup {
   /* Add your custom styles here */

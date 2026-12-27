@@ -42,13 +42,15 @@ export interface PageProps extends Omit<HTMLAttributes<HTMLElement>, 'dir'> {
   /** Current viewport classification relative to breakpoint */
   view?: 'mobile' | 'desktop';
 
+  /** Regions that scroll with the page instead of sticking, separated by spaces: banner, header, subheader, menu, aside */
+  'disable-sticky'?: string;
+
   /** CSP nonce for the injected media-query style tag; falls back to window.litNonce */
   nonce?: string;
 }
 
 export interface PageRef {
-  /** https://stackoverflow.com/a/26831113
-This prevents awkward gaps when scrolling the page and the aside / menu don't "fill" the gaps. */
+  /** @deprecated Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major. */
   visiblePixelsInViewport: (element: HTMLElement | null) => void;
 
   /** Shows the mobile navigation drawer */

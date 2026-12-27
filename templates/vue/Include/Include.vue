@@ -18,6 +18,7 @@ export interface IncludeProps {
   src?: string;
   mode?: 'cors' | 'no-cors' | 'same-origin';
   'allow-scripts'?: boolean;
+  'without-fragment'?: boolean;
 }
 
 const props = defineProps<IncludeProps>();

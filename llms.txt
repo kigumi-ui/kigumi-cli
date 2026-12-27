@@ -36,7 +36,7 @@ Output schema:
   "componentsDir": "src/components/ui",
   "theme": { "selected": "awesome", "palette": "rudimentary", "brandColor": "blue" },
   "token": false,
-  "package": { "package": "@awesome.me/webawesome", "version": "3.14.0" },
+  "package": { "package": "@awesome.me/webawesome", "version": "3.16.0" },
   "components": ["Button", "Card", "Dialog"],
   "warnings": []
 }
@@ -337,7 +337,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Slots:** label, start, end, clear-icon, hint
 **React Events:** onInput, onChange, onBlur, onFocus, onCreate, onClear, onInvalid
 **Vue Events:** @input, @change, @blur, @focus, @wa-create, @wa-clear, @wa-invalid
-**CSS Parts:** form-control-label, tag-input, start, tags, tag, tag__content, tag__remove-button, tag__remove-button__base, input, clear-button, end, hint
+**CSS Parts:** form-control-label, tag-input, start, tags, tag, tag__content, tag__remove-button, tag__remove-button__button, input, clear-button, end, hint
 
 ### OtpInput
 
@@ -539,7 +539,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Slots:** (default), label, header-actions, footer
 **React Events:** onShow, onAfterShow, onHide, onAfterHide
 **Vue Events:** @wa-show, @wa-after-show, @wa-hide, @wa-after-hide
-**CSS Parts:** dialog, header, header-actions, title, close-button, close-button__base, body, footer
+**CSS Parts:** dialog, header, header-actions, title, close-button, close-button__button, body, footer
 **Methods:** (none): open and close through `open`, or a button with `data-dialog="close"`
 
 ### Drawer
@@ -553,7 +553,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Slots:** (default), label, header-actions, footer
 **React Events:** onShow, onAfterShow, onHide, onAfterHide
 **Vue Events:** @wa-show, @wa-after-show, @wa-hide, @wa-after-hide
-**CSS Parts:** dialog, header, header-actions, title, close-button, close-button__base, body, footer
+**CSS Parts:** dialog, header, header-actions, title, close-button, close-button__button, body, footer
 **Methods:** (none): open and close through `open`, or a button with `data-drawer="close"`
 
 ### Dropdown
@@ -609,7 +609,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Key Props:** placement (top/bottom/left/right/...), disabled (boolean), distance (number), open (boolean), skidding (number), trigger (string), without-arrow (boolean), show-delay (number), hide-delay (number), for (string)
 **Slots:** (default)
 **React Events:** onShow, onAfterShow, onHide, onAfterHide
-**CSS Parts:** tooltip, base__popup, base__arrow, body
+**CSS Parts:** tooltip, tooltip__popup, tooltip__arrow, body
 
 ---
 
@@ -746,7 +746,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Key Props:** appearance (accent/filled/outlined/filled-outlined), pill (boolean), size (xs/s/m/l/xl), variant (brand/neutral/success/warning/danger), with-remove (boolean)
 **Slots:** (default)
 **React Events:** onRemove
-**CSS Parts:** content, remove-button, remove-button__base
+**CSS Parts:** content, remove-button, remove-button__button
 
 ### ZoomableFrame
 
@@ -860,7 +860,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Install:** `npx kigumi add page`
 **React:** `import { Page } from '@/components/ui'`
 
-**Key Props:** disable-navigation-toggle (boolean), mobile-breakpoint (string), navigation-placement (start/end), nav-open (boolean), view (mobile/desktop)
+**Key Props:** disable-navigation-toggle (boolean), mobile-breakpoint (string), navigation-placement (start/end), nav-open (boolean), view (mobile/desktop), disable-sticky (string: space-separated list of banner, header, subheader, menu, aside)
 **Slots:** (default), banner, header, subheader, navigation, navigation-toggle, footer
 **React Events:** (none)
 **CSS Parts:** page, banner, header, subheader, navigation, body, footer
@@ -993,7 +993,7 @@ All components available in the Kigumi registry, grouped by category. Each entry
 **Install:** `npx kigumi add include`
 **React:** `import { Include } from '@/components/ui'`
 
-**Key Props:** src (string), mode (cors/no-cors/same-origin), allow-scripts (boolean)
+**Key Props:** src (string), mode (cors/no-cors/same-origin), allow-scripts (boolean), without-fragment (boolean)
 **Slots:** (none)
 **React Events:** onLoad, onIncludeError
 **CSS Parts:** (none)

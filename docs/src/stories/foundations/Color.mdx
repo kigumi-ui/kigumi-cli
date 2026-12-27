@@ -21,6 +21,7 @@ export const meta = {
     '--wa-color-shadow',
     '--wa-color-overlay-modal',
     '--wa-color-overlay-inline',
+    '--wa-color-overlay-media',
     '--wa-color-mix-hover',
     '--wa-color-mix-active',
     '--wa-color-brand-fill-quiet',
@@ -685,6 +686,12 @@ export const MixSwatch = ({ base, mix }) => (
             value: 'neutral-80 at 25%',
             description: 'Backdrop for dropdowns, menus, and quick pickers',
             preview: <ColorSwatch token="--wa-color-overlay-inline" />,
+          },
+          {
+            name: '--wa-color-overlay-media',
+            value: 'black at 90%',
+            description: 'Backdrop behind full-screen media',
+            preview: <ColorSwatch token="--wa-color-overlay-media" />,
           },
           {
             name: '--wa-color-mix-hover',

@@ -49,15 +49,14 @@ export interface PageProps extends Omit<HTMLAttributes<HTMLElement>, 'dir'> {
   /** Current viewport classification relative to breakpoint */
   view?: 'mobile' | 'desktop';
 
+  /** Regions that scroll with the page instead of sticking, separated by spaces: banner, header, subheader, menu, aside */
+  'disable-sticky'?: string;
+
   /** CSP nonce for the injected media-query style tag; falls back to window.litNonce */
   nonce?: string;
 }
 
 export interface PageRef {
-  /** https://stackoverflow.com/a/26831113
-This prevents awkward gaps when scrolling the page and the aside / menu don't "fill" the gaps. */
-  visiblePixelsInViewport: (element: HTMLElement | null) => void;
-
   /** Shows the mobile navigation drawer */
   showNavigation: () => void;
 
@@ -66,6 +65,9 @@ This prevents awkward gaps when scrolling the page and the aside / menu don't "f
 
   /** Toggles the mobile navigation drawer */
   toggleNavigation: () => void;
+
+  /** @deprecated Work out the visible height from getBoundingClientRect() and window.innerHeight instead. Removed in the next major. */
+  visiblePixelsInViewport: (element: HTMLElement | null) => void;
   /** Reference to the underlying HTML element */
   element: WaPage | null;
 }
@@ -80,14 +82,6 @@ export const Page = forwardRef<PageRef, PageProps>(
     useImperativeHandle(
       ref,
       () => ({
-        visiblePixelsInViewport: (element: HTMLElement | null) => {
-          if (
-            pageRef.current &&
-            typeof pageRef.current.visiblePixelsInViewport === 'function'
-          ) {
-            pageRef.current.visiblePixelsInViewport(element);
-          }
-        },
         showNavigation: () => {
           if (
             pageRef.current &&
@@ -110,6 +104,14 @@ export const Page = forwardRef<PageRef, PageProps>(
             typeof pageRef.current.toggleNavigation === 'function'
           ) {
             pageRef.current.toggleNavigation();
+          }
+        },
+        visiblePixelsInViewport: (element: HTMLElement | null) => {
+          if (
+            pageRef.current &&
+            typeof pageRef.current.visiblePixelsInViewport === 'function'
+          ) {
+            pageRef.current.visiblePixelsInViewport(element);
           }
         },
         get element() {

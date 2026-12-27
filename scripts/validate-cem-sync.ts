@@ -112,6 +112,17 @@ export const INTENTIONALLY_UNWRAPPED: ReadonlySet<string> = new Set([
   // WA 3.11 Pro data grid: 15 events, JS-driven `data`/`columns` API, not a
   // thin attribute wrapper. Scoped effort of its own, not this bump.
   'data-grid',
+  // The nine components Web Awesome 3.15 and 3.16 added. Their wrappers are a
+  // release of their own, specified in issue #294.
+  'ambiance',
+  'code-highlighter',
+  'counter',
+  'lightbox',
+  'lightbox-item',
+  'number-ticker',
+  'rich-text-editor',
+  'timeline',
+  'timeline-item',
 ]);
 
 /**
@@ -148,7 +159,7 @@ function isSsrSlotHint(attrName: string): boolean {
  * values, playback state), ones the component manages itself (e.g. ARIA
  * `role`/`tabindex` on composite widgets, a submenu's open state), and ones
  * the element accepts but ignores (x/y axis settings on a chart without x/y
- * axes, see `INERT_ON_AXISLESS_CHART`, or QrCode's `image-padding`).
+ * axes, see `INERT_ON_AXISLESS_CHART`).
  */
 export interface AttributeAllowlistEntry {
   kind: 'backfill' | 'intentional';
@@ -169,7 +180,7 @@ export interface AttributeAllowlistEntry {
  *
  * So on those four elements the attributes change nothing, and a prop for
  * one would be a setting with no effect (issue #116). Checked against the
- * Web Awesome Pro 3.13.0 build (the `WaChart` chunk under `dist/chunks/`);
+ * Web Awesome Pro 3.16.0 build (the `WaChart` chunk under `dist/chunks/`);
  * re-check `getDefaultConfig` when a Web Awesome bump touches charts, since
  * an upstream change that starts honouring one of these is not a CEM change
  * and so cannot trip validate:cem-sync.
@@ -193,20 +204,12 @@ export const INERT_ON_RADIAL_CHART: AttributeAllowlistEntry = {
 };
 
 /*
- * Four of the `intentional` entries below rest on how Web Awesome's runtime
- * treats an attribute, not on anything the CEM says, so a Web Awesome bump
- * that changes the behaviour is not a CEM change and cannot trip
- * validate:cem-sync. Checked against the Web Awesome Pro 3.13.0 build
- * (issue #102); re-check them when a bump touches these components:
+ * One `intentional` entry below rests on how Web Awesome's runtime treats an
+ * attribute, not on anything the CEM says, so a Web Awesome bump that changes
+ * the behaviour is not a CEM change and cannot trip validate:cem-sync.
+ * Checked against the Web Awesome Pro 3.16.0 build (issue #102); re-check it
+ * when a bump touches the component:
  *
- * - `wa-carousel` declares `slides` and `currentSlide` as reflected
- *   properties, sets both to 0 in its constructor and never reads or writes
- *   them again. The slide it shows is its internal `activeSlide` state,
- *   moved by `goToSlide()`, so a prop for either would change nothing.
- * - `wa-qr-code` hands `image-padding` to qr-creator as `imagePadding`,
- *   which qr-creator reads into its settings and never uses: it pads the
- *   centre image by a fixed 4px. That holds for 1.0.1 and 1.1.0, the two
- *   releases inside Web Awesome's `^1.0.1` range.
  * - `wa-dropdown-item` opens and closes its own submenu on hover and from the
  *   keyboard, and closes any open sibling's, without an event a bound prop
  *   could follow. Lit also reads the attribute as `submenuopen`, not the
@@ -233,24 +236,13 @@ export const INERT_ON_RADIAL_CHART: AttributeAllowlistEntry = {
  * (`intentional`), leaving 74 across 25 components (23 `backfill`, 51
  * `intentional`). Issue #102 then surfaced 15 of the last 23 `backfill`
  * entries as registry props and moved the other 8 to `intentional`, leaving
- * 59 across 20 components, all `intentional`.
+ * 56 across 18 components, all `intentional`.
  *
  * See `AttributeAllowlistEntry` for what each kind covers.
  */
 export const COMPONENT_ATTRIBUTE_ALLOWLIST: Readonly<
   Record<string, Readonly<Record<string, AttributeAllowlistEntry>>>
 > = {
-  carousel: {
-    slides: {
-      kind: 'intentional',
-      reason: 'declared but never read; the carousel counts its slides itself',
-    },
-    'current-slide': {
-      kind: 'intentional',
-      reason:
-        'declared but never read; the shown slide is internal state, moved by goToSlide()',
-    },
-  },
   'dropdown-item': {
     'submenu-open': {
       kind: 'intentional',
@@ -273,12 +265,6 @@ export const COMPONENT_ATTRIBUTE_ALLOWLIST: Readonly<
       kind: 'intentional',
       reason:
         'Element or Element[] reference, which no attribute value can express',
-    },
-  },
-  'qr-code': {
-    'image-padding': {
-      kind: 'intentional',
-      reason: 'never applied; qr-creator pads the centre image by a fixed 4px',
     },
   },
   rating: {

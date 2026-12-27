@@ -184,10 +184,12 @@ export interface DateInputRef {
 
   clear: () => void;
 
-  formStateRestoreCallback: (state: string | File | FormData | null) => void;
-
   setCustomValidity: (message: string) => void;
 
+  /** @deprecated The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major. */
+  formStateRestoreCallback: (state: string | File | FormData | null) => void;
+
+  /** @deprecated Call setCustomValidity('') instead, which does the same. Removed in the next major. */
   resetValidity: () => void;
   /** Reference to the underlying HTML element */
   element: WaDateInput | null;
@@ -260,20 +262,20 @@ export const DateInput = forwardRef<DateInputRef, DateInputProps>(
             dateinputRef.current.clear();
           }
         },
-        formStateRestoreCallback: (state: string | File | FormData | null) => {
-          if (
-            dateinputRef.current &&
-            typeof dateinputRef.current.formStateRestoreCallback === 'function'
-          ) {
-            dateinputRef.current.formStateRestoreCallback(state);
-          }
-        },
         setCustomValidity: (message: string) => {
           if (
             dateinputRef.current &&
             typeof dateinputRef.current.setCustomValidity === 'function'
           ) {
             dateinputRef.current.setCustomValidity(message);
+          }
+        },
+        formStateRestoreCallback: (state: string | File | FormData | null) => {
+          if (
+            dateinputRef.current &&
+            typeof dateinputRef.current.formStateRestoreCallback === 'function'
+          ) {
+            dateinputRef.current.formStateRestoreCallback(state);
           }
         },
         resetValidity: () => {

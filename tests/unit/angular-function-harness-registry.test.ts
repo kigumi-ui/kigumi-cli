@@ -33,6 +33,7 @@ import type { Type } from '@angular/core';
 import { describe, expect, it } from 'vitest';
 import { LOCAL_REGISTRY } from '../../src/utils/registry.js';
 import { COMPONENT_METADATA } from '../../src/utils/component-metadata.js';
+import { componentMethods } from '../../src/utils/registry/deprecated-methods.js';
 import { toKebabCase } from '../../src/utils/naming.js';
 import {
   FORM_CONTROL_FACETS,
@@ -131,11 +132,14 @@ describe('form-control catalogue (fail closed)', () => {
 describe('every Angular Template against CEM metadata', () => {
   for (const [slug, definition] of Object.entries(LOCAL_REGISTRY)) {
     it(`${definition.name} (${slug}) matches its CEM contract`, async () => {
-      const metadata = COMPONENT_METADATA[slug];
       expect(
-        metadata,
+        COMPONENT_METADATA[slug],
         `no COMPONENT_METADATA entry for registry component "${slug}"`
       ).toBeDefined();
+      const metadata = {
+        ...COMPONENT_METADATA[slug],
+        methods: componentMethods(COMPONENT_METADATA[slug], definition),
+      };
 
       const file = `${toKebabCase(definition.name)}.component`;
       const mod = (await import(

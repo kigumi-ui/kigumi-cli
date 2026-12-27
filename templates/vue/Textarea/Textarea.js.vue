@@ -153,8 +153,10 @@ defineExpose({
     elementRef.value?.setRangeText?.(replacement, start, end, selectMode),
   setCustomValidity: (message) =>
     elementRef.value?.setCustomValidity?.(message),
+  /** @deprecated The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major. */
   formStateRestoreCallback: (state, reason) =>
     elementRef.value?.formStateRestoreCallback?.(state, reason),
+  /** @deprecated Call setCustomValidity('') instead, which does the same. Removed in the next major. */
   resetValidity: () => elementRef.value?.resetValidity?.(),
   element: elementRef,
 });

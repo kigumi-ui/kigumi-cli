@@ -134,6 +134,7 @@ export const DateInput = React.forwardRef(
             dateinputRef.current.clear();
           }
         },
+        /** @deprecated The browser calls this itself when it restores a form; from your own code, set the control's props instead. Removed in the next major. */
         formStateRestoreCallback: (state) => {
           if (
             dateinputRef.current &&
@@ -150,6 +151,7 @@ export const DateInput = React.forwardRef(
             dateinputRef.current.setCustomValidity(message);
           }
         },
+        /** @deprecated Call setCustomValidity('') instead, which does the same. Removed in the next major. */
         resetValidity: () => {
           if (
             dateinputRef.current &&
