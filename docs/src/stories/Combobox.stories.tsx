@@ -43,7 +43,7 @@ function visibleOptions(canvas: HTMLElement): string[] {
     .map((option) => option.textContent.trim());
 }
 
-/** Combines a text input with a listbox for filtering and selecting options */
+/** A select the user can type into to narrow down the options */
 const meta = {
   title: 'Components/Combobox',
   component: Combobox,
@@ -194,55 +194,54 @@ const meta = {
     },
     onInput: {
       action: 'input',
-      description: 'Emitted when the control receives input.',
+      description: 'Fires while the user types or picks an option.',
       table: { category: 'Events' },
     },
     onChange: {
       action: 'change',
-      description: "Emitted when the control's value changes.",
+      description:
+        'Fires when the user picks an option, also the one already selected.',
       table: { category: 'Events' },
     },
     onFocus: {
       action: 'focus',
-      description: 'Emitted when the control gains focus.',
+      description: 'Fires when the field gets focus.',
       table: { category: 'Events' },
     },
     onBlur: {
       action: 'blur',
-      description: 'Emitted when the control loses focus.',
+      description: 'Fires when focus leaves the field.',
       table: { category: 'Events' },
     },
     onClear: {
       action: 'clear',
-      description: "Emitted when the control's value is cleared.",
+      description: 'Fires when the clear button empties the field.',
       table: { category: 'Events' },
     },
     onShow: {
       action: 'show',
-      description: "Emitted when the combobox's menu opens.",
+      description: 'Fires when the list starts to open.',
       table: { category: 'Events' },
     },
     onAfterShow: {
       action: 'after-show',
-      description:
-        "Emitted after the combobox's menu opens and all animations are complete.",
+      description: 'Fires once the list is fully open.',
       table: { category: 'Events' },
     },
     onHide: {
       action: 'hide',
-      description: "Emitted when the combobox's menu closes.",
+      description: 'Fires when the list starts to close.',
       table: { category: 'Events' },
     },
     onAfterHide: {
       action: 'after-hide',
-      description:
-        "Emitted after the combobox's menu closes and all animations are complete.",
+      description: 'Fires once the list is fully closed.',
       table: { category: 'Events' },
     },
     onCreate: {
       action: 'create',
       description:
-        'Emitted when the user selects the "create" option. Call `event.preventDefault()` to handle creation yourself. The event `detail` contains `{ inputValue: string }`.',
+        'Fires when the user picks the create entry; `event.detail.inputValue` is the typed text. Prevent the default to add the option yourself.',
       table: { category: 'Events' },
     },
     onInvalid: {
@@ -254,12 +253,12 @@ const meta = {
     onOptionsRequest: {
       action: 'options-request',
       description:
-        'Server mode: fires when options should be loaded; `event.detail` has the query and an AbortSignal.',
+        'Server mode: fires when it is time to load options; `event.detail` has the query and an AbortSignal.',
       table: { category: 'Events' },
     },
     onOptionsError: {
       action: 'options-error',
-      description: 'Server mode: fires when a data source request fails.',
+      description: 'Server mode: fires when `dataSource` throws or rejects.',
       table: { category: 'Events' },
     },
   },

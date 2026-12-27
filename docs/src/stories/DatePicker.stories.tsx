@@ -6,7 +6,7 @@ import { expect, fn, waitFor } from 'storybook/test';
 const isHoliday = (date: Date): boolean =>
   date.getMonth() === 6 && date.getDate() === 14;
 
-/** An inline calendar for selecting a single date or a date range */
+/** A calendar on the page to pick a day or a range from */
 const meta = {
   title: 'Components/DatePicker',
   component: DatePicker,
@@ -15,113 +15,111 @@ const meta = {
     mode: {
       control: 'select',
       options: ['single', 'range'],
-      description: 'The selection mode',
+      description: 'Pick a single day or a range',
       table: { defaultValue: { summary: 'single' } },
     },
     value: {
       control: 'text',
-      description: 'The selected date(s) in ISO format',
+      description: 'Chosen day (YYYY-MM-DD), or range (YYYY-MM-DD/YYYY-MM-DD)',
     },
     min: {
       control: 'text',
-      description: 'The earliest selectable date (YYYY-MM-DD)',
+      description: 'First day that can be picked (YYYY-MM-DD)',
     },
     max: {
       control: 'text',
-      description: 'The latest selectable date (YYYY-MM-DD)',
+      description: 'Last day that can be picked (YYYY-MM-DD)',
     },
     today: {
       control: 'text',
-      description: 'Overrides the date considered "today"',
+      description: 'Date to treat as today (YYYY-MM-DD)',
     },
     'focused-date': {
       control: 'text',
-      description: 'The currently focused date',
+      description: 'Day the keyboard focus is on (YYYY-MM-DD)',
     },
     view: {
       control: 'select',
       options: ['months', 'days', 'years'],
-      description: 'The current calendar view',
+      description: 'Grid on show: days, months or years',
       table: { defaultValue: { summary: 'days' } },
     },
     months: {
       control: 'number',
-      description: 'The number of months rendered side-by-side',
+      description: 'How many months to show at once',
       table: { defaultValue: { summary: '1' } },
     },
     'page-by': {
       control: 'select',
       options: ['single', 'months'],
       description:
-        'Whether prev/next advances by the visible range or one month',
+        'How far the arrows move: all visible months or a single one',
       table: { defaultValue: { summary: 'months' } },
     },
     'first-day-of-week': {
       control: 'select',
       options: ['auto', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
-      description: 'The first day of the week',
+      description: 'Weekday the rows start with',
       table: { defaultValue: { summary: 'auto' } },
     },
     'with-outside-days': {
       control: 'boolean',
-      description: 'Show leading/trailing days from adjacent months',
+      description: 'Fills the grid with days of the months before and after',
       table: { defaultValue: { summary: 'false' } },
     },
     'with-week-numbers': {
       control: 'boolean',
-      description: 'Show the ISO week-number column',
+      description: 'Adds the ISO week number to each row',
       table: { defaultValue: { summary: 'false' } },
     },
     'weekday-format': {
       control: 'select',
       options: ['narrow', 'short', 'long'],
-      description: 'The weekday header format',
+      description: 'Length of the weekday names',
       table: { defaultValue: { summary: 'short' } },
     },
     disabled: {
       control: 'boolean',
-      description: 'Disables the entire picker',
+      description: 'Turns the calendar off',
       table: { defaultValue: { summary: 'false' } },
     },
     readonly: {
       control: 'boolean',
-      description: 'Displays the value without allowing changes',
+      description: 'Shows the chosen date but lets nobody change it',
       table: { defaultValue: { summary: 'false' } },
     },
     'disabled-dates': {
       control: 'text',
-      description: 'Whitespace-separated ISO dates to disable',
+      description: 'Days to block, as YYYY-MM-DD separated by spaces',
     },
     'disabled-days-of-week': {
       control: 'text',
-      description: 'Space-separated 3-letter weekday names to disable',
+      description: 'Weekdays to block, such as "sat sun"',
     },
     'disable-past': {
       control: 'boolean',
-      description: 'Disable all dates before today',
+      description: 'Blocks every day before today',
       table: { defaultValue: { summary: 'false' } },
     },
     'disable-future': {
       control: 'boolean',
-      description: 'Disable all dates after today',
+      description: 'Blocks every day after today',
       table: { defaultValue: { summary: 'false' } },
     },
     'min-range': {
       control: 'number',
-      description:
-        'Minimum range length in days (range mode); 0 disables the check',
+      description: 'Fewest days a range may span; 0 allows any',
       table: { defaultValue: { summary: '0' } },
     },
     'max-range': {
       control: 'number',
-      description:
-        'Maximum range length in days (range mode); 0 disables the check',
+      description: 'Most days a range may span; 0 allows any',
       table: { defaultValue: { summary: '0' } },
     },
     size: {
       control: 'select',
       options: ['xs', 's', 'm', 'l', 'xl'],
-      description: 'The visual size',
+      description: 'Size of the control',
       table: { defaultValue: { summary: 'm' } },
     },
     locale: { control: 'text', description: 'A BCP-47 locale override' },
@@ -142,25 +140,25 @@ const meta = {
     onInput: {
       action: 'input',
       description:
-        'Emitted when the value changes during interaction. In range mode, this fires after the first click of a new range.',
+        'Fires while the user picks, in range mode already on the first day.',
       table: { category: 'Events' },
     },
     onChange: {
       action: 'change',
       description:
-        'Emitted when the user commits a new value. Read the current value from `event.target.value`.',
+        'Fires when a date or a whole range is chosen; `event.target.value` holds it.',
       table: { category: 'Events' },
     },
     onFocusDay: {
       action: 'focus-day',
       description:
-        'Emitted when the focused day changes via keyboard navigation, paging, or pointer hover. `event.detail` is `{ date: Date }`.',
+        'Fires when another day becomes the active one, by keyboard or paging, and while hovering to finish a range; `event.detail.date` is that day.',
       table: { category: 'Events' },
     },
     onViewChange: {
       action: 'view-change',
       description:
-        'Emitted when the date picker switches between day, month, and year views. `event.detail` is `{ view, date }`.',
+        'Fires on a change to the day, month or year grid; `event.detail` has the new `view` and its `date`.',
       table: { category: 'Events' },
     },
   },
@@ -185,7 +183,7 @@ export const RangeMode: Story = {
   args: { mode: 'range', value: '2026-07-02/2026-07-09' },
 };
 
-/** Shows the ISO week-number column alongside the grid. */
+/** Adds the week number in front of each row. */
 export const WithWeekNumbers: Story = {
   args: { value: '2026-07-02', 'with-week-numbers': true },
 };

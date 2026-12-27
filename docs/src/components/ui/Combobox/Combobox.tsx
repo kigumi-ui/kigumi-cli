@@ -50,7 +50,7 @@ function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
 }
 
 /**
- * Combines a text input with a listbox for filtering and selecting options
+ * A select the user can type into to narrow down the options
  *
  * @example
  * ```tsx
@@ -181,31 +181,31 @@ export interface ComboboxProps extends Omit<
   /** Loads the options for the typed text, such as from your API: gets { query, signal } and returns { value, label } objects, elements or trusted HTML, directly or as a promise. Pass the same function on every render: a new one loads again while the list is open */
   dataSource?: WaCombobox['dataSource'];
 
-  /** Emitted when the control receives input. */
+  /** Fires while the user types or picks an option. */
   onInput?: (event: InputEvent) => void;
 
-  /** Emitted when the control's value changes. */
+  /** Fires when the user picks an option, also the one already selected. */
   onChange?: (event: Event) => void;
 
-  /** Emitted when the control gains focus. */
+  /** Fires when the field gets focus. */
   onFocus?: (event: FocusEvent) => void;
 
-  /** Emitted when the control loses focus. */
+  /** Fires when focus leaves the field. */
   onBlur?: (event: FocusEvent) => void;
 
-  /** Emitted when the control's value is cleared. */
+  /** Fires when the clear button empties the field. */
   onClear?: (event: WaClearEvent) => void;
 
-  /** Emitted when the combobox's menu opens. */
+  /** Fires when the list starts to open. */
   onShow?: (event: WaShowEvent) => void;
 
-  /** Emitted after the combobox's menu opens and all animations are complete. */
+  /** Fires once the list is fully open. */
   onAfterShow?: (event: WaAfterShowEvent) => void;
 
-  /** Emitted when the combobox's menu closes. */
+  /** Fires when the list starts to close. */
   onHide?: (event: WaHideEvent) => void;
 
-  /** Emitted after the combobox's menu closes and all animations are complete. */
+  /** Fires once the list is fully closed. */
   onAfterHide?: (event: WaAfterHideEvent) => void;
 
   /** Emitted when the form control has been checked for validity and its constraints aren't satisfied. */
@@ -214,10 +214,10 @@ export interface ComboboxProps extends Omit<
   /** Emitted when a new option is created via allow-create. */
   onCreate?: (event: WaCreateEvent) => void;
 
-  /** Emitted in server mode when options should be loaded for the current query. */
+  /** Server mode: fires when it is time to load options for the typed text. */
   onOptionsRequest?: (event: WaOptionsRequestEvent) => void;
 
-  /** Emitted in server mode when a data source request fails. */
+  /** Server mode: fires when `dataSource` throws or rejects. */
   onOptionsError?: (event: WaOptionsErrorEvent) => void;
 }
 

@@ -39,7 +39,7 @@ export interface SparklineProps extends Omit<
   /** An accessible label for assistive devices */
   label?: string;
 
-  /** Visual style of the sparkline */
+  /** Look of the line */
   appearance?: 'gradient' | 'line' | 'solid';
 
   /** Trend direction, used for coloring */

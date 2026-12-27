@@ -11,7 +11,7 @@ function ensureLoaded() {
 }
 
 /**
- * Groups multiple videos into a playlist with next/previous navigation
+ * Several videos in one player, with a list to choose from
  */
 export interface VideoPlaylistProps {
   controls?: 'none' | 'standard' | 'full';

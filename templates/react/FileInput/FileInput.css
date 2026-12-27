@@ -6,25 +6,25 @@
  * (No custom properties defined for this component)
  *
  * CSS Parts:
- * - form-control-label: The label.
- * - label: Deprecated. Use the `form-control-label` part instead.
- * - hint: The hint element.
- * - base: Deprecated. Use the `file-input` part instead.
- * - file-input: The component's outer wrapper.
- * - dropzone: The drag-and-drop area.
- * - dropzone-icon: The upload icon in the dropzone.
- * - dropzone-text: The instruction text in the dropzone.
- * - file-list: The container for selected files.
- * - file: Individual file item container.
- * - file-thumbnail: The thumbnail/icon container for a file.
- * - file-image: The image element for image thumbnails.
- * - file-icon: The icon for non-image files.
- * - file-details: Container for file name and size.
- * - file-name: The file name text.
- * - file-size: The file size text.
- * - remove-button: The remove button for each file.
- * - remove-button__base: Deprecated. Use the `remove-button__button` part instead.
- * - remove-button__button: The remove button's exported `button` part.
+ * - form-control-label
+ * - label (deprecated)
+ * - hint
+ * - base (deprecated)
+ * - file-input
+ * - dropzone
+ * - dropzone-icon
+ * - dropzone-text
+ * - file-list
+ * - file
+ * - file-thumbnail
+ * - file-image
+ * - file-icon
+ * - file-details
+ * - file-name
+ * - file-size
+ * - remove-button
+ * - remove-button__base (deprecated)
+ * - remove-button__button
  */
 .FileInput {
   /* Add your custom styles here */

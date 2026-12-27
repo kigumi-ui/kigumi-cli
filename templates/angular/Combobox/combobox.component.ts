@@ -45,7 +45,7 @@ function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
 }
 
 /**
- * Combines a text input with a listbox for filtering and selecting options
+ * A select the user can type into to narrow down the options
  *
  * @see https://webawesome.com/docs/components/combobox
  */

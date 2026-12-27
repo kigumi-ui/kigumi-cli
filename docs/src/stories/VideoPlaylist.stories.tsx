@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Video, VideoPlaylist } from '@/components/ui';
 import { fn } from 'storybook/test';
 
-/** Groups multiple videos into a playlist with next/previous navigation */
+/** Several videos in one player, with a list to choose from */
 const meta = {
   title: 'Components/VideoPlaylist',
   component: VideoPlaylist,
@@ -11,17 +11,18 @@ const meta = {
     controls: {
       control: 'select',
       options: ['none', 'standard', 'full'],
-      description: 'The set of controls forwarded to each child video',
+      description: 'Controls every video in the list shows',
       table: { defaultValue: { summary: 'full' } },
     },
     'icon-library': {
       control: 'text',
-      description: 'The icon library used for placeholder icons',
+      description:
+        "Icon library for the playlist's own icons, such as next and previous",
       table: { defaultValue: { summary: 'system' } },
     },
     onVideoChange: {
       action: 'video-change',
-      description: 'Emitted when the active video changes.',
+      description: 'Fires when another video is selected.',
       table: { category: 'Events' },
     },
   },

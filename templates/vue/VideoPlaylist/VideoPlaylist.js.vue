@@ -9,7 +9,7 @@ function ensureLoaded() {
 }
 
 /**
- * Groups multiple videos into a playlist with next/previous navigation
+ * Several videos in one player, with a list to choose from
  */
 const props = defineProps({
   controls: { type: String, required: false },

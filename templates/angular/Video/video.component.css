@@ -3,28 +3,28 @@
  * Documentation: https://webawesome.com/docs/components/video
  *
  * CSS Custom Properties:
- * - --controls-color: The text and icon color used throughout the controls overlay, title overlay, and mobile controls. (default: white)
- * - --controls-background: The background of the controls bar and mobile controls. (default: var(--wa-color-surface-default))
- * - --poster-play-button-background: The background of the play button shown over the poster image. Also used to derive the hover state via color-mix(). (default: var(--wa-color-surface-default))
+ * - --controls-color (default: white)
+ * - --controls-background (default: var(--wa-color-surface-default))
+ * - --poster-play-button-background (default: var(--wa-color-surface-default))
  *
  * CSS Parts:
- * - base: Deprecated. Use the `video-wrapper` part instead.
- * - video-wrapper: The component's outer wrapper.
- * - body: The wrapper around the player and, on mobile, the controls bar below it.
- * - player: The video frame that holds the video element, overlays, and desktop controls.
- * - video: The video element.
- * - controls: The controls container.
- * - controls-overlay: The overlay wrapping timeline and controls bar.
- * - timeline: The timeline/scrubber container.
- * - thumbnail: The thumbnail preview.
- * - poster-overlay: The poster image overlay.
- * - poster-play-button: The play button on the poster overlay.
- * - video-title-overlay: The title text overlay.
- * - caption-overlay: The custom caption overlay container.
- * - caption: The caption text element.
- * - timeline-track: The timeline slider's track (forwarded from wa-slider).
- * - timeline-indicator: The timeline slider's filled indicator (forwarded from wa-slider).
- * - timeline-thumb: The timeline slider's thumb (forwarded from wa-slider).
+ * - base (deprecated)
+ * - video-wrapper
+ * - body
+ * - player
+ * - video
+ * - controls
+ * - controls-overlay
+ * - timeline
+ * - thumbnail
+ * - poster-overlay
+ * - poster-play-button
+ * - video-title-overlay
+ * - caption-overlay
+ * - caption
+ * - timeline-track
+ * - timeline-indicator
+ * - timeline-thumb
  */
 :host {
   display: contents;

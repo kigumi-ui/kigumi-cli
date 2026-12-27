@@ -67,11 +67,11 @@ const meta = {
     },
     min: {
       control: 'number',
-      description: 'Lower bound for the value axis scale',
+      description: 'Smallest value the value axis shows',
     },
     max: {
       control: 'number',
-      description: 'Upper bound for the value axis scale',
+      description: 'Largest value the value axis shows',
     },
     'without-animation': {
       control: 'boolean',

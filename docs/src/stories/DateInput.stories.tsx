@@ -23,7 +23,7 @@ const meta = {
     mode: {
       control: 'select',
       options: ['single', 'range'],
-      description: 'The selection mode',
+      description: 'Pick a single day or a range',
       table: { defaultValue: { summary: 'single' } },
     },
     label: {
@@ -37,7 +37,7 @@ const meta = {
     size: {
       control: 'select',
       options: ['xs', 's', 'm', 'l', 'xl'],
-      description: 'The visual size',
+      description: 'Size of the control',
       table: { defaultValue: { summary: 'm' } },
     },
     appearance: {
@@ -48,17 +48,17 @@ const meta = {
     },
     pill: {
       control: 'boolean',
-      description: 'Draws the input with pill-style rounded edges',
+      description: 'Fully rounds the ends of the field',
       table: { defaultValue: { summary: 'false' } },
     },
     required: {
       control: 'boolean',
-      description: 'Makes the input required for form submission',
+      description: 'The form cannot be submitted without a date',
       table: { defaultValue: { summary: 'false' } },
     },
     readonly: {
       control: 'boolean',
-      description: 'Makes the input non-editable',
+      description: 'Shows the date but lets nobody change it',
       table: { defaultValue: { summary: 'false' } },
     },
     disabled: {
@@ -68,85 +68,85 @@ const meta = {
     },
     autocomplete: {
       control: 'text',
-      description: 'Forwarded to the hidden form input for browser autofill',
+      description: 'Autofill hint for the browser, such as "bday"',
     },
     'with-clear': {
       control: 'boolean',
-      description: 'Shows a clear button when a value is present',
+      description: 'Adds a button that empties the field once it has a date',
       table: { defaultValue: { summary: 'false' } },
     },
-    min: { control: 'text', description: 'The earliest selectable date' },
-    max: { control: 'text', description: 'The latest selectable date' },
+    min: { control: 'text', description: 'First day that can be picked' },
+    max: { control: 'text', description: 'Last day that can be picked' },
     today: {
       control: 'text',
-      description: 'Overrides the date considered "today"',
+      description: 'Date to treat as today (YYYY-MM-DD)',
     },
     'first-day-of-week': {
       control: 'select',
       options: ['auto', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
-      description: 'The first day of the week in the popup calendar',
+      description: 'Weekday the calendar rows start with',
       table: { defaultValue: { summary: 'auto' } },
     },
     'disabled-dates': {
       control: 'text',
-      description: 'Whitespace-separated ISO dates to disable',
+      description: 'Days to block, as YYYY-MM-DD separated by spaces',
     },
     'disabled-days-of-week': {
       control: 'text',
-      description: 'Space-separated 3-letter weekday names to disable',
+      description: 'Weekdays to block, such as "sat sun"',
     },
     'disable-past': {
       control: 'boolean',
-      description: 'Disable all dates before today',
+      description: 'Blocks every day before today',
       table: { defaultValue: { summary: 'false' } },
     },
     'disable-future': {
       control: 'boolean',
-      description: 'Disable all dates after today',
+      description: 'Blocks every day after today',
       table: { defaultValue: { summary: 'false' } },
     },
     'min-range': {
       control: 'number',
-      description:
-        'Minimum range length in days (range mode); 0 disables the check',
+      description: 'Fewest days a range may span; 0 allows any',
       table: { defaultValue: { summary: '0' } },
     },
     'max-range': {
       control: 'number',
-      description:
-        'Maximum range length in days (range mode); 0 disables the check',
+      description: 'Most days a range may span; 0 allows any',
       table: { defaultValue: { summary: '0' } },
     },
     months: {
       control: 'number',
-      description: 'The number of months rendered in the popup calendar',
+      description: 'How many months the calendar shows at once',
       table: { defaultValue: { summary: '1' } },
     },
     'page-by': {
       control: 'select',
       options: ['months', 'single'],
-      description: 'Whether prev/next pages by the visible range or one month',
+      description:
+        'How far the arrows move: all visible months or a single one',
       table: { defaultValue: { summary: 'months' } },
     },
     'with-outside-days': {
       control: 'boolean',
-      description: 'Show leading/trailing adjacent-month days in the popup',
+      description:
+        'Fills the calendar grid with days of the months before and after',
       table: { defaultValue: { summary: 'false' } },
     },
     'with-week-numbers': {
       control: 'boolean',
-      description: 'Show ISO week numbers in the popup',
+      description: 'Adds the ISO week number to each calendar row',
       table: { defaultValue: { summary: 'false' } },
     },
     'weekday-format': {
       control: 'select',
       options: ['narrow', 'short', 'long'],
-      description: 'The weekday header format in the popup',
+      description: 'Length of the weekday names in the calendar',
       table: { defaultValue: { summary: 'short' } },
     },
     open: {
       control: 'boolean',
-      description: 'Whether the popup calendar is open',
+      description: 'Opens or closes the calendar',
       table: { defaultValue: { summary: 'false' } },
     },
     placement: {
@@ -159,12 +159,12 @@ const meta = {
         'bottom-start',
         'bottom-end',
       ],
-      description: 'The preferred popup placement',
+      description: 'Side of the field the calendar opens on',
       table: { defaultValue: { summary: 'bottom-start' } },
     },
     distance: {
       control: 'number',
-      description: 'The distance in pixels between the popup and input',
+      description: 'Gap between field and calendar, in pixels',
       table: { defaultValue: { summary: '0' } },
     },
     'custom-error': {
@@ -189,48 +189,50 @@ const meta = {
     onInput: {
       action: 'input',
       description:
-        'Emitted on every segment edit, step, calendar interaction, and clear, even while the value is incomplete.',
+        'Fires on each edit, in the field or the calendar, also before the date is complete.',
       table: { category: 'Events' },
     },
     onChange: {
       action: 'change',
       description:
-        'Emitted on every committed value transition (each completed date edit, calendar selection, or clear), mirroring native `<input type="date">` rather than the commit-on-blur behavior of `<wa-input>`/`<wa-select>`. This matches the sibling `<wa-time-input>`. It does NOT fire while a value is still incomplete.',
+        'Fires as soon as a complete date is entered, picked or removed, without waiting for blur; a partly typed date does not fire it.',
       table: { category: 'Events' },
     },
     onFocus: {
       action: 'focus',
-      description: 'Emitted when the control receives focus.',
+      description: 'Fires when the field gets focus.',
       table: { category: 'Events' },
     },
     onBlur: {
       action: 'blur',
-      description: 'Emitted when the control loses focus.',
+      description: 'Fires when focus leaves the field.',
       table: { category: 'Events' },
     },
     onClear: {
       action: 'clear',
-      description: 'Emitted when the clear button is activated.',
+      description: 'Fires when the clear button empties the field.',
       table: { category: 'Events' },
     },
     onShow: {
       action: 'show',
-      description: 'Emitted when the popup is about to open. Cancelable.',
+      description:
+        'Fires before the calendar opens; prevent the default to keep it closed.',
       table: { category: 'Events' },
     },
     onAfterShow: {
       action: 'after-show',
-      description: 'Emitted after the popup opens and animations complete.',
+      description: 'Fires once the calendar is fully open.',
       table: { category: 'Events' },
     },
     onHide: {
       action: 'hide',
-      description: 'Emitted when the popup is about to close. Cancelable.',
+      description:
+        'Fires before the calendar closes; prevent the default to keep it open.',
       table: { category: 'Events' },
     },
     onAfterHide: {
       action: 'after-hide',
-      description: 'Emitted after the popup closes and animations complete.',
+      description: 'Fires once the calendar is fully closed.',
       table: { category: 'Events' },
     },
     onInvalid: {

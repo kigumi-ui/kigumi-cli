@@ -31,8 +31,8 @@ function ensureLoaded() {
  * @property {boolean} [stacked] - Layers multiple datasets on a single axis
  * @property {string} [index-axis] - Base axis for category labels: x | y
  * @property {string} [grid] - Background grid lines: x | y | both | none
- * @property {number} [min] - Floor value for the value axis scale
- * @property {number} [max] - Ceiling value for the value axis scale
+ * @property {number} [min] - Smallest value the value axis shows
+ * @property {number} [max] - Largest value the value axis shows
  * @property {boolean} [without-animation] - Disables entrance and update motion effects
  * @property {boolean} [without-legend] - Hides the dataset legend entirely
  * @property {boolean} [without-tooltip] - Prevents hover tooltips from appearing on data points

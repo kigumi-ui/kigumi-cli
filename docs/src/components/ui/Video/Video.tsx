@@ -35,96 +35,96 @@ export interface VideoProps extends Omit<
   /** The video source URL */
   src?: string;
 
-  /** The poster image URL shown before playback */
+  /** Picture to show until the video starts */
   poster?: string;
 
   /** The video title */
   title?: string;
 
-  /** URL to a WebVTT file for timeline thumbnail previews */
+  /** WebVTT file with the preview pictures for the timeline */
   thumbnails?: string;
 
-  /** Whether the video is currently playing */
+  /** True while the video plays; the element sets it, so use play() and pause() */
   playing?: boolean;
 
-  /** Whether the video is muted */
+  /** Turns the sound off */
   muted?: boolean;
 
-  /** The volume level from 0 to 1 */
+  /** Volume, from 0 (silent) to 1 (full) */
   volume?: number;
 
-  /** Automatically start playback when connected */
+  /** Starts the video as soon as it is on the page */
   autoplay?: boolean;
 
-  /** Restart playback when the video ends */
+  /** Starts over at the end */
   loop?: boolean;
 
-  /** Autoplay in a muted state */
+  /** Mutes the video from the start, as browsers require for autoplay */
   'autoplay-muted'?: boolean;
 
-  /** Resume playback when scrolled back into view */
+  /** Goes on playing when the user scrolls back to it */
   'autoplay-on-visible'?: boolean;
 
   /** The browser preload strategy */
   preload?: 'auto' | 'metadata' | 'none';
 
-  /** The icon library used for built-in control icons */
+  /** Icon library for the player's buttons */
   'icon-library'?: string;
 
-  /** Emitted when the time changes. */
+  /** Fires as the playback position moves. */
   onTimeupdate?: (event: Event) => void;
 
-  /** Emitted when playback begins. */
+  /** Fires when the video starts to play. */
   onPlay?: (event: Event) => void;
 
-  /** Emitted when playback stops. */
+  /** Fires when the video is paused. */
   onPause?: (event: Event) => void;
 
-  /** Emitted when the volume changes. */
+  /** Fires on a new volume or mute state. */
   onVolumechange?: (event: Event) => void;
 
-  /** Emitted when an error occurs while loading/playing. */
+  /** Fires when the video cannot be loaded or played. */
   onError?: (event: Event) => void;
 
-  /** Emitted when playback ends. */
+  /** Fires when the video reaches its end. */
   onEnded?: (event: Event) => void;
 
-  /** Emitted when metadata has been loaded. */
+  /** Fires when length and dimensions are known. */
   onLoadedmetadata?: (event: Event) => void;
 }
 
 export interface VideoRef {
-  /** Starts playback. */
+  /** Plays the video. */
   play: () => void;
 
-  /** Pauses playback. */
+  /** Halts the video at its position. */
   pause: () => void;
 
-  /** Toggles between play and pause. */
+  /** Plays a paused video, pauses a playing one. */
   togglePlay: () => void;
 
-  /** Toggles the muted state. */
+  /** Turns the sound off or on again. */
   toggleMute: () => void;
 
-  /** Seeks to a specific time in the video. */
+  /** Jumps to a position, in seconds. */
   seek: (time: number) => void;
 
-  /** Sets the volume level. */
+  /** Changes the volume, from 0 to 1. */
   setVolume: (volume: number) => void;
 
-  /** Sets the playback rate (speed). */
+  /** Changes the speed; 1 is normal. */
   setPlaybackRate: (rate: number) => void;
 
-  /** Enters fullscreen mode. */
+  /** Fills the screen with the player. */
   requestFullscreen: () => void;
 
-  /** Exits fullscreen mode. */
+  /** Returns the player to the page. */
   exitFullscreen: () => void;
 
-  /** Gets the native video element. */
+  /** The `<video>` element inside. */
   getVideoElement: () => void;
 
-  /** Gets the current playback state. */
+  /** Whether it plays, its position and volume. */
   getState: () => void;
   /** Reference to the underlying HTML element */
   element: HTMLElement | null;

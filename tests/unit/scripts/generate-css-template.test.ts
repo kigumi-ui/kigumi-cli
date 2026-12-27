@@ -61,10 +61,16 @@ describe('generateCssTemplate', () => {
 
   describe('custom properties', () => {
     it('renders each property as "- name: description"', () => {
-      // 'radar-chart' carries custom properties in the metadata.
-      const out = generateCssTemplate('RadarChart', REACT);
+      const out = generateCssTemplate('Dialog', REACT);
       expect(out).toContain(' * CSS Custom Properties:');
-      expect(out).toContain(' * - --fill-color-1:');
+      expect(out).toMatch(/^ \* - --spacing: \S/m);
+    });
+
+    // A Pro component's metadata has no descriptions (issue #308).
+    it('lists a Pro component by name, and marks what is deprecated', () => {
+      const out = generateCssTemplate('DatePicker', REACT);
+      expect(out).toMatch(/^ \* - date-picker$/m);
+      expect(out).toMatch(/^ \* - base \(deprecated\)$/m);
     });
 
     it('appends the default value when the metadata declares one', () => {

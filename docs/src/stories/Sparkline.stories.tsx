@@ -18,7 +18,7 @@ const meta = {
     appearance: {
       control: 'select',
       options: ['gradient', 'line', 'solid'],
-      description: 'Visual style of the sparkline',
+      description: 'Look of the line',
       table: { defaultValue: { summary: 'solid' } },
     },
     trend: {

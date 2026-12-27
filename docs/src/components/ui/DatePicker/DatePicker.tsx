@@ -27,7 +27,7 @@ function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
 }
 
 /**
- * An inline calendar for selecting a single date or a date range
+ * A calendar on the page to pick a day or a range from
  *
  * @example
  * ```tsx
@@ -39,71 +39,71 @@ export interface DatePickerProps extends Omit<
   HTMLAttributes<HTMLElement>,
   'onInput' | 'onChange' | 'dir'
 > {
-  /** The selection mode */
+  /** Pick a single day or a range */
   mode?: 'single' | 'range';
 
-  /** The selected date(s) in ISO format */
+  /** Chosen day (YYYY-MM-DD), or range (YYYY-MM-DD/YYYY-MM-DD) */
   value?: string;
 
-  /** The earliest selectable date (YYYY-MM-DD) */
+  /** First day that can be picked (YYYY-MM-DD) */
   min?: string;
 
-  /** The latest selectable date (YYYY-MM-DD) */
+  /** Last day that can be picked (YYYY-MM-DD) */
   max?: string;
 
-  /** Overrides the date considered "today" */
+  /** Date to treat as today (YYYY-MM-DD) */
   today?: string;
 
-  /** The currently focused date */
+  /** Day the keyboard focus is on (YYYY-MM-DD) */
   'focused-date'?: string;
 
-  /** The current calendar view */
+  /** Grid on show: days, months or years */
   view?: 'months' | 'days' | 'years';
 
-  /** The number of months rendered side-by-side */
+  /** How many months to show at once */
   months?: '1' | '2';
 
-  /** Whether prev/next advances by the visible range or one month */
+  /** How far the arrows move: all visible months or a single one */
   'page-by'?: 'single' | 'months';
 
-  /** The first day of the week */
+  /** Weekday the rows start with */
   'first-day-of-week'?:
     'auto' | 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
 
-  /** Show leading/trailing days from adjacent months */
+  /** Fills the grid with days of the months before and after */
   'with-outside-days'?: boolean;
 
-  /** Show the ISO week-number column */
+  /** Adds the ISO week number to each row */
   'with-week-numbers'?: boolean;
 
-  /** The weekday header format */
+  /** Length of the weekday names */
   'weekday-format'?: 'narrow' | 'short' | 'long';
 
-  /** Disables the entire picker */
+  /** Turns the calendar off */
   disabled?: boolean;
 
-  /** Displays the value without allowing changes */
+  /** Shows the chosen date but lets nobody change it */
   readonly?: boolean;
 
-  /** Whitespace-separated ISO dates to disable */
+  /** Days to block, as YYYY-MM-DD separated by spaces */
   'disabled-dates'?: string;
 
-  /** Space-separated 3-letter weekday names to disable */
+  /** Weekdays to block, such as "sat sun" */
   'disabled-days-of-week'?: string;
 
-  /** Disable all dates before today */
+  /** Blocks every day before today */
   'disable-past'?: boolean;
 
-  /** Disable all dates after today */
+  /** Blocks every day after today */
   'disable-future'?: boolean;
 
-  /** Minimum range length in days (range mode); 0 disables the check */
+  /** Fewest days a range may span; 0 allows any */
   'min-range'?: number;
 
-  /** Maximum range length in days (range mode); 0 disables the check */
+  /** Most days a range may span; 0 allows any */
   'max-range'?: number;
 
-  /** The visual size */
+  /** Size of the control */
   size?: 'xs' | 's' | 'm' | 'l' | 'xl';
 
   /** A BCP-47 locale override */
@@ -115,30 +115,30 @@ export interface DatePickerProps extends Omit<
   /** Returns what a day shows in place of its number: trusted HTML, a Lit template, or null to keep the number. Screen readers announce only the date */
   dayContent?: WaDatePicker['dayContent'];
 
-  /** Emitted when the value changes during interaction. */
+  /** Fires while the user picks, in range mode already on the first day. */
   onInput?: (event: InputEvent) => void;
 
-  /** Emitted when the user commits a new value. */
+  /** Fires when a date or a whole range is chosen. */
   onChange?: (event: Event) => void;
 
-  /** Emitted when the focused day changes. */
+  /** Fires when another day becomes the active one, by keyboard or paging, and while hovering to finish a range. */
   onFocusDay?: (event: WaFocusDayEvent) => void;
 
-  /** Emitted when the calendar view changes. */
+  /** Fires on a change to the day, month or year grid. */
   onViewChange?: (event: WaViewChangeEvent) => void;
 }
 
 export interface DatePickerRef {
-  /** Focuses the calendar at the currently focused day. */
+  /** Moves focus to the active day. */
   focus: (options?: FocusOptions) => void;
 
-  /** Scrolls the view to show the given date and sets the focused day. */
+  /** Shows the month of a date and makes that day the active one. */
   goToDate: (date: string | Date) => void;
 
-  /** Equivalent to `goToDate(today)`. */
+  /** Shows the current month and makes today the active day. */
   goToToday: () => void;
 
-  /** Clears the current selection and emits `input` then `change`. */
+  /** Removes the selection and fires onInput and onChange. */
   clear: () => void;
   /** Reference to the underlying HTML element */
   element: HTMLElement | null;

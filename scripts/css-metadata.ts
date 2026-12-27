@@ -4,7 +4,9 @@
 // Build-time data consumed by generate-{angular,react,vue}-templates.ts to
 // emit CSS parts / custom-property comments into the generated CSS templates.
 // Not used at runtime. Data is derived from Web Awesome's custom-elements.json
-// (cssParts + cssProperties fields per component declaration).
+// (cssParts + cssProperties fields per component declaration). Descriptions
+// are present for Free-tier components only: Web Awesome Pro's license forbids
+// handing its documentation to people without a license.
 
 import type {
   CSSPart,
@@ -250,96 +252,78 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     customProperties: [
       {
         name: '--fill-color-1',
-        description: 'Fill color for the first dataset.',
         default: 'color-mix(in srgb, var(--wa-color-blue-60) 40%, transparent)',
       },
       {
         name: '--fill-color-2',
-        description: 'Fill color for the second dataset.',
         default: 'color-mix(in srgb, var(--wa-color-pink-60) 40%, transparent)',
       },
       {
         name: '--fill-color-3',
-        description: 'Fill color for the third dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-green-60) 40%, transparent)',
       },
       {
         name: '--fill-color-4',
-        description: 'Fill color for the fourth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-yellow-60) 40%, transparent)',
       },
       {
         name: '--fill-color-5',
-        description: 'Fill color for the fifth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-purple-60) 40%, transparent)',
       },
       {
         name: '--fill-color-6',
-        description: 'Fill color for the sixth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-orange-60) 40%, transparent)',
       },
       {
         name: '--border-color-1',
-        description: 'Border color for the first dataset.',
         default: 'var(--wa-color-blue-60)',
       },
       {
         name: '--border-color-2',
-        description: 'Border color for the second dataset.',
         default: 'var(--wa-color-pink-60)',
       },
       {
         name: '--border-color-3',
-        description: 'Border color for the third dataset.',
         default: 'var(--wa-color-green-60)',
       },
       {
         name: '--border-color-4',
-        description: 'Border color for the fourth dataset.',
         default: 'var(--wa-color-yellow-60)',
       },
       {
         name: '--border-color-5',
-        description: 'Border color for the fifth dataset.',
         default: 'var(--wa-color-purple-60)',
       },
       {
         name: '--border-color-6',
-        description: 'Border color for the sixth dataset.',
         default: 'var(--wa-color-orange-60)',
       },
       {
         name: '--grid-color',
-        description: 'Color of the chart grid lines and axis borders.',
         default: 'var(--wa-color-neutral-border-quiet)',
       },
       {
         name: '--border-width',
-        description: 'Border width for bars and arcs.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--border-radius',
-        description: 'Border radius for bar charts.',
         default: 'var(--wa-border-radius-s)',
       },
       {
         name: '--grid-border-width',
-        description: 'Border width for chart grid lines and axis borders.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--line-border-width',
-        description: 'Border width for line and radar charts.',
         default: 'var(--wa-border-width-m)',
       },
       {
         name: '--point-radius',
-        description: 'Radius of data point dots.',
         default: 'var(--wa-border-width-m)',
       },
     ],
@@ -387,96 +371,78 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     customProperties: [
       {
         name: '--fill-color-1',
-        description: 'Fill color for the first dataset.',
         default: 'color-mix(in srgb, var(--wa-color-blue-60) 40%, transparent)',
       },
       {
         name: '--fill-color-2',
-        description: 'Fill color for the second dataset.',
         default: 'color-mix(in srgb, var(--wa-color-pink-60) 40%, transparent)',
       },
       {
         name: '--fill-color-3',
-        description: 'Fill color for the third dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-green-60) 40%, transparent)',
       },
       {
         name: '--fill-color-4',
-        description: 'Fill color for the fourth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-yellow-60) 40%, transparent)',
       },
       {
         name: '--fill-color-5',
-        description: 'Fill color for the fifth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-purple-60) 40%, transparent)',
       },
       {
         name: '--fill-color-6',
-        description: 'Fill color for the sixth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-orange-60) 40%, transparent)',
       },
       {
         name: '--border-color-1',
-        description: 'Border color for the first dataset.',
         default: 'var(--wa-color-blue-60)',
       },
       {
         name: '--border-color-2',
-        description: 'Border color for the second dataset.',
         default: 'var(--wa-color-pink-60)',
       },
       {
         name: '--border-color-3',
-        description: 'Border color for the third dataset.',
         default: 'var(--wa-color-green-60)',
       },
       {
         name: '--border-color-4',
-        description: 'Border color for the fourth dataset.',
         default: 'var(--wa-color-yellow-60)',
       },
       {
         name: '--border-color-5',
-        description: 'Border color for the fifth dataset.',
         default: 'var(--wa-color-purple-60)',
       },
       {
         name: '--border-color-6',
-        description: 'Border color for the sixth dataset.',
         default: 'var(--wa-color-orange-60)',
       },
       {
         name: '--grid-color',
-        description: 'Color of the chart grid lines and axis borders.',
         default: 'var(--wa-color-neutral-border-quiet)',
       },
       {
         name: '--border-width',
-        description: 'Border width for bars and arcs.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--border-radius',
-        description: 'Border radius for bar charts.',
         default: 'var(--wa-border-radius-s)',
       },
       {
         name: '--grid-border-width',
-        description: 'Border width for chart grid lines and axis borders.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--line-border-width',
-        description: 'Border width for line and radar charts.',
         default: 'var(--wa-border-width-m)',
       },
       {
         name: '--point-radius',
-        description: 'Radius of data point dots.',
         default: 'var(--wa-border-width-m)',
       },
     ],
@@ -659,96 +625,78 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     customProperties: [
       {
         name: '--fill-color-1',
-        description: 'Fill color for the first dataset.',
         default: 'color-mix(in srgb, var(--wa-color-blue-60) 40%, transparent)',
       },
       {
         name: '--fill-color-2',
-        description: 'Fill color for the second dataset.',
         default: 'color-mix(in srgb, var(--wa-color-pink-60) 40%, transparent)',
       },
       {
         name: '--fill-color-3',
-        description: 'Fill color for the third dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-green-60) 40%, transparent)',
       },
       {
         name: '--fill-color-4',
-        description: 'Fill color for the fourth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-yellow-60) 40%, transparent)',
       },
       {
         name: '--fill-color-5',
-        description: 'Fill color for the fifth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-purple-60) 40%, transparent)',
       },
       {
         name: '--fill-color-6',
-        description: 'Fill color for the sixth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-orange-60) 40%, transparent)',
       },
       {
         name: '--border-color-1',
-        description: 'Border color for the first dataset.',
         default: 'var(--wa-color-blue-60)',
       },
       {
         name: '--border-color-2',
-        description: 'Border color for the second dataset.',
         default: 'var(--wa-color-pink-60)',
       },
       {
         name: '--border-color-3',
-        description: 'Border color for the third dataset.',
         default: 'var(--wa-color-green-60)',
       },
       {
         name: '--border-color-4',
-        description: 'Border color for the fourth dataset.',
         default: 'var(--wa-color-yellow-60)',
       },
       {
         name: '--border-color-5',
-        description: 'Border color for the fifth dataset.',
         default: 'var(--wa-color-purple-60)',
       },
       {
         name: '--border-color-6',
-        description: 'Border color for the sixth dataset.',
         default: 'var(--wa-color-orange-60)',
       },
       {
         name: '--grid-color',
-        description: 'Color of the chart grid lines and axis borders.',
         default: 'var(--wa-color-neutral-border-quiet)',
       },
       {
         name: '--border-width',
-        description: 'Border width for bars and arcs.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--border-radius',
-        description: 'Border radius for bar charts.',
         default: 'var(--wa-border-radius-s)',
       },
       {
         name: '--grid-border-width',
-        description: 'Border width for chart grid lines and axis borders.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--line-border-width',
-        description: 'Border width for line and radar charts.',
         default: 'var(--wa-border-width-m)',
       },
       {
         name: '--point-radius',
-        description: 'Radius of data point dots.',
         default: 'var(--wa-border-width-m)',
       },
     ],
@@ -1115,127 +1063,90 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     parts: [
       {
         name: 'form-control',
-        description: 'The form control that wraps the label, input, and hint.',
       },
       {
         name: 'form-control-label',
-        description: 'The label.',
       },
       {
         name: 'label',
-        description: 'Deprecated. Use the `form-control-label` part instead.',
         deprecated: true,
       },
       {
         name: 'form-control-input',
-        description: "The combobox's wrapper.",
       },
       {
         name: 'hint',
-        description: "The hint's wrapper.",
       },
       {
         name: 'combobox',
-        description:
-          'The container the wraps the start, end, value, clear icon, and expand button.',
       },
       {
         name: 'start',
-        description: 'The container that wraps the `start` slot.',
       },
       {
         name: 'end',
-        description: 'The container that wraps the `end` slot.',
       },
       {
         name: 'combobox-input',
-        description: 'The text input element.',
       },
       {
         name: 'listbox',
-        description: 'The listbox container where options are slotted.',
       },
       {
         name: 'tags',
-        description:
-          'The container that houses option tags when `multiselect` is used.',
       },
       {
         name: 'tag',
-        description:
-          'The individual tags that represent each multiselect option.',
       },
       {
         name: 'tag__content',
-        description: "The tag's content part.",
       },
       {
         name: 'tag__remove-button',
-        description: "The tag's remove button.",
       },
       {
         name: 'tag__remove-button__base',
-        description:
-          'Deprecated. Use the `tag__remove-button__button` part instead.',
         deprecated: true,
       },
       {
         name: 'tag__remove-button__button',
-        description: "The tag's remove button's exported `button` part.",
       },
       {
         name: 'clear-button',
-        description: 'The clear button.',
       },
       {
         name: 'expand-icon',
-        description: 'The container that wraps the expand icon.',
       },
       {
         name: 'spinner',
-        description:
-          'The loading spinner shown in the field while options are loading.',
       },
       {
         name: 'status',
-        description:
-          'The listbox status row shown in place of options. Also carries a state-specific part.',
       },
       {
         name: 'loading',
-        description:
-          'The status row shown while options are loading and none are available yet.',
       },
       {
         name: 'no-results',
-        description: 'The status row shown when the query matched nothing.',
       },
       {
         name: 'empty',
-        description:
-          'The status row shown when there are no options and no query has been typed.',
       },
       {
         name: 'error',
-        description:
-          'The status row shown when the last `dataSource` request failed.',
       },
     ],
     customProperties: [
       {
         name: '--show-duration',
-        description: 'The duration of the show animation.',
         default: 'var(--wa-transition-fast)',
       },
       {
         name: '--hide-duration',
-        description: 'The duration of the hide animation.',
         default: 'var(--wa-transition-fast)',
       },
       {
         name: '--tag-max-size',
-        description:
-          'When using `multiple`, the max size of tags before their content is truncated.',
         default: '10ch',
       },
     ],
@@ -1338,232 +1249,174 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     parts: [
       {
         name: 'form-control',
-        description: 'The form control that wraps the label, input, and hint.',
       },
       {
         name: 'form-control-label',
-        description: 'The label.',
       },
       {
         name: 'label',
-        description: 'Deprecated. Use the `form-control-label` part instead.',
         deprecated: true,
       },
       {
         name: 'form-control-input',
-        description: "The input's wrapper.",
       },
       {
         name: 'hint',
-        description: "The hint's wrapper.",
       },
       {
         name: 'base',
-        description: 'Deprecated. Use the `date-input` part instead.',
         deprecated: true,
       },
       {
         name: 'date-input',
-        description: "The component's outer wrapper.",
       },
       {
         name: 'input-wrapper',
-        description:
-          'The container that wraps the start slot, segmented input, clear button, and expand button.',
       },
       {
         name: 'start',
-        description: 'The container that wraps the `start` slot.',
       },
       {
         name: 'end',
-        description: 'The container that wraps the `end` slot.',
       },
       {
         name: 'input',
-        description: 'The segmented input group.',
       },
       {
         name: 'segment',
-        description:
-          'Each editable segment (month/day/year spinbutton). Use `[part~="segment"]` to style all.',
       },
       {
         name: 'segment-literal',
-        description: 'Inert literal text between segments (separators).',
       },
       {
         name: 'range-separator',
-        description: 'The literal between the two groups in range mode.',
       },
       {
         name: 'clear-button',
-        description: 'The clear button.',
       },
       {
         name: 'expand-button',
-        description: 'The date picker toggle button.',
       },
       {
         name: 'expand-icon',
-        description: 'The expand icon wrapper.',
       },
       {
         name: 'popup',
-        description: 'The popup container.',
       },
       {
         name: 'date-picker',
-        description: "The popup's `<wa-date-picker>` element.",
       },
       {
         name: 'date-picker__base',
-        description:
-          'Deprecated. Use the `date-picker__date-picker` part instead.',
         deprecated: true,
       },
       {
         name: 'date-picker__date-picker',
-        description: "The date picker's exported `date-picker` part.",
       },
       {
         name: 'date-picker__header',
-        description: "The date picker's exported `header` part.",
       },
       {
         name: 'date-picker__title',
-        description: "The date picker's exported `title` part.",
       },
       {
         name: 'date-picker__previous',
-        description: "The date picker's exported `previous` part.",
       },
       {
         name: 'date-picker__next',
-        description: "The date picker's exported `next` part.",
       },
       {
         name: 'date-picker__months',
-        description: "The date picker's exported `months` part.",
       },
       {
         name: 'date-picker__month',
-        description: "The date picker's exported `month` part.",
       },
       {
         name: 'date-picker__month-label',
-        description: "The date picker's exported `month-label` part.",
       },
       {
         name: 'date-picker__weekdays',
-        description: "The date picker's exported `weekdays` part.",
       },
       {
         name: 'date-picker__weekday',
-        description: "The date picker's exported `weekday` part.",
       },
       {
         name: 'date-picker__weeknumbers',
-        description: "The date picker's exported `weeknumbers` part.",
       },
       {
         name: 'date-picker__weeknumber',
-        description: "The date picker's exported `weeknumber` part.",
       },
       {
         name: 'date-picker__grid',
-        description: "The date picker's exported `grid` part.",
       },
       {
         name: 'date-picker__day',
-        description: "The date picker's exported `day` part.",
       },
       {
         name: 'date-picker__day-today',
-        description: "The date picker's exported `day-today` part.",
       },
       {
         name: 'date-picker__day-outside',
-        description: "The date picker's exported `day-outside` part.",
       },
       {
         name: 'date-picker__day-weekend',
-        description: "The date picker's exported `day-weekend` part.",
       },
       {
         name: 'date-picker__day-disabled',
-        description: "The date picker's exported `day-disabled` part.",
       },
       {
         name: 'date-picker__day-selected',
-        description: "The date picker's exported `day-selected` part.",
       },
       {
         name: 'date-picker__day-range-start',
-        description: "The date picker's exported `day-range-start` part.",
       },
       {
         name: 'date-picker__day-range-end',
-        description: "The date picker's exported `day-range-end` part.",
       },
       {
         name: 'date-picker__day-range-inner',
-        description: "The date picker's exported `day-range-inner` part.",
       },
       {
         name: 'date-picker__day-range-preview',
-        description: "The date picker's exported `day-range-preview` part.",
       },
       {
         name: 'date-picker__day-label',
-        description: "The date picker's exported `day-label` part.",
       },
       {
         name: 'date-picker__day-placeholder',
-        description: "The date picker's exported `day-placeholder` part.",
       },
       {
         name: 'date-picker__view-grid',
-        description: "The date picker's exported `view-grid` part.",
       },
       {
         name: 'date-picker__view-row',
-        description: "The date picker's exported `view-row` part.",
       },
       {
         name: 'date-picker__view-cell',
-        description: "The date picker's exported `view-cell` part.",
       },
       {
         name: 'date-picker__view-item',
-        description: "The date picker's exported `view-item` part.",
       },
       {
         name: 'date-picker__view-item-today',
-        description: "The date picker's exported `view-item-today` part.",
       },
       {
         name: 'date-picker__view-item-selected',
-        description: "The date picker's exported `view-item-selected` part.",
       },
       {
         name: 'date-picker__view-item-disabled',
-        description: "The date picker's exported `view-item-disabled` part.",
       },
       {
         name: 'date-picker__footer',
-        description: "The date picker's exported `footer` part.",
       },
     ],
     customProperties: [
       {
         name: '--show-duration',
-        description: 'The duration of the show animation.',
         default: 'var(--wa-transition-fast)',
       },
       {
         name: '--hide-duration',
-        description: 'The duration of the hide animation.',
         default: 'var(--wa-transition-fast)',
       },
     ],
@@ -1573,159 +1426,109 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     parts: [
       {
         name: 'base',
-        description: 'Deprecated. Use the `date-picker` part instead.',
         deprecated: true,
       },
       {
         name: 'date-picker',
-        description: "The component's outer wrapper.",
       },
       {
         name: 'header',
-        description:
-          'The header row containing the title and navigation buttons.',
       },
       {
         name: 'title',
-        description:
-          'The clickable month/year title button that steps the view up (days → months → years).',
       },
       {
         name: 'nav',
-        description: 'The container around the previous and next buttons.',
       },
       {
         name: 'previous',
-        description: 'The previous-page button.',
       },
       {
         name: 'next',
-        description: 'The next-page button.',
       },
       {
         name: 'months',
-        description: 'The container that holds the rendered month(s).',
       },
       {
         name: 'month',
-        description: 'A single rendered month.',
       },
       {
         name: 'month-label',
-        description:
-          'The label rendered above each month when `months` is greater than 1.',
       },
       {
         name: 'weekdays',
-        description: 'The row of weekday labels above each month grid.',
       },
       {
         name: 'weekday',
-        description: 'A single weekday label cell.',
       },
       {
         name: 'weeknumbers',
-        description: 'The week-number column header cell.',
       },
       {
         name: 'weeknumber',
-        description: 'A single week-number cell.',
       },
       {
         name: 'grid',
-        description: 'The day grid `<table>` for a month.',
       },
       {
         name: 'day',
-        description:
-          'A day cell button. State-specific parts are added in addition to `day` so you can target them with `::part(day-...)`.',
       },
       {
         name: 'day-today',
-        description: 'Added to the day cell that represents today.',
       },
       {
         name: 'day-outside',
-        description:
-          'Added when the day belongs to an adjacent month (requires `with-outside-days`).',
       },
       {
         name: 'day-weekend',
-        description:
-          "Added when the day falls on a weekend per the locale's week info.",
       },
       {
         name: 'day-disabled',
-        description: 'Added when the day is disabled.',
       },
       {
         name: 'day-selected',
-        description:
-          'Added when the day is selected (single mode or a range endpoint).',
       },
       {
         name: 'day-range-start',
-        description: 'Added to the first endpoint of a range.',
       },
       {
         name: 'day-range-end',
-        description: 'Added to the second endpoint of a range.',
       },
       {
         name: 'day-range-inner',
-        description:
-          'Added to days that fall between the two endpoints of a committed range.',
       },
       {
         name: 'day-range-preview',
-        description:
-          'Added to days inside the hover preview span during an in-progress range.',
       },
       {
         name: 'day-label',
-        description: 'The label text inside a day button.',
       },
       {
         name: 'day-placeholder',
-        description:
-          "An empty cell rendered in trailing rows when `with-outside-days` is off, so the grid is always 6 rows tall and the calendar's height doesn't shift between months.",
       },
       {
         name: 'view-grid',
-        description:
-          'The grid used when the picker is in month-select or year-select view.',
       },
       {
         name: 'view-row',
-        description:
-          'A row of three items inside the view grid. Transparent to layout (`display: contents`).',
       },
       {
         name: 'view-cell',
-        description:
-          'The gridcell wrapper around a single view item. Transparent to layout (`display: contents`).',
       },
       {
         name: 'view-item',
-        description:
-          'A single month or year button inside the view grid. State-specific parts are added as siblings.',
       },
       {
         name: 'view-item-today',
-        description: 'Added to the month/year representing today.',
       },
       {
         name: 'view-item-selected',
-        description:
-          'Added to the month/year that matches the current selection.',
       },
       {
         name: 'view-item-disabled',
-        description: 'Added when every day in the month/year is disabled.',
       },
       {
         name: 'footer',
-        description: 'The container wrapping the `footer` slot.',
       },
     ],
     customProperties: [],
@@ -1896,96 +1699,78 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     customProperties: [
       {
         name: '--fill-color-1',
-        description: 'Fill color for the first dataset.',
         default: 'color-mix(in srgb, var(--wa-color-blue-60) 40%, transparent)',
       },
       {
         name: '--fill-color-2',
-        description: 'Fill color for the second dataset.',
         default: 'color-mix(in srgb, var(--wa-color-pink-60) 40%, transparent)',
       },
       {
         name: '--fill-color-3',
-        description: 'Fill color for the third dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-green-60) 40%, transparent)',
       },
       {
         name: '--fill-color-4',
-        description: 'Fill color for the fourth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-yellow-60) 40%, transparent)',
       },
       {
         name: '--fill-color-5',
-        description: 'Fill color for the fifth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-purple-60) 40%, transparent)',
       },
       {
         name: '--fill-color-6',
-        description: 'Fill color for the sixth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-orange-60) 40%, transparent)',
       },
       {
         name: '--border-color-1',
-        description: 'Border color for the first dataset.',
         default: 'var(--wa-color-blue-60)',
       },
       {
         name: '--border-color-2',
-        description: 'Border color for the second dataset.',
         default: 'var(--wa-color-pink-60)',
       },
       {
         name: '--border-color-3',
-        description: 'Border color for the third dataset.',
         default: 'var(--wa-color-green-60)',
       },
       {
         name: '--border-color-4',
-        description: 'Border color for the fourth dataset.',
         default: 'var(--wa-color-yellow-60)',
       },
       {
         name: '--border-color-5',
-        description: 'Border color for the fifth dataset.',
         default: 'var(--wa-color-purple-60)',
       },
       {
         name: '--border-color-6',
-        description: 'Border color for the sixth dataset.',
         default: 'var(--wa-color-orange-60)',
       },
       {
         name: '--grid-color',
-        description: 'Color of the chart grid lines and axis borders.',
         default: 'var(--wa-color-neutral-border-quiet)',
       },
       {
         name: '--border-width',
-        description: 'Border width for bars and arcs.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--border-radius',
-        description: 'Border radius for bar charts.',
         default: 'var(--wa-border-radius-s)',
       },
       {
         name: '--grid-border-width',
-        description: 'Border width for chart grid lines and axis borders.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--line-border-width',
-        description: 'Border width for line and radar charts.',
         default: 'var(--wa-border-width-m)',
       },
       {
         name: '--point-radius',
-        description: 'Radius of data point dots.',
         default: 'var(--wa-border-width-m)',
       },
     ],
@@ -2126,83 +1911,63 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     parts: [
       {
         name: 'form-control-label',
-        description: 'The label.',
       },
       {
         name: 'label',
-        description: 'Deprecated. Use the `form-control-label` part instead.',
         deprecated: true,
       },
       {
         name: 'hint',
-        description: 'The hint element.',
       },
       {
         name: 'base',
-        description: 'Deprecated. Use the `file-input` part instead.',
         deprecated: true,
       },
       {
         name: 'file-input',
-        description: "The component's outer wrapper.",
       },
       {
         name: 'dropzone',
-        description: 'The drag-and-drop area.',
       },
       {
         name: 'dropzone-icon',
-        description: 'The upload icon in the dropzone.',
       },
       {
         name: 'dropzone-text',
-        description: 'The instruction text in the dropzone.',
       },
       {
         name: 'file-list',
-        description: 'The container for selected files.',
       },
       {
         name: 'file',
-        description: 'Individual file item container.',
       },
       {
         name: 'file-thumbnail',
-        description: 'The thumbnail/icon container for a file.',
       },
       {
         name: 'file-image',
-        description: 'The image element for image thumbnails.',
       },
       {
         name: 'file-icon',
-        description: 'The icon for non-image files.',
       },
       {
         name: 'file-details',
-        description: 'Container for file name and size.',
       },
       {
         name: 'file-name',
-        description: 'The file name text.',
       },
       {
         name: 'file-size',
-        description: 'The file size text.',
       },
       {
         name: 'remove-button',
-        description: 'The remove button for each file.',
       },
       {
         name: 'remove-button__base',
-        description:
-          'Deprecated. Use the `remove-button__button` part instead.',
         deprecated: true,
       },
       {
         name: 'remove-button__button',
-        description: "The remove button's exported `button` part.",
       },
     ],
     customProperties: [],
@@ -2693,96 +2458,78 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     customProperties: [
       {
         name: '--fill-color-1',
-        description: 'Fill color for the first dataset.',
         default: 'color-mix(in srgb, var(--wa-color-blue-60) 40%, transparent)',
       },
       {
         name: '--fill-color-2',
-        description: 'Fill color for the second dataset.',
         default: 'color-mix(in srgb, var(--wa-color-pink-60) 40%, transparent)',
       },
       {
         name: '--fill-color-3',
-        description: 'Fill color for the third dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-green-60) 40%, transparent)',
       },
       {
         name: '--fill-color-4',
-        description: 'Fill color for the fourth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-yellow-60) 40%, transparent)',
       },
       {
         name: '--fill-color-5',
-        description: 'Fill color for the fifth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-purple-60) 40%, transparent)',
       },
       {
         name: '--fill-color-6',
-        description: 'Fill color for the sixth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-orange-60) 40%, transparent)',
       },
       {
         name: '--border-color-1',
-        description: 'Border color for the first dataset.',
         default: 'var(--wa-color-blue-60)',
       },
       {
         name: '--border-color-2',
-        description: 'Border color for the second dataset.',
         default: 'var(--wa-color-pink-60)',
       },
       {
         name: '--border-color-3',
-        description: 'Border color for the third dataset.',
         default: 'var(--wa-color-green-60)',
       },
       {
         name: '--border-color-4',
-        description: 'Border color for the fourth dataset.',
         default: 'var(--wa-color-yellow-60)',
       },
       {
         name: '--border-color-5',
-        description: 'Border color for the fifth dataset.',
         default: 'var(--wa-color-purple-60)',
       },
       {
         name: '--border-color-6',
-        description: 'Border color for the sixth dataset.',
         default: 'var(--wa-color-orange-60)',
       },
       {
         name: '--grid-color',
-        description: 'Color of the chart grid lines and axis borders.',
         default: 'var(--wa-color-neutral-border-quiet)',
       },
       {
         name: '--border-width',
-        description: 'Border width for bars and arcs.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--border-radius',
-        description: 'Border radius for bar charts.',
         default: 'var(--wa-border-radius-s)',
       },
       {
         name: '--grid-border-width',
-        description: 'Border width for chart grid lines and axis borders.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--line-border-width',
-        description: 'Border width for line and radar charts.',
         default: 'var(--wa-border-width-m)',
       },
       {
         name: '--point-radius',
-        description: 'Radius of data point dots.',
         default: 'var(--wa-border-width-m)',
       },
     ],
@@ -3122,96 +2869,78 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     customProperties: [
       {
         name: '--fill-color-1',
-        description: 'Fill color for the first dataset.',
         default: 'color-mix(in srgb, var(--wa-color-blue-60) 40%, transparent)',
       },
       {
         name: '--fill-color-2',
-        description: 'Fill color for the second dataset.',
         default: 'color-mix(in srgb, var(--wa-color-pink-60) 40%, transparent)',
       },
       {
         name: '--fill-color-3',
-        description: 'Fill color for the third dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-green-60) 40%, transparent)',
       },
       {
         name: '--fill-color-4',
-        description: 'Fill color for the fourth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-yellow-60) 40%, transparent)',
       },
       {
         name: '--fill-color-5',
-        description: 'Fill color for the fifth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-purple-60) 40%, transparent)',
       },
       {
         name: '--fill-color-6',
-        description: 'Fill color for the sixth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-orange-60) 40%, transparent)',
       },
       {
         name: '--border-color-1',
-        description: 'Border color for the first dataset.',
         default: 'var(--wa-color-blue-60)',
       },
       {
         name: '--border-color-2',
-        description: 'Border color for the second dataset.',
         default: 'var(--wa-color-pink-60)',
       },
       {
         name: '--border-color-3',
-        description: 'Border color for the third dataset.',
         default: 'var(--wa-color-green-60)',
       },
       {
         name: '--border-color-4',
-        description: 'Border color for the fourth dataset.',
         default: 'var(--wa-color-yellow-60)',
       },
       {
         name: '--border-color-5',
-        description: 'Border color for the fifth dataset.',
         default: 'var(--wa-color-purple-60)',
       },
       {
         name: '--border-color-6',
-        description: 'Border color for the sixth dataset.',
         default: 'var(--wa-color-orange-60)',
       },
       {
         name: '--grid-color',
-        description: 'Color of the chart grid lines and axis borders.',
         default: 'var(--wa-color-neutral-border-quiet)',
       },
       {
         name: '--border-width',
-        description: 'Border width for bars and arcs.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--border-radius',
-        description: 'Border radius for bar charts.',
         default: 'var(--wa-border-radius-s)',
       },
       {
         name: '--grid-border-width',
-        description: 'Border width for chart grid lines and axis borders.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--line-border-width',
-        description: 'Border width for line and radar charts.',
         default: 'var(--wa-border-width-m)',
       },
       {
         name: '--point-radius',
-        description: 'Radius of data point dots.',
         default: 'var(--wa-border-width-m)',
       },
     ],
@@ -3222,96 +2951,78 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     customProperties: [
       {
         name: '--fill-color-1',
-        description: 'Fill color for the first dataset.',
         default: 'color-mix(in srgb, var(--wa-color-blue-60) 40%, transparent)',
       },
       {
         name: '--fill-color-2',
-        description: 'Fill color for the second dataset.',
         default: 'color-mix(in srgb, var(--wa-color-pink-60) 40%, transparent)',
       },
       {
         name: '--fill-color-3',
-        description: 'Fill color for the third dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-green-60) 40%, transparent)',
       },
       {
         name: '--fill-color-4',
-        description: 'Fill color for the fourth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-yellow-60) 40%, transparent)',
       },
       {
         name: '--fill-color-5',
-        description: 'Fill color for the fifth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-purple-60) 40%, transparent)',
       },
       {
         name: '--fill-color-6',
-        description: 'Fill color for the sixth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-orange-60) 40%, transparent)',
       },
       {
         name: '--border-color-1',
-        description: 'Border color for the first dataset.',
         default: 'var(--wa-color-blue-60)',
       },
       {
         name: '--border-color-2',
-        description: 'Border color for the second dataset.',
         default: 'var(--wa-color-pink-60)',
       },
       {
         name: '--border-color-3',
-        description: 'Border color for the third dataset.',
         default: 'var(--wa-color-green-60)',
       },
       {
         name: '--border-color-4',
-        description: 'Border color for the fourth dataset.',
         default: 'var(--wa-color-yellow-60)',
       },
       {
         name: '--border-color-5',
-        description: 'Border color for the fifth dataset.',
         default: 'var(--wa-color-purple-60)',
       },
       {
         name: '--border-color-6',
-        description: 'Border color for the sixth dataset.',
         default: 'var(--wa-color-orange-60)',
       },
       {
         name: '--grid-color',
-        description: 'Color of the chart grid lines and axis borders.',
         default: 'var(--wa-color-neutral-border-quiet)',
       },
       {
         name: '--border-width',
-        description: 'Border width for bars and arcs.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--border-radius',
-        description: 'Border radius for bar charts.',
         default: 'var(--wa-border-radius-s)',
       },
       {
         name: '--grid-border-width',
-        description: 'Border width for chart grid lines and axis borders.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--line-border-width',
-        description: 'Border width for line and radar charts.',
         default: 'var(--wa-border-width-m)',
       },
       {
         name: '--point-radius',
-        description: 'Radius of data point dots.',
         default: 'var(--wa-border-width-m)',
       },
     ],
@@ -3542,96 +3253,78 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     customProperties: [
       {
         name: '--fill-color-1',
-        description: 'Fill color for the first dataset.',
         default: 'color-mix(in srgb, var(--wa-color-blue-60) 40%, transparent)',
       },
       {
         name: '--fill-color-2',
-        description: 'Fill color for the second dataset.',
         default: 'color-mix(in srgb, var(--wa-color-pink-60) 40%, transparent)',
       },
       {
         name: '--fill-color-3',
-        description: 'Fill color for the third dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-green-60) 40%, transparent)',
       },
       {
         name: '--fill-color-4',
-        description: 'Fill color for the fourth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-yellow-60) 40%, transparent)',
       },
       {
         name: '--fill-color-5',
-        description: 'Fill color for the fifth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-purple-60) 40%, transparent)',
       },
       {
         name: '--fill-color-6',
-        description: 'Fill color for the sixth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-orange-60) 40%, transparent)',
       },
       {
         name: '--border-color-1',
-        description: 'Border color for the first dataset.',
         default: 'var(--wa-color-blue-60)',
       },
       {
         name: '--border-color-2',
-        description: 'Border color for the second dataset.',
         default: 'var(--wa-color-pink-60)',
       },
       {
         name: '--border-color-3',
-        description: 'Border color for the third dataset.',
         default: 'var(--wa-color-green-60)',
       },
       {
         name: '--border-color-4',
-        description: 'Border color for the fourth dataset.',
         default: 'var(--wa-color-yellow-60)',
       },
       {
         name: '--border-color-5',
-        description: 'Border color for the fifth dataset.',
         default: 'var(--wa-color-purple-60)',
       },
       {
         name: '--border-color-6',
-        description: 'Border color for the sixth dataset.',
         default: 'var(--wa-color-orange-60)',
       },
       {
         name: '--grid-color',
-        description: 'Color of the chart grid lines and axis borders.',
         default: 'var(--wa-color-neutral-border-quiet)',
       },
       {
         name: '--border-width',
-        description: 'Border width for bars and arcs.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--border-radius',
-        description: 'Border radius for bar charts.',
         default: 'var(--wa-border-radius-s)',
       },
       {
         name: '--grid-border-width',
-        description: 'Border width for chart grid lines and axis borders.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--line-border-width',
-        description: 'Border width for line and radar charts.',
         default: 'var(--wa-border-width-m)',
       },
       {
         name: '--point-radius',
-        description: 'Radius of data point dots.',
         default: 'var(--wa-border-width-m)',
       },
     ],
@@ -3741,96 +3434,78 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     customProperties: [
       {
         name: '--fill-color-1',
-        description: 'Fill color for the first dataset.',
         default: 'color-mix(in srgb, var(--wa-color-blue-60) 40%, transparent)',
       },
       {
         name: '--fill-color-2',
-        description: 'Fill color for the second dataset.',
         default: 'color-mix(in srgb, var(--wa-color-pink-60) 40%, transparent)',
       },
       {
         name: '--fill-color-3',
-        description: 'Fill color for the third dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-green-60) 40%, transparent)',
       },
       {
         name: '--fill-color-4',
-        description: 'Fill color for the fourth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-yellow-60) 40%, transparent)',
       },
       {
         name: '--fill-color-5',
-        description: 'Fill color for the fifth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-purple-60) 40%, transparent)',
       },
       {
         name: '--fill-color-6',
-        description: 'Fill color for the sixth dataset.',
         default:
           'color-mix(in srgb, var(--wa-color-orange-60) 40%, transparent)',
       },
       {
         name: '--border-color-1',
-        description: 'Border color for the first dataset.',
         default: 'var(--wa-color-blue-60)',
       },
       {
         name: '--border-color-2',
-        description: 'Border color for the second dataset.',
         default: 'var(--wa-color-pink-60)',
       },
       {
         name: '--border-color-3',
-        description: 'Border color for the third dataset.',
         default: 'var(--wa-color-green-60)',
       },
       {
         name: '--border-color-4',
-        description: 'Border color for the fourth dataset.',
         default: 'var(--wa-color-yellow-60)',
       },
       {
         name: '--border-color-5',
-        description: 'Border color for the fifth dataset.',
         default: 'var(--wa-color-purple-60)',
       },
       {
         name: '--border-color-6',
-        description: 'Border color for the sixth dataset.',
         default: 'var(--wa-color-orange-60)',
       },
       {
         name: '--grid-color',
-        description: 'Color of the chart grid lines and axis borders.',
         default: 'var(--wa-color-neutral-border-quiet)',
       },
       {
         name: '--border-width',
-        description: 'Border width for bars and arcs.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--border-radius',
-        description: 'Border radius for bar charts.',
         default: 'var(--wa-border-radius-s)',
       },
       {
         name: '--grid-border-width',
-        description: 'Border width for chart grid lines and axis borders.',
         default: 'var(--wa-border-width-s)',
       },
       {
         name: '--line-border-width',
-        description: 'Border width for line and radar charts.',
         default: 'var(--wa-border-width-m)',
       },
       {
         name: '--point-radius',
-        description: 'Radius of data point dots.',
         default: 'var(--wa-border-width-m)',
       },
     ],
@@ -4095,35 +3770,27 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     parts: [
       {
         name: 'base',
-        description: 'Deprecated. Use the `sparkline` part instead.',
         deprecated: true,
       },
       {
         name: 'sparkline',
-        description: "The component's outer wrapper.",
       },
       {
         name: 'line',
-        description: 'The sparkline stroke path.',
       },
       {
         name: 'fill',
-        description:
-          'The filled area under the line (visible with gradient or solid appearance).',
       },
     ],
     customProperties: [
       {
         name: '--fill-color',
-        description: 'The fill color for the area under the line.',
       },
       {
         name: '--line-color',
-        description: 'The color of the sparkline stroke.',
       },
       {
         name: '--line-width',
-        description: 'The width of the sparkline stroke.',
       },
     ],
     docsUrl: 'https://webawesome.com/docs/components/sparkline',
@@ -5085,93 +4752,68 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     parts: [
       {
         name: 'base',
-        description: 'Deprecated. Use the `video-wrapper` part instead.',
         deprecated: true,
       },
       {
         name: 'video-wrapper',
-        description: "The component's outer wrapper.",
       },
       {
         name: 'body',
-        description:
-          'The wrapper around the player and, on mobile, the controls bar below it.',
       },
       {
         name: 'player',
-        description:
-          'The video frame that holds the video element, overlays, and desktop controls.',
       },
       {
         name: 'video',
-        description: 'The video element.',
       },
       {
         name: 'controls',
-        description: 'The controls container.',
       },
       {
         name: 'controls-overlay',
-        description: 'The overlay wrapping timeline and controls bar.',
       },
       {
         name: 'timeline',
-        description: 'The timeline/scrubber container.',
       },
       {
         name: 'thumbnail',
-        description: 'The thumbnail preview.',
       },
       {
         name: 'poster-overlay',
-        description: 'The poster image overlay.',
       },
       {
         name: 'poster-play-button',
-        description: 'The play button on the poster overlay.',
       },
       {
         name: 'video-title-overlay',
-        description: 'The title text overlay.',
       },
       {
         name: 'caption-overlay',
-        description: 'The custom caption overlay container.',
       },
       {
         name: 'caption',
-        description: 'The caption text element.',
       },
       {
         name: 'timeline-track',
-        description: "The timeline slider's track (forwarded from wa-slider).",
       },
       {
         name: 'timeline-indicator',
-        description:
-          "The timeline slider's filled indicator (forwarded from wa-slider).",
       },
       {
         name: 'timeline-thumb',
-        description: "The timeline slider's thumb (forwarded from wa-slider).",
       },
     ],
     customProperties: [
       {
         name: '--controls-color',
-        description:
-          'The text and icon color used throughout the controls overlay, title overlay, and mobile controls.',
         default: 'white',
       },
       {
         name: '--controls-background',
-        description: 'The background of the controls bar and mobile controls.',
         default: 'var(--wa-color-surface-default)',
       },
       {
         name: '--poster-play-button-background',
-        description:
-          'The background of the play button shown over the poster image. Also used to derive the hover state via color-mix().',
         default: 'var(--wa-color-surface-default)',
       },
     ],
@@ -5181,32 +4823,25 @@ export const CSS_METADATA: Record<string, ComponentCSSMetadata> = {
     parts: [
       {
         name: 'base',
-        description: 'Deprecated. Use the `video-playlist` part instead.',
         deprecated: true,
       },
       {
         name: 'video-playlist',
-        description: "The component's outer wrapper.",
       },
       {
         name: 'playlist',
-        description: 'The playlist sidebar container.',
       },
       {
         name: 'playlist-item',
-        description: 'An individual playlist item button.',
       },
       {
         name: 'playlist-thumbnail',
-        description: 'The thumbnail image within a playlist item.',
       },
       {
         name: 'playlist-title',
-        description: 'The title text within a playlist item.',
       },
       {
         name: 'playlist-duration',
-        description: 'The duration text within a playlist item.',
       },
     ],
     customProperties: [],

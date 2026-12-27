@@ -78,9 +78,9 @@ export class ChartComponent implements AfterViewInit {
   @Input() indexAxis?: 'x' | 'y';
   /** Controls which background grid lines are visible */
   @Input() grid?: 'x' | 'y' | 'both' | 'none';
-  /** Lower bound for the value axis scale */
+  /** Smallest value the value axis shows */
   @Input() min?: number;
-  /** Upper bound for the value axis scale */
+  /** Largest value the value axis shows */
   @Input() max?: number;
   /** Turns off entrance and update transitions */
   @Input() withoutAnimation?: boolean;

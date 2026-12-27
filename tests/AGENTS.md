@@ -111,7 +111,7 @@ tests/
 │   ├── three-way-merge.test.ts      # Three-way merge algorithm
 │   ├── tier.test.ts                 # Tier detection
 │   ├── tier-consistency.test.ts     # Registry/tier consistency validation
-│   ├── pro-prose.test.ts            # No description on a component only the Pro package has, in the committed component metadata (Pro-only read from the free manifest)
+│   ├── pro-prose.test.ts            # No Pro documentation prose in the committed component metadata or CSS metadata; Pro-only components come from the free manifest (#308)
 │   ├── tier-restrictions.test.ts    # Tier restriction logic
 │   ├── token.test.ts                # Token detection chain: env var, user npmrc (incl. `npm_config_userconfig`, `${VAR}` values, commented lines), `.env`
 │   ├── type-installation.test.ts    # TypeScript type installation

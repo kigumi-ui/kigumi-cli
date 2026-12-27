@@ -46,7 +46,7 @@ export class SparklineComponent implements AfterViewInit {
   @Input() data?: string;
   /** An accessible label for assistive devices */
   @Input() label?: string;
-  /** Visual style of the sparkline */
+  /** Look of the line */
   @Input() appearance?: 'gradient' | 'line' | 'solid';
   /** Trend direction, used for coloring */
   @Input() trend?: 'positive' | 'negative' | 'neutral';

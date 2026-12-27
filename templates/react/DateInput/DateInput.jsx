@@ -41,40 +41,40 @@ function restoreProperty(el, name) {
  * @typedef {Object} DateInputProps
  * @property {string} [name] - The name of the form control, submitted with form data
  * @property {string} [value] - The current value; ISO date or range
- * @property {string} [mode] - The selection mode: single | range
+ * @property {string} [mode] - Pick a single day or a range: single | range
  * @property {string} [label] - The input label (use the label slot for HTML)
  * @property {string} [hint] - The hint text (use the hint slot for HTML)
- * @property {string} [size] - The visual size: xs | s | m | l | xl
+ * @property {string} [size] - Size of the control: xs | s | m | l | xl
  * @property {string} [appearance] - The visual appearance: filled | outlined | filled-outlined
- * @property {boolean} [pill] - Draws the input with pill-style rounded edges
- * @property {boolean} [required] - Makes the input required for form submission
- * @property {boolean} [readonly] - Makes the input non-editable
+ * @property {boolean} [pill] - Fully rounds the ends of the field
+ * @property {boolean} [required] - The form cannot be submitted without a date
+ * @property {boolean} [readonly] - Shows the date but lets nobody change it
  * @property {boolean} [disabled] - Disables the input
- * @property {string} [autocomplete] - Forwarded to the hidden form input for browser autofill
- * @property {boolean} [with-clear] - Shows a clear button when a value is present
- * @property {string} [min] - The earliest selectable date
- * @property {string} [max] - The latest selectable date
- * @property {string} [today] - Overrides the date considered "today"
- * @property {string} [first-day-of-week] - The first day of the week in the popup calendar
- * @property {string} [disabled-dates] - Whitespace-separated ISO dates to disable
- * @property {string} [disabled-days-of-week] - Space-separated 3-letter weekday names to disable
- * @property {boolean} [disable-past] - Disable all dates before today
- * @property {boolean} [disable-future] - Disable all dates after today
- * @property {number} [min-range] - Minimum range length in days (range mode)
- * @property {number} [max-range] - Maximum range length in days (range mode)
- * @property {string} [months] - The number of months rendered in the popup calendar: 1 | 2
- * @property {string} [page-by] - Whether prev/next pages by visible range or one month
- * @property {boolean} [with-outside-days] - Show leading/trailing adjacent-month days in the popup
- * @property {boolean} [with-week-numbers] - Show ISO week numbers in the popup
- * @property {string} [weekday-format] - The weekday header format in the popup
- * @property {boolean} [open] - Whether the popup calendar is open
- * @property {string} [placement] - The preferred popup placement
- * @property {number} [distance] - The distance in pixels between the popup and input
+ * @property {string} [autocomplete] - Autofill hint for the browser, such as "bday"
+ * @property {boolean} [with-clear] - Adds a button that empties the field once it has a date
+ * @property {string} [min] - First day that can be picked
+ * @property {string} [max] - Last day that can be picked
+ * @property {string} [today] - Date to treat as today (YYYY-MM-DD)
+ * @property {string} [first-day-of-week] - Weekday the calendar rows start with
+ * @property {string} [disabled-dates] - Days to block, as YYYY-MM-DD separated by spaces
+ * @property {string} [disabled-days-of-week] - Weekdays to block, such as "sat sun"
+ * @property {boolean} [disable-past] - Blocks every day before today
+ * @property {boolean} [disable-future] - Blocks every day after today
+ * @property {number} [min-range] - Fewest days a range may span; 0 allows any
+ * @property {number} [max-range] - Most days a range may span; 0 allows any
+ * @property {string} [months] - How many months the calendar shows at once: 1 | 2
+ * @property {string} [page-by] - How far the arrows move: all visible months or a single one
+ * @property {boolean} [with-outside-days] - Fills the calendar grid with days of the months before and after
+ * @property {boolean} [with-week-numbers] - Adds the ISO week number to each calendar row
+ * @property {string} [weekday-format] - Length of the weekday names in the calendar
+ * @property {boolean} [open] - Opens or closes the calendar
+ * @property {string} [placement] - Side of the field the calendar opens on
+ * @property {number} [distance] - Gap between field and calendar, in pixels
  * @property {string} [custom-error] - Custom validation message; the control is invalid while it is set
  * @property {function} [isDateDisabled] - Blocks each day of the popup calendar it returns true for; a typed date is not checked
  * @property {function} [dayContent] - Returns what a day in the popup calendar shows in place of its number: trusted HTML, a Lit template, or null
- * @property {function} [onInput] - Event fired on every segment edit, step, calendar interaction, and clear
- * @property {function} [onChange] - Event fired on every committed value transition
+ * @property {function} [onInput] - Fires on each edit, also before the date is complete
+ * @property {function} [onChange] - Fires as soon as a complete date is entered, picked or removed
  * @property {function} [onFocus] - Event fired when the control receives focus
  * @property {function} [onBlur] - Event fired when the control loses focus
  * @property {function} [onClear] - Event fired when the clear button is activated

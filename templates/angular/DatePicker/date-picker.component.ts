@@ -36,7 +36,7 @@ function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
 }
 
 /**
- * An inline calendar for selecting a single date or a date range
+ * A calendar on the page to pick a day or a range from
  *
  * @see https://webawesome.com/docs/components/date-picker
  */
@@ -82,50 +82,50 @@ export class DatePickerComponent
   @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
 
-  /** The selection mode */
+  /** Pick a single day or a range */
   @Input() mode?: 'single' | 'range';
-  /** The selected date(s) in ISO format */
+  /** Chosen day (YYYY-MM-DD), or range (YYYY-MM-DD/YYYY-MM-DD) */
   @Input() value?: string;
-  /** The earliest selectable date (YYYY-MM-DD) */
+  /** First day that can be picked (YYYY-MM-DD) */
   @Input() min?: string;
-  /** The latest selectable date (YYYY-MM-DD) */
+  /** Last day that can be picked (YYYY-MM-DD) */
   @Input() max?: string;
-  /** Overrides the date considered "today" */
+  /** Date to treat as today (YYYY-MM-DD) */
   @Input() today?: string;
-  /** The currently focused date */
+  /** Day the keyboard focus is on (YYYY-MM-DD) */
   @Input() focusedDate?: string;
-  /** The current calendar view */
+  /** Grid on show: days, months or years */
   @Input() view?: 'months' | 'days' | 'years';
-  /** The number of months rendered side-by-side */
+  /** How many months to show at once */
   @Input() months?: '1' | '2';
-  /** Whether prev/next advances by the visible range or one month */
+  /** How far the arrows move: all visible months or a single one */
   @Input() pageBy?: 'single' | 'months';
-  /** The first day of the week */
+  /** Weekday the rows start with */
   @Input() firstDayOfWeek?:
     'auto' | 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat';
-  /** Show leading/trailing days from adjacent months */
+  /** Fills the grid with days of the months before and after */
   @Input() withOutsideDays?: boolean;
-  /** Show the ISO week-number column */
+  /** Adds the ISO week number to each row */
   @Input() withWeekNumbers?: boolean;
-  /** The weekday header format */
+  /** Length of the weekday names */
   @Input() weekdayFormat?: 'narrow' | 'short' | 'long';
-  /** Disables the entire picker */
+  /** Turns the calendar off */
   @Input() disabled?: boolean;
-  /** Displays the value without allowing changes */
+  /** Shows the chosen date but lets nobody change it */
   @Input() readonly?: boolean;
-  /** Whitespace-separated ISO dates to disable */
+  /** Days to block, as YYYY-MM-DD separated by spaces */
   @Input() disabledDates?: string;
-  /** Space-separated 3-letter weekday names to disable */
+  /** Weekdays to block, such as "sat sun" */
   @Input() disabledDaysOfWeek?: string;
-  /** Disable all dates before today */
+  /** Blocks every day before today */
   @Input() disablePast?: boolean;
-  /** Disable all dates after today */
+  /** Blocks every day after today */
   @Input() disableFuture?: boolean;
-  /** Minimum range length in days (range mode); 0 disables the check */
+  /** Fewest days a range may span; 0 allows any */
   @Input() minRange?: number;
-  /** Maximum range length in days (range mode); 0 disables the check */
+  /** Most days a range may span; 0 allows any */
   @Input() maxRange?: number;
-  /** The visual size */
+  /** Size of the control */
   @Input() size?: 'xs' | 's' | 'm' | 'l' | 'xl';
   /** A BCP-47 locale override */
   @Input() locale?: string;

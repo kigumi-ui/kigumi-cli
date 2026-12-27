@@ -30,15 +30,15 @@ function ensureLoaded() {
  * @typedef {Object} ChartProps
  * @property {string} [label] - Accessible name read by screen readers
  * @property {string} [description] - Supplementary accessible description for the chart
- * @property {string} [type] - Visualisation style: bar | line | pie | doughnut | polarArea | radar | scatter | bubble
+ * @property {string} [type] - Kind of chart: bar | line | pie | doughnut | polarArea | radar | scatter | bubble
  * @property {string} [x-label] - Text label shown along the horizontal axis
  * @property {string} [y-label] - Text label shown along the vertical axis
  * @property {string} [legend-position] - Where the legend appears: top | right | bottom | left | start | end
  * @property {boolean} [stacked] - Layers multiple datasets on a single axis
  * @property {string} [index-axis] - Primary category axis: x | y
  * @property {string} [grid] - Background grid lines: x | y | both | none
- * @property {number} [min] - Lower bound for the value axis scale
- * @property {number} [max] - Upper bound for the value axis scale
+ * @property {number} [min] - Smallest value the value axis shows
+ * @property {number} [max] - Largest value the value axis shows
  * @property {boolean} [without-animation] - Turns off entrance and update transitions
  * @property {boolean} [without-legend] - Removes the dataset legend from view
  * @property {boolean} [without-tooltip] - Suppresses hover tooltips

@@ -18,7 +18,7 @@ function ensureLoaded() {
 }
 
 /**
- * Groups multiple videos into a playlist with next/previous navigation
+ * Several videos in one player, with a list to choose from
  *
  * @example
  * ```tsx
@@ -39,10 +39,10 @@ export interface VideoPlaylistProps extends Omit<
   HTMLAttributes<HTMLElement>,
   'onVideoChange' | 'dir'
 > {
-  /** The set of controls forwarded to each child video */
+  /** Controls every video in the list shows */
   controls?: 'none' | 'standard' | 'full';
 
-  /** The icon library used for placeholder icons */
+  /** Icon library for the playlist's own icons, such as next and previous */
   'icon-library'?: string;
 
   onVideoChange?: (event: WaVideoChangeEvent) => void;

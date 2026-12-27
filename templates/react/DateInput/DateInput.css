@@ -3,63 +3,63 @@
  * Documentation: https://webawesome.com/docs/components/date-input
  *
  * CSS Custom Properties:
- * - --show-duration: The duration of the show animation. (default: var(--wa-transition-fast))
- * - --hide-duration: The duration of the hide animation. (default: var(--wa-transition-fast))
+ * - --show-duration (default: var(--wa-transition-fast))
+ * - --hide-duration (default: var(--wa-transition-fast))
  *
  * CSS Parts:
- * - form-control: The form control that wraps the label, input, and hint.
- * - form-control-label: The label.
- * - label: Deprecated. Use the `form-control-label` part instead.
- * - form-control-input: The input's wrapper.
- * - hint: The hint's wrapper.
- * - base: Deprecated. Use the `date-input` part instead.
- * - date-input: The component's outer wrapper.
- * - input-wrapper: The container that wraps the start slot, segmented input, clear button, and expand button.
- * - start: The container that wraps the `start` slot.
- * - end: The container that wraps the `end` slot.
- * - input: The segmented input group.
- * - segment: Each editable segment (month/day/year spinbutton). Use `[part~="segment"]` to style all.
- * - segment-literal: Inert literal text between segments (separators).
- * - range-separator: The literal between the two groups in range mode.
- * - clear-button: The clear button.
- * - expand-button: The date picker toggle button.
- * - expand-icon: The expand icon wrapper.
- * - popup: The popup container.
- * - date-picker: The popup's `<wa-date-picker>` element.
- * - date-picker__base: Deprecated. Use the `date-picker__date-picker` part instead.
- * - date-picker__date-picker: The date picker's exported `date-picker` part.
- * - date-picker__header: The date picker's exported `header` part.
- * - date-picker__title: The date picker's exported `title` part.
- * - date-picker__previous: The date picker's exported `previous` part.
- * - date-picker__next: The date picker's exported `next` part.
- * - date-picker__months: The date picker's exported `months` part.
- * - date-picker__month: The date picker's exported `month` part.
- * - date-picker__month-label: The date picker's exported `month-label` part.
- * - date-picker__weekdays: The date picker's exported `weekdays` part.
- * - date-picker__weekday: The date picker's exported `weekday` part.
- * - date-picker__weeknumbers: The date picker's exported `weeknumbers` part.
- * - date-picker__weeknumber: The date picker's exported `weeknumber` part.
- * - date-picker__grid: The date picker's exported `grid` part.
- * - date-picker__day: The date picker's exported `day` part.
- * - date-picker__day-today: The date picker's exported `day-today` part.
- * - date-picker__day-outside: The date picker's exported `day-outside` part.
- * - date-picker__day-weekend: The date picker's exported `day-weekend` part.
- * - date-picker__day-disabled: The date picker's exported `day-disabled` part.
- * - date-picker__day-selected: The date picker's exported `day-selected` part.
- * - date-picker__day-range-start: The date picker's exported `day-range-start` part.
- * - date-picker__day-range-end: The date picker's exported `day-range-end` part.
- * - date-picker__day-range-inner: The date picker's exported `day-range-inner` part.
- * - date-picker__day-range-preview: The date picker's exported `day-range-preview` part.
- * - date-picker__day-label: The date picker's exported `day-label` part.
- * - date-picker__day-placeholder: The date picker's exported `day-placeholder` part.
- * - date-picker__view-grid: The date picker's exported `view-grid` part.
- * - date-picker__view-row: The date picker's exported `view-row` part.
- * - date-picker__view-cell: The date picker's exported `view-cell` part.
- * - date-picker__view-item: The date picker's exported `view-item` part.
- * - date-picker__view-item-today: The date picker's exported `view-item-today` part.
- * - date-picker__view-item-selected: The date picker's exported `view-item-selected` part.
- * - date-picker__view-item-disabled: The date picker's exported `view-item-disabled` part.
- * - date-picker__footer: The date picker's exported `footer` part.
+ * - form-control
+ * - form-control-label
+ * - label (deprecated)
+ * - form-control-input
+ * - hint
+ * - base (deprecated)
+ * - date-input
+ * - input-wrapper
+ * - start
+ * - end
+ * - input
+ * - segment
+ * - segment-literal
+ * - range-separator
+ * - clear-button
+ * - expand-button
+ * - expand-icon
+ * - popup
+ * - date-picker
+ * - date-picker__base (deprecated)
+ * - date-picker__date-picker
+ * - date-picker__header
+ * - date-picker__title
+ * - date-picker__previous
+ * - date-picker__next
+ * - date-picker__months
+ * - date-picker__month
+ * - date-picker__month-label
+ * - date-picker__weekdays
+ * - date-picker__weekday
+ * - date-picker__weeknumbers
+ * - date-picker__weeknumber
+ * - date-picker__grid
+ * - date-picker__day
+ * - date-picker__day-today
+ * - date-picker__day-outside
+ * - date-picker__day-weekend
+ * - date-picker__day-disabled
+ * - date-picker__day-selected
+ * - date-picker__day-range-start
+ * - date-picker__day-range-end
+ * - date-picker__day-range-inner
+ * - date-picker__day-range-preview
+ * - date-picker__day-label
+ * - date-picker__day-placeholder
+ * - date-picker__view-grid
+ * - date-picker__view-row
+ * - date-picker__view-cell
+ * - date-picker__view-item
+ * - date-picker__view-item-today
+ * - date-picker__view-item-selected
+ * - date-picker__view-item-disabled
+ * - date-picker__footer
  */
 .DateInput {
   /* Add your custom styles here */

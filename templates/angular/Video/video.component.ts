@@ -58,29 +58,29 @@ export class VideoComponent implements AfterViewInit, OnDestroy {
   @Input() controls?: 'none' | 'standard' | 'full';
   /** The video source URL */
   @Input() src?: string;
-  /** The poster image URL shown before playback */
+  /** Picture to show until the video starts */
   @Input() poster?: string;
   /** The video title */
   @Input() title?: string;
-  /** URL to a WebVTT file for timeline thumbnail previews */
+  /** WebVTT file with the preview pictures for the timeline */
   @Input() thumbnails?: string;
-  /** Whether the video is currently playing */
+  /** True while the video plays; the element sets it, so use play() and pause() */
   @Input() playing?: boolean;
-  /** Whether the video is muted */
+  /** Turns the sound off */
   @Input() muted?: boolean;
-  /** The volume level from 0 to 1 */
+  /** Volume, from 0 (silent) to 1 (full) */
   @Input() volume?: number;
-  /** Automatically start playback when connected */
+  /** Starts the video as soon as it is on the page */
   @Input() autoplay?: boolean;
-  /** Restart playback when the video ends */
+  /** Starts over at the end */
   @Input() loop?: boolean;
-  /** Autoplay in a muted state */
+  /** Mutes the video from the start, as browsers require for autoplay */
   @Input() autoplayMuted?: boolean;
-  /** Resume playback when scrolled back into view */
+  /** Goes on playing when the user scrolls back to it */
   @Input() autoplayOnVisible?: boolean;
   /** The browser preload strategy */
   @Input() preload?: 'auto' | 'metadata' | 'none';
-  /** The icon library used for built-in control icons */
+  /** Icon library for the player's buttons */
   @Input() iconLibrary?: string;
 
   @Output() timeupdate = new EventEmitter<Event>();
