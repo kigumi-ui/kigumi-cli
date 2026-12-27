@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-27
+
+### Added
+
+- **Combobox**: `filter` decides which options stay while the user types, and `dataSource` loads them from your server. In React, keep `dataSource` the same function between renders: a new one loads again while the list is open
+- **Date Picker, Date Input**: `isDateDisabled` blocks single days, such as holidays, and `dayContent` replaces what a day shows. In Date Input both apply to the popup calendar; a typed date is not checked
+- **Animation**: `keyframes` takes your own keyframes in place of a built-in animation. In React, keep it the same array between renders: a new one restarts the animation
+- **Slider**: `valueFormatter` turns the value into the text the tooltip shows and screen readers announce, such as "20 °C". It is an ordinary prop in React, Vue and Angular (`valueFormatter={fn}`, `:value-formatter="fn"`, `[valueFormatter]="fn"`), typed from the Web Awesome package. Without it, the slider keeps Web Awesome's own number formatting. Run `kigumi update slider` to get it.
+- **Page**: `disable-sticky` names the regions (banner, header, subheader, menu, aside) that scroll with the page instead of sticking
+- **Include**: `without-fragment` loads the complete file even when `src` ends in a `#hash`
+- **`kigumi upgrade`**: lists new props and deprecations as notes, apart from the breaking changes
+
+### Changed
+
+- **Toast, Toast Item, Number Input**: now Free components. Web Awesome ships them in its Free package, so `kigumi add toast` no longer asks for a Pro licence.
+- **Size props**: the long values `small`, `medium` and `large` still work, but the prop comment in every wrapper now marks them as deprecated and names the short value to use (`s`, `m`, `l`). They go in the next major.
+- **Skills and `llms.txt`**: examples use the short sizes and the current CSS parts (`button`, `input-wrapper`) instead of the deprecated `base` part, Page is no longer called a Pro component, and `llms.txt` now covers every component.
+- **Web Awesome 3.16.0**: `kigumi init` and `kigumi upgrade` install it, with the fixes of 3.15 and 3.16. Some components look slightly different, among them Accordion, Checkbox, Checkbox Group, Copy Button, Dropdown Item, Date Input, Time Input and the charts; Radar and Polar Area Chart hide their scale values by default
+- **CSS parts**: parts passed on from inner components have new names, such as `close-button__button` for `close-button__base` on Dialog and Drawer. The old names work until Web Awesome's next major; the comments in each component's CSS file name both
+- **Pro components**: the comment in each CSS file lists parts and custom properties by name and default, and marks the deprecated ones. The descriptions are gone, because they came from the Web Awesome Pro documentation; read them at the documentation link in the same comment. Your styles are not affected. The prop comments of the Pro components are reworded, in Kigumi's own words
+
+### Fixed
+
+- **`overrides.css`**: the example comment `kigumi init` writes styles `wa-button::part(button)` instead of the deprecated `base` part.
+- **llms.txt**: React event props are named as the wrappers expose them (`onAfterHide`, `onInvalid`), not `onWaAfterHide`; Page lists no events, since it has none; Dialog and Drawer examples close through `open` and list no `show()` or `requestClose()`, which are private
+- **Skills**: Angular Dialog, Drawer and Dropdown outputs are `(show)` and `(hide)`; `(showEvent)` and `(hideEvent)` are taught only where the component has a public `show()` or `hide()` method
+- **Skills**: Dialog and Drawer close through their `open` state or a `data-dialog="close"` button, not `requestClose()`, which the wrappers do not expose
+- **Skills**: the Vue skill uses the `slot` attribute throughout and no longer says Kigumi wrappers lack `v-model`; the paginated table uses `Option` inside `Select` and describes the summary Pagination prints; the layout skill shows how to pin content to the bottom of a sidebar and no longer halves the flank with `flex: 1`; the conversion skills rename old `prefix`/`suffix` slots; the API surfaces drop Dialog and Drawer's private methods
+
+### Deprecated
+
+- **Form controls**: `resetValidity()` (call `setCustomValidity('')`) and `formStateRestoreCallback()` (the browser calls it itself). Both still work and go in the next major
+- **Page**: `visiblePixelsInViewport()` (work out the visible height from `getBoundingClientRect()` and `window.innerHeight`). It still works and goes in the next major
+
 ## [1.3.0] - 2026-12-21
 
 ### Added
