@@ -117,9 +117,9 @@ export interface VideoRef {
 
   setPlaybackRate: (rate: number) => void;
 
-  requestFullscreen: () => Promise<void> | undefined;
+  requestFullscreen: () => void;
 
-  exitFullscreen: () => Promise<void> | undefined;
+  exitFullscreen: () => void;
 
   getVideoElement: () => HTMLVideoElement | null | undefined;
 
@@ -216,18 +216,16 @@ export const Video = forwardRef<VideoRef, VideoProps>(
             videoRef.current &&
             typeof videoRef.current.requestFullscreen === 'function'
           ) {
-            return videoRef.current.requestFullscreen();
+            videoRef.current.requestFullscreen();
           }
-          return undefined;
         },
         exitFullscreen: () => {
           if (
             videoRef.current &&
             typeof videoRef.current.exitFullscreen === 'function'
           ) {
-            return videoRef.current.exitFullscreen();
+            videoRef.current.exitFullscreen();
           }
-          return undefined;
         },
         getVideoElement: () => {
           if (

@@ -275,7 +275,7 @@ async function proveCompiled(
   for (const name of properties) {
     if (!inputs.has(toCamelCase(name))) {
       violations.push(
-        `@Input() ${name} for JavaScript-only prop ${name} is not declared`
+        `@Input() ${name} for ${name}, set as a property, is not declared`
       );
     }
   }

@@ -38,7 +38,7 @@ declare module '@awesome.me/webawesome/dist/components/combobox/combobox.js' {
   export default class WaCombobox extends HTMLElement {
     filter: ((option: WaOption, query: string) => boolean) | null;
     dataSource: ((request: ComboboxRequest) => Promise<ComboboxOptions> | ComboboxOptions) | null;
-    reload?(): Promise<void>;
+    reload?(): void;
     show?(): void;
     hide?(): void;
     focus(options?: FocusOptions): void;
@@ -57,8 +57,8 @@ declare module '@awesome.me/webawesome/dist/components/date-input/date-input.js'
     dayContent?: WaDateInputDayContent;
     focus(options?: FocusOptions): void;
     blur(): void;
-    show?(): Promise<void>;
-    hide?(): Promise<void>;
+    show?(): void;
+    hide?(): void;
     clear?(): void;
     setCustomValidity?(message: string): void;
     formStateRestoreCallback?(state: string | File | FormData | null): void;
@@ -197,8 +197,8 @@ declare module '@awesome.me/webawesome/dist/components/video/video.js' {
     seek?(time: number): void;
     setVolume?(volume: number): void;
     setPlaybackRate?(rate: number): void;
-    requestFullscreen?(): Promise<void>;
-    exitFullscreen?(): Promise<void>;
+    requestFullscreen?(): void;
+    exitFullscreen?(): void;
     getVideoElement?(): HTMLVideoElement | null;
     getState?(): { playing: boolean; currentTime: number; duration: number; volume: number; muted: boolean; playbackRate: number; };
   }

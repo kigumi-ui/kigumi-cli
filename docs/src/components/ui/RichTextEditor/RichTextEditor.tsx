@@ -112,16 +112,16 @@ export interface RichTextEditorProps extends Omit<
   /** The form cannot be submitted while the editor is empty */
   required?: boolean;
 
-  /** Fewest characters of text a valid entry has; markup does not count */
+  /** Shortest text that passes validation, in characters; formatting is not counted */
   minlength?: number;
 
-  /** Most characters of text a valid entry has; typing on is possible but makes the field invalid */
+  /** Longest text that passes validation, in characters. A check, not a lock: longer text stays and is reported on submit */
   maxlength?: number;
 
-  /** Counts the characters below the editor, or the ones left with maxlength */
+  /** Adds a counter under the field, counting down once maxlength is set */
   'with-count'?: boolean;
 
-  /** Tools in the toolbar, separated by spaces, with | for a divider and actions for the slot of that name; empty removes the toolbar */
+  /** Buttons to show, such as "bold italic | link", in the order you name them. A | sets groups apart, and actions is the place for your own buttons. No toolbar with "" */
   toolbar?: string;
 
   /** Edge the toolbar is on */
@@ -130,16 +130,16 @@ export interface RichTextEditorProps extends Omit<
   /** Icon library the buttons take their icons from */
   'icon-library'?: string;
 
-  /** Features to switch off for good, separated by spaces; their markup is dropped from the value and from pasted text too */
+  /** What authors must not use, such as "image table": no button, no shortcut, and nothing of it left in saved or pasted content */
   'disabled-features'?: string;
 
-  /** Heading levels to offer, from 1 to 6 and separated by spaces; empty removes headings */
+  /** Which of h1 to h6 authors can choose, such as "2 3"; none with "" */
   'heading-levels'?: string;
 
-  /** Text colors to offer: CSS colors separated by semicolons, or a list of colors or { color, label } objects. Empty removes the choice */
+  /** Your own text colors instead of the built-in ones, such as "#0053c0; #a62424" or [{ color: "#0053c0", label: "Ocean" }]; none with "" */
   'text-colors'?: WaRichTextEditor['textColors'];
 
-  /** Marker colors to offer, given like text-colors */
+  /** Your own marker colors, written like text-colors */
   'highlight-colors'?: WaRichTextEditor['highlightColors'];
 
   /** Where links made in the editor open, such as _blank */
@@ -184,10 +184,10 @@ export interface RichTextEditorProps extends Omit<
   /** Custom validation message; the control is invalid while it is set */
   'custom-error'?: string;
 
-  /** Supplies images: called with a dropped or pasted file, or with nothing when the image button is pressed. Return a promise of an address, of { src, alt }, or of null to cancel. Without it, files end up inside the value as data URLs */
+  /** Your upload: it receives a picture the author added and resolves to its address, as text or { src, alt }. The image button runs it without a file, so you can open your media library; null adds nothing. Unless set, pictures are stored in the value itself */
   imageProvider?: WaRichTextEditor['imageProvider'];
 
-  /** Decides what may be embedded: called with the address or code the user entered. Return a promise of an address or { src, title, width, height }, of null to refuse it, or of undefined to leave it to the editor */
+  /** Your rules for embeds: it receives what the author typed and resolves to the address to show, as text or { src, title, width, height }. null turns the embed down, undefined applies the built-in rules */
   embedProvider?: WaRichTextEditor['embedProvider'];
 
   /** Menus that open while typing, such as mentions: each has a trigger character, a dataSource that returns the matches, and optionally a formatter for a row */
@@ -264,6 +264,7 @@ export const RichTextEditor = forwardRef<
       imageProvider,
       embedProvider,
       suggestions,
+      value,
       ...props
     },
     ref
@@ -463,6 +464,14 @@ export const RichTextEditor = forwardRef<
       onSuggestionsError,
     ]);
 
+    // React 18 writes `value` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows.
+    useEffect(() => {
+      const el = richtexteditorRef.current as
+        (HTMLElement & { value: string }) | null;
+      if (el && value !== undefined && el.value !== value) el.value = value;
+    }, [value]);
+
     useEffect(() => {
       const el = richtexteditorRef.current;
       if (!el) return;
@@ -545,7 +554,7 @@ export const RichTextEditor = forwardRef<
       <wa-rich-text-editor
         ref={setRichTextEditorRef}
         class={clsx('RichTextEditor', className)}
-        {...({ suppressHydrationWarning: true, ...props } as Record<
+        {...({ suppressHydrationWarning: true, ...props, value } as Record<
           string,
           unknown
         >)}

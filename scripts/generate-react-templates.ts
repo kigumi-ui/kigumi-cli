@@ -27,6 +27,7 @@ import {
   enumeratedProps,
   generateCssTemplate,
   handlerArgument,
+  isSetAsProperty,
   propertyProps,
   propertyPropType,
   OWN_TARGET_GUARD,
@@ -42,6 +43,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.join(__dirname, '..');
 const TEMPLATES_DIR = path.join(PROJECT_ROOT, 'templates', 'react');
+
+/**
+ * Components whose `value` is also set on the element. React 18 writes it as
+ * the attribute, which for them is only the default: once the user has typed,
+ * a new `value` from the parent would change nothing (issue #323).
+ */
+const VALUE_ON_ELEMENT = new Set(['rich-text-editor']);
 
 /**
  * Internal handler variable name, derived from the raw event name.
@@ -105,12 +113,11 @@ export function generateReactTypescriptTemplate(
   const propsFromRegistry = component.props
     .map((prop) => {
       const quotedName = prop.name.includes('-') ? `'${prop.name}'` : prop.name;
-      const type =
-        prop.javascriptOnly || prop.acceptsList
-          ? propertyPropType(`Wa${component.name}`, prop.name)
-          : prop.acceptsDate
-            ? 'string | Date'
-            : convertToReactPropType(prop.type, prop.values);
+      const type = isSetAsProperty(prop)
+        ? propertyPropType(`Wa${component.name}`, prop.name)
+        : prop.acceptsDate
+          ? 'string | Date'
+          : convertToReactPropType(prop.type, prop.values);
       const optional = prop.required ? '' : '?';
       const comment = propJsdocLines(prop, '  ')
         .map((line) => `\n${line}`)
@@ -283,15 +290,15 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
   // element its own default back. A ref remembers whether the wrapper set it,
   // so an inline function that changes identity every render is only
   // reassigned, never restored in between.
-  const javascriptOnly = propertyProps(component.props);
-  const javascriptOnlyDestructure = javascriptOnly
+  const asProperties = propertyProps(component.props);
+  const asPropertiesDestructure = asProperties
     .map((p) =>
       p.name === p.property ? `, ${p.name}` : `, '${p.name}': ${p.property}`
     )
     .join('');
-  const javascriptOnlyHelper =
-    javascriptOnly.length > 0 ? restorePropertyHelper(true) : '';
-  const javascriptOnlyEffects = javascriptOnly
+  const asPropertiesHelper =
+    asProperties.length > 0 ? restorePropertyHelper(true) : '';
+  const asPropertiesEffects = asProperties
     .map(
       (p) => `
     const ${p.property}Set = useRef(false);
@@ -317,6 +324,21 @@ ${enumerated.map((p) => `      setEnumeratedAttribute(el, '${p.name}', ${p.name}
   const datesSpread = dates
     .map((p) => `, ${p.name}: dateAttribute(${p.name})`)
     .join('');
+
+  // 8e. A controlled `value`, see VALUE_ON_ELEMENT.
+  const setsValue = VALUE_ON_ELEMENT.has(componentKey);
+  const valueDestructure = setsValue ? ', value' : '';
+  const valueSpread = setsValue ? ', value' : '';
+  const valueEffect = setsValue
+    ? `
+    // React 18 writes \`value\` as an attribute, which is only the default:
+    // set it on the element as well, so the parent's value always shows.
+    useEffect(() => {
+      const el = ${refName}.current as (HTMLElement & { value: string }) | null;
+      if (el && value !== undefined && el.value !== value) el.value = value;
+    }, [value]);
+`
+    : '';
 
   // 9. Component-specific type imports for non-primitive parameter types.
   // Sibling `Wa*` element types (WaCarouselItem) default-import from their
@@ -349,7 +371,7 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??= import('${component.importPath}'));
 }
-${enumeratedHelper}${javascriptOnlyHelper}${datesHelper}
+${enumeratedHelper}${asPropertiesHelper}${datesHelper}
 /**
  * ${component.description}
  *
@@ -378,7 +400,7 @@ ${refInterface}
 }
 
 export const ${component.name} = forwardRef<${component.name}Ref, ${component.name}Props>(
-  ({ children, className${eventPropsDestructure}${enumeratedDestructure}${javascriptOnlyDestructure}${datesDestructure}, ...props }, ref) => {
+  ({ children, className${eventPropsDestructure}${enumeratedDestructure}${asPropertiesDestructure}${datesDestructure}${valueDestructure}, ...props }, ref) => {
     const ${component.name.toLowerCase()}Ref = useRef<Wa${component.name} | null>(null);
     const set${component.name}Ref = useCallback((el: Wa${component.name} | null) => {
       ${component.name.toLowerCase()}Ref.current = el;
@@ -413,12 +435,12 @@ ${removeEventListeners}
       ensureLoaded();
     }, []);
 `
-}${enumeratedEffect}${javascriptOnlyEffects}
+}${valueEffect}${enumeratedEffect}${asPropertiesEffects}
     return (
       <${component.tagName}
         ref={set${component.name}Ref}
         class={clsx('${component.name}', className)}
-        {...({ suppressHydrationWarning: true, ...props${datesSpread} } as Record<string, unknown>)}
+        {...({ suppressHydrationWarning: true, ...props${datesSpread}${valueSpread} } as Record<string, unknown>)}
       >
         {children}
       </${component.tagName}>

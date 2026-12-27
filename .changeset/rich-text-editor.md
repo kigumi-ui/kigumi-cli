@@ -8,4 +8,4 @@
 
 ### Fixed
 
-- **React, Angular**: Methods give back what the element returns, for example the new item from Toast's `create()`, the state from Video's `getState()`, or the promise from Date Input's `show()`. Before, the result was lost. Run `kigumi update` to get it for Combobox, Date Input, Random Content, Textarea, Time Input, Toast, Tree Item and Video.
+- **React, Angular**: Methods give back what the element returns, for example the new item from Toast's `create()` or the state from Video's `getState()`. Before, the result was lost. Run `kigumi update` to get it for Random Content, Textarea, Toast, Tree Item and Video.

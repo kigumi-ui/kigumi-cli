@@ -78,23 +78,23 @@ const meta = {
     minlength: {
       control: 'number',
       description:
-        'Fewest characters of text a valid entry has; markup does not count',
+        'Shortest text that passes validation, in characters; formatting is not counted',
     },
     maxlength: {
       control: 'number',
       description:
-        'Most characters of text a valid entry has; typing on is possible but makes the field invalid',
+        'Longest text that passes validation, in characters. A check, not a lock: longer text stays and is reported on submit',
     },
     'with-count': {
       control: 'boolean',
       description:
-        'Counts the characters below the editor, or the ones left with maxlength',
+        'Adds a counter under the field, counting down once maxlength is set',
       table: { defaultValue: { summary: 'false' } },
     },
     toolbar: {
       control: 'text',
       description:
-        'Tools in the toolbar, separated by spaces, with | for a divider and actions for the slot of that name; empty removes the toolbar',
+        'Buttons to show, such as "bold italic | link", in the order you name them. A | sets groups apart, and actions is the place for your own buttons. No toolbar with ""',
       table: {
         defaultValue: {
           summary:
@@ -116,18 +116,18 @@ const meta = {
     'disabled-features': {
       control: 'text',
       description:
-        'Features to switch off for good, separated by spaces; their markup is dropped from the value and from pasted text too',
+        'What authors must not use, such as "image table": no button, no shortcut, and nothing of it left in saved or pasted content',
     },
     'heading-levels': {
       control: 'text',
       description:
-        'Heading levels to offer, from 1 to 6 and separated by spaces; empty removes headings',
+        'Which of h1 to h6 authors can choose, such as "2 3"; none with ""',
       table: { defaultValue: { summary: '1 2 3' } },
     },
     'text-colors': {
       control: false,
       description:
-        'Text colors to offer: CSS colors separated by semicolons, or a list of colors or { color, label } objects. Empty removes the choice',
+        'Your own text colors instead of the built-in ones, such as "#0053c0; #a62424" or [{ color: "#0053c0", label: "Ocean" }]; none with ""',
       table: {
         type: {
           summary: 'string | (string | { color: string; label?: string })[]',
@@ -136,7 +136,7 @@ const meta = {
     },
     'highlight-colors': {
       control: false,
-      description: 'Marker colors to offer, given like text-colors',
+      description: 'Your own marker colors, written like text-colors',
       table: {
         type: {
           summary: 'string | (string | { color: string; label?: string })[]',
@@ -209,7 +209,7 @@ const meta = {
     imageProvider: {
       control: false,
       description:
-        'Supplies images: called with a dropped or pasted file, or with nothing when the image button is pressed. Return a promise of an address, of { src, alt }, or of null to cancel. Without it, files end up inside the value as data URLs',
+        'Your upload: it receives a picture the author added and resolves to its address, as text or { src, alt }. The image button runs it without a file, so you can open your media library; null adds nothing. Unless set, pictures are stored in the value itself',
       table: {
         type: {
           summary: '(file?: File) => Promise<string | { src, alt } | null>',
@@ -219,7 +219,7 @@ const meta = {
     embedProvider: {
       control: false,
       description:
-        'Decides what may be embedded: called with the address or code the user entered. Return a promise of an address or { src, title, width, height }, of null to refuse it, or of undefined to leave it to the editor',
+        'Your rules for embeds: it receives what the author typed and resolves to the address to show, as text or { src, title, width, height }. null turns the embed down, undefined applies the built-in rules',
       table: {
         type: {
           summary:
@@ -240,8 +240,7 @@ const meta = {
     },
     onChange: {
       action: 'change',
-      description:
-        'Fires when the user leaves the editor after changing something.',
+      description: 'Fires once the user is done with a change and moves on.',
       table: { category: 'Events' },
     },
     onFocus: {

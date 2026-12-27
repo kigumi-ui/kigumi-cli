@@ -197,9 +197,9 @@ export interface DateInputRef {
 
   blur: () => void;
 
-  show: () => Promise<void> | undefined;
+  show: () => void;
 
-  hide: () => Promise<void> | undefined;
+  hide: () => void;
 
   clear: () => void;
 
@@ -264,18 +264,16 @@ export const DateInput = forwardRef<DateInputRef, DateInputProps>(
             dateinputRef.current &&
             typeof dateinputRef.current.show === 'function'
           ) {
-            return dateinputRef.current.show();
+            dateinputRef.current.show();
           }
-          return undefined;
         },
         hide: () => {
           if (
             dateinputRef.current &&
             typeof dateinputRef.current.hide === 'function'
           ) {
-            return dateinputRef.current.hide();
+            dateinputRef.current.hide();
           }
-          return undefined;
         },
         clear: () => {
           if (

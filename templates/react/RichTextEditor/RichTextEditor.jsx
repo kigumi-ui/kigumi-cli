@@ -66,6 +66,7 @@ export const RichTextEditor = React.forwardRef(
       onInvalid,
       onSelect,
       onSuggestionsError,
+      value,
       autocorrect,
       spellcheck,
       'text-colors': textColors,
@@ -171,6 +172,13 @@ export const RichTextEditor = React.forwardRef(
       onSuggestionsError,
     ]);
 
+    // React 18 writes `value` as an attribute, which is only the default: set
+    // it on the element as well, so the parent's value always shows.
+    React.useEffect(() => {
+      const el = richTextEditorRef.current;
+      if (el && value !== undefined && el.value !== value) el.value = value;
+    }, [value]);
+
     React.useEffect(() => {
       const el = richTextEditorRef.current;
       if (!el) return;
@@ -256,6 +264,7 @@ export const RichTextEditor = React.forwardRef(
         ref={richTextEditorRef}
         class={clsx('RichTextEditor', className)}
         {...props}
+        value={value}
       >
         {children}
       </wa-rich-text-editor>

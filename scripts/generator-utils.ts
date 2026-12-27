@@ -419,6 +419,11 @@ export function methodJsdocLines(
   return propJsdocLines(method, indent, options);
 }
 
+/** Whether a Template sets this prop as a property, see `propertyProps`. */
+export function isSetAsProperty(prop: ComponentProp): boolean {
+  return Boolean(prop.javascriptOnly || prop.acceptsList);
+}
+
 /**
  * The registry props a Template sets as JavaScript properties: the ones Web
  * Awesome reads no other way (Slider's `valueFormatter`), and the ones that
@@ -431,7 +436,7 @@ export function propertyProps(
   props: readonly ComponentProp[]
 ): (ComponentProp & { property: string })[] {
   return props
-    .filter((prop) => prop.javascriptOnly || prop.acceptsList)
+    .filter(isSetAsProperty)
     .map((prop) => ({ ...prop, property: toCamelCase(prop.name) }));
 }
 

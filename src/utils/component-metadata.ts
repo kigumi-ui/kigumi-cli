@@ -3214,7 +3214,6 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
     methods: [
       {
         name: 'reload',
-        returns: 'Promise<void>',
       },
       {
         name: 'show',
@@ -3883,11 +3882,9 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'show',
-        returns: 'Promise<void>',
       },
       {
         name: 'hide',
-        returns: 'Promise<void>',
       },
       {
         name: 'clear',
@@ -10059,12 +10056,10 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       {
         name: 'show',
         description: 'Opens the popup.',
-        returns: 'Promise<void>',
       },
       {
         name: 'hide',
         description: 'Closes the popup.',
-        returns: 'Promise<void>',
       },
       {
         name: 'setCustomValidity',
@@ -10578,11 +10573,9 @@ export const COMPONENT_METADATA: Record<string, ComponentMetadata> = {
       },
       {
         name: 'requestFullscreen',
-        returns: 'Promise<void>',
       },
       {
         name: 'exitFullscreen',
-        returns: 'Promise<void>',
       },
       {
         name: 'getVideoElement',

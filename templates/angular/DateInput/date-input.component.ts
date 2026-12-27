@@ -298,15 +298,11 @@ export class DateInputComponent implements AfterViewInit, OnDestroy, OnChanges {
   blur(): void {
     (this.elementRef.nativeElement as unknown as { blur: () => void }).blur();
   }
-  show(): Promise<void> {
-    return (
-      this.elementRef.nativeElement as unknown as { show: () => Promise<void> }
-    ).show();
+  show(): void {
+    (this.elementRef.nativeElement as unknown as { show: () => void }).show();
   }
-  hide(): Promise<void> {
-    return (
-      this.elementRef.nativeElement as unknown as { hide: () => Promise<void> }
-    ).hide();
+  hide(): void {
+    (this.elementRef.nativeElement as unknown as { hide: () => void }).hide();
   }
   clear(): void {
     (this.elementRef.nativeElement as unknown as { clear: () => void }).clear();

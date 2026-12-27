@@ -58,8 +58,8 @@ Experimental: Web Awesome may still change it in a minor release. It adds about 
 
 These three have no attribute, so bind them from code (Vue `:image-provider`, Angular `[imageProvider]`):
 
-- `imageProvider`: `(file?) => Promise<string | { src, alt } | null>`. Upload the file and answer its address. Without it, pasted images end up inside the value as data URLs. The image button calls it without a file; answer `null` to cancel.
-- `embedProvider`: `(input) => Promise<string | { src, title, width, height } | null | undefined>`. `null` refuses an address, `undefined` leaves it to the editor.
+- `imageProvider`: `(file?) => Promise<string | { src, alt } | null>`. Your upload: store the picture and resolve to its address. The image button runs it without a file, so you can open a media library; `null` adds nothing. Unless you set it, pictures are stored in the value itself.
+- `embedProvider`: `(input) => Promise<string | { src, title, width, height } | null | undefined>`. `null` turns the embed down, `undefined` applies the built-in rules.
 - `suggestions`: mentions, one entry per trigger character:
 
 ```tsx
@@ -80,7 +80,7 @@ const mentions = [
 />;
 ```
 
-With a `value`, the choice is saved as `<span data-mention="ID">Name</span>`. A `formatter` returns HTML for a row, so escape what users wrote.
+With a `value`, the choice is saved as `<span data-mention="ID">Name</span>`. With a `formatter` you draw a row yourself as HTML; never put text from users into it unescaped.
 
 **From code:** `runCommand('bold')`, `runCommand('heading', { level: 2 })`, `isActive('bold')`, `insertText()`, `insertHtml()`, `undo()`, `redo()`, `getSelection()`. The selected text is `selectedText` on the element: React `ref.current?.element?.selectedText`, Vue `editor.value?.element?.selectedText`, Angular `editor.elementRef.nativeElement.selectedText`. Keep your own buttons in step in `onSelectionchange` (Vue `@selectionchange`, Angular `(selectionchange)`).
 

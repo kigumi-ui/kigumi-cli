@@ -412,7 +412,7 @@ A registry prop marked `acceptsList: true` (Rich Text Editor's `text-colors` and
 
 ### 17. A method gives back what the element returns (issue #323)
 
-The metadata records `returns` for each public method that has a result. The React ref types it as `Result | undefined`, since the element may not be there yet, and Angular as `Result`; Vue infers it. The function harnesses fail on a wrapper that drops the result.
+The metadata records `returns` for each public method that has a result; `Promise<void>` counts as none, since handing it back would break an arrow function in `useEffect`. The React ref types it as `Result | undefined`, since the element may not be there yet, and Angular as `Result`; Vue infers it. The function harnesses fail on a wrapper that drops the result.
 
 ---
 

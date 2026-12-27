@@ -391,6 +391,12 @@ async function proOnlyKeys(
 }
 
 /**
+ * Return types a wrapper does not pass on. A promise of nothing carries no
+ * result, and handing it back would break `useEffect(() => ref.current?.show())`.
+ */
+const NO_RESULT = new Set(['void', 'Promise<void>']);
+
+/**
  * Component and CSS metadata for every component a manifest declares: the
  * parser without its I/O.
  *
@@ -484,7 +490,7 @@ export function buildMetadata(
             name: method.name!,
             description: method.description!,
             parameters: params.length > 0 ? params : undefined,
-            ...(returns && returns !== 'void' ? { returns } : {}),
+            ...(returns && !NO_RESULT.has(returns) ? { returns } : {}),
           };
         });
 
