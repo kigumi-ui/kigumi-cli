@@ -6213,6 +6213,224 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/known-date/known-date.js`,
     tier: 'free',
   },
+  lightbox: {
+    name: 'Lightbox',
+    tagName: 'wa-lightbox',
+    category: 'Media',
+    description:
+      'Shows the images and videos of a gallery one at a time, full screen, with captions and zoom',
+    dependencies: ['lightbox-item'],
+    files: {
+      react: ['components/Lightbox.tsx', 'types/lightbox.d.ts'],
+      vue: ['components/Lightbox.vue'],
+      angular: ['components/Lightbox/lightbox.component.ts'],
+    },
+    props: [
+      {
+        name: 'open',
+        type: 'boolean',
+        default: 'false',
+        description: 'Whether the viewer is showing',
+      },
+      {
+        name: 'index',
+        type: 'number',
+        default: '0',
+        description:
+          'Position of the item to show, counted from 0; set it before opening to pick the first one',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        description:
+          'Accessible name of the viewer, such as the name of the gallery',
+      },
+      {
+        name: 'loop',
+        type: 'boolean',
+        default: 'false',
+        description:
+          'Continues with the first item after the last one, and the other way round',
+      },
+      {
+        name: 'with-thumbnails',
+        type: 'boolean',
+        default: 'false',
+        description: 'Adds a row of thumbnails to jump to any item',
+      },
+      {
+        name: 'without-navigation',
+        type: 'boolean',
+        default: 'false',
+        description:
+          'Leaves out the previous and next buttons; swiping and arrow keys stay available',
+      },
+      {
+        name: 'without-counter',
+        type: 'boolean',
+        default: 'false',
+        description: 'Leaves out the position display, such as 3 of 12',
+      },
+      {
+        name: 'without-zoom',
+        type: 'boolean',
+        default: 'false',
+        description: 'Turns zooming off, including its button',
+      },
+    ],
+    importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/lightbox/lightbox.js`,
+    tier: 'free',
+  },
+  'lightbox-item': {
+    name: 'LightboxItem',
+    tagName: 'wa-lightbox-item',
+    category: 'Media',
+    description:
+      'One image or video of a lightbox, wrapped around the thumbnail that opens it',
+    dependencies: [],
+    files: {
+      react: ['components/LightboxItem.tsx', 'types/lightbox-item.d.ts'],
+      vue: ['components/LightboxItem.vue'],
+      angular: ['components/LightboxItem/lightbox-item.component.ts'],
+    },
+    props: [
+      {
+        name: 'type',
+        type: 'string',
+        values: ['image', 'video'],
+        default: 'image',
+        description:
+          'Whether the item is a picture or a video; a video gets a play button on its thumbnail',
+      },
+      {
+        name: 'src',
+        type: 'string',
+        default: "''",
+        description:
+          'Address of the full-size file; also where the thumbnail links to without JavaScript',
+      },
+      {
+        name: 'srcset',
+        type: 'string',
+        default: "''",
+        description:
+          'Full-size image in several resolutions, written like the srcset of an img',
+      },
+      {
+        name: 'sizes',
+        type: 'string',
+        default: "''",
+        description:
+          'Display width that goes with srcset; worked out from the viewport and the zoom when left out',
+      },
+      {
+        name: 'alt',
+        type: 'string',
+        default: "''",
+        description:
+          "Text alternative for the full-size media; falls back to the thumbnail's own alt",
+      },
+      {
+        name: 'caption',
+        type: 'string',
+        default: "''",
+        description: 'Text shown with the item in the viewer',
+      },
+      {
+        name: 'thumbnail',
+        type: 'string',
+        default: "''",
+        description:
+          'Address of a small preview, for an item without an img inside',
+      },
+      {
+        name: 'width',
+        type: 'number',
+        description:
+          'Natural width of the full-size media in pixels; with height it reserves the space before loading',
+      },
+      {
+        name: 'height',
+        type: 'number',
+        description: 'Natural height of the full-size media in pixels',
+      },
+    ],
+    importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/lightbox-item/lightbox-item.js`,
+    tier: 'free',
+  },
+  timeline: {
+    name: 'Timeline',
+    tagName: 'wa-timeline',
+    category: 'Organization',
+    description: 'Lists events in the order they happened, along a line',
+    dependencies: ['timeline-item'],
+    files: {
+      react: ['components/Timeline.tsx', 'types/timeline.d.ts'],
+      vue: ['components/Timeline.vue'],
+      angular: ['components/Timeline/timeline.component.ts'],
+    },
+    props: [
+      {
+        name: 'orientation',
+        type: 'string',
+        values: ['horizontal', 'vertical', 'auto'],
+        default: 'vertical',
+        description:
+          'Direction of the line; auto runs in a row where the items fit and in a column where they do not',
+      },
+      {
+        name: 'marker-placement',
+        type: 'string',
+        values: ['start', 'end', 'alternate'],
+        default: 'start',
+        description:
+          'Side of the content the markers are on; alternate switches from item to item. Column layout only',
+      },
+      {
+        name: 'marker-alignment',
+        type: 'string',
+        values: ['start', 'center'],
+        default: 'start',
+        description:
+          'Puts the marker at the first line of its item or at the middle of it. Column layout only',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        default: "''",
+        description:
+          'Accessible name of the timeline; worth setting when a page has several',
+      },
+    ],
+    importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/timeline/timeline.js`,
+    tier: 'free',
+  },
+  'timeline-item': {
+    name: 'TimelineItem',
+    tagName: 'wa-timeline-item',
+    category: 'Organization',
+    description:
+      'One event of a timeline, with a marker, its content and an optional opposite side',
+    dependencies: [],
+    files: {
+      react: ['components/TimelineItem.tsx', 'types/timeline-item.d.ts'],
+      vue: ['components/TimelineItem.vue'],
+      angular: ['components/TimelineItem/timeline-item.component.ts'],
+    },
+    props: [
+      {
+        name: 'variant',
+        type: 'string',
+        values: ['neutral', 'brand', 'success', 'warning', 'danger'],
+        default: 'neutral',
+        description:
+          'Semantic color of the marker; add an icon or text, since color alone carries no meaning',
+      },
+    ],
+    importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/timeline-item/timeline-item.js`,
+    tier: 'free',
+  },
   video: {
     name: 'Video',
     tagName: 'wa-video',

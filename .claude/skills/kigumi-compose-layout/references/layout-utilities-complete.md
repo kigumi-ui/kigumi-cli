@@ -173,7 +173,7 @@ These define generic color tokens for the subtree: `--wa-color-fill-quiet`, `--w
 
 ## Custom CSS with WA Design Tokens
 
-When building custom layouts (timelines, steppers, hero sections) that need raw CSS Grid/Flexbox, consume WA design tokens for colors, spacing, and typography to stay consistent with the design system.
+When building custom layouts (hero sections, custom grids) that need raw CSS Grid/Flexbox, consume WA design tokens for colors, spacing, and typography to stay consistent with the design system.
 
 ### Token Categories for Custom CSS
 
@@ -186,64 +186,34 @@ When building custom layouts (timelines, steppers, hero sections) that need raw 
 | Shadows     | `var(--wa-shadow-*)`                               | `var(--wa-shadow-m)`                                      |
 | Transitions | `var(--wa-transition-*)`                           | `var(--wa-transition-fast)`                               |
 
-### Example: Custom Timeline
+### Timelines and Steppers Are Components
 
-A vertical timeline using CSS Grid with WA tokens for consistent theming:
+Do not build a timeline or a stepper by hand: use `Timeline` with `TimelineItem` for events in order, and `Stepper` with `Step` for progress through a process. `Timeline` is experimental: Web Awesome may still change it in a minor release.
+
+```bash
+npx kigumi add timeline timeline-item
+```
 
 ```tsx
-const timelineStyles: React.CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: 'auto 2px 1fr',
-  gap: 'var(--wa-space-m)',
-};
-
-const railStyle: React.CSSProperties = {
-  backgroundColor: 'var(--wa-color-surface-border)',
-  borderRadius: 'var(--wa-border-radius-pill)',
-};
-
-const nodeStyle: React.CSSProperties = {
-  width: '12px',
-  height: '12px',
-  borderRadius: '50%',
-  backgroundColor: 'var(--wa-color-brand)',
-  border: '2px solid var(--wa-color-surface-raised)',
-  alignSelf: 'start',
-  marginTop: 'var(--wa-space-xs)',
-};
-
-export function Timeline({
-  items,
+export function OrderHistory({
+  events,
 }: {
-  items: { title: string; date: string; description: string }[];
+  events: { title: string; date: string; description: string }[];
 }) {
   return (
-    <div style={timelineStyles}>
-      {items.map((item, i) => (
-        <React.Fragment key={i}>
-          <div style={nodeStyle} />
-          <div
-            style={
-              i < items.length - 1
-                ? railStyle
-                : { ...railStyle, visibility: 'hidden' }
-            }
-          />
-          <div
-            className="wa-stack wa-gap-2xs"
-            style={{ paddingBottom: 'var(--wa-space-l)' }}
-          >
-            <strong>{item.title}</strong>
-            <small style={{ color: 'var(--wa-color-text-quiet)' }}>
-              {item.date}
-            </small>
-            <p>{item.description}</p>
-          </div>
-        </React.Fragment>
+    <Timeline label="Order history">
+      {events.map((event) => (
+        <TimelineItem key={event.title}>
+          <span slot="opposite">{event.date}</span>
+          <strong>{event.title}</strong>
+          <p>{event.description}</p>
+        </TimelineItem>
       ))}
-    </div>
+    </Timeline>
   );
 }
 ```
 
-**Key principle:** Use WA layout utilities (`.wa-stack`, `.wa-grid`, etc.) wherever they fit. Only drop to custom CSS when the layout primitive doesn't exist (e.g., timelines, steppers, custom grids with fixed track sizing). Always use `var(--wa-*)` tokens instead of hardcoded values for colors, spacing, and typography.
+`orientation="auto"` runs in a row where the items fit and in a column where they do not. For a marker with an icon, put `<Icon slot="icon" name="check" />` in the item. In Angular, write the items as `<wa-timeline-item>` inside `<k-timeline>`, with `TimelineItemComponent` imported, and give an avatar in the marker its size yourself: `<k-avatar slot="icon" style="--size: 2.5em">`.
+
+**Key principle:** Use WA layout utilities (`.wa-stack`, `.wa-grid`, etc.) wherever they fit. Only drop to custom CSS when the layout primitive doesn't exist (e.g., custom grids with fixed track sizing). Always use `var(--wa-*)` tokens instead of hardcoded values for colors, spacing, and typography.

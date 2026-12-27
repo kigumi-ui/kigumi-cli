@@ -101,6 +101,7 @@ export const ANGULAR_OMITTED_INPUTS: Readonly<
   ],
   'radar-chart': ['type', 'x-label', 'y-label', 'index-axis', 'plugins'],
   'scatter-chart': ['type', 'plugins'],
+  'timeline-item': ['with-opposite', 'with-icon', 'role'],
   'toast-item': ['with-icon'],
   'time-input': ['with-label', 'with-hint'],
   'known-date': ['with-label', 'with-hint'],

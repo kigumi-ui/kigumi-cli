@@ -357,8 +357,8 @@ Next steps:
    - docs/src/components/ui/ComponentName/ wrapper + index.ts export
    - docs/src/stories/ComponentName.stories.tsx (argTypes, ChromaticOnly,
      interaction-tagged Default with play if the component emits events)
-   - Register the story in docs/.storybook-test/main.ts AND
-     docs/vitest.storybook.config.ts (interaction-test lane)
+   - Add the story's name to INTERACTION_STORIES in
+     docs/.storybook-test/interaction-stories.ts (interaction-test lane)
    - StorybookComponentGrid.tsx entry + 920x600 dark PNG in
      docs/src/assets/components/
    - Relevant kigumi-compose-* skill tables; component counts in

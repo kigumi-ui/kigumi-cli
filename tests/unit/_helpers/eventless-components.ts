@@ -26,6 +26,7 @@ export const EVENTLESS_COMPONENTS: readonly string[] = [
   'format-bytes',
   'format-date',
   'format-number',
+  'lightbox-item',
   'line-chart',
   'markdown',
   'option',
@@ -45,5 +46,7 @@ export const EVENTLESS_COMPONENTS: readonly string[] = [
   'step',
   'tab',
   'tab-panel',
+  'timeline',
+  'timeline-item',
   'toast',
 ];

@@ -33,6 +33,7 @@ export const INTERACTION_STORIES = [
   'Drawer',
   'Dropdown',
   'Input',
+  'Lightbox',
   'NumberInput',
   'OtpInput',
   'Pagination',

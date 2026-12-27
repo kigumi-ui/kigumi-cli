@@ -289,7 +289,7 @@ What this enables:
 - **Pages Router CSS policy**: Next forbids global CSS imports anywhere other than `pages/_app.tsx`. Kigumi handles this at generation time by (a) omitting the `layers.css` import from the generated `lib/kigumi.ts` and (b) stripping the per-component `import './<Name>.css';` line from each generated wrapper. Both are unconditional when `detectNextRouter(cwd) === 'pages'`, and unchanged for App Router. Per-component stub CSS files are still emitted so users can add imports to `_app.tsx` if they want custom styles.
 - `generateGitIgnore` adds `.kigumi/cache/` in addition to `.kigumi/foreign/`. `.kigumi/snapshots/` stays tracked (three-way merge depends on it); `.npmrc` stays committable: it holds no secret, only the registry URL and, on Pro, a `${WEBAWESOME_NPM_TOKEN}` reference unless the user npmrc holds the token.
 
-Do not add a `'next'` entry to the `framework` enum — duplicating templates under `templates/nextjs/` would force parallel maintenance of 89 components for no gain.
+Do not add a `'next'` entry to the `framework` enum — duplicating templates under `templates/nextjs/` would force parallel maintenance of 93 components for no gain.
 
 ---
 
@@ -442,7 +442,7 @@ flowchart TD
     end
 
     subgraph Utils["utils/"]
-        registry["registry.ts\n89 ComponentDefinitions\nprops, deps, files, importPath"]
+        registry["registry.ts\n93 ComponentDefinitions\nprops, deps, files, importPath"]
         template["template.ts\nmaterializeTemplate (read + tier swap)"]
         tier["tier.ts\nFree/Pro detection\ndetectTier"]
         config["config.ts\ncosmiconfig loader\nloadConfig, saveConfig, getConfig"]
@@ -479,9 +479,9 @@ flowchart TD
     end
 
     subgraph Templates["templates/"]
-        tpl_react["react/ — 89 components\n.tsx, .jsx, .css"]
-        tpl_vue["vue/ — 89 components\n.vue, .js.vue, .css"]
-        tpl_angular["angular/ — 89 components\n.component.ts, .component.css"]
+        tpl_react["react/ — 93 components\n.tsx, .jsx, .css"]
+        tpl_vue["vue/ — 93 components\n.vue, .js.vue, .css"]
+        tpl_angular["angular/ — 93 components\n.component.ts, .component.css"]
     end
 
     CLI --> Commands
@@ -834,7 +834,7 @@ START: Change affects tier detection or packages
   - These items show the component to users. Passing them says nothing about whether the Template is correct; the harnesses and consumer tsc above do. `pnpm validate:story-lanes` and `pnpm validate:agents` check the lane registration and the counts; nothing else here is validated
   - `docs/src/components/ui/{ComponentName}/` wrapper + export in `docs/src/components/ui/index.ts`
   - `docs/src/stories/{ComponentName}.stories.tsx` with argTypes, a `ChromaticOnly` story, and (if the component emits events) an `interaction`-tagged `Default` story with a `play` function
-  - Interaction-test lane registration: add the story file to BOTH `docs/.storybook-test/main.ts` (`stories`) and `docs/vitest.storybook.config.ts` (`server.warmup.clientFiles`)
+  - Interaction-test lane registration: add the story's name to `INTERACTION_STORIES` in `docs/.storybook-test/interaction-stories.ts`, which both lane configs read
   - Components overview grid: entry in `componentsByCategory` in `docs/src/components/storybook/StorybookComponentGrid.tsx` + 920×600 dark-theme PNG in `docs/src/assets/components/`
   - Relevant `kigumi-compose-*` skill selection tables (e.g. form controls → `kigumi-compose-form/SKILL.md` + `references/form-component-cheatsheet.md`)
   - Component counts in `templates/AGENTS.md` and `.claude/skills/kigumi-angular/SKILL.md`

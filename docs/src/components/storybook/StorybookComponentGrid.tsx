@@ -87,6 +87,10 @@ import knownDateImage from '@/assets/components/known-date.png';
 import timeInputImage from '@/assets/components/time-input.png';
 import randomContentImage from '@/assets/components/random-content.png';
 import markdownImage from '@/assets/components/markdown.png';
+import lightboxImage from '@/assets/components/lightbox.png';
+import lightboxItemImage from '@/assets/components/lightbox-item.png';
+import timelineImage from '@/assets/components/timeline.png';
+import timelineItemImage from '@/assets/components/timeline-item.png';
 import './StorybookComponentGrid.css';
 
 type ComponentEntry = {
@@ -369,6 +373,19 @@ const componentsByCategory: Record<string, ComponentEntry[]> = {
       imageUrl: iconImage,
     },
     {
+      name: 'Lightbox',
+      description: 'Full-screen viewer for the images and videos of a gallery.',
+      kind: 'Components/Lightbox',
+      imageUrl: lightboxImage,
+    },
+    {
+      name: 'Lightbox Item',
+      description:
+        'One image or video of a Lightbox, opened from its thumbnail.',
+      kind: 'Components/Lightbox Item',
+      imageUrl: lightboxItemImage,
+    },
+    {
       name: 'Zoomable Frame',
       description:
         'Iframe with built-in zoom controls and discrete zoom levels.',
@@ -514,6 +531,19 @@ const componentsByCategory: Record<string, ComponentEntry[]> = {
       description: 'Two resizable panes separated by a draggable divider.',
       kind: 'Components/Split Panel',
       imageUrl: splitPanelImage,
+    },
+    {
+      name: 'Timeline',
+      description: 'Lists events in order along a horizontal or vertical line.',
+      kind: 'Components/Timeline',
+      imageUrl: timelineImage,
+    },
+    {
+      name: 'Timeline Item',
+      description:
+        'One event of a Timeline, with a marker and an optional icon.',
+      kind: 'Components/Timeline Item',
+      imageUrl: timelineItemImage,
     },
   ],
   'Data Display': [

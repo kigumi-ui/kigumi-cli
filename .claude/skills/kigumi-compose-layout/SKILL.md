@@ -140,7 +140,7 @@ Always check if `Page` is installed first. It provides responsive navigation, mo
 ## Related Skills
 
 - **kigumi-compose-form** -- for settings page form content, validated inputs, multi-step wizards
-- **kigumi-compose-data** -- for dashboard metrics, data browser tables, stats cards, empty states
+- **kigumi-compose-data** -- for dashboard metrics, data browser tables, stats cards, timelines, empty states
 - **kigumi-compose-overlay** -- for side panels, notification drawers, confirmation dialogs
 
 ## References
