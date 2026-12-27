@@ -129,10 +129,17 @@ jobs:
         with:
           version-script: pnpm run version
           publish-script: pnpm release
-          create-github-releases: true
+          # The next step does this: the action sends the whole CHANGELOG.md.
+          create-github-releases: false
+          push-git-tags: true
           commit-message: "chore(release): bump version"
           pr-title: "chore(release): bump version"
           # v1 took this from the GITHUB_TOKEN env var; v2 requires it as an
           # explicit input. Still the PAT, because the default token cannot
           # open the version PR.
           github-token: ${{ secrets.PERSONAL_GITHUB_TOKEN }}
+
+      - name: Create the GitHub release page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm exec tsx scripts/release-page.ts
