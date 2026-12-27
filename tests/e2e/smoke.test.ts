@@ -157,9 +157,7 @@ describe('E2E Smoke Test - Free Tier', () => {
       'utf-8'
     );
 
-    expect(viteConfig).toContain("import path from 'path'");
-    expect(viteConfig).toContain('resolve:');
-    expect(viteConfig).toContain("'@'");
+    expect(viteConfig).toContain("'@': '/src'");
   });
 
   it('should configure tsconfig.app.json correctly', async () => {
@@ -365,16 +363,7 @@ describe('E2E Smoke Test - Idempotency', () => {
         'utf-8'
       );
 
-      // Count path imports - should be exactly 1
-      const pathImportCount1 = (
-        viteConfig1.match(/import path from ['"]path['"]/g) || []
-      ).length;
-      const pathImportCount2 = (
-        viteConfig2.match(/import path from ['"]path['"]/g) || []
-      ).length;
-
-      expect(pathImportCount1).toBe(1);
-      expect(pathImportCount2).toBe(1);
+      expect(viteConfig1.match(/'@':/g)).toHaveLength(1);
       expect(viteConfig2).toBe(viteConfig1);
     },
     DOUBLE_INIT_TIMEOUT_MS

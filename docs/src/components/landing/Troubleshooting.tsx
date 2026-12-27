@@ -165,8 +165,8 @@ const FAQ_ITEMS: FaqItem[] = [
         </p>
         <CodeBlock
           multiline
-          value={`resolve: {\n  alias: { '@': path.resolve(__dirname, './src') }\n}`}
-          copyValue="resolve: {\n  alias: { '@': path.resolve(__dirname, './src') }\n}"
+          value={`resolve: {\n  alias: { '@': '/src' }\n}`}
+          copyValue="resolve: {\n  alias: { '@': '/src' }\n}"
         />
         <p>
           <strong>tsconfig.json:</strong>

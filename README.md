@@ -451,7 +451,7 @@ If you see errors like `Cannot find module '@/lib/kigumi'`, configure path alias
 export default defineConfig({
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': '/src',
     },
   },
 });

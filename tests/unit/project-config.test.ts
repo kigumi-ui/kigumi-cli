@@ -9,6 +9,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import fs from 'fs-extra';
 import path from 'path';
 import os from 'os';
+import ts from 'typescript';
 
 // Import the functions under test
 import {
@@ -291,9 +292,49 @@ export default defineConfig({
       path.join(testDir, 'vite.config.ts'),
       'utf-8'
     );
-    expect(updated).toContain("import path from 'path'");
-    expect(updated).toContain('resolve:');
-    expect(updated).toContain("'@'");
+    expect(updated).toContain("'@': '/src'");
+    expect(updated).not.toContain('import path');
+  });
+
+  // Vite 6 and 7 templates ship no @types/node, and their build typechecks
+  // vite.config.ts (issue #317).
+  it('writes an alias that typechecks without Node types', async () => {
+    await fs.writeJSON(path.join(testDir, 'package.json'), { type: 'module' });
+    await fs.writeFile(
+      path.join(testDir, 'stubs.d.ts'),
+      `declare module 'vite' { export function defineConfig<T>(config: T): T }
+declare module '@vitejs/plugin-react' { export default function react(): unknown }`
+    );
+    const configPath = path.join(testDir, 'vite.config.ts');
+    await fs.writeFile(
+      configPath,
+      `import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})`
+    );
+
+    expect(await configureVitePathAliases(testDir, mockOutput)).toBe(true);
+
+    const program = ts.createProgram(
+      [configPath, path.join(testDir, 'stubs.d.ts')],
+      {
+        target: ts.ScriptTarget.ES2022,
+        lib: ['lib.es2023.d.ts'],
+        module: ts.ModuleKind.ESNext,
+        moduleResolution: ts.ModuleResolutionKind.Bundler,
+        types: [],
+        strict: true,
+        noEmit: true,
+      }
+    );
+    const errors = ts
+      .getPreEmitDiagnostics(program)
+      .map((d) => ts.flattenDiagnosticMessageText(d.messageText, ' '));
+    expect(errors).toEqual([]);
+    expect(await fs.readFile(configPath, 'utf-8')).toContain("'@': '/src'");
   });
 
   it('should not modify if alias already exists', async () => {
@@ -319,7 +360,7 @@ export default defineConfig({
     expect(result).toBe(false);
   });
 
-  it('should add fileURLToPath import for ESM projects', async () => {
+  it('should resolve from the config file when an ESM config sets root', async () => {
     await fs.writeJSON(path.join(testDir, 'package.json'), {
       type: 'module',
     });
@@ -327,6 +368,7 @@ export default defineConfig({
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  root: 'app',
   plugins: [react()],
 })`;
     await fs.writeFile(path.join(testDir, 'vite.config.ts'), viteConfig);
@@ -343,11 +385,12 @@ export default defineConfig({
     expect(updated).toContain('path.dirname(fileURLToPath(import.meta.url))');
   });
 
-  it('should use __dirname for non-ESM projects', async () => {
+  it('should use __dirname when a non-ESM config sets root', async () => {
     const viteConfig = `import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  root: 'app',
   plugins: [react()],
 })`;
     await fs.writeFile(path.join(testDir, 'vite.config.ts'), viteConfig);
@@ -363,7 +406,7 @@ export default defineConfig({
     expect(updated).not.toContain('fileURLToPath');
   });
 
-  it('should add fileURLToPath when path already imported in ESM project', async () => {
+  it('should add fileURLToPath when path is already imported and root is set', async () => {
     await fs.writeJSON(path.join(testDir, 'package.json'), {
       type: 'module',
     });
@@ -372,6 +415,7 @@ import path from 'path'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  root: 'app',
   plugins: [react()],
 })`;
     await fs.writeFile(path.join(testDir, 'vite.config.ts'), viteConfig);
