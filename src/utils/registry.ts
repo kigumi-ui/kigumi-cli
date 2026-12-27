@@ -705,6 +705,13 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         default: '1',
         description: "Sets the animation's playback rate",
       },
+      {
+        name: 'keyframes',
+        type: 'array',
+        javascriptOnly: true,
+        description:
+          'Your own keyframes, as the Web Animations API takes them; they replace the built-in animation. Pass the same array on every render: a new one restarts the animation',
+      },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/animation/animation.js`,
     tier: 'free',
@@ -1595,6 +1602,20 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         default: '250',
         description:
           'Milliseconds of typing pause before options are requested in server mode',
+      },
+      {
+        name: 'filter',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Decides which options stay while the user types: gets an option and the typed text, returns true to keep it. Without it, options whose label contains the text stay. Not used in server mode',
+      },
+      {
+        name: 'dataSource',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Loads the options for the typed text, such as from your API: gets { query, signal } and returns { value, label } objects, elements or trusted HTML, directly or as a promise. Pass the same function on every render: a new one loads again while the list is open',
       },
     ],
     deprecatedMethods: FORM_CONTROL_METHODS,
@@ -6475,6 +6496,20 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         description: 'A BCP-47 locale override',
       },
+      {
+        name: 'isDateDisabled',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Blocks each day it returns true for, on top of min, max and the other disabling props',
+      },
+      {
+        name: 'dayContent',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Returns what a day shows in place of its number: trusted HTML, a Lit template, or null to keep the number. Screen readers announce only the date',
+      },
     ],
     importPath: `${WEB_AWESOME_FREE_PACKAGE}/dist/components/date-picker/date-picker.js`,
     tier: 'pro',
@@ -6691,6 +6726,20 @@ export const LOCAL_REGISTRY: ComponentRegistry = {
         type: 'string',
         description:
           'Custom validation message; the control is invalid while it is set',
+      },
+      {
+        name: 'isDateDisabled',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Blocks each day of the popup calendar it returns true for, on top of min, max and the other disabling props. A typed date is not checked, so validate it as well',
+      },
+      {
+        name: 'dayContent',
+        type: 'function',
+        javascriptOnly: true,
+        description:
+          'Returns what a day in the popup calendar shows in place of its number: trusted HTML, a Lit template, or null to keep the number. Screen readers announce only the date',
       },
     ],
     deprecatedMethods: DATE_CONTROL_METHODS,

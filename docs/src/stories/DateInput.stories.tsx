@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DateInput } from '@/components/ui';
-import { fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
+
+/** Bastille Day: closed, so nobody can book it. */
+const isHoliday = (date: Date): boolean =>
+  date.getMonth() === 6 && date.getDate() === 14;
 
 /** A segmented date field with an optional popup calendar, for use in forms */
 const meta = {
@@ -168,6 +172,20 @@ const meta = {
       description:
         'Custom validation message; the control is invalid while it is set',
     },
+    isDateDisabled: {
+      control: false,
+      description:
+        'Blocks each day of the popup calendar it returns true for, on top of min, max and the other disabling props. A typed date is not checked, so validate it as well',
+      table: { type: { summary: '(date: Date) => boolean' } },
+    },
+    dayContent: {
+      control: false,
+      description:
+        'Returns what a day in the popup calendar shows in place of its number: trusted HTML, a Lit template, or null to keep the number. Screen readers announce only the date',
+      table: {
+        type: { summary: '(date: Date) => string | TemplateResult | null' },
+      },
+    },
     onInput: {
       action: 'input',
       description:
@@ -252,6 +270,36 @@ export const Required: Story = {
 /** Selecting a start and end date in one field. */
 export const RangeMode: Story = {
   args: { label: 'Trip dates', mode: 'range' },
+};
+
+/**
+ * Blocks a holiday in the popup calendar and marks it. A date typed into the
+ * field is not checked, so validate it as well.
+ */
+export const Holidays: Story = {
+  tags: ['interaction'],
+  args: {
+    label: 'Appointment',
+    value: '2026-07-02',
+    isDateDisabled: isHoliday,
+    dayContent: (date) => (isHoliday(date) ? '🎉' : null),
+  },
+  play: async ({ canvasElement }) => {
+    const host = canvasElement.querySelector<
+      HTMLElement & { show?: () => void }
+    >('wa-date-input');
+    await customElements.whenDefined('wa-date-input');
+    host?.show?.();
+    const day = (iso: string) =>
+      host?.shadowRoot
+        ?.querySelector('wa-date-picker')
+        ?.shadowRoot?.querySelector(`[data-date="${iso}"]`);
+    await waitFor(() =>
+      expect(day('2026-07-14')).toHaveAttribute('aria-disabled', 'true')
+    );
+    await expect(day('2026-07-14')?.textContent.trim()).toBe('🎉');
+    await expect(day('2026-07-15')).toHaveAttribute('aria-disabled', 'false');
+  },
 };
 
 export const ChromaticOnly: Story = {

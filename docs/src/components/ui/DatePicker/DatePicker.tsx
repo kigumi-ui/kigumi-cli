@@ -7,10 +7,24 @@ import {
   type HTMLAttributes,
 } from 'react';
 import clsx from 'clsx';
+import type WaDatePicker from '@awesome.me/webawesome-pro/dist/components/date-picker/date-picker.js';
 import '@awesome.me/webawesome-pro/dist/components/date-picker/date-picker.js';
 import './DatePicker.css';
 import type { WaFocusDayEvent } from '@awesome.me/webawesome-pro/dist/events/focus-day.js';
 import type { WaViewChangeEvent } from '@awesome.me/webawesome-pro/dist/events/view-change.js';
+
+/**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = (document.createElement(el.localName) as E)[name];
+  }
+}
 
 /**
  * An inline calendar for selecting a single date or a date range
@@ -95,6 +109,12 @@ export interface DatePickerProps extends Omit<
   /** A BCP-47 locale override */
   locale?: string;
 
+  /** Blocks each day it returns true for, on top of min, max and the other disabling props */
+  isDateDisabled?: WaDatePicker['isDateDisabled'];
+
+  /** Returns what a day shows in place of its number: trusted HTML, a Lit template, or null to keep the number. Screen readers announce only the date */
+  dayContent?: WaDatePicker['dayContent'];
+
   /** Emitted when the value changes during interaction. */
   onInput?: (event: InputEvent) => void;
 
@@ -133,6 +153,8 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
       onChange,
       onFocusDay,
       onViewChange,
+      isDateDisabled,
+      dayContent,
       ...props
     },
     ref
@@ -228,6 +250,32 @@ export const DatePicker = forwardRef<DatePickerRef, DatePickerProps>(
         el.removeEventListener('wa-view-change', handleViewChange);
       };
     }, [onInput, onChange, onFocusDay, onViewChange]);
+
+    const isDateDisabledSet = useRef(false);
+    useEffect(() => {
+      const el = datepickerRef.current as WaDatePicker | null;
+      if (!el) return;
+      if (isDateDisabled !== undefined) {
+        el.isDateDisabled = isDateDisabled;
+        isDateDisabledSet.current = true;
+      } else if (isDateDisabledSet.current) {
+        restoreProperty(el, 'isDateDisabled');
+        isDateDisabledSet.current = false;
+      }
+    }, [isDateDisabled]);
+
+    const dayContentSet = useRef(false);
+    useEffect(() => {
+      const el = datepickerRef.current as WaDatePicker | null;
+      if (!el) return;
+      if (dayContent !== undefined) {
+        el.dayContent = dayContent;
+        dayContentSet.current = true;
+      } else if (dayContentSet.current) {
+        restoreProperty(el, 'dayContent');
+        dayContentSet.current = false;
+      }
+    }, [dayContent]);
 
     return (
       <wa-date-picker

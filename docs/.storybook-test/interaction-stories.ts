@@ -18,6 +18,7 @@
 export const INTERACTION_STORIES = [
   'Accordion',
   'AccordionItem',
+  'Animation',
   'Button',
   'ButtonGroup',
   'Carousel',
@@ -25,6 +26,8 @@ export const INTERACTION_STORIES = [
   'ColorPicker',
   'Combobox',
   'CopyButton',
+  'DateInput',
+  'DatePicker',
   'Details',
   'Dialog',
   'Drawer',

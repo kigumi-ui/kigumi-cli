@@ -390,14 +390,16 @@ Framework plugins a consumer adds on top (`eslint-plugin-react-hooks`, `eslint-p
 
 ### 14. JavaScript-only props are set as properties (issue #296)
 
-Some settings have no attribute: Web Awesome reads them only as a property, like Slider's `valueFormatter`, a function. A registry prop marked `javascriptOnly: true` is an ordinary prop for the consumer, but never takes the attribute path:
+Some settings have no attribute: Web Awesome reads them only as a property, like Slider's `valueFormatter`, a function, or Animation's `keyframes`, an array. A registry prop marked `javascriptOnly: true` is an ordinary prop for the consumer, but never takes the attribute path:
 
-- **Type**: the field's own type on the Web Awesome element, `WaSlider['valueFormatter']` (`WaElement[...]` in Angular), via `javascriptOnlyPropType()`, so it follows the package.
+- **Type**: the field's own type on the Web Awesome element, `WaSlider['valueFormatter']` (`WaElement[...]` in Angular), via `javascriptOnlyPropType()`, so it follows the package. For a Pro component the shim declares exactly these fields (`buildFields()` in `scripts/sync-wa-pro-shim.ts`), so run `pnpm generate:pro-shim` after adding one.
 - **React** (`.tsx`, `.jsx`, docs wrappers) pulls it out of the rest spread. One effect per prop sets it on the element, and calls `restoreProperty()` once the prop becomes `undefined` after the wrapper set it; a ref remembers that, so an inline function that changes every render is only reassigned. React 18 would write a function as an attribute, and React 19 sets a property only once the element is registered, which happens after mount.
 - **Vue** (`.vue`, `.js.vue`) keeps it out of `hostAttributes()` through a `JAVASCRIPT_ONLY` set, sets it on mount, and a `watch` follows changes, restoring the default when it becomes `undefined`.
 - **Angular** binds no attribute for it. `ngOnChanges(changes)` sets it once its `@Input()` arrives and restores the default when a later change takes it away; an input never bound leaves the element alone.
 
-The wrapper writes the property even before the element registers: it lands as an own property, which Lit takes over on upgrade. `restoreProperty()`, emitted by `restorePropertyHelper()` in `scripts/generator-utils.ts` into each Template that needs it, removes that own property, or, once registered, assigns the default a new instance holds. An unset prop never touches the element, so a consumer who sets the property through the ref keeps it. The function harnesses prove all of this for every `javascriptOnly` prop (`proveProperties()` in `tests/unit/template-function-harness.ts`), and the Slider `ValueFormatter` story checks it in a browser against the real element.
+The wrapper writes the property even before the element registers: it lands as an own property, which Lit takes over on upgrade. `restoreProperty()`, emitted by `restorePropertyHelper()` in `scripts/generator-utils.ts` into each Template that needs it, removes that own property, or, once registered, assigns the default a new instance holds. An unset prop never touches the element, so a consumer who sets the property through the ref keeps it. The function harnesses prove all of this for every `javascriptOnly` prop (`proveProperties()` in `tests/unit/template-function-harness.ts`), and an interaction story for each of them (`ValueFormatter`, `Filter`, `DataSource`, `Holidays`, `CustomKeyframes`) checks it in a browser against the real element.
+
+The wrapper passes on whatever it gets, so a prop whose element acts on every new value (`dataSource` loads again, `keyframes` restarts) says in its description to keep the value stable between renders.
 
 ---
 

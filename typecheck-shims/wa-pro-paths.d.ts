@@ -24,12 +24,25 @@ declare module '@awesome.me/webawesome/dist/components/chart/chart.js' {
 }
 
 declare module '@awesome.me/webawesome/dist/components/combobox/combobox.js' {
+  import type WaOption from '@awesome.me/webawesome/dist/components/option/option.js';
+  export interface ComboboxRequest {
+      query: string;
+      signal: AbortSignal;
+  }
+  export type ComboboxOptions = ComboboxOption[] | string | HTMLElement[];
+  export interface ComboboxOption {
+      value: string;
+      label: string;
+      disabled?: boolean;
+  }
   export default class WaCombobox extends HTMLElement {
+    filter: ((option: WaOption, query: string) => boolean) | null;
+    dataSource: ((request: ComboboxRequest) => Promise<ComboboxOptions> | ComboboxOptions) | null;
     reload?(): void;
     show?(): void;
     hide?(): void;
-    focus?(options?: FocusOptions): void;
-    blur?(): void;
+    focus(options?: FocusOptions): void;
+    blur(): void;
     setCustomValidity?(message: string): void;
     formStateRestoreCallback?(state: string | File | FormData | null, reason: 'autocomplete' | 'restore'): void;
     resetValidity?(): void;
@@ -37,9 +50,13 @@ declare module '@awesome.me/webawesome/dist/components/combobox/combobox.js' {
 }
 
 declare module '@awesome.me/webawesome/dist/components/date-input/date-input.js' {
+  export type WaDateInputDayContent = (date: Date) => string | TemplateResult | null;
+  export type TemplateResult = unknown;
   export default class WaDateInput extends HTMLElement {
-    focus?(options?: FocusOptions): void;
-    blur?(): void;
+    isDateDisabled?: (date: Date) => boolean;
+    dayContent?: WaDateInputDayContent;
+    focus(options?: FocusOptions): void;
+    blur(): void;
     show?(): void;
     hide?(): void;
     clear?(): void;
@@ -50,9 +67,12 @@ declare module '@awesome.me/webawesome/dist/components/date-input/date-input.js'
 }
 
 declare module '@awesome.me/webawesome/dist/components/date-picker/date-picker.js' {
-  export type Date = unknown;
+  export type WaDatePickerDayContent = (date: Date) => string | TemplateResult | null;
+  export type TemplateResult = unknown;
   export default class WaDatePicker extends HTMLElement {
-    focus?(options?: FocusOptions): void;
+    isDateDisabled?: (date: Date) => boolean;
+    dayContent?: WaDatePickerDayContent;
+    focus(options?: FocusOptions): void;
     goToDate?(date: string | Date): void;
     goToToday?(): void;
     clear?(): void;
@@ -65,8 +85,8 @@ declare module '@awesome.me/webawesome/dist/components/doughnut-chart/doughnut-c
 
 declare module '@awesome.me/webawesome/dist/components/file-input/file-input.js' {
   export default class WaFileInput extends HTMLElement {
-    focus?(options?: FocusOptions): void;
-    blur?(): void;
+    focus(options?: FocusOptions): void;
+    blur(): void;
     setCustomValidity?(message: string): void;
     formStateRestoreCallback?(state: string | File | FormData | null, reason: 'autocomplete' | 'restore'): void;
     resetValidity?(): void;

@@ -26,6 +26,8 @@
  * - Registry defaults that differ from the element's, see `checkDefaultDrift`.
  * - JavaScript-only registry props the CEM has no such field for (error), see
  *   `checkPropertyDrift`. The attribute checks skip these props.
+ * - Described CEM fields only JavaScript can set that no registry prop
+ *   surfaces and no entry explains (error), see `checkPropertyCoverage`.
  * - Registry tiers the free Web Awesome manifest contradicts, see `checkTierDrift`.
  *
  * Prop-value drift is what silently slipped through before: `component-metadata.ts`
@@ -79,6 +81,7 @@ export interface SyncFinding {
     | 'attribute-missing-from-registry'
     | 'prop-missing-from-cem'
     | 'property-missing-from-cem'
+    | 'property-missing-from-registry'
     | 'stale-allowlist-entry'
     | 'stale-kigumi-deprecation'
     | 'deprecation-missing-from-registry'
@@ -462,6 +465,70 @@ export const COMPONENT_ATTRIBUTE_ALLOWLIST: Readonly<
   },
 };
 
+/** The JavaScript-only fields `checkPropertyCoverage` accepts, each with why. */
+export interface PropertyPolicy {
+  /** Field name -> reason, for a field many components inherit. */
+  global: Readonly<Record<string, string>>;
+  /** Registry key -> field name -> reason. */
+  perComponent: Readonly<Record<string, Readonly<Record<string, string>>>>;
+}
+
+const CHART_CONFIG: Readonly<Record<string, string>> = {
+  config:
+    'whole Chart.js configuration object, set on the element through the ref; the props cover the common settings',
+};
+const RENDERS_TAGS =
+  'draws the tags of a multiple selection with markup of its own; set on the element through the ref';
+const TYPED_TEXT = 'text the user is typing, which the element keeps itself';
+
+/**
+ * Described fields with no attribute that Kigumi deliberately does not
+ * surface as props (issue #297), by the exact field name.
+ */
+export const PROPERTY_ALLOWLIST: PropertyPolicy = {
+  global: {
+    form: 'owning form, which the browser works out; assigning it only writes the plain `form` attribute',
+  },
+  perComponent: {
+    animation: {
+      currentTime:
+        'live playback position that advances every frame; a bound prop would fight playback',
+    },
+    chart: CHART_CONFIG,
+    'bar-chart': CHART_CONFIG,
+    'bubble-chart': CHART_CONFIG,
+    'doughnut-chart': CHART_CONFIG,
+    'line-chart': CHART_CONFIG,
+    'pie-chart': CHART_CONFIG,
+    'polar-area-chart': CHART_CONFIG,
+    'radar-chart': CHART_CONFIG,
+    'scatter-chart': CHART_CONFIG,
+    combobox: {
+      currentOption:
+        'option the user is keying through, tracked by the element',
+      getTag: RENDERS_TAGS,
+      inputValue: TYPED_TEXT,
+    },
+    'date-input': {
+      assumeInteractionOn:
+        'events after which the control counts as touched, internal to form validation',
+    },
+    'file-input': {
+      dragging: 'whether a file is being dragged over the element right now',
+      files: 'files the user picked, tracked by the element',
+    },
+    popover: {
+      anchor:
+        'a setting, for an anchor without an id such as a point on the page; no prop yet, so set it on the element through the ref; `for` covers an anchor with an id',
+    },
+    popup: {
+      popup: 'reference to the container inside the element, not a setting',
+    },
+    select: { getTag: RENDERS_TAGS },
+    'tag-input': { inputValue: TYPED_TEXT },
+  },
+};
+
 /** Why Kigumi deprecates a prop whose Web Awesome attribute is not deprecated. */
 export interface KigumiDeprecation {
   /** Quoted in the stale-entry error, so whoever removes the entry sees why it was there. */
@@ -589,8 +656,8 @@ interface SyncResult {
      */
     attributeDrift: number;
     /**
-     * JavaScript-only registry props whose name the CEM declares no public
-     * field for.
+     * JavaScript-only props and fields one side has and the other does not,
+     * in either direction.
      */
     propertyDrift: number;
     /**
@@ -1070,6 +1137,93 @@ export function checkPropertyDrift(
 }
 
 /**
+ * The other direction of `checkPropertyDrift`: each described field of a
+ * wrapped component that only JavaScript can set is an error until a
+ * `javascriptOnly` prop surfaces it or `policy` says why none does
+ * (issue #297). An error, not the warning a new attribute gets: a field has
+ * no attribute, so a consumer has no other way to set it from markup.
+ *
+ * A read-only field is no setting, and a field whose attribute the CEM lists
+ * as well (`value`) belongs to `checkAttributeDrift`. A `policy` entry is an
+ * error once it no longer describes a gap, as for the attribute allowlist.
+ *
+ * Pure and exported so each case is tested against literal fixtures.
+ */
+export function checkPropertyCoverage(
+  registryMap: Map<string, ComponentDefinition>,
+  cem: Pick<CemAttributes, 'types' | 'fields'>,
+  policy: PropertyPolicy
+): SyncFinding[] {
+  const findings: SyncFinding[] = [];
+  const stale = (component: string, message: string) =>
+    findings.push(staleEntry('stale-allowlist-entry', component, message));
+  const declaredAnywhere = new Set<string>();
+
+  for (const [regKey, def] of registryMap) {
+    const attributes = new Set(
+      Object.keys(cem.types.get(`wa-${regKey}`) ?? {}).map(toKebabCase)
+    );
+    const settable = [...(cem.fields.get(`wa-${regKey}`) ?? [])]
+      .filter(([name, readonly]) => {
+        return !readonly && !attributes.has(toKebabCase(name));
+      })
+      .map(([name]) => name);
+    const surfaced = new Set(
+      def.props.filter((p) => p.javascriptOnly).map((p) => p.name)
+    );
+    const allowlist = policy.perComponent[regKey] ?? {};
+
+    for (const name of settable) {
+      declaredAnywhere.add(name);
+      if (
+        surfaced.has(name) ||
+        Object.hasOwn(policy.global, name) ||
+        Object.hasOwn(allowlist, name)
+      ) {
+        continue;
+      }
+      findings.push({
+        component: regKey,
+        category: 'property-missing-from-registry',
+        severity: 'error',
+        message: `wa-${regKey} declares "${name}", which only JavaScript can set, with no matching registry prop; surface it as a \`javascriptOnly\` prop, or record why not in PROPERTY_ALLOWLIST`,
+      });
+    }
+
+    for (const name of Object.keys(allowlist)) {
+      if (surfaced.has(name)) {
+        stale(
+          regKey,
+          `${regKey}.${name} is in PROPERTY_ALLOWLIST but the registry now has a matching prop; remove the entry`
+        );
+      } else if (!settable.includes(name)) {
+        stale(
+          regKey,
+          `${regKey}.${name} is in PROPERTY_ALLOWLIST but wa-${regKey} declares no such settable field in the CEM; remove or rename the entry`
+        );
+      }
+    }
+  }
+
+  for (const name of Object.keys(policy.global)) {
+    if (declaredAnywhere.has(name)) continue;
+    stale(
+      '*',
+      `"${name}" is in PROPERTY_ALLOWLIST for every component, but no component declares it; remove the entry`
+    );
+  }
+  findings.push(
+    ...unregisteredAllowlistKeys(
+      'stale-allowlist-entry',
+      'PROPERTY_ALLOWLIST',
+      policy.perComponent,
+      registryMap
+    )
+  );
+  return findings;
+}
+
+/**
  * Compare each registry prop's `deprecated` against its CEM attribute's
  * `deprecated`, matching names kebab-cased on both sides as
  * `checkAttributeDrift` does:
@@ -1306,7 +1460,10 @@ export function countDrift(
       'attribute-missing-from-registry',
       'prop-missing-from-cem'
     ),
-    propertyDrift: count('property-missing-from-cem'),
+    propertyDrift: count(
+      'property-missing-from-cem',
+      'property-missing-from-registry'
+    ),
     deprecationDrift: count(
       'deprecation-missing-from-registry',
       'deprecation-missing-from-cem'
@@ -1349,7 +1506,14 @@ export async function validateCemSync(
       })
     : [];
   const propertyDriftFindings = cemAttributes
-    ? checkPropertyDrift(registryMap, cemAttributes)
+    ? [
+        ...checkPropertyDrift(registryMap, cemAttributes),
+        ...checkPropertyCoverage(
+          registryMap,
+          cemAttributes,
+          PROPERTY_ALLOWLIST
+        ),
+      ]
     : [];
   const deprecationDriftFindings = cemAttributes
     ? checkDeprecationDrift(registryMap, cemAttributes, KIGUMI_DEPRECATIONS)

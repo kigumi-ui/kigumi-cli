@@ -9,6 +9,8 @@ import {
   Output,
   EventEmitter,
   OnDestroy,
+  OnChanges,
+  type SimpleChanges,
   forwardRef,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
@@ -27,6 +29,19 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/combobox/combobox.js'));
+}
+
+/**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = (document.createElement(el.localName) as E)[name];
+  }
 }
 
 /**
@@ -85,7 +100,7 @@ function ensureLoaded() {
   ],
 })
 export class ComboboxComponent
-  implements AfterViewInit, OnDestroy, ControlValueAccessor
+  implements AfterViewInit, OnDestroy, OnChanges, ControlValueAccessor
 {
   @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
@@ -156,6 +171,10 @@ export class ComboboxComponent
   @Input() loading?: boolean;
   /** Milliseconds of typing pause before options are requested in server mode */
   @Input() filterDebounce?: number;
+  /** Decides which options stay while the user types: gets an option and the typed text, returns true to keep it. Without it, options whose label contains the text stay. Not used in server mode */
+  @Input() filter?: WaElement['filter'];
+  /** Loads the options for the typed text, such as from your API: gets { query, signal } and returns { value, label } objects, elements or trusted HTML, directly or as a promise. Pass the same function on every render: a new one loads again while the list is open */
+  @Input() dataSource?: WaElement['dataSource'];
 
   @Output() inputEvent = new EventEmitter<InputEvent>();
   @Output() change = new EventEmitter<Event>();
@@ -175,6 +194,21 @@ export class ComboboxComponent
   private onTouchedCallback: () => void = () => {};
 
   private cleanups: (() => void)[] = [];
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const el = this.elementRef.nativeElement;
+    // Only JavaScript can set these: no attribute carries them.
+    const filterChange = changes['filter'];
+    if (filterChange) {
+      if (this.filter !== undefined) el.filter = this.filter;
+      else if (!filterChange.firstChange) restoreProperty(el, 'filter');
+    }
+    const dataSourceChange = changes['dataSource'];
+    if (dataSourceChange) {
+      if (this.dataSource !== undefined) el.dataSource = this.dataSource;
+      else if (!dataSourceChange.firstChange) restoreProperty(el, 'dataSource');
+    }
+  }
 
   ngAfterViewInit(): void {
     ensureLoaded();

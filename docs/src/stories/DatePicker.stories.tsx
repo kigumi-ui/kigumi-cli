@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DatePicker } from '@/components/ui';
-import { fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
+
+/** Bastille Day: closed, so nobody can book it. */
+const isHoliday = (date: Date): boolean =>
+  date.getMonth() === 6 && date.getDate() === 14;
 
 /** An inline calendar for selecting a single date or a date range */
 const meta = {
@@ -121,6 +125,20 @@ const meta = {
       table: { defaultValue: { summary: 'm' } },
     },
     locale: { control: 'text', description: 'A BCP-47 locale override' },
+    isDateDisabled: {
+      control: false,
+      description:
+        'Blocks each day it returns true for, on top of min, max and the other disabling props',
+      table: { type: { summary: '(date: Date) => boolean' } },
+    },
+    dayContent: {
+      control: false,
+      description:
+        'Returns what a day shows in place of its number: trusted HTML, a Lit template, or null to keep the number. Screen readers announce only the date',
+      table: {
+        type: { summary: '(date: Date) => string | TemplateResult | null' },
+      },
+    },
     onInput: {
       action: 'input',
       description:
@@ -170,6 +188,27 @@ export const RangeMode: Story = {
 /** Shows the ISO week-number column alongside the grid. */
 export const WithWeekNumbers: Story = {
   args: { value: '2026-07-02', 'with-week-numbers': true },
+};
+
+/** Blocks a holiday and marks it in the calendar. */
+export const Holidays: Story = {
+  tags: ['interaction'],
+  args: {
+    value: '2026-07-02',
+    isDateDisabled: isHoliday,
+    dayContent: (date) => (isHoliday(date) ? '🎉' : null),
+  },
+  play: async ({ canvasElement }) => {
+    const host = canvasElement.querySelector('wa-date-picker');
+    const day = (iso: string) =>
+      host?.shadowRoot?.querySelector(`[data-date="${iso}"]`);
+    await waitFor(() =>
+      expect(day('2026-07-14')).toHaveAttribute('aria-disabled', 'true')
+    );
+    await expect(day('2026-07-14')?.textContent.trim()).toBe('🎉');
+    await expect(day('2026-07-15')).toHaveAttribute('aria-disabled', 'false');
+    await expect(day('2026-07-15')?.textContent.trim()).toBe('15');
+  },
 };
 
 export const ChromaticOnly: Story = {

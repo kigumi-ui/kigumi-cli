@@ -1,11 +1,24 @@
 <script setup>
-import { ref, onMounted, useAttrs, onBeforeUnmount } from 'vue';
+import { ref, onMounted, useAttrs, onBeforeUnmount, watch } from 'vue';
 import './DateInput.css';
 
 let loadPromise = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/date-input/date-input.js'));
+}
+
+/**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty(el, name) {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = document.createElement(el.localName)[name];
+  }
 }
 
 /**
@@ -44,9 +57,14 @@ const props = defineProps({
   placement: { type: String, required: false },
   distance: { type: Number, required: false },
   'custom-error': { type: String, required: false },
+  isDateDisabled: { type: Function, required: false },
+  dayContent: { type: Function, required: false },
 });
 
 defineOptions({ inheritAttrs: false });
+
+// Set on the element as properties below, never written as attributes.
+const JAVASCRIPT_ONLY = new Set(['isDateDisabled', 'dayContent']);
 
 // Forward props and fallthrough attributes to the web component yourself,
 // rather than through Vue's default fallthrough:
@@ -69,6 +87,7 @@ function hostAttributes() {
     result[key] = value;
   }
   for (const [key, value] of Object.entries(props)) {
+    if (JAVASCRIPT_ONLY.has(key)) continue;
     if (value === undefined || value === false) continue;
     result[key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)] = value;
   }
@@ -93,6 +112,34 @@ const elementRef = ref(null);
 onMounted(() => {
   ensureLoaded();
 });
+
+onMounted(() => {
+  const el = elementRef.value;
+  if (!el) return;
+  if (props.isDateDisabled !== undefined)
+    el.isDateDisabled = props.isDateDisabled;
+  if (props.dayContent !== undefined) el.dayContent = props.dayContent;
+});
+
+watch(
+  () => props.isDateDisabled,
+  (value) => {
+    const el = elementRef.value;
+    if (!el) return;
+    if (value === undefined) restoreProperty(el, 'isDateDisabled');
+    else el.isDateDisabled = value;
+  }
+);
+
+watch(
+  () => props.dayContent,
+  (value) => {
+    const el = elementRef.value;
+    if (!el) return;
+    if (value === undefined) restoreProperty(el, 'dayContent');
+    else el.dayContent = value;
+  }
+);
 
 const handleInput = (e) => {
   if (e.target !== e.currentTarget) return;

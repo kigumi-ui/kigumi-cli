@@ -17,6 +17,7 @@ import {
   checkAttributeDrift,
   checkDeprecationDrift,
   checkDefaultDrift,
+  checkPropertyCoverage,
   checkPropertyDrift,
   countDrift,
   parseCemAttributes,
@@ -30,6 +31,7 @@ import {
   type CemManifest,
   type DefaultAllowlistEntry,
   type KigumiDeprecation,
+  type PropertyPolicy,
   type SyncFinding,
   checkTierDrift,
 } from '../../scripts/validate-cem-sync.js';
@@ -599,6 +601,113 @@ describe('JavaScript-only props (issue #296)', () => {
       },
     ]);
   });
+
+  describe('coverage: every described field is a prop or has a reason (issue #297)', () => {
+    const none: PropertyPolicy = { global: {}, perComponent: {} };
+    const coverage = (
+      props: ComponentDefinition['props'],
+      manifest: Parameters<typeof checkPropertyCoverage>[1],
+      policy: PropertyPolicy = none
+    ): SyncFinding[] =>
+      checkPropertyCoverage(
+        new Map([['widget', def(props)]]),
+        manifest,
+        policy
+      );
+
+    it('fails for a field that is neither surfaced nor listed', () => {
+      expect(coverage([], cem({}, ['valueFormatter']))).toEqual([
+        {
+          component: 'widget',
+          category: 'property-missing-from-registry',
+          severity: 'error',
+          message: expect.stringContaining('"valueFormatter"'),
+        },
+      ]);
+    });
+
+    it.each<
+      [
+        string,
+        ComponentDefinition['props'],
+        Parameters<typeof cem>,
+        PropertyPolicy,
+      ]
+    >([
+      ['a surfaced field', [formatter], [{}, ['valueFormatter']], none],
+      ['a read-only field', [], [{}, [], ['isRange']], none],
+      [
+        'a field the attribute check already covers',
+        [],
+        [{ 'max-value': 'number' }, ['maxValue']],
+        none,
+      ],
+      [
+        'a field listed for the component',
+        [],
+        [{}, ['inputValue']],
+        { global: {}, perComponent: { widget: { inputValue: 'state' } } },
+      ],
+      [
+        'a field listed for every component',
+        [],
+        [{}, ['form']],
+        { global: { form: 'owner' }, perComponent: {} },
+      ],
+    ])('passes for %s', (_label, props, manifest, policy) => {
+      expect(coverage(props, cem(...manifest), policy)).toEqual([]);
+    });
+
+    it.each<
+      [
+        string,
+        ComponentDefinition['props'],
+        Parameters<typeof cem>,
+        PropertyPolicy,
+        string,
+      ]
+    >([
+      [
+        'the registry now surfaces',
+        [formatter],
+        [{}, ['valueFormatter']],
+        { global: {}, perComponent: { widget: { valueFormatter: 'why' } } },
+        'now has a matching prop',
+      ],
+      [
+        'the CEM no longer declares',
+        [],
+        [{}, []],
+        { global: {}, perComponent: { widget: { gone: 'why' } } },
+        'declares no such settable field',
+      ],
+      [
+        'no component declares',
+        [],
+        [{}, []],
+        { global: { gone: 'why' }, perComponent: {} },
+        'no component declares',
+      ],
+      [
+        'names no registry component',
+        [],
+        [{}, []],
+        { global: {}, perComponent: { gadget: { gone: 'why' } } },
+        'not a registry component',
+      ],
+    ])(
+      'fails for a listed field %s',
+      (_label, props, manifest, policy, says) => {
+        expect(coverage(props, cem(...manifest), policy)).toEqual([
+          expect.objectContaining({
+            category: 'stale-allowlist-entry',
+            severity: 'error',
+            message: expect.stringContaining(says),
+          }),
+        ]);
+      }
+    );
+  });
 });
 /**
  * The x/y axis attributes every typed chart inherits from WaChart do nothing
@@ -970,6 +1079,7 @@ describe('countDrift', () => {
         finding('deprecation-missing-from-cem'),
         finding('default-drift'),
         finding('property-missing-from-cem'),
+        finding('property-missing-from-registry'),
         finding('tier-drift'),
         finding('stale-allowlist-entry'),
         finding('stale-kigumi-deprecation'),
@@ -980,7 +1090,7 @@ describe('countDrift', () => {
       onlyInRegistry: 1,
       propValueDrift: 2,
       attributeDrift: 1,
-      propertyDrift: 1,
+      propertyDrift: 2,
       deprecationDrift: 2,
       defaultDrift: 1,
       tierDrift: 1,

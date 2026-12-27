@@ -9,6 +9,8 @@ import {
   Output,
   EventEmitter,
   OnDestroy,
+  OnChanges,
+  type SimpleChanges,
 } from '@angular/core';
 import type WaElement from '@awesome.me/webawesome/dist/components/date-input/date-input.js';
 import type { WaAfterHideEvent } from '@awesome.me/webawesome/dist/events/after-hide.js';
@@ -22,6 +24,19 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/date-input/date-input.js'));
+}
+
+/**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = (document.createElement(el.localName) as E)[name];
+  }
 }
 
 /**
@@ -74,7 +89,7 @@ function ensureLoaded() {
   `,
   styleUrl: './date-input.component.css',
 })
-export class DateInputComponent implements AfterViewInit, OnDestroy {
+export class DateInputComponent implements AfterViewInit, OnDestroy, OnChanges {
   @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
 
@@ -144,6 +159,10 @@ export class DateInputComponent implements AfterViewInit, OnDestroy {
   @Input() distance?: number;
   /** Custom validation message; the control is invalid while it is set */
   @Input() customError?: string;
+  /** Blocks each day of the popup calendar it returns true for, on top of min, max and the other disabling props. A typed date is not checked, so validate it as well */
+  @Input() isDateDisabled?: WaElement['isDateDisabled'];
+  /** Returns what a day in the popup calendar shows in place of its number: trusted HTML, a Lit template, or null to keep the number. Screen readers announce only the date */
+  @Input() dayContent?: WaElement['dayContent'];
 
   @Output() inputEvent = new EventEmitter<InputEvent>();
   @Output() change = new EventEmitter<Event>();
@@ -157,6 +176,23 @@ export class DateInputComponent implements AfterViewInit, OnDestroy {
   @Output() invalid = new EventEmitter<WaInvalidEvent>();
 
   private cleanups: (() => void)[] = [];
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const el = this.elementRef.nativeElement;
+    // Only JavaScript can set these: no attribute carries them.
+    const isDateDisabledChange = changes['isDateDisabled'];
+    if (isDateDisabledChange) {
+      if (this.isDateDisabled !== undefined)
+        el.isDateDisabled = this.isDateDisabled;
+      else if (!isDateDisabledChange.firstChange)
+        restoreProperty(el, 'isDateDisabled');
+    }
+    const dayContentChange = changes['dayContent'];
+    if (dayContentChange) {
+      if (this.dayContent !== undefined) el.dayContent = this.dayContent;
+      else if (!dayContentChange.firstChange) restoreProperty(el, 'dayContent');
+    }
+  }
 
   ngAfterViewInit(): void {
     ensureLoaded();

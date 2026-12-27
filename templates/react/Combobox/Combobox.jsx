@@ -27,6 +27,19 @@ function setEnumeratedAttribute(el, name, value, keywords) {
 }
 
 /**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty(el, name) {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = document.createElement(el.localName)[name];
+  }
+}
+
+/**
  * Combines a text input with a listbox for filtering and selecting options
  */
 export const Combobox = React.forwardRef(
@@ -49,6 +62,8 @@ export const Combobox = React.forwardRef(
       onOptionsError,
       autocorrect,
       spellcheck,
+      filter,
+      dataSource,
       ...props
     },
     ref
@@ -185,6 +200,33 @@ export const Combobox = React.forwardRef(
         false: 'false',
       });
     }, [autocorrect, spellcheck]);
+
+    // `filter` and `dataSource` have no attribute: they are set on the element itself.
+    const filterSet = React.useRef(false);
+    React.useEffect(() => {
+      const el = comboboxRef.current;
+      if (!el) return;
+      if (filter !== undefined) {
+        el.filter = filter;
+        filterSet.current = true;
+      } else if (filterSet.current) {
+        restoreProperty(el, 'filter');
+        filterSet.current = false;
+      }
+    }, [filter]);
+
+    const dataSourceSet = React.useRef(false);
+    React.useEffect(() => {
+      const el = comboboxRef.current;
+      if (!el) return;
+      if (dataSource !== undefined) {
+        el.dataSource = dataSource;
+        dataSourceSet.current = true;
+      } else if (dataSourceSet.current) {
+        restoreProperty(el, 'dataSource');
+        dataSourceSet.current = false;
+      }
+    }, [dataSource]);
 
     return (
       <wa-combobox

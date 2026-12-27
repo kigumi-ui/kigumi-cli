@@ -17,7 +17,7 @@
  * The script is idempotent: 2 runs produce identical output.
  */
 
-import { Project } from 'ts-morph';
+import { Project, type ClassDeclaration, type SourceFile } from 'ts-morph';
 import fs from 'fs-extra';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -26,7 +26,11 @@ import { getAllComponents } from '../src/utils/registry.js';
 import { toPascalCase } from '../src/utils/naming.js';
 import { LOCAL_REGISTRY } from '../src/utils/registry.js';
 import { componentMethods } from '../src/utils/registry/deprecated-methods.js';
-import { formatParameters } from './generator-utils.js';
+import {
+  DOM_GLOBALS,
+  formatParameters,
+  javascriptOnlyProps,
+} from './generator-utils.js';
 import { resolveCem } from './find-cem.js';
 import { isEntryPoint } from './is-entry-point.js';
 
@@ -50,7 +54,10 @@ function classNameFor(comp: string): string {
 }
 
 // Primitives and built-in types that don't need a local `export type` stub.
+// A stub for a DOM or JavaScript global would shadow it: with `Date` stubbed,
+// Date Picker's `isDateDisabled` would take an `unknown`.
 const KNOWN_TYPES = new Set([
+  ...DOM_GLOBALS,
   'string',
   'number',
   'boolean',
@@ -60,10 +67,13 @@ const KNOWN_TYPES = new Set([
   'any',
   'unknown',
   'never',
-  'File',
-  'FormData',
-  'FocusOptions',
 ]);
+
+/**
+ * Methods every `HTMLElement` has. Declared optional like the others, they
+ * would make a shim class no `HTMLElement`, which `restoreProperty()` takes.
+ */
+const HTML_ELEMENT_METHODS = new Set(['focus', 'blur']);
 
 /**
  * Collect PascalCase type identifiers from a type string that aren't in the
@@ -94,20 +104,73 @@ function stripProProse(text: string): string {
 }
 
 /**
+ * Add a declaration to `types` for each name in `typeText` the shim module
+ * would not know. A type the Pro file declares itself is copied without its
+ * prose, a Web Awesome element is imported from the registry's component,
+ * and anything else (Lit's `TemplateResult`) becomes `unknown`.
+ */
+function declareTypesIn(
+  typeText: string,
+  sf: SourceFile,
+  types: Map<string, string>
+): void {
+  for (const name of collectUnknownTypeIdents(typeText)) {
+    if (types.has(name)) continue;
+    const local = sf.getInterface(name) ?? sf.getTypeAlias(name);
+    const element = Object.values(LOCAL_REGISTRY).find(
+      (c) => `Wa${c.name}` === name
+    );
+    if (local) {
+      const text = stripProProse(local.getText()).replace(/^\s*\n/gm, '');
+      types.set(name, text);
+      declareTypesIn(text, sf, types);
+    } else if (element) {
+      types.set(name, `import type ${name} from '${element.importPath}';`);
+    } else {
+      types.set(name, `export type ${name} = unknown;`);
+    }
+  }
+}
+
+/**
+ * The registry's JavaScript-only props of a component, declared as the Pro
+ * class declares them, so a Template's `WaCombobox['filter']` resolves
+ * without the package (issue #297).
+ */
+function buildFields(
+  comp: string,
+  cls: ClassDeclaration,
+  types: Map<string, string>
+): string[] {
+  return javascriptOnlyProps(LOCAL_REGISTRY[comp].props).map((prop) => {
+    const field = cls.getProperty(prop.name);
+    const type = field?.getTypeNode()?.getText();
+    if (!field || !type) {
+      throw new Error(
+        `${classNameFor(comp)} declares no typed field "${prop.name}", which the registry surfaces`
+      );
+    }
+    declareTypesIn(type, cls.getSourceFile(), types);
+    return `    ${prop.name}${field.hasQuestionToken() ? '?' : ''}: ${type};`;
+  });
+}
+
+/**
  * Verify the expected class exists in the Pro component .d.ts, then build
  * an enriched stub that includes method signatures sourced from
  * COMPONENT_METADATA and the registry's deprecated methods, the same source
- * of truth the React generator uses (`componentMethods()`).
+ * of truth the React generator uses (`componentMethods()`), and the fields
+ * `buildFields()` returns.
  *
- * Methods are emitted as optional (methodName?(...): void) to match the
+ * Methods are emitted as optional (methodName?(...): void), except those
+ * every element has (`HTML_ELEMENT_METHODS`), to match the
  * `typeof xRef.current.method === 'function'` guard pattern in the generator.
  *
- * For parameter types that reference Pro-specific identifiers (e.g.
- * ToastCreateOptions) we emit `export type X = unknown;` alongside the class
- * so TS can resolve the name without importing the real Pro package.
+ * Types the members name are declared beside the class (`declareTypesIn()`),
+ * so TS resolves them without importing the real Pro package.
  */
 function buildClassDeclaration(comp: string): {
-  extraTypes: string[];
+  typeLines: string[];
   classDecl: string;
 } {
   const dtsPath = path.join(PRO_PKG, 'components', comp, `${comp}.d.ts`);
@@ -141,33 +204,33 @@ function buildClassDeclaration(comp: string): {
   );
   const methods = componentMethods(metadata, component);
 
-  const extraTypeIdents: string[] = [];
+  const types = new Map<string, string>();
+  const fieldLines = buildFields(comp, cls, types);
   const methodLines = methods.map((m) => {
     const params = (m.parameters ?? [])
       .map((p) => {
-        // Collect any unknown PascalCase type idents for stub export
-        collectUnknownTypeIdents(p.type).forEach((t) => {
-          if (!extraTypeIdents.includes(t)) extraTypeIdents.push(t);
-        });
+        declareTypesIn(p.type, sf, types);
         return formatParameters([p]);
       })
       .join(', ');
-    return `    ${m.name}?(${params}): void;`;
+    const optional = HTML_ELEMENT_METHODS.has(m.name) ? '' : '?';
+    return `    ${m.name}${optional}(${params}): void;`;
   });
 
   const className = classNameFor(comp);
+  const members = [...fieldLines, ...methodLines];
 
-  if (methodLines.length === 0) {
+  if (members.length === 0) {
     return {
-      extraTypes: [],
+      typeLines: [],
       classDecl: `class ${className} extends HTMLElement {}`,
     };
   }
 
   return {
-    extraTypes: extraTypeIdents,
+    typeLines: [...types.values()],
     classDecl: `class ${className} extends HTMLElement {
-${methodLines.join('\n')}
+${members.join('\n')}
   }`,
   };
 }
@@ -189,13 +252,11 @@ function buildPathsContent(): string {
 `;
 
   const blocks = PRO_COMPONENTS.map((comp) => {
-    const { extraTypes, classDecl } = buildClassDeclaration(comp);
-    const typeLines = extraTypes
-      .map((t) => `  export type ${t} = unknown;`)
-      .join('\n');
-    const body = typeLines
-      ? `${typeLines}\n  export default ${classDecl}`
-      : `  export default ${classDecl}`;
+    const { typeLines, classDecl } = buildClassDeclaration(comp);
+    const body = [
+      ...typeLines.map((line) => line.replace(/^/gm, '  ')),
+      `  export default ${classDecl}`,
+    ].join('\n');
     return `declare module '${FREE_PATH_PREFIX}/${comp}/${comp}.js' {
 ${body}
 }

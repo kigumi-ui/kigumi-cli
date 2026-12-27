@@ -29,7 +29,7 @@ For each version step (3.14 -> 3.15, then 3.15 -> 3.16):
 - **Changelog**: read https://webawesome.com/docs/resources/changelog in full, straight from the page. A summary drops entries.
 - **API**: `pnpm check:wa-upgrade <from> <to>` lists new components and every name added, removed or deprecated.
 - **Files**: `npm pack` both versions into a scratch directory and diff `dist/styles`, `dist/events/*.d.ts` and the dependencies in `package.json`.
-- **JavaScript-only API**: for new components, list public properties without an attribute (`valueFormatter`, for example). The attribute guards cannot see them.
+- **JavaScript-only API**: for new components, list public properties without an attribute (`valueFormatter`, for example). `validate:cem-sync` names each described one on a wrapped component, but cannot see an unwrapped component's.
 
 The Free package describes only Free components. Mark every Pro row "open until the Pro package is installed" and return to it in step 5.
 

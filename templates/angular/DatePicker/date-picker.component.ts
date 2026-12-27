@@ -9,6 +9,8 @@ import {
   Output,
   EventEmitter,
   OnDestroy,
+  OnChanges,
+  type SimpleChanges,
 } from '@angular/core';
 import type WaElement from '@awesome.me/webawesome/dist/components/date-picker/date-picker.js';
 import type { WaFocusDayEvent } from '@awesome.me/webawesome/dist/events/focus-day.js';
@@ -18,6 +20,19 @@ let loadPromise: Promise<unknown> | null = null;
 function ensureLoaded() {
   return (loadPromise ??=
     import('@awesome.me/webawesome/dist/components/date-picker/date-picker.js'));
+}
+
+/**
+ * Give a property only JavaScript can set back to the element's own default,
+ * after the wrapper set it: before the element registers, the wrapper's value
+ * is removed; after that, a new instance holds the default.
+ */
+function restoreProperty<E extends HTMLElement>(el: E, name: keyof E): void {
+  if (Object.prototype.hasOwnProperty.call(el, name)) {
+    Reflect.deleteProperty(el, name);
+  } else if (customElements.get(el.localName)) {
+    el[name] = (document.createElement(el.localName) as E)[name];
+  }
 }
 
 /**
@@ -61,7 +76,9 @@ function ensureLoaded() {
   `,
   styleUrl: './date-picker.component.css',
 })
-export class DatePickerComponent implements AfterViewInit, OnDestroy {
+export class DatePickerComponent
+  implements AfterViewInit, OnDestroy, OnChanges
+{
   @ViewChild('element', { static: true }) elementRef!: ElementRef<WaElement>;
   private hostRef = inject(ElementRef<HTMLElement>);
 
@@ -112,6 +129,10 @@ export class DatePickerComponent implements AfterViewInit, OnDestroy {
   @Input() size?: 'xs' | 's' | 'm' | 'l' | 'xl';
   /** A BCP-47 locale override */
   @Input() locale?: string;
+  /** Blocks each day it returns true for, on top of min, max and the other disabling props */
+  @Input() isDateDisabled?: WaElement['isDateDisabled'];
+  /** Returns what a day shows in place of its number: trusted HTML, a Lit template, or null to keep the number. Screen readers announce only the date */
+  @Input() dayContent?: WaElement['dayContent'];
 
   @Output() inputEvent = new EventEmitter<InputEvent>();
   @Output() change = new EventEmitter<Event>();
@@ -119,6 +140,23 @@ export class DatePickerComponent implements AfterViewInit, OnDestroy {
   @Output() viewChange = new EventEmitter<WaViewChangeEvent>();
 
   private cleanups: (() => void)[] = [];
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const el = this.elementRef.nativeElement;
+    // Only JavaScript can set these: no attribute carries them.
+    const isDateDisabledChange = changes['isDateDisabled'];
+    if (isDateDisabledChange) {
+      if (this.isDateDisabled !== undefined)
+        el.isDateDisabled = this.isDateDisabled;
+      else if (!isDateDisabledChange.firstChange)
+        restoreProperty(el, 'isDateDisabled');
+    }
+    const dayContentChange = changes['dayContent'];
+    if (dayContentChange) {
+      if (this.dayContent !== undefined) el.dayContent = this.dayContent;
+      else if (!dayContentChange.firstChange) restoreProperty(el, 'dayContent');
+    }
+  }
 
   ngAfterViewInit(): void {
     ensureLoaded();
