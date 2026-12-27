@@ -429,7 +429,7 @@ Before surfacing a new `javascriptOnly` prop, check that the class declares it w
 
 React 18 writes every prop of a custom element as an attribute; React 19 sets the property. Two things in each React Template (`.tsx` and `.jsx`) make up for it:
 
-- **`hostProps()`** wraps everything spread onto the `<wa-*>` host. On React 18 it leaves out each `false` except on `aria-*` and `data-*`, which is React 19's own rule: `disabled="false"` would switch `disabled` on. A new `.jsx` needs it too.
+- **`hostProps()`** wraps everything spread onto the `<wa-*>` host. On React 18 it leaves out each `false`, since `disabled="false"` would switch `disabled` on. `aria-*`, `data-*`, `contentEditable`, `draggable` and `spellCheck` keep theirs: "false" is a value there. A new `.jsx` needs it too.
 - **`value` and `checked`** on the components in `SET_ON_ELEMENT` (`scripts/generate-react-templates.ts`), whose attribute is only the default (`fieldName` `defaultValue` or `defaultChecked` in the CEM). An effect sets the property, but only once the element has it: set earlier, it stays on an OTP Input as an own property and hides the accessor.
 
 `tests/unit/react-18-props.test.ts` runs every Template on a real React 18. The docs wrappers have neither, since the docs site runs on React 19.

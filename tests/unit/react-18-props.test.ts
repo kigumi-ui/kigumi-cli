@@ -60,12 +60,19 @@ it.each(VARIANTS)(
   '$name .$extension leaves out false',
   async ({ name, tagName, extension }) => {
     const render = await mount(name, extension, tagName);
-    const off = { hidden: false, disabled: false, 'aria-busy': false };
+    const off = {
+      hidden: false,
+      disabled: false,
+      'aria-busy': false,
+      draggable: false,
+    };
 
     const host = render(off);
     expect(host.hasAttribute('hidden')).toBe(false);
     expect(host.hasAttribute('disabled')).toBe(false);
+    // Here "false" is a value, not a switch.
     expect(host.getAttribute('aria-busy')).toBe('false');
+    expect(host.getAttribute('draggable')).toBe('false');
 
     render({ ...off, disabled: true });
     expect(host.hasAttribute('disabled')).toBe(true);
@@ -116,6 +123,10 @@ it.each(
     host[prop] = changed; // the user
     render({ [prop]: changed });
     render({ [prop]: start });
+    expect(host[prop]).toBe(start);
+
+    // As for a native input, null leaves the control alone.
+    render({ [prop]: null });
     expect(host[prop]).toBe(start);
   }
 );

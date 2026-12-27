@@ -10,13 +10,15 @@ function ensureLoaded() {
 
 /**
  * React 18 writes `false` as the text "false", which turns `disabled` and
- * the like on. Leave it out, as React 19 does.
+ * the like on. Leave it out, except where the text is the value.
  */
+const KEEPS_FALSE = /^(aria-|data-|(contenteditable|draggable|spellcheck)$)/i;
+
 function hostProps(props) {
   if (Number.parseInt(React.version, 10) >= 19) return props;
   return Object.fromEntries(
     Object.entries(props).filter(
-      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+      ([name, value]) => value !== false || KEEPS_FALSE.test(name)
     )
   );
 }
@@ -192,7 +194,7 @@ export const OtpInput = React.forwardRef(
     // before the element is registered: there it could hide the real property.
     React.useEffect(() => {
       const el = otpinputRef.current;
-      if (el && 'value' in el && value !== undefined && el.value !== value)
+      if (el && 'value' in el && value != null && el.value !== value)
         el.value = value;
     }, [value]);
 

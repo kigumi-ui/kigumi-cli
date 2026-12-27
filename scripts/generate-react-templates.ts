@@ -73,19 +73,23 @@ const SET_ON_ELEMENT: Record<string, 'value' | 'checked'> = {
 
 /**
  * Leaves out the props React 18 would switch on by writing `false` as text
- * (`disabled="false"`). The rule is React 19's own, for every prop, so a
- * native one like `hidden` is covered too; React 19 gets the props untouched.
+ * (`disabled="false"`). It covers every prop, so a native one like `hidden`
+ * too, except those whose attribute takes "false" as its value. React 19 gets
+ * the props untouched.
  */
 const HOST_PROPS_HELPER = `
 /**
  * React 18 writes \`false\` as the text "false", which turns \`disabled\` and
- * the like on. Leave it out, as React 19 does.
+ * the like on. Leave it out, except where the text is the value.
  */
+const KEEPS_FALSE =
+  /^(aria-|data-|(contenteditable|draggable|spellcheck)$)/i;
+
 function hostProps(props: Record<string, unknown>): Record<string, unknown> {
   if (Number.parseInt(version, 10) >= 19) return props;
   return Object.fromEntries(
     Object.entries(props).filter(
-      ([name, value]) => value !== false || /^(aria|data)-/.test(name)
+      ([name, value]) => value !== false || KEEPS_FALSE.test(name)
     )
   );
 }
@@ -377,7 +381,7 @@ ${p.onceReady ? '      });\n' : ''}    }, [${p.property}]);
   const controlled = component.props.find(
     (p) => p.name === SET_ON_ELEMENT[componentKey]
   );
-  const controlledName = controlled ? `, ${controlled.name}` : '';
+  const controlledEntry = controlled ? `, ${controlled.name}` : '';
   const controlledEffect = controlled
     ? `
     // React 18 writes \`${controlled.name}\` as an attribute, which is only the default:
@@ -385,7 +389,7 @@ ${p.onceReady ? '      });\n' : ''}    }, [${p.property}]);
     // before the element is registered: there it could hide the real property.
     useEffect(() => {
       const el = ${refName}.current as (HTMLElement & { ${controlled.name}: ${convertToReactPropType(controlled.type)} }) | null;
-      if (el && '${controlled.name}' in el && ${controlled.name} !== undefined && el.${controlled.name} !== ${controlled.name}) el.${controlled.name} = ${controlled.name};
+      if (el && '${controlled.name}' in el && ${controlled.name} != null && el.${controlled.name} !== ${controlled.name}) el.${controlled.name} = ${controlled.name};
     }, [${controlled.name}]);
 `
     : '';
@@ -476,7 +480,7 @@ ${refInterface}
 }
 
 export const ${component.name} = forwardRef<${component.name}Ref, ${component.name}Props>(
-  ({ children, className${eventPropsDestructure}${enumeratedDestructure}${asPropertiesDestructure}${datesDestructure}${controlledName}, ...props }, ref) => {
+  ({ children, className${eventPropsDestructure}${enumeratedDestructure}${asPropertiesDestructure}${datesDestructure}${controlledEntry}, ...props }, ref) => {
     const ${component.name.toLowerCase()}Ref = useRef<Wa${component.name} | null>(null);
     const set${component.name}Ref = useCallback((el: Wa${component.name} | null) => {
       ${component.name.toLowerCase()}Ref.current = el;
@@ -516,7 +520,7 @@ ${removeEventListeners}
       <${component.tagName}
         ref={set${component.name}Ref}
         class={clsx('${component.name}', className)}
-        {...hostProps({ suppressHydrationWarning: true, ...props${datesSpread}${controlledName} })}
+        {...hostProps({ suppressHydrationWarning: true, ...props${datesSpread}${controlledEntry} })}
       >
         {children}
       </${component.tagName}>
