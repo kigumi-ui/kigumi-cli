@@ -45,35 +45,20 @@ interface TSConfig {
   [key: string]: unknown;
 }
 
+/** Whether a vite.config sets a `root` property. Comments do not count. */
+function setsRoot(content: string): boolean {
+  const code = content.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+  return /[{,]\s*['"]?root['"]?\s*[:,}]/.test(code);
+}
+
 /**
- * Configure Vite path aliases
- * Modifies vite.config.ts/js to add resolve.alias for '@' → './src'
+ * The alias target for a config that sets its own `root`: an absolute path
+ * from the config file's directory, plus the Node imports it needs.
  */
-export async function configureVitePathAliases(
+async function addNodeAliasTarget(
   cwd: string,
-  output: OutputInterface
-): Promise<boolean> {
-  const viteConfigTs = path.join(cwd, 'vite.config.ts');
-  const viteConfigJs = path.join(cwd, 'vite.config.js');
-
-  let configPath: string | null = null;
-  if (await fs.pathExists(viteConfigTs)) {
-    configPath = viteConfigTs;
-  } else if (await fs.pathExists(viteConfigJs)) {
-    configPath = viteConfigJs;
-  }
-
-  if (!configPath) {
-    return false;
-  }
-
-  let content = await fs.readFile(configPath, 'utf-8');
-
-  // Check if already configured
-  if (content.includes('alias:') && content.includes("'@'")) {
-    return false;
-  }
-
+  content: string
+): Promise<{ content: string; aliasTarget: string }> {
   // Detect ESM project (type: "module" in package.json)
   const pkgJsonPath = path.join(cwd, 'package.json');
   const isESM =
@@ -128,21 +113,63 @@ export async function configureVitePathAliases(
     }
   }
 
-  // Check if resolve already exists
-  if (content.includes('resolve:')) {
-    return false;
-  }
-
   // Use ESM-safe dirname derivation
   const dirnameExpr = isESM
     ? 'path.dirname(fileURLToPath(import.meta.url))'
     : '__dirname';
 
+  return { content, aliasTarget: `path.resolve(${dirnameExpr}, './src')` };
+}
+
+/**
+ * Configure Vite path aliases
+ * Modifies vite.config.ts/js to add resolve.alias for '@' → '/src'
+ *
+ * Vite resolves '/src' from its `root`, so the config needs no Node code. The
+ * Vite 6 and 7 templates ship no `@types/node`, and their build typechecks
+ * vite.config.ts (issue #317). A config that sets `root` gets an absolute path
+ * instead, because '/src' would point into that folder.
+ */
+export async function configureVitePathAliases(
+  cwd: string,
+  output: OutputInterface
+): Promise<boolean> {
+  const viteConfigTs = path.join(cwd, 'vite.config.ts');
+  const viteConfigJs = path.join(cwd, 'vite.config.js');
+
+  let configPath: string | null = null;
+  if (await fs.pathExists(viteConfigTs)) {
+    configPath = viteConfigTs;
+  } else if (await fs.pathExists(viteConfigJs)) {
+    configPath = viteConfigJs;
+  }
+
+  if (!configPath) {
+    return false;
+  }
+
+  let content = await fs.readFile(configPath, 'utf-8');
+
+  // Check if already configured
+  if (content.includes('alias:') && content.includes("'@'")) {
+    return false;
+  }
+
+  // Check if resolve already exists
+  if (content.includes('resolve:')) {
+    return false;
+  }
+
+  let aliasTarget = "'/src'";
+  if (setsRoot(content)) {
+    ({ content, aliasTarget } = await addNodeAliasTarget(cwd, content));
+  }
+
   // Insert resolve config after 'export default defineConfig({'
   const resolveConfig = `
   resolve: {
     alias: {
-      '@': path.resolve(${dirnameExpr}, './src'),
+      '@': ${aliasTarget},
     },
   },`;
 
