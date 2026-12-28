@@ -153,12 +153,12 @@ export const DropdownItem = forwardRef<DropdownItemRef, DropdownItemProps>(
         if (onFocus) onFocus(e as FocusEvent);
       };
 
-      el.addEventListener('blur', handleBlur);
-      el.addEventListener('focus', handleFocus);
+      el.addEventListener('focusout', handleBlur);
+      el.addEventListener('focusin', handleFocus);
 
       return () => {
-        el.removeEventListener('blur', handleBlur);
-        el.removeEventListener('focus', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
+        el.removeEventListener('focusin', handleFocus);
       };
     }, [onBlur, onFocus]);
 

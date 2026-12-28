@@ -701,11 +701,11 @@ interface VariantCheckResult {
 }
 
 /**
- * The events React 18 and 19 both deliver to a custom element's `onX` prop, so
- * a `.jsx` that passes the prop on needs no listener. Not `change`: React 18
- * ignores it there.
+ * The events React 18 and 19 both deliver to a custom element's `onX` prop
+ * (`focusin` and `focusout` as `onFocus` and `onBlur`), so a `.jsx` that passes
+ * the prop on needs no listener. Not `change`: React 18 ignores it there.
  */
-const REACT_DELIVERS = new Set(['blur', 'focus', 'input']);
+const REACT_DELIVERS = new Set(['focusin', 'focusout', 'input']);
 
 /**
  * Check C across a React templates directory: a `.jsx` must listen for the

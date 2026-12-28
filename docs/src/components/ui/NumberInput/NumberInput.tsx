@@ -264,16 +264,16 @@ export const NumberInput = forwardRef<NumberInputRef, NumberInputProps>(
       el.addEventListener('input', handleInput);
       el.addEventListener('beforeinput', handleBeforeinput);
       el.addEventListener('change', handleChange);
-      el.addEventListener('blur', handleBlur);
-      el.addEventListener('focus', handleFocus);
+      el.addEventListener('focusout', handleBlur);
+      el.addEventListener('focusin', handleFocus);
       el.addEventListener('wa-invalid', handleInvalid);
 
       return () => {
         el.removeEventListener('input', handleInput);
         el.removeEventListener('beforeinput', handleBeforeinput);
         el.removeEventListener('change', handleChange);
-        el.removeEventListener('blur', handleBlur);
-        el.removeEventListener('focus', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
+        el.removeEventListener('focusin', handleFocus);
         el.removeEventListener('wa-invalid', handleInvalid);
       };
     }, [onInput, onBeforeinput, onChange, onBlur, onFocus, onInvalid]);

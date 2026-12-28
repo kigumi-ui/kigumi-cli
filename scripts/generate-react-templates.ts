@@ -27,6 +27,7 @@ import {
   enumeratedProps,
   generateCssTemplate,
   handlerArgument,
+  listenedEvent,
   isSetAsProperty,
   propertyProps,
   propertyPropType,
@@ -265,14 +266,14 @@ ${ownProps}
   const addEventListeners = metadata.events
     .map((event) => {
       const handlerName = toHandlerName(event.name);
-      return `      el.addEventListener('${event.name}', ${handlerName});`;
+      return `      el.addEventListener('${listenedEvent(event.name)}', ${handlerName});`;
     })
     .join('\n');
 
   const removeEventListeners = metadata.events
     .map((event) => {
       const handlerName = toHandlerName(event.name);
-      return `        el.removeEventListener('${event.name}', ${handlerName});`;
+      return `        el.removeEventListener('${listenedEvent(event.name)}', ${handlerName});`;
     })
     .join('\n');
 

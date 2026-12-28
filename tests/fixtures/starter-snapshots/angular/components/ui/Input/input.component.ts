@@ -217,14 +217,18 @@ export class InputComponent
       if (e.target !== e.currentTarget) return;
       this.blurEvent.emit(e as FocusEvent);
     };
-    el.addEventListener('blur', handleBlurEvent);
-    this.cleanups.push(() => el.removeEventListener('blur', handleBlurEvent));
+    el.addEventListener('focusout', handleBlurEvent);
+    this.cleanups.push(() =>
+      el.removeEventListener('focusout', handleBlurEvent)
+    );
     const handleFocusEvent = (e: Event) => {
       if (e.target !== e.currentTarget) return;
       this.focusEvent.emit(e as FocusEvent);
     };
-    el.addEventListener('focus', handleFocusEvent);
-    this.cleanups.push(() => el.removeEventListener('focus', handleFocusEvent));
+    el.addEventListener('focusin', handleFocusEvent);
+    this.cleanups.push(() =>
+      el.removeEventListener('focusin', handleFocusEvent)
+    );
     const handleClear = (e: Event) => {
       if (e.target !== e.currentTarget) return;
       this.clear.emit(e as WaClearEvent);
@@ -246,9 +250,14 @@ export class InputComponent
     this.cleanups.push(() =>
       el.removeEventListener('input', handleValueChange)
     );
-    const handleBlurTouch = () => this.onTouchedCallback();
-    el.addEventListener('blur', handleBlurTouch);
-    this.cleanups.push(() => el.removeEventListener('blur', handleBlurTouch));
+    const handleBlurTouch = (e: FocusEvent) => {
+      if (!el.contains(e.relatedTarget as Node | null))
+        this.onTouchedCallback();
+    };
+    el.addEventListener('focusout', handleBlurTouch);
+    this.cleanups.push(() =>
+      el.removeEventListener('focusout', handleBlurTouch)
+    );
   }
 
   ngOnDestroy(): void {

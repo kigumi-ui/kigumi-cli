@@ -152,8 +152,8 @@ onMounted(() => {
   const el = elementRef.value;
   if (!el) return;
 
-  el.addEventListener('blur', handleBlur);
-  el.addEventListener('focus', handleFocus);
+  el.addEventListener('focusout', handleBlur);
+  el.addEventListener('focusin', handleFocus);
   el.addEventListener('wa-invalid', handleWaInvalid);
 });
 
@@ -161,8 +161,8 @@ onBeforeUnmount(() => {
   const el = elementRef.value;
   if (!el) return;
 
-  el.removeEventListener('blur', handleBlur);
-  el.removeEventListener('focus', handleFocus);
+  el.removeEventListener('focusout', handleBlur);
+  el.removeEventListener('focusin', handleFocus);
   el.removeEventListener('wa-invalid', handleWaInvalid);
 });
 
@@ -370,8 +370,8 @@ onMounted(() => {
 
   el.addEventListener('input', handleInput);
   el.addEventListener('change', handleChange);
-  el.addEventListener('blur', handleBlur);
-  el.addEventListener('focus', handleFocus);
+  el.addEventListener('focusout', handleBlur);
+  el.addEventListener('focusin', handleFocus);
   el.addEventListener('wa-clear', handleWaClear);
   el.addEventListener('wa-invalid', handleWaInvalid);
 });
@@ -382,8 +382,8 @@ onBeforeUnmount(() => {
 
   el.removeEventListener('input', handleInput);
   el.removeEventListener('change', handleChange);
-  el.removeEventListener('blur', handleBlur);
-  el.removeEventListener('focus', handleFocus);
+  el.removeEventListener('focusout', handleBlur);
+  el.removeEventListener('focusin', handleFocus);
   el.removeEventListener('wa-clear', handleWaClear);
   el.removeEventListener('wa-invalid', handleWaInvalid);
 });
@@ -561,8 +561,8 @@ onMounted(() => {
 
   el.addEventListener('input', handleInput);
   el.addEventListener('change', handleChange);
-  el.addEventListener('blur', handleBlur);
-  el.addEventListener('focus', handleFocus);
+  el.addEventListener('focusout', handleBlur);
+  el.addEventListener('focusin', handleFocus);
   el.addEventListener('beforeinput', handleBeforeinput);
   el.addEventListener('wa-invalid', handleWaInvalid);
 });
@@ -573,8 +573,8 @@ onBeforeUnmount(() => {
 
   el.removeEventListener('input', handleInput);
   el.removeEventListener('change', handleChange);
-  el.removeEventListener('blur', handleBlur);
-  el.removeEventListener('focus', handleFocus);
+  el.removeEventListener('focusout', handleBlur);
+  el.removeEventListener('focusin', handleFocus);
   el.removeEventListener('beforeinput', handleBeforeinput);
   el.removeEventListener('wa-invalid', handleWaInvalid);
 });
@@ -681,8 +681,8 @@ onMounted(() => {
 
   el.addEventListener('change', handleChange);
   el.addEventListener('input', handleInput);
-  el.addEventListener('blur', handleBlur);
-  el.addEventListener('focus', handleFocus);
+  el.addEventListener('focusout', handleBlur);
+  el.addEventListener('focusin', handleFocus);
   el.addEventListener('wa-invalid', handleWaInvalid);
 });
 
@@ -692,8 +692,8 @@ onBeforeUnmount(() => {
 
   el.removeEventListener('change', handleChange);
   el.removeEventListener('input', handleInput);
-  el.removeEventListener('blur', handleBlur);
-  el.removeEventListener('focus', handleFocus);
+  el.removeEventListener('focusout', handleBlur);
+  el.removeEventListener('focusin', handleFocus);
   el.removeEventListener('wa-invalid', handleWaInvalid);
 });
 
@@ -952,8 +952,8 @@ onMounted(() => {
   const el = elementRef.value;
   if (!el) return;
 
-  el.addEventListener('blur', handleBlur);
-  el.addEventListener('focus', handleFocus);
+  el.addEventListener('focusout', handleBlur);
+  el.addEventListener('focusin', handleFocus);
   el.addEventListener('wa-invalid', handleWaInvalid);
 });
 
@@ -961,8 +961,8 @@ onBeforeUnmount(() => {
   const el = elementRef.value;
   if (!el) return;
 
-  el.removeEventListener('blur', handleBlur);
-  el.removeEventListener('focus', handleFocus);
+  el.removeEventListener('focusout', handleBlur);
+  el.removeEventListener('focusin', handleFocus);
   el.removeEventListener('wa-invalid', handleWaInvalid);
 });
 
@@ -1194,8 +1194,8 @@ onMounted(() => {
 
   el.addEventListener('input', handleInput);
   el.addEventListener('change', handleChange);
-  el.addEventListener('blur', handleBlur);
-  el.addEventListener('focus', handleFocus);
+  el.addEventListener('focusout', handleBlur);
+  el.addEventListener('focusin', handleFocus);
   el.addEventListener('wa-clear', handleWaClear);
   el.addEventListener('wa-invalid', handleWaInvalid);
 });
@@ -1206,8 +1206,8 @@ onBeforeUnmount(() => {
 
   el.removeEventListener('input', handleInput);
   el.removeEventListener('change', handleChange);
-  el.removeEventListener('blur', handleBlur);
-  el.removeEventListener('focus', handleFocus);
+  el.removeEventListener('focusout', handleBlur);
+  el.removeEventListener('focusin', handleFocus);
   el.removeEventListener('wa-clear', handleWaClear);
   el.removeEventListener('wa-invalid', handleWaInvalid);
 });
@@ -1399,8 +1399,8 @@ onMounted(() => {
 
   el.addEventListener('input', handleInput);
   el.addEventListener('change', handleChange);
-  el.addEventListener('blur', handleBlur);
-  el.addEventListener('focus', handleFocus);
+  el.addEventListener('focusout', handleBlur);
+  el.addEventListener('focusin', handleFocus);
   el.addEventListener('beforeinput', handleBeforeinput);
   el.addEventListener('wa-invalid', handleWaInvalid);
 });
@@ -1411,8 +1411,8 @@ onBeforeUnmount(() => {
 
   el.removeEventListener('input', handleInput);
   el.removeEventListener('change', handleChange);
-  el.removeEventListener('blur', handleBlur);
-  el.removeEventListener('focus', handleFocus);
+  el.removeEventListener('focusout', handleBlur);
+  el.removeEventListener('focusin', handleFocus);
   el.removeEventListener('beforeinput', handleBeforeinput);
   el.removeEventListener('wa-invalid', handleWaInvalid);
 });
@@ -1529,8 +1529,8 @@ onMounted(() => {
 
   el.addEventListener('change', handleChange);
   el.addEventListener('input', handleInput);
-  el.addEventListener('blur', handleBlur);
-  el.addEventListener('focus', handleFocus);
+  el.addEventListener('focusout', handleBlur);
+  el.addEventListener('focusin', handleFocus);
   el.addEventListener('wa-invalid', handleWaInvalid);
 });
 
@@ -1540,8 +1540,8 @@ onBeforeUnmount(() => {
 
   el.removeEventListener('change', handleChange);
   el.removeEventListener('input', handleInput);
-  el.removeEventListener('blur', handleBlur);
-  el.removeEventListener('focus', handleFocus);
+  el.removeEventListener('focusout', handleBlur);
+  el.removeEventListener('focusin', handleFocus);
   el.removeEventListener('wa-invalid', handleWaInvalid);
 });
 

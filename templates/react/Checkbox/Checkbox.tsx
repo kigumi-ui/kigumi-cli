@@ -243,15 +243,15 @@ export const Checkbox = forwardRef<CheckboxRef, CheckboxProps>(
       };
 
       el.addEventListener('change', handleChange);
-      el.addEventListener('blur', handleBlur);
-      el.addEventListener('focus', handleFocus);
+      el.addEventListener('focusout', handleBlur);
+      el.addEventListener('focusin', handleFocus);
       el.addEventListener('input', handleInput);
       el.addEventListener('wa-invalid', handleWaInvalid);
 
       return () => {
         el.removeEventListener('change', handleChange);
-        el.removeEventListener('blur', handleBlur);
-        el.removeEventListener('focus', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
+        el.removeEventListener('focusin', handleFocus);
         el.removeEventListener('input', handleInput);
         el.removeEventListener('wa-invalid', handleWaInvalid);
       };

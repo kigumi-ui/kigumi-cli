@@ -41,6 +41,11 @@ function escape(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/** The DOM event a listener names for `eventName`: see #337 for the two. */
+function listened(eventName: string): string {
+  return { focus: 'focusin', blur: 'focusout' }[eventName] ?? eventName;
+}
+
 /** The guard every generated handler opens with (#213), as a pattern. */
 const OWN_TARGET = 'if \\(e\\.target !== e\\.currentTarget\\) return;\\s*';
 
@@ -54,7 +59,7 @@ function reactListener(
   eventName: string
 ): { prop: string; argument: string } | null {
   const subscribe = new RegExp(
-    `el\\.addEventListener\\('${escape(eventName)}', (\\w+)\\);`
+    `el\\.addEventListener\\('${escape(listened(eventName))}', (\\w+)\\);`
   ).exec(source);
   if (!subscribe) return null;
   const handler = new RegExp(
@@ -171,13 +176,13 @@ describe('event type parity across frameworks', () => {
 
       for (const event of events) {
         const type = event.eventType;
-        const listened = reactListener(react, event.name);
-        expect(listened, `React listener ${event.name}`).not.toBeNull();
-        expect(listened!.argument, `React argument ${event.name}`).toBe(
+        const subscribed = reactListener(react, event.name);
+        expect(subscribed, `React listener ${event.name}`).not.toBeNull();
+        expect(subscribed!.argument, `React argument ${event.name}`).toBe(
           expectedArgument(type)
         );
         expect(react, `React ${event.name}`).toContain(
-          `${listened!.prop}?: (event: ${type}) => void;`
+          `${subscribed!.prop}?: (event: ${type}) => void;`
         );
         expect(vue, `Vue ${event.name}`).toContain(
           `'${event.name}': [event: ${type}];`
@@ -188,7 +193,7 @@ describe('event type parity across frameworks', () => {
         // Find the @Output() this event feeds through the listener that
         // subscribes to it, then check that output's emitter type.
         const listener = new RegExp(
-          `const (\\w+) = \\(e: Event\\) => \\{\\s*${OWN_TARGET}this\\.(\\w+)\\.emit\\(${escape(expectedArgument(type))}\\);\\s*\\};\\n\\s*el\\.addEventListener\\('${event.name}', \\1\\);`
+          `const (\\w+) = \\(e: Event\\) => \\{\\s*${OWN_TARGET}this\\.(\\w+)\\.emit\\(${escape(expectedArgument(type))}\\);\\s*\\};\\n\\s*el\\.addEventListener\\('${listened(event.name)}', \\1\\);`
         ).exec(angular);
         expect(listener, `Angular listener ${event.name}`).not.toBeNull();
         expect(angular, `Angular output ${event.name}`).toContain(

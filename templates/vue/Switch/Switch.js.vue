@@ -95,8 +95,8 @@ onMounted(() => {
 
   el.addEventListener('change', handleChange);
   el.addEventListener('input', handleInput);
-  el.addEventListener('blur', handleBlur);
-  el.addEventListener('focus', handleFocus);
+  el.addEventListener('focusout', handleBlur);
+  el.addEventListener('focusin', handleFocus);
   el.addEventListener('wa-invalid', handleWaInvalid);
 });
 
@@ -106,8 +106,8 @@ onBeforeUnmount(() => {
 
   el.removeEventListener('change', handleChange);
   el.removeEventListener('input', handleInput);
-  el.removeEventListener('blur', handleBlur);
-  el.removeEventListener('focus', handleFocus);
+  el.removeEventListener('focusout', handleBlur);
+  el.removeEventListener('focusin', handleFocus);
   el.removeEventListener('wa-invalid', handleWaInvalid);
 });
 

@@ -129,13 +129,13 @@ export const Button = React.forwardRef(
         if (onInvalid) onInvalid(e);
       };
 
-      el.addEventListener('blur', handleBlur);
-      el.addEventListener('focus', handleFocus);
+      el.addEventListener('focusout', handleBlur);
+      el.addEventListener('focusin', handleFocus);
       el.addEventListener('wa-invalid', handleInvalid);
 
       return () => {
-        el.removeEventListener('blur', handleBlur);
-        el.removeEventListener('focus', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
+        el.removeEventListener('focusin', handleFocus);
         el.removeEventListener('wa-invalid', handleInvalid);
       };
     }, [onBlur, onFocus, onInvalid]);

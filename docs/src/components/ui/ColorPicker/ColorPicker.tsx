@@ -356,8 +356,8 @@ export const ColorPicker = forwardRef<ColorPickerRef, ColorPickerProps>(
       el.addEventListener('wa-after-show', handleAfterShow);
       el.addEventListener('wa-hide', handleHide);
       el.addEventListener('wa-after-hide', handleAfterHide);
-      el.addEventListener('blur', handleBlur);
-      el.addEventListener('focus', handleFocus);
+      el.addEventListener('focusout', handleBlur);
+      el.addEventListener('focusin', handleFocus);
       el.addEventListener('wa-invalid', handleInvalid);
 
       return () => {
@@ -367,8 +367,8 @@ export const ColorPicker = forwardRef<ColorPickerRef, ColorPickerProps>(
         el.removeEventListener('wa-after-show', handleAfterShow);
         el.removeEventListener('wa-hide', handleHide);
         el.removeEventListener('wa-after-hide', handleAfterHide);
-        el.removeEventListener('blur', handleBlur);
-        el.removeEventListener('focus', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
+        el.removeEventListener('focusin', handleFocus);
         el.removeEventListener('wa-invalid', handleInvalid);
       };
     }, [

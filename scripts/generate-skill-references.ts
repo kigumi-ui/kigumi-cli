@@ -578,7 +578,7 @@ async function extractAngularOutputMap(): Promise<
 
     // Map addEventListener calls to @Output names:
     // el.addEventListener('wa-show', ... this.showEvent.emit
-    // el.addEventListener('blur', ... this.blurEvent.emit
+    // el.addEventListener('focusout', ... this.blurEvent.emit
     const listenerMatches = [
       ...content.matchAll(
         /addEventListener\(\s*'([^']+)'\s*,\s*\(?.*?\)?\s*(?:=>|{)\s*(?:{\s*)?this\.(\w+)\.emit/gs

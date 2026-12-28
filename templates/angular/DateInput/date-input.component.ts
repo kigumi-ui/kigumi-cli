@@ -226,14 +226,18 @@ export class DateInputComponent implements AfterViewInit, OnDestroy, OnChanges {
       if (e.target !== e.currentTarget) return;
       this.focusEvent.emit(e as FocusEvent);
     };
-    el.addEventListener('focus', handleFocusEvent);
-    this.cleanups.push(() => el.removeEventListener('focus', handleFocusEvent));
+    el.addEventListener('focusin', handleFocusEvent);
+    this.cleanups.push(() =>
+      el.removeEventListener('focusin', handleFocusEvent)
+    );
     const handleBlurEvent = (e: Event) => {
       if (e.target !== e.currentTarget) return;
       this.blurEvent.emit(e as FocusEvent);
     };
-    el.addEventListener('blur', handleBlurEvent);
-    this.cleanups.push(() => el.removeEventListener('blur', handleBlurEvent));
+    el.addEventListener('focusout', handleBlurEvent);
+    this.cleanups.push(() =>
+      el.removeEventListener('focusout', handleBlurEvent)
+    );
     const handleClearEvent = (e: Event) => {
       if (e.target !== e.currentTarget) return;
       this.clearEvent.emit(e as WaClearEvent);

@@ -696,9 +696,9 @@ const CHECK_C_ARMS = [
     check: checkReactJsVariantParity,
     tsFile: 'Button.tsx',
     tsSource:
-      "el.addEventListener('blur', handleBlur);\nel.addEventListener('wa-invalid', handleWaInvalid);",
+      "el.addEventListener('focusout', handleBlur);\nel.addEventListener('wa-invalid', handleWaInvalid);",
     jsFile: 'Button.jsx',
-    // React delivers `blur` itself, so only `wa-invalid` is missing.
+    // React delivers `focusout` itself, so only `wa-invalid` is missing.
     jsSource: '',
     message: '.jsx never listens for events of .tsx: wa-invalid',
   },

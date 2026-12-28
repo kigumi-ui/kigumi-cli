@@ -90,8 +90,8 @@ onMounted(() => {
   const el = elementRef.value;
   if (!el) return;
 
-  el.addEventListener('blur', handleBlur);
-  el.addEventListener('focus', handleFocus);
+  el.addEventListener('focusout', handleBlur);
+  el.addEventListener('focusin', handleFocus);
   el.addEventListener('wa-invalid', handleWaInvalid);
 });
 
@@ -99,8 +99,8 @@ onBeforeUnmount(() => {
   const el = elementRef.value;
   if (!el) return;
 
-  el.removeEventListener('blur', handleBlur);
-  el.removeEventListener('focus', handleFocus);
+  el.removeEventListener('focusout', handleBlur);
+  el.removeEventListener('focusin', handleFocus);
   el.removeEventListener('wa-invalid', handleWaInvalid);
 });
 

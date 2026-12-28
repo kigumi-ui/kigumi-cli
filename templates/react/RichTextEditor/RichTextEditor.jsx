@@ -160,8 +160,8 @@ export const RichTextEditor = React.forwardRef(
       el.addEventListener('input', handleInput);
       el.addEventListener('selectionchange', handleSelectionchange);
       el.addEventListener('change', handleChange);
-      el.addEventListener('focus', handleFocus);
-      el.addEventListener('blur', handleBlur);
+      el.addEventListener('focusin', handleFocus);
+      el.addEventListener('focusout', handleBlur);
       el.addEventListener('wa-invalid', handleInvalid);
       el.addEventListener('wa-select', handleSelect);
       el.addEventListener('wa-suggestions-error', handleSuggestionsError);
@@ -170,8 +170,8 @@ export const RichTextEditor = React.forwardRef(
         el.removeEventListener('input', handleInput);
         el.removeEventListener('selectionchange', handleSelectionchange);
         el.removeEventListener('change', handleChange);
-        el.removeEventListener('focus', handleFocus);
-        el.removeEventListener('blur', handleBlur);
+        el.removeEventListener('focusin', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
         el.removeEventListener('wa-invalid', handleInvalid);
         el.removeEventListener('wa-select', handleSelect);
         el.removeEventListener('wa-suggestions-error', handleSuggestionsError);

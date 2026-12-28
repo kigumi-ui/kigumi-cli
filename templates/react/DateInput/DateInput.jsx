@@ -257,8 +257,8 @@ export const DateInput = React.forwardRef(
 
       el.addEventListener('input', handleInput);
       el.addEventListener('change', handleChange);
-      el.addEventListener('focus', handleFocus);
-      el.addEventListener('blur', handleBlur);
+      el.addEventListener('focusin', handleFocus);
+      el.addEventListener('focusout', handleBlur);
       el.addEventListener('wa-clear', handleClear);
       el.addEventListener('wa-show', handleShow);
       el.addEventListener('wa-after-show', handleAfterShow);
@@ -269,8 +269,8 @@ export const DateInput = React.forwardRef(
       return () => {
         el.removeEventListener('input', handleInput);
         el.removeEventListener('change', handleChange);
-        el.removeEventListener('focus', handleFocus);
-        el.removeEventListener('blur', handleBlur);
+        el.removeEventListener('focusin', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
         el.removeEventListener('wa-clear', handleClear);
         el.removeEventListener('wa-show', handleShow);
         el.removeEventListener('wa-after-show', handleAfterShow);

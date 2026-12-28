@@ -309,8 +309,8 @@ export const OtpInput = forwardRef<OtpInputRef, OtpInputProps>(
 
       el.addEventListener('input', handleInput);
       el.addEventListener('change', handleChange);
-      el.addEventListener('focus', handleFocus);
-      el.addEventListener('blur', handleBlur);
+      el.addEventListener('focusin', handleFocus);
+      el.addEventListener('focusout', handleBlur);
       el.addEventListener('wa-complete', handleWaComplete);
       el.addEventListener('wa-clear', handleWaClear);
       el.addEventListener('wa-invalid', handleWaInvalid);
@@ -318,8 +318,8 @@ export const OtpInput = forwardRef<OtpInputRef, OtpInputProps>(
       return () => {
         el.removeEventListener('input', handleInput);
         el.removeEventListener('change', handleChange);
-        el.removeEventListener('focus', handleFocus);
-        el.removeEventListener('blur', handleBlur);
+        el.removeEventListener('focusin', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
         el.removeEventListener('wa-complete', handleWaComplete);
         el.removeEventListener('wa-clear', handleWaClear);
         el.removeEventListener('wa-invalid', handleWaInvalid);

@@ -71,16 +71,16 @@ onMounted(() => {
   const el = elementRef.value;
   if (!el) return;
 
-  el.addEventListener('blur', handleBlur);
-  el.addEventListener('focus', handleFocus);
+  el.addEventListener('focusout', handleBlur);
+  el.addEventListener('focusin', handleFocus);
 });
 
 onBeforeUnmount(() => {
   const el = elementRef.value;
   if (!el) return;
 
-  el.removeEventListener('blur', handleBlur);
-  el.removeEventListener('focus', handleFocus);
+  el.removeEventListener('focusout', handleBlur);
+  el.removeEventListener('focusin', handleFocus);
 });
 
 defineExpose({

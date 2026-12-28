@@ -131,14 +131,18 @@ export class KnownDateComponent implements AfterViewInit, OnDestroy {
       if (e.target !== e.currentTarget) return;
       this.blurEvent.emit(e as FocusEvent);
     };
-    el.addEventListener('blur', handleBlurEvent);
-    this.cleanups.push(() => el.removeEventListener('blur', handleBlurEvent));
+    el.addEventListener('focusout', handleBlurEvent);
+    this.cleanups.push(() =>
+      el.removeEventListener('focusout', handleBlurEvent)
+    );
     const handleFocusEvent = (e: Event) => {
       if (e.target !== e.currentTarget) return;
       this.focusEvent.emit(e as FocusEvent);
     };
-    el.addEventListener('focus', handleFocusEvent);
-    this.cleanups.push(() => el.removeEventListener('focus', handleFocusEvent));
+    el.addEventListener('focusin', handleFocusEvent);
+    this.cleanups.push(() =>
+      el.removeEventListener('focusin', handleFocusEvent)
+    );
     const handleInvalid = (e: Event) => {
       if (e.target !== e.currentTarget) return;
       this.invalid.emit(e as WaInvalidEvent);

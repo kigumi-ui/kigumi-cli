@@ -47,6 +47,15 @@ export interface MountInput<ClassName extends string | null = string | null> {
   properties: Record<string, unknown>;
 }
 
+/**
+ * The event that reaches the host once whenever focus enters or leaves the
+ * component. Color Picker's own `blur` can stay away, and Slider's comes twice
+ * (#337).
+ */
+function browserEvent(name: string): string {
+  return { focus: 'focusin', blur: 'focusout' }[name] ?? name;
+}
+
 /** The per-framework half of the contract. */
 export interface TemplateAdapter {
   /**
@@ -213,7 +222,9 @@ async function proveWithListeners<ClassName extends string | null>(
   host.appendChild(descendant);
   for (const event of probe.metadata.events) {
     if (probe.adapter.domEvents?.has(event.name)) continue;
-    descendant.dispatchEvent(new Event(event.name, { bubbles: true }));
+    descendant.dispatchEvent(
+      new Event(browserEvent(event.name), { bubbles: true })
+    );
     if ((calls.get(event.name) ?? 0) !== 0) {
       violations.push(
         `a descendant's bubbling ${event.name} invoked ${probe.adapter.callbackName(event.name)}`
@@ -228,7 +239,13 @@ async function proveWithListeners<ClassName extends string | null>(
   for (const event of probe.metadata.events) {
     // Web Awesome's event classes extend Event, not CustomEvent (ADR 0005),
     // so the probe dispatches the base shape every handler type accepts.
-    const dispatched = new Event(event.name);
+    const usesDomEvent = probe.adapter.domEvents?.has(event.name);
+    const type = usesDomEvent ? event.name : browserEvent(event.name);
+    if (type !== event.name) {
+      // Slider also dispatches its own `focus` and `blur` (#337).
+      host.dispatchEvent(new Event(event.name));
+    }
+    const dispatched = new Event(type);
     host.dispatchEvent(dispatched);
     if ((calls.get(event.name) ?? 0) === 1) {
       firedOnce.add(event.name);
@@ -241,7 +258,7 @@ async function proveWithListeners<ClassName extends string | null>(
       }
     } else {
       violations.push(
-        `dispatching ${event.name} did not invoke ${probe.adapter.callbackName(event.name)}`
+        `dispatching ${type} did not invoke ${probe.adapter.callbackName(event.name)}`
       );
     }
   }
@@ -254,9 +271,10 @@ async function proveWithListeners<ClassName extends string | null>(
   // attribute, e.g. registered through a wrapper object.
   const stillRegistered = listeners.live(host);
   for (const event of probe.metadata.events) {
-    let leaked = stillRegistered.has(event.name);
+    const types = [event.name, browserEvent(event.name)];
+    let leaked = types.some((type) => stillRegistered.has(type));
     if (firedOnce.has(event.name)) {
-      host.dispatchEvent(new Event(event.name));
+      types.forEach((type) => host.dispatchEvent(new Event(type)));
       if ((calls.get(event.name) ?? 0) !== 1) leaked = true;
     }
     if (leaked) {

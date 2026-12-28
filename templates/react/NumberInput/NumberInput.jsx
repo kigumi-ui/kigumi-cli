@@ -171,16 +171,16 @@ export const NumberInput = React.forwardRef(
         if (onInvalid) onInvalid(e);
       };
 
-      el.addEventListener('blur', handleBlur);
-      el.addEventListener('focus', handleFocus);
+      el.addEventListener('focusout', handleBlur);
+      el.addEventListener('focusin', handleFocus);
       el.addEventListener('input', handleInput);
       el.addEventListener('change', handleChange);
       el.addEventListener('beforeinput', handleBeforeinput);
       el.addEventListener('wa-invalid', handleInvalid);
 
       return () => {
-        el.removeEventListener('blur', handleBlur);
-        el.removeEventListener('focus', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
+        el.removeEventListener('focusin', handleFocus);
         el.removeEventListener('input', handleInput);
         el.removeEventListener('change', handleChange);
         el.removeEventListener('beforeinput', handleBeforeinput);

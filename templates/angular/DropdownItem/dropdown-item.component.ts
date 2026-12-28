@@ -145,14 +145,14 @@ export class DropdownItemComponent implements AfterViewInit, OnDestroy {
         if (e.target !== e.currentTarget) return;
         this.blur.emit(e as FocusEvent);
       };
-      el.addEventListener('blur', handleBlur);
-      this.cleanups.push(() => el.removeEventListener('blur', handleBlur));
+      el.addEventListener('focusout', handleBlur);
+      this.cleanups.push(() => el.removeEventListener('focusout', handleBlur));
       const handleFocus = (e: Event) => {
         if (e.target !== e.currentTarget) return;
         this.focus.emit(e as FocusEvent);
       };
-      el.addEventListener('focus', handleFocus);
-      this.cleanups.push(() => el.removeEventListener('focus', handleFocus));
+      el.addEventListener('focusin', handleFocus);
+      this.cleanups.push(() => el.removeEventListener('focusin', handleFocus));
     }
   }
 
