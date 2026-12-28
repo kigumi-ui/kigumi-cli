@@ -310,8 +310,8 @@ export const TagInput = forwardRef<TagInputRef, TagInputProps>(
 
       el.addEventListener('input', handleInput);
       el.addEventListener('change', handleChange);
-      el.addEventListener('blur', handleBlur);
-      el.addEventListener('focus', handleFocus);
+      el.addEventListener('focusout', handleBlur);
+      el.addEventListener('focusin', handleFocus);
       el.addEventListener('wa-create', handleWaCreate);
       el.addEventListener('wa-clear', handleWaClear);
       el.addEventListener('wa-invalid', handleWaInvalid);
@@ -319,8 +319,8 @@ export const TagInput = forwardRef<TagInputRef, TagInputProps>(
       return () => {
         el.removeEventListener('input', handleInput);
         el.removeEventListener('change', handleChange);
-        el.removeEventListener('blur', handleBlur);
-        el.removeEventListener('focus', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
+        el.removeEventListener('focusin', handleFocus);
         el.removeEventListener('wa-create', handleWaCreate);
         el.removeEventListener('wa-clear', handleWaClear);
         el.removeEventListener('wa-invalid', handleWaInvalid);
