@@ -121,7 +121,7 @@
     "node-diff3": "^4.0.0",
     "picocolors": "^1.1.1",
     "semver": "^7.8.5",
-    "ts-morph": "^28.0.0",
+    "ts-morph": "^29.1.0",
     "zod": "^4.6.2"
   },
   "devDependencies": {
