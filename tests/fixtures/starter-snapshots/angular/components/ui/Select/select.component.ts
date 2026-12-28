@@ -176,7 +176,12 @@ export class SelectComponent
     el.addEventListener('change', handleChange);
     this.cleanups.push(() => el.removeEventListener('change', handleChange));
     const handleFocusEvent = (e: Event) => {
-      if (e.target !== e.currentTarget) return;
+      if (
+        (e.currentTarget as Node).contains(
+          (e as FocusEvent).relatedTarget as Node | null
+        )
+      )
+        return;
       this.focusEvent.emit(e as FocusEvent);
     };
     el.addEventListener('focusin', handleFocusEvent);
@@ -184,7 +189,12 @@ export class SelectComponent
       el.removeEventListener('focusin', handleFocusEvent)
     );
     const handleBlurEvent = (e: Event) => {
-      if (e.target !== e.currentTarget) return;
+      if (
+        (e.currentTarget as Node).contains(
+          (e as FocusEvent).relatedTarget as Node | null
+        )
+      )
+        return;
       this.blurEvent.emit(e as FocusEvent);
     };
     el.addEventListener('focusout', handleBlurEvent);

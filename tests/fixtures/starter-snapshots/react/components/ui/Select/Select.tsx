@@ -312,12 +312,22 @@ export const Select = forwardRef<SelectRef, SelectProps>(
       };
 
       const handleFocus = (e: Event) => {
-        if (e.target !== e.currentTarget) return;
+        if (
+          (e.currentTarget as Node).contains(
+            (e as FocusEvent).relatedTarget as Node | null
+          )
+        )
+          return;
         if (onFocus) onFocus(e as FocusEvent);
       };
 
       const handleBlur = (e: Event) => {
-        if (e.target !== e.currentTarget) return;
+        if (
+          (e.currentTarget as Node).contains(
+            (e as FocusEvent).relatedTarget as Node | null
+          )
+        )
+          return;
         if (onBlur) onBlur(e as FocusEvent);
       };
 

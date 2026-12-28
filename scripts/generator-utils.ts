@@ -241,7 +241,8 @@ export function handlerArgument(eventType: string): string {
 }
 
 /**
- * The first statement of every handler a Template registers on its element.
+ * The first statement of a handler a Template registers on its element; see
+ * `listenerGuard()` for the one exception.
  * Web Awesome's events bubble, so a Dropdown inside a Dialog reaches the
  * Dialog's listener with its own `wa-hide`, and a nested TreeItem reaches its
  * parent's with its own `wa-expand` (#213). Every event a component documents

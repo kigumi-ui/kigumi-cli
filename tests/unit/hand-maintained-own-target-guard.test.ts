@@ -142,7 +142,7 @@ describe.each(SOURCES)('$dir$extension handlers', ({ dir, extension }) => {
     expect(registered).toBeGreaterThan(0);
   });
 
-  it.each(sources)("%s ignores a descendant's bubbled event", (file) => {
+  it.each(sources)('%s opens every handler with its guard', (file) => {
     const { unguarded } = unguardedHandlers(
       readFileSync(join(ROOT, file), 'utf8'),
       file
