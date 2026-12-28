@@ -2,7 +2,7 @@
 
 > **shadcn/ui for Web Awesome** - Template-based CLI for React/Vue/Angular/Next.js wrappers around Web Awesome components.
 
-**Version**: 1.5.3 | **Stack**: TypeScript, Commander, Zod
+**Version**: 1.5.4 | **Stack**: TypeScript, Commander, Zod
 
 ## Quick Start
 
