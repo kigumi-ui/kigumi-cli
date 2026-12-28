@@ -152,9 +152,12 @@ function inlineTemplate(options: InlineOptions = {}): Type<unknown> {
           host.removeEventListener(accessor.readOn, read)
         );
         if (!accessor.untouched) {
-          const touch = () => this.onTouched();
-          host.addEventListener('blur', touch);
-          this.cleanups.push(() => host.removeEventListener('blur', touch));
+          const touch = (e: Event) => {
+            const to = (e as FocusEvent).relatedTarget as Node | null;
+            if (!host.contains(to)) this.onTouched();
+          };
+          host.addEventListener('focusout', touch);
+          this.cleanups.push(() => host.removeEventListener('focusout', touch));
         }
       }
     }
@@ -567,7 +570,9 @@ describe('proveAngularTemplate on a form control', () => {
       untouched: true,
     });
 
-    expect(violations).toEqual(['blur did not mark the form control touched']);
+    expect(violations).toEqual([
+      'focusout did not mark the form control touched',
+    ]);
   });
 
   it('reports an accessor that ignores setDisabledState', async () => {

@@ -30,6 +30,7 @@ import {
   formatEventTypeImports,
   formatParameters,
   handlerArgument,
+  listenedEvent,
   isSetAsProperty,
   propertyProps,
   dateAttributeHelper,
@@ -567,10 +568,16 @@ watch(
           .join('\n')
       : '';
   const addListenerCalls = listeners
-    .map((l) => `  el.addEventListener('${l.event}', ${l.handlerName});`)
+    .map(
+      (l) =>
+        `  el.addEventListener('${listenedEvent(l.event)}', ${l.handlerName});`
+    )
     .join('\n');
   const removeListenerCalls = listeners
-    .map((l) => `  el.removeEventListener('${l.event}', ${l.handlerName});`)
+    .map(
+      (l) =>
+        `  el.removeEventListener('${listenedEvent(l.event)}', ${l.handlerName});`
+    )
     .join('\n');
 
   // Build template attributes

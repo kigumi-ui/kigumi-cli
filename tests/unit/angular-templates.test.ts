@@ -93,7 +93,7 @@ describe('Angular template generator', () => {
 
     for (const tpl of [checkbox, switchTpl]) {
       expect(tpl).toContain('handleBlurTouch');
-      expect(tpl).toContain("el.addEventListener('blur', handleBlurTouch)");
+      expect(tpl).toContain("el.addEventListener('focusout', handleBlurTouch)");
       expect(tpl).toContain('this.onTouchedCallback()');
     }
   });

@@ -143,9 +143,14 @@ export class RatingComponent
     this.cleanups.push(() =>
       el.removeEventListener('change', handleValueChange)
     );
-    const handleBlurTouch = () => this.onTouchedCallback();
-    el.addEventListener('blur', handleBlurTouch);
-    this.cleanups.push(() => el.removeEventListener('blur', handleBlurTouch));
+    const handleBlurTouch = (e: FocusEvent) => {
+      if (!el.contains(e.relatedTarget as Node | null))
+        this.onTouchedCallback();
+    };
+    el.addEventListener('focusout', handleBlurTouch);
+    this.cleanups.push(() =>
+      el.removeEventListener('focusout', handleBlurTouch)
+    );
   }
 
   ngOnDestroy(): void {

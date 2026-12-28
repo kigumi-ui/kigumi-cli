@@ -110,15 +110,15 @@ export const Textarea = React.forwardRef(
       el.addEventListener('input', handleInput);
       el.addEventListener('change', handleChange);
       el.addEventListener('wa-invalid', handleInvalid);
-      el.addEventListener('focus', handleFocus);
-      el.addEventListener('blur', handleBlur);
+      el.addEventListener('focusin', handleFocus);
+      el.addEventListener('focusout', handleBlur);
 
       return () => {
         el.removeEventListener('input', handleInput);
         el.removeEventListener('change', handleChange);
         el.removeEventListener('wa-invalid', handleInvalid);
-        el.removeEventListener('focus', handleFocus);
-        el.removeEventListener('blur', handleBlur);
+        el.removeEventListener('focusin', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
       };
     }, [onInput, onChange, onInvalid, onFocus, onBlur]);
 

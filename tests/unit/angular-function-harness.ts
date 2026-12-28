@@ -561,9 +561,10 @@ let formHosts = 0;
  * Bind the Template to a FormControl the way a consumer does, then walk the
  * FORM_CONTROL_FACETS. "Value read" dispatches only the `input` / `change`
  * events the CEM declares, since those are the events the component emits
- * when a user edits it. `blur` is dispatched regardless: it is how Angular's
- * own accessors mark a control touched, and it reaches a focusable host
- * natively whether or not the CEM lists it.
+ * when a user edits it. `focusout` is dispatched regardless: it reaches the
+ * host whenever focus leaves the component or a child of it, such as a radio
+ * in its group, whether or not the CEM lists `blur`. A move to a child stays
+ * inside the control and must not mark it touched.
  */
 function proveFormControl(
   app: ApplicationRef,
@@ -644,8 +645,19 @@ function proveFormControl(
       `no CEM input or change event updated the form value from the host's ${property}`
     );
 
-    host.dispatchEvent(new FocusEvent('blur'));
-    facet(control.touched, 'blur did not mark the form control touched');
+    const child = host.appendChild(document.createElement('span'));
+    child.dispatchEvent(
+      new FocusEvent('focusout', { bubbles: true, relatedTarget: host })
+    );
+    const early = control.touched;
+    child.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    child.remove();
+    facet(
+      !early && control.touched,
+      early
+        ? 'moving focus inside the form control marked it touched'
+        : 'focusout did not mark the form control touched'
+    );
 
     control.disable();
     facet(

@@ -47,6 +47,7 @@ import {
   formatParameters,
   generateCssTemplate,
   handlerArgument,
+  listenedEvent,
   isSetAsProperty,
   propertyProps,
   dateAttributeHelper,
@@ -158,6 +159,18 @@ function getMethods(
     })
   );
 }
+
+/**
+ * Marks a form control touched when focus leaves it. No target guard: focus in
+ * a RadioGroup sits on its radios, which are children of the element.
+ */
+const TOUCHED_LISTENER = [
+  '    const handleBlurTouch = (e: FocusEvent) => {',
+  '      if (!el.contains(e.relatedTarget as Node | null)) this.onTouchedCallback();',
+  '    };',
+  "    el.addEventListener('focusout', handleBlurTouch);",
+  "    this.cleanups.push(() => el.removeEventListener('focusout', handleBlurTouch));",
+];
 
 /** How a direct child's class JSDoc tells a consumer which tag to write. */
 function directChildRemark(
@@ -599,9 +612,11 @@ export function generateComponentTS(
       lines.push(
         `    const ${handlerName} = (e: Event) => { ${OWN_TARGET_GUARD} this.${event.outputName}.emit(${handlerArgument(event.eventType)}); };`
       );
-      lines.push(`    el.addEventListener('${event.name}', ${handlerName});`);
       lines.push(
-        `    this.cleanups.push(() => el.removeEventListener('${event.name}', ${handlerName}));`
+        `    el.addEventListener('${listenedEvent(event.name)}', ${handlerName});`
+      );
+      lines.push(
+        `    this.cleanups.push(() => el.removeEventListener('${listenedEvent(event.name)}', ${handlerName}));`
       );
     };
     // On the wa-* tag Angular calls a `(focus)` handler for the DOM event
@@ -637,11 +652,7 @@ export function generateComponentTS(
       lines.push(
         `    this.cleanups.push(() => el.removeEventListener('${valueEvent}', handleValueChange));`
       );
-      lines.push('    const handleBlurTouch = () => this.onTouchedCallback();');
-      lines.push("    el.addEventListener('blur', handleBlurTouch);");
-      lines.push(
-        "    this.cleanups.push(() => el.removeEventListener('blur', handleBlurTouch));"
-      );
+      lines.push(...TOUCHED_LISTENER);
     } else if (CVA_CHECKED_COMPONENTS.has(componentKey)) {
       lines.push('');
       lines.push(
@@ -651,11 +662,7 @@ export function generateComponentTS(
       lines.push(
         "    this.cleanups.push(() => el.removeEventListener('change', handleCheckedChange));"
       );
-      lines.push('    const handleBlurTouch = () => this.onTouchedCallback();');
-      lines.push("    el.addEventListener('blur', handleBlurTouch);");
-      lines.push(
-        "    this.cleanups.push(() => el.removeEventListener('blur', handleBlurTouch));"
-      );
+      lines.push(...TOUCHED_LISTENER);
     }
   }
 

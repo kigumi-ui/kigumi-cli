@@ -252,6 +252,19 @@ export function handlerArgument(eventType: string): string {
 export const OWN_TARGET_GUARD = 'if (e.target !== e.currentTarget) return;';
 
 /**
+ * The DOM event a Template listens for to report a component's event. For
+ * `focus` and `blur` that is `focusin` and `focusout`, which the browser fires
+ * on the element once whenever focus enters or leaves it. The component's own
+ * `focus` and `blur` do not: Color Picker keeps the `blur` of its hex field to
+ * itself, Slider and Rich Text Editor dispatch both a second time (#337).
+ */
+export function listenedEvent(eventName: string): string {
+  if (eventName === 'focus') return 'focusin';
+  if (eventName === 'blur') return 'focusout';
+  return eventName;
+}
+
+/**
  * What follows a CSS part's or custom property's name in the header comment:
  * its description, or for a Pro component, whose metadata has none, only
  * whether it is deprecated.
