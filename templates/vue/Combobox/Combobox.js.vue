@@ -166,11 +166,11 @@ const handleChange = (e) => {
   emit('change', e);
 };
 const handleFocus = (e) => {
-  if (e.target !== e.currentTarget) return;
+  if (e.currentTarget.contains(e.relatedTarget)) return;
   emit('focus', e);
 };
 const handleBlur = (e) => {
-  if (e.target !== e.currentTarget) return;
+  if (e.currentTarget.contains(e.relatedTarget)) return;
   emit('blur', e);
 };
 const handleWaClear = (e) => {

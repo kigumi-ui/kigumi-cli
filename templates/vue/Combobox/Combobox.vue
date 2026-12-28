@@ -190,11 +190,21 @@ const handleChange = (e: Event) => {
   emit('change', e);
 };
 const handleFocus = (e: Event) => {
-  if (e.target !== e.currentTarget) return;
+  if (
+    (e.currentTarget as Node).contains(
+      (e as FocusEvent).relatedTarget as Node | null
+    )
+  )
+    return;
   emit('focus', e as FocusEvent);
 };
 const handleBlur = (e: Event) => {
-  if (e.target !== e.currentTarget) return;
+  if (
+    (e.currentTarget as Node).contains(
+      (e as FocusEvent).relatedTarget as Node | null
+    )
+  )
+    return;
   emit('blur', e as FocusEvent);
 };
 const handleWaClear = (e: Event) => {

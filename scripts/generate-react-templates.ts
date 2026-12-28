@@ -31,7 +31,7 @@ import {
   isSetAsProperty,
   propertyProps,
   propertyPropType,
-  OWN_TARGET_GUARD,
+  listenerGuard,
   keywordPairLiteral,
   restorePropertyHelper,
   hasStartStatement,
@@ -257,7 +257,7 @@ ${ownProps}
       const reactName = toReactEventName(event.name);
       const eventType = event.eventType;
       return `      const ${toHandlerName(event.name)} = (e: Event) => {
-        ${OWN_TARGET_GUARD}
+        ${listenerGuard(componentKey, event.name)}
         if (${reactName}) ${reactName}(${handlerArgument(eventType)});
       };`;
     })

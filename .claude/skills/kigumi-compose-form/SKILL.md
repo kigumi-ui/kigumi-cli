@@ -50,7 +50,7 @@ This is the #1 agent mistake with Kigumi forms.
 | ------ | ------------- | ----------- | ---------------------------------------------------- |
 | input  | onInput       | @input      | `(e.target as HTMLInputElement).value`               |
 | change | onChange      | @change     | `(e.target as HTMLInputElement).value` or `.checked` |
-| blur   | onBlur        | @blur       | `(e.target as HTMLInputElement).value`               |
+| blur   | onBlur        | @blur       | `(e.currentTarget as HTMLInputElement).value`        |
 | focus  | onFocus       | @focus      | -                                                    |
 
 **Vue v-model:** Kigumi Vue wrappers for Input, Textarea, Switch, Checkbox, Select all support `v-model`. Prefer `v-model` over manual event handling in Vue.

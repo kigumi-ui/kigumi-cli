@@ -114,11 +114,11 @@ export const Combobox = React.forwardRef(
         onChange?.(e);
       };
       const handleFocus = (e) => {
-        if (e.target !== e.currentTarget) return;
+        if (e.currentTarget.contains(e.relatedTarget)) return;
         onFocus?.(e);
       };
       const handleBlur = (e) => {
-        if (e.target !== e.currentTarget) return;
+        if (e.currentTarget.contains(e.relatedTarget)) return;
         onBlur?.(e);
       };
       const handleShow = (e) => {

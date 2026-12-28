@@ -46,8 +46,16 @@ function listened(eventName: string): string {
   return { focus: 'focusin', blur: 'focusout' }[eventName] ?? eventName;
 }
 
-/** The guard every generated handler opens with (#213), as a pattern. */
-const OWN_TARGET = 'if \\(e\\.target !== e\\.currentTarget\\) return;\\s*';
+/**
+ * The guard every generated handler opens with, as a pattern: the event is the
+ * element's own (#213), or focus crossed its border (#341).
+ */
+const GUARD = `(?:${[
+  'if (e.target !== e.currentTarget) return;',
+  'if ((e.currentTarget as Node).contains((e as FocusEvent).relatedTarget as Node | null)) return;',
+]
+  .map(escape)
+  .join('|')})\\s*`;
 
 /**
  * The React prop an event feeds, found through the generated listener that
@@ -63,7 +71,7 @@ function reactListener(
   ).exec(source);
   if (!subscribe) return null;
   const handler = new RegExp(
-    `const ${subscribe[1]} = \\(e: Event\\) => \\{\\s*${OWN_TARGET}if \\((\\w+)\\) \\1\\((e(?: as \\w+)?)\\);`
+    `const ${subscribe[1]} = \\(e: Event\\) => \\{\\s*${GUARD}if \\((\\w+)\\) \\1\\((e(?: as \\w+)?)\\);`
   ).exec(source);
   return handler ? { prop: handler[1], argument: handler[2] } : null;
 }
@@ -193,7 +201,7 @@ describe('event type parity across frameworks', () => {
         // Find the @Output() this event feeds through the listener that
         // subscribes to it, then check that output's emitter type.
         const listener = new RegExp(
-          `const (\\w+) = \\(e: Event\\) => \\{\\s*${OWN_TARGET}this\\.(\\w+)\\.emit\\(${escape(expectedArgument(type))}\\);\\s*\\};\\n\\s*el\\.addEventListener\\('${listened(event.name)}', \\1\\);`
+          `const (\\w+) = \\(e: Event\\) => \\{\\s*${GUARD}this\\.(\\w+)\\.emit\\(${escape(expectedArgument(type))}\\);\\s*\\};\\n\\s*el\\.addEventListener\\('${listened(event.name)}', \\1\\);`
         ).exec(angular);
         expect(listener, `Angular listener ${event.name}`).not.toBeNull();
         expect(angular, `Angular output ${event.name}`).toContain(
