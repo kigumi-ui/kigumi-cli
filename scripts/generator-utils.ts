@@ -241,7 +241,8 @@ export function handlerArgument(eventType: string): string {
 }
 
 /**
- * The first statement of every handler a Template registers on its element.
+ * The first statement of a handler a Template registers on its element; see
+ * `listenerGuard()` for the one exception.
  * Web Awesome's events bubble, so a Dropdown inside a Dialog reaches the
  * Dialog's listener with its own `wa-hide`, and a nested TreeItem reaches its
  * parent's with its own `wa-expand` (#213). Every event a component documents
@@ -250,6 +251,34 @@ export function handlerArgument(eventType: string): string {
  * descendant's event is the descendant's to report.
  */
 export const OWN_TARGET_GUARD = 'if (e.target !== e.currentTarget) return;';
+
+/**
+ * Controls that move focus onto their own options, which are children of the
+ * element: Select when its list opens, Combobox when an option is clicked.
+ */
+const FOCUSES_OPTIONS: ReadonlySet<string> = new Set(['select', 'combobox']);
+
+/**
+ * The guard for one event of one component: `OWN_TARGET_GUARD`, except for the
+ * `focus` and `blur` of a control whose options take focus. There the target
+ * does not say whether the user came or left, so the handler drops a move that
+ * stays inside the element and keeps one that leaves from an option (#341).
+ */
+export function listenerGuard(
+  componentKey: string,
+  eventName: string,
+  typed = true
+): string {
+  if (
+    !FOCUSES_OPTIONS.has(componentKey) ||
+    (eventName !== 'focus' && eventName !== 'blur')
+  ) {
+    return OWN_TARGET_GUARD;
+  }
+  return typed
+    ? 'if ((e.currentTarget as Node).contains((e as FocusEvent).relatedTarget as Node | null)) return;'
+    : 'if (e.currentTarget.contains(e.relatedTarget)) return;';
+}
 
 /**
  * The DOM event a Template listens for to report a component's event. For

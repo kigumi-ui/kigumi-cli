@@ -36,6 +36,7 @@ import {
   dateAttributeHelper,
   dateProps,
   propertyPropType,
+  listenerGuard,
   OWN_TARGET_GUARD,
   enumeratedProps,
   generateCssTemplate,
@@ -230,8 +231,8 @@ function buildListenerEntries(
       entries.push({
         event: event.name,
         handlerName,
-        tsBody: `(e: Event) => { ${OWN_TARGET_GUARD} emit('${event.name}', ${handlerArgument(eventType)}); }`,
-        jsBody: `(e) => { ${OWN_TARGET_GUARD} emit('${event.name}', e); }`,
+        tsBody: `(e: Event) => { ${listenerGuard(componentKey, event.name)} emit('${event.name}', ${handlerArgument(eventType)}); }`,
+        jsBody: `(e) => { ${listenerGuard(componentKey, event.name, false)} emit('${event.name}', e); }`,
       });
     }
   }

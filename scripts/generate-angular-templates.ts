@@ -54,7 +54,7 @@ import {
   dateProps,
   propertyPropType,
   keywordExpression,
-  OWN_TARGET_GUARD,
+  listenerGuard,
   restorePropertyHelper,
   hasStartStatement,
   onceReadyStatement,
@@ -610,7 +610,7 @@ export function generateComponentTS(
     const listen = (event: EventInfo) => {
       const handlerName = `handle${toPascalCase(event.outputName)}`;
       lines.push(
-        `    const ${handlerName} = (e: Event) => { ${OWN_TARGET_GUARD} this.${event.outputName}.emit(${handlerArgument(event.eventType)}); };`
+        `    const ${handlerName} = (e: Event) => { ${listenerGuard(componentKey, event.name)} this.${event.outputName}.emit(${handlerArgument(event.eventType)}); };`
       );
       lines.push(
         `    el.addEventListener('${listenedEvent(event.name)}', ${handlerName});`

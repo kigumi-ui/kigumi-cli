@@ -53,6 +53,8 @@ export const Select = React.forwardRef(
       className,
       open,
       onChange,
+      onFocus,
+      onBlur,
       onShow,
       onAfterShow,
       onHide,
@@ -100,6 +102,14 @@ export const Select = React.forwardRef(
         if (e.target !== e.currentTarget) return;
         onChange?.(e);
       };
+      const handleFocus = (e) => {
+        if (e.currentTarget.contains(e.relatedTarget)) return;
+        onFocus?.(e);
+      };
+      const handleBlur = (e) => {
+        if (e.currentTarget.contains(e.relatedTarget)) return;
+        onBlur?.(e);
+      };
       const handleShow = (e) => {
         if (e.target !== e.currentTarget) return;
         onShow?.(e);
@@ -126,6 +136,8 @@ export const Select = React.forwardRef(
       };
 
       el.addEventListener('change', handleChange);
+      el.addEventListener('focusin', handleFocus);
+      el.addEventListener('focusout', handleBlur);
       el.addEventListener('wa-show', handleShow);
       el.addEventListener('wa-after-show', handleAfterShow);
       el.addEventListener('wa-hide', handleHide);
@@ -135,6 +147,8 @@ export const Select = React.forwardRef(
 
       return () => {
         el.removeEventListener('change', handleChange);
+        el.removeEventListener('focusin', handleFocus);
+        el.removeEventListener('focusout', handleBlur);
         el.removeEventListener('wa-show', handleShow);
         el.removeEventListener('wa-after-show', handleAfterShow);
         el.removeEventListener('wa-hide', handleHide);
@@ -144,6 +158,8 @@ export const Select = React.forwardRef(
       };
     }, [
       onChange,
+      onFocus,
+      onBlur,
       onShow,
       onAfterShow,
       onHide,

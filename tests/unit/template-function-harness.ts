@@ -56,6 +56,16 @@ function browserEvent(name: string): string {
   return { focus: 'focusin', blur: 'focusout' }[name] ?? name;
 }
 
+/**
+ * Controls that move focus onto their own options, which are children of the
+ * element (#341). For these a move between control and option is not a `focus`
+ * or `blur`, and leaving from an option is.
+ */
+const FOCUSES_OPTIONS: ReadonlySet<string> = new Set([
+  'wa-select',
+  'wa-combobox',
+]);
+
 /** The per-framework half of the contract. */
 export interface TemplateAdapter {
   /**
@@ -222,6 +232,30 @@ async function proveWithListeners<ClassName extends string | null>(
   host.appendChild(descendant);
   for (const event of probe.metadata.events) {
     if (probe.adapter.domEvents?.has(event.name)) continue;
+    const type = browserEvent(event.name);
+    if (type !== event.name && FOCUSES_OPTIONS.has(probe.metadata.tagName)) {
+      const callback = probe.adapter.callbackName(event.name);
+      const move = (from: Element, relatedTarget: Element | null): number => {
+        calls.set(event.name, 0);
+        from.dispatchEvent(
+          new FocusEvent(type, { bubbles: true, relatedTarget })
+        );
+        const count = calls.get(event.name) ?? 0;
+        calls.set(event.name, 0);
+        return count;
+      };
+      if (move(host, descendant) + move(descendant, host) !== 0) {
+        violations.push(
+          `moving focus to or from an option invoked ${callback}`
+        );
+      }
+      if (move(descendant, null) !== 1) {
+        violations.push(
+          `${type} on an option, from or to outside, did not invoke ${callback} once`
+        );
+      }
+      continue;
+    }
     descendant.dispatchEvent(
       new Event(browserEvent(event.name), { bubbles: true })
     );
