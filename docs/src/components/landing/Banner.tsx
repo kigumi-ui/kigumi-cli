@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/Button/Button';
 import { Icon } from '@/components/ui/Icon/Icon';
 
-const BANNER_STORAGE_KEY = 'banner-20261127-dismissed';
+const BANNER_STORAGE_KEY = 'banner-20261228-dismissed';
 
 export const Banner = () => {
   const [isDismissed, setIsDismissed] = useState(() => {
@@ -26,10 +26,20 @@ export const Banner = () => {
     >
       <div className="banner__content wa-gap-s wa-align-items-center wa-justify-content-center">
         <span>
-          <strong>Kigumi Studio 0.3.0</strong>: let the Theme Agent shape your
-          theme and catch contrast issues in the new accessibility devtools.{' '}
-          <a href="/kigumi-studio" className="wa-text-link">
-            Open Kigumi Studio
+          <strong>8 new components in Kigumi 1.5</strong>: Timeline, Lightbox,
+          Counter and more for free, plus Data Grid and Rich Text Editor for
+          Pro.{' '}
+          <a
+            href={
+              import.meta.env.DEV
+                ? 'http://localhost:6006/?path=/docs/general-changelog--docs'
+                : 'https://docs.kigumi.style/?path=/docs/general-changelog--docs'
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+            className="wa-text-link"
+          >
+            See what's new
           </a>
         </span>
       </div>
